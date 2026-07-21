@@ -20,7 +20,7 @@ public class OODJAssignmentHMS {
         Scanner sc = new Scanner(System.in);
         System.out.println("name: ");
         String name = sc.next();
-        System.out.println("yohoo!");
+        System.out.println("hii!");
         
     }
     
