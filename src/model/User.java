@@ -54,8 +54,8 @@ public abstract class User {
         }
     }
     
-    public String setPhone(String phone){
-        if(phone == null || phone.trim().isEmpty()){
+    public String setPhone(String phoneNum){
+        if(phoneNum == null || phoneNum.trim().isEmpty()){
             return "Phone number cannot be empty.";
         }else{
             this.phoneNum = phoneNum; // format is not validated yet
