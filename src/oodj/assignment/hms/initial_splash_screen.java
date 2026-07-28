@@ -22,14 +22,12 @@ public class initial_splash_screen extends javax.swing.JFrame {
         initComponents();
         
         //progression_bar.setBackground(new Color(0, 204, 204));  
-        progression_bar.setUI(new BasicProgressBarUI());
-        progression_bar.setForeground(new Color(0, 204, 204));
+        //progression_bar.setUI(new BasicProgressBarUI());
+        //progression_bar.setForeground(new Color(0, 204, 204));
         
         setLocationRelativeTo(null);
-        setOpacity(0f);
 
         startLoading();
-        fadeIn();
     }
 
     /**
@@ -68,6 +66,7 @@ public class initial_splash_screen extends javax.swing.JFrame {
         progression_bar.setStringPainted(true);
 
         lb_loading.setForeground(new java.awt.Color(255, 255, 255));
+        lb_loading.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -97,9 +96,9 @@ public class initial_splash_screen extends javax.swing.JFrame {
                 .addComponent(lb_HMS)
                 .addGap(56, 56, 56)
                 .addComponent(progression_bar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lb_loading, javax.swing.GroupLayout.PREFERRED_SIZE, 0, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(103, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lb_loading, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(87, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -141,30 +140,8 @@ public class initial_splash_screen extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new initial_splash_screen().setVisible(true));
     }
     
-    private void fadeIn() {
-
-        javax.swing.Timer timer = new javax.swing.Timer(30, null);
-
-        timer.addActionListener(e -> {
-            float opacity = getOpacity();
-            opacity += 0.03f;
-
-            if (opacity >= 1f) {
-                setOpacity(1f);
-                timer.stop();
-            } else {
-                setOpacity(opacity);
-            }
-        });
-
-        timer.start();
-
-    }
-    
-    
     private void openLogin() {
         
-        System.out.println("login page run");
         login_page login = new login_page();
 
         login.setVisible(true);
