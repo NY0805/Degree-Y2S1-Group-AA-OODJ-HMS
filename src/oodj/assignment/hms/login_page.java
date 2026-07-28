@@ -4,6 +4,8 @@
  */
 package oodj.assignment.hms;
 
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author user
@@ -18,7 +20,11 @@ public class login_page extends javax.swing.JFrame {
     public login_page() {
         initComponents();
         
-        setLocationRelativeTo(null);
+        // set desired window icon
+        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+        setIconImage(icon.getImage());
+        
+        setLocationRelativeTo(null); // set the window to center
     }
 
     /**
@@ -31,14 +37,32 @@ public class login_page extends javax.swing.JFrame {
     private void initComponents() {
 
         loginBackgroundPanel = new oodj.assignment.hms.loginBackgroundPanel();
+        tp_login_register = new javax.swing.JTabbedPane();
+        pn_register = new javax.swing.JPanel();
+        lb_name = new javax.swing.JLabel();
+        lb_r_email = new javax.swing.JLabel();
+        lb_phone = new javax.swing.JLabel();
+        lb_emer_phone = new javax.swing.JLabel();
+        lb_r_pwd = new javax.swing.JLabel();
+        btn_register = new javax.swing.JButton();
+        tf_name = new javax.swing.JTextField();
+        tf_r_email = new javax.swing.JTextField();
+        tf_phone = new javax.swing.JTextField();
+        tf_emer_phone = new javax.swing.JTextField();
+        tf_r_pwd = new javax.swing.JPasswordField();
+        mes_name = new javax.swing.JLabel();
+        mes_r_email = new javax.swing.JLabel();
+        mes_phone = new javax.swing.JLabel();
+        mes_emer_phone = new javax.swing.JLabel();
+        mes_r_pwd = new javax.swing.JLabel();
         pn_login = new javax.swing.JPanel();
-        tf_pwd = new javax.swing.JTextField();
         btn_login = new javax.swing.JButton();
-        tf_username = new javax.swing.JTextField();
-        lb_pwd = new javax.swing.JLabel();
-        lb_username = new javax.swing.JLabel();
+        tf_l_email = new javax.swing.JTextField();
+        lb_i_pwd = new javax.swing.JLabel();
+        lb_i_email = new javax.swing.JLabel();
         lb_title_hms = new javax.swing.JLabel();
         lb_welcome = new javax.swing.JLabel();
+        tf_l_pwd = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setLocation(new java.awt.Point(380, 140));
@@ -47,24 +71,168 @@ public class login_page extends javax.swing.JFrame {
 
         loginBackgroundPanel.setPreferredSize(new java.awt.Dimension(950, 550));
 
-        tf_pwd.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tp_login_register.setBackground(new java.awt.Color(0, 102, 102));
+        tp_login_register.setForeground(new java.awt.Color(255, 255, 255));
+        tp_login_register.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
+        pn_register.setBackground(new java.awt.Color(195, 229, 221));
+
+        lb_name.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_name.setText("Name as per IC");
+
+        lb_r_email.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_r_email.setText("Email");
+
+        lb_phone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_phone.setText("Phone No.");
+
+        lb_emer_phone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_emer_phone.setText("Emergency Phone");
+
+        lb_r_pwd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_r_pwd.setText("Password");
+
+        btn_register.setBackground(new java.awt.Color(0, 102, 102));
+        btn_register.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btn_register.setForeground(new java.awt.Color(255, 255, 255));
+        btn_register.setText("Register");
+
+        tf_name.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        tf_r_email.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        tf_phone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        tf_emer_phone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        tf_r_pwd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        mes_name.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
+        mes_name.setForeground(new java.awt.Color(255, 0, 51));
+        mes_name.setText("* The name cannot be  changed upon registered.");
+
+        mes_r_email.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
+        mes_r_email.setForeground(new java.awt.Color(255, 0, 51));
+        mes_r_email.setText("* Invalid email.");
+
+        mes_phone.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
+        mes_phone.setForeground(new java.awt.Color(255, 0, 51));
+        mes_phone.setText("* Invalid phone number.");
+
+        mes_emer_phone.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
+        mes_emer_phone.setForeground(new java.awt.Color(255, 0, 51));
+        mes_emer_phone.setText("* Invalid emergency phone number.");
+
+        mes_r_pwd.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
+        mes_r_pwd.setForeground(new java.awt.Color(255, 0, 51));
+        mes_r_pwd.setText("* Invalid password.");
+
+        javax.swing.GroupLayout pn_registerLayout = new javax.swing.GroupLayout(pn_register);
+        pn_register.setLayout(pn_registerLayout);
+        pn_registerLayout.setHorizontalGroup(
+            pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pn_registerLayout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(pn_registerLayout.createSequentialGroup()
+                        .addComponent(lb_name, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
+                        .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tf_name, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mes_name, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pn_registerLayout.createSequentialGroup()
+                        .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lb_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lb_emer_phone))
+                        .addGap(24, 24, 24)
+                        .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tf_phone, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(tf_emer_phone)
+                            .addGroup(pn_registerLayout.createSequentialGroup()
+                                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(mes_emer_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(mes_phone))
+                                .addGap(0, 0, Short.MAX_VALUE))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pn_registerLayout.createSequentialGroup()
+                        .addComponent(lb_r_pwd)
+                        .addGap(77, 77, 77)
+                        .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tf_r_pwd)
+                            .addGroup(pn_registerLayout.createSequentialGroup()
+                                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(btn_register)
+                                    .addComponent(mes_r_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE))))
+                    .addGroup(pn_registerLayout.createSequentialGroup()
+                        .addComponent(lb_r_email, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tf_r_email, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(mes_r_email, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(21, 21, 21))
+        );
+        pn_registerLayout.setVerticalGroup(
+            pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pn_registerLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lb_name)
+                    .addComponent(tf_name, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(1, 1, 1)
+                .addComponent(mes_name)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tf_r_email, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lb_r_email))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mes_r_email)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lb_phone)
+                    .addComponent(tf_phone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(4, 4, 4)
+                .addComponent(mes_phone)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lb_emer_phone)
+                    .addComponent(tf_emer_phone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mes_emer_phone)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pn_registerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lb_r_pwd)
+                    .addComponent(tf_r_pwd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mes_r_pwd)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)
+                .addComponent(btn_register)
+                .addGap(22, 22, 22))
+        );
+
+        tp_login_register.addTab("Register", pn_register);
+
+        pn_login.setBackground(new java.awt.Color(195, 229, 221));
+
+        btn_login.setBackground(new java.awt.Color(0, 102, 102));
         btn_login.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        btn_login.setForeground(new java.awt.Color(255, 255, 255));
         btn_login.setText("LOGIN");
 
-        tf_username.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tf_l_email.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
-        lb_pwd.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lb_pwd.setText("Password");
+        lb_i_pwd.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lb_i_pwd.setText("Password");
 
-        lb_username.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lb_username.setText("Username");
+        lb_i_email.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lb_i_email.setText("Email");
 
         lb_title_hms.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lb_title_hms.setText("Hospital Management System");
 
         lb_welcome.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         lb_welcome.setText("Welcome to");
+
+        tf_l_pwd.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
 
         javax.swing.GroupLayout pn_loginLayout = new javax.swing.GroupLayout(pn_login);
         pn_login.setLayout(pn_loginLayout);
@@ -76,59 +244,61 @@ public class login_page extends javax.swing.JFrame {
                         .addGap(143, 143, 143)
                         .addComponent(btn_login, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pn_loginLayout.createSequentialGroup()
-                        .addGap(50, 50, 50)
+                        .addGap(40, 40, 40)
                         .addGroup(pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pn_loginLayout.createSequentialGroup()
                                 .addGroup(pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lb_username, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lb_pwd))
-                                .addGap(18, 18, 18)
+                                    .addComponent(lb_i_email, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lb_i_pwd))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(tf_username, javax.swing.GroupLayout.DEFAULT_SIZE, 213, Short.MAX_VALUE)
-                                    .addComponent(tf_pwd)))
-                            .addComponent(lb_title_hms)))
-                    .addGroup(pn_loginLayout.createSequentialGroup()
-                        .addGap(160, 160, 160)
-                        .addComponent(lb_welcome)))
-                .addContainerGap(55, Short.MAX_VALUE))
+                                    .addComponent(tf_l_email)
+                                    .addComponent(tf_l_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(pn_loginLayout.createSequentialGroup()
+                                .addGap(120, 120, 120)
+                                .addComponent(lb_welcome))
+                            .addComponent(lb_title_hms))))
+                .addContainerGap(54, Short.MAX_VALUE))
         );
         pn_loginLayout.setVerticalGroup(
             pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pn_loginLayout.createSequentialGroup()
-                .addContainerGap(35, Short.MAX_VALUE)
+                .addGap(57, 57, 57)
                 .addComponent(lb_welcome)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lb_title_hms)
                 .addGap(45, 45, 45)
-                .addGroup(pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lb_username)
-                    .addComponent(tf_username, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(tf_l_email, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lb_i_email))
                 .addGap(18, 18, 18)
-                .addGroup(pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lb_pwd)
-                    .addComponent(tf_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(32, 32, 32)
+                .addGroup(pn_loginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lb_i_pwd)
+                    .addComponent(tf_l_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
                 .addComponent(btn_login)
-                .addGap(45, 45, 45))
+                .addGap(30, 30, 30))
         );
 
-        loginBackgroundPanel.setLayer(pn_login, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        tp_login_register.addTab("Login", pn_login);
+
+        loginBackgroundPanel.setLayer(tp_login_register, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
         javax.swing.GroupLayout loginBackgroundPanelLayout = new javax.swing.GroupLayout(loginBackgroundPanel);
         loginBackgroundPanel.setLayout(loginBackgroundPanelLayout);
         loginBackgroundPanelLayout.setHorizontalGroup(
             loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(loginBackgroundPanelLayout.createSequentialGroup()
-                .addGap(79, 79, 79)
-                .addComponent(pn_login, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(441, Short.MAX_VALUE))
+                .addGap(75, 75, 75)
+                .addComponent(tp_login_register, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(465, Short.MAX_VALUE))
         );
         loginBackgroundPanelLayout.setVerticalGroup(
             loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, loginBackgroundPanelLayout.createSequentialGroup()
-                .addContainerGap(118, Short.MAX_VALUE)
-                .addComponent(pn_login, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(89, 89, 89))
+                .addContainerGap(65, Short.MAX_VALUE)
+                .addComponent(tp_login_register, javax.swing.GroupLayout.PREFERRED_SIZE, 399, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(86, 86, 86))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -172,27 +342,18 @@ public class login_page extends javax.swing.JFrame {
     
     public void fadeIn() {
 
-        javax.swing.Timer timer =
-                new javax.swing.Timer(30, null);
+        javax.swing.Timer timer = new javax.swing.Timer(30, null);
 
         timer.addActionListener(e -> {
-
             float opacity = getOpacity();
-
             opacity += 0.03f;
 
             if (opacity >= 1f) {
-
                 setOpacity(1f);
-
                 timer.stop();
-
             } else {
-
                 setOpacity(opacity);
-
             }
-
         });
 
         timer.start();
@@ -201,13 +362,31 @@ public class login_page extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_login;
-    private javax.swing.JLabel lb_pwd;
+    private javax.swing.JButton btn_register;
+    private javax.swing.JLabel lb_emer_phone;
+    private javax.swing.JLabel lb_i_email;
+    private javax.swing.JLabel lb_i_pwd;
+    private javax.swing.JLabel lb_name;
+    private javax.swing.JLabel lb_phone;
+    private javax.swing.JLabel lb_r_email;
+    private javax.swing.JLabel lb_r_pwd;
     private javax.swing.JLabel lb_title_hms;
-    private javax.swing.JLabel lb_username;
     private javax.swing.JLabel lb_welcome;
     private oodj.assignment.hms.loginBackgroundPanel loginBackgroundPanel;
+    private javax.swing.JLabel mes_emer_phone;
+    private javax.swing.JLabel mes_name;
+    private javax.swing.JLabel mes_phone;
+    private javax.swing.JLabel mes_r_email;
+    private javax.swing.JLabel mes_r_pwd;
     private javax.swing.JPanel pn_login;
-    private javax.swing.JTextField tf_pwd;
-    private javax.swing.JTextField tf_username;
+    private javax.swing.JPanel pn_register;
+    private javax.swing.JTextField tf_emer_phone;
+    private javax.swing.JTextField tf_l_email;
+    private javax.swing.JPasswordField tf_l_pwd;
+    private javax.swing.JTextField tf_name;
+    private javax.swing.JTextField tf_phone;
+    private javax.swing.JTextField tf_r_email;
+    private javax.swing.JPasswordField tf_r_pwd;
+    private javax.swing.JTabbedPane tp_login_register;
     // End of variables declaration//GEN-END:variables
 }
