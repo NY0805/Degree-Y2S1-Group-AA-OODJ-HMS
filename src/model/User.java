@@ -7,17 +7,18 @@ import java.time.LocalDate;
 
 public abstract class User {
     private final String userId, icNum; 
-    private String name, password, email, phoneNum, emergencyNum, address,gender;
+    private String name, password, email, phoneNum, emergencyNum,gender;
     private LocalDate dob;
+    private Address address;
     
-    public User (String userId, String name, String icNum, String password, String email, String phoneNum, String emergencyNum, String address){
+    public User (String userId, String name, String icNum, String password, String email, String phoneNum, String emergencyNum, Address address){
         
         this.userId = userId; //need a automatic id generator
         this.icNum = setIcNum(icNum);
         
         String nameError = setName(name);
         if (nameError != null){
-            System.out.println(name);
+            System.out.println(nameError);
         }
         
         String passwordError = setPassword(password);
@@ -37,11 +38,11 @@ public abstract class User {
         
         String emergencyNumError = setEmergencyNum(emergencyNum);
         if(emergencyNumError != null){
-            System.out.println(emergencyNum);
+            System.out.println(emergencyNumError);
         }
         
         String addressError = setAddress(address);
-        if(address != null){
+        if(addressError != null){
             System.out.println(addressError);
         }
 
@@ -77,7 +78,7 @@ public abstract class User {
         return gender;
     }
     
-    public String getAddress(){
+    public Address getAddress(){
         return address;
     }
     
@@ -110,7 +111,7 @@ public abstract class User {
             return "Password cannot be empty.";
         }
         
-        String passwordFormat = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&-+=()])(?=\\S+$).{8,20}$";
+        String passwordFormat = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=()\\-])(?=\\S+$).{8,20}$";
         
         if(!password.matches(passwordFormat)){
             return "Invalid password format.";
@@ -123,7 +124,7 @@ public abstract class User {
     public String changePassword(String oldPassword, String newPassword){
         if(!verifyPassword(oldPassword)){
             return "Current password is incorrect.";
-        }else if(newPassword.equals(oldPassword)){
+        }else if(newPassword != null && newPassword.equals(oldPassword)){
             return "New password should be different from old password.";
         }else{
             return setPassword(newPassword);
@@ -172,18 +173,11 @@ public abstract class User {
         return null;
     }
     
-    public String setAddress(String address){
-        if(address == null || address.trim().isEmpty()){
+    public String setAddress(Address address){
+        if(address == null){
             return "Address cannot be empty.";
         }
-        
-        String formatted = address.trim();
-                   
-        if(!formatted.matches(".*\\d{5}.*")){
-            return "Please include postcode in your address.";
-        }
-            
-        this.address = formatted;  //Address format validation
+        this.address = address;
         return null;
     }
     
