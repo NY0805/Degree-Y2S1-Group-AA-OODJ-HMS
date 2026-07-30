@@ -4,10 +4,11 @@
  */
 package model;
 
-/**
- *
- * @author jx102
- */
+import java.time.LocalDateTime;
+
 public class ConsultationSlot {
-    
+ 
+    private String appointmentId, doctorId, patientId, status;
+    private LocalDateTime appointmentDT;
+
 }
