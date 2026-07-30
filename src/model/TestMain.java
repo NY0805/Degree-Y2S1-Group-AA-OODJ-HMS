@@ -70,8 +70,6 @@ public class TestMain {
             System.out.println("DOB: " + patient.getDob());
             System.out.println("Email: " + patient.getEmail());
             System.out.println("Phone: " + patient.getPhoneNum());
-            System.out.println("Emergency Contact: " + patient.getEmergencyNum());
-            System.out.println("Address: " + patient.getAddress());
             System.out.println();
         }
         sc.close();
