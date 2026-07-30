@@ -52,11 +52,6 @@ public abstract class User {
         if(phoneNumError != null){
             System.out.println(phoneNumError);
         }
-        
-        String addressError = setAddress(address);
-        if(addressError != null){
-            System.out.println(addressError);
-        }
     }
     
     public String getName(){
