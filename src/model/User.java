@@ -4,6 +4,7 @@
  */
 package model;
 import java.time.LocalDate;
+import util.Validator;
 
 public abstract class User {
     private final String userId, icNum; 
@@ -14,7 +15,24 @@ public abstract class User {
     public User (String userId, String name, String icNum, String password, String email, String phoneNum, String emergencyNum, Address address){
         
         this.userId = userId; //need a automatic id generator
-        this.icNum = setIcNum(icNum);
+        
+        String testIc;
+        String icError = Validator.validateIcNum(icNum);
+        if(icError != null){
+            System.out.println(icError);
+            testIc = null;
+        }else{
+            testIc = Validator.formatIcNum(icNum);
+        }
+        this.icNum = testIc;
+              
+        if (this.icNum != null){
+            this.dob = Validator.getDobFromIc(this.icNum);
+            this.gender = Validator.getGenderFromIc(this.icNum);
+        }else{
+            this.dob = null;
+            this.gender = null;
+        }
         
         String nameError = setName(name);
         if (nameError != null){
@@ -45,9 +63,6 @@ public abstract class User {
         if(addressError != null){
             System.out.println(addressError);
         }
-
-        this.dob = getDobFromIc(this.icNum);
-        this.gender = getGenderFromIc(this.icNum);
     }
     
     public String getName(){
@@ -87,10 +102,9 @@ public abstract class User {
     }
     
     public String setEmail(String email){
-        if(email == null || email.trim().isEmpty()){
-            return "Email cannot be empty.";
-        }else if((!email.contains("@")||(!email.contains(".")))){
-            return "Email format is invalid.";
+        String error = Validator.validateEmail(email);
+        if(error != null){
+            return error;
         }else{
             this.email = email.trim();
             return null;
@@ -98,8 +112,9 @@ public abstract class User {
     }
     
     public String setName(String name){
-        if(name == null || name.trim().isEmpty()){
-           return "Name cannot be empty.";
+        String error = Validator.validateName(name);
+        if(error != null){
+            return error;
         }else{
             this.name = name.trim().toUpperCase();
             return null;
@@ -107,18 +122,13 @@ public abstract class User {
     }
     
     private String setPassword(String password){
-        if(password == null || password.trim().isEmpty()){
-            return "Password cannot be empty.";
+        String error = Validator.validatePassword(password);
+        if(error != null){
+            return error;
+        }else{
+            this.password = password;
+            return null;
         }
-        
-        String passwordFormat = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=()\\-])(?=\\S+$).{8,20}$";
-        
-        if(!password.matches(passwordFormat)){
-            return "Invalid password format.";
-        }
-        
-        this.password = password;
-        return null;
     }
     
     public String changePassword(String oldPassword, String newPassword){
@@ -136,41 +146,23 @@ public abstract class User {
     }
     
     public String setPhoneNum(String phoneNum){
-        if(phoneNum == null || phoneNum.trim().isEmpty()){
-            return "Phone number cannot be empty.";
+        String error = Validator.validatePhoneNum(phoneNum);
+        if(error != null){
+            return error;
+        }else{
+            this.phoneNum = Validator.finalPhoneNum(phoneNum);
+            return null;
         }
-
-        String formatted = phoneNum.trim().replaceAll("[^0-9]","");
-
-        if(formatted.startsWith("0")){
-            formatted = formatted.substring(1);
-        }
-
-        if(!formatted.matches("1[0-9]{8,9}")){
-            return "Invalid phone number format.";
-        }
-
-        this.phoneNum = "+60" + formatted;
-        return null;     
     }
     
     public String setEmergencyNum(String emergencyNum){
-        if(emergencyNum == null || emergencyNum.trim().isEmpty()){
-            return "Phone number cannot be empty.";
-        }
-        
-        String formatted = emergencyNum.trim().replaceAll("[^0-9]", "");
-        
-        if(formatted.startsWith("0")){
-            formatted = formatted.substring(1);
-        }
-        
-        if(!formatted.matches("1[0-9]{8,9}")){
-            return "Invalid phone number format.";
-        }
-        
-        this.emergencyNum = "+60" + formatted;
-        return null;
+        String error = Validator.validatePhoneNum(emergencyNum);
+        if(error != null){
+            return error;
+        }else{
+            this.emergencyNum = Validator.finalPhoneNum(emergencyNum);
+            return null;
+        }       
     }
     
     public String setAddress(Address address){
@@ -179,69 +171,6 @@ public abstract class User {
         }
         this.address = address;
         return null;
-    }
-    
-    public static String validateIcNum(String icNum){
-        if(icNum == null || icNum.trim().isEmpty()){
-           return "IC Number cannot be empty."; 
-        }
-        
-        String formatted = icNum.trim().replaceAll("-", "");
-        
-        if (!formatted.matches("^\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\d{6}$")){
-            return "Invalid IC format.";
-        }
-        
-        return null;
-    }
-    
-    private static String setIcNum(String icNum){
-        if(validateIcNum(icNum) == null){
-            String formatted = icNum.trim().replaceAll("-","");
-            return formatted.substring(0,6) + "-" + formatted.substring(6,8) + "-" + formatted.substring(8);
-        }
-        else{
-            return null;
-        }
-    }
-
-    public static String getGenderFromIc(String icNum){
-        if(validateIcNum(icNum)== null){
-            String formatted = icNum.replaceAll("-","");
-            int lastDigit = Character.getNumericValue(formatted.charAt(formatted.length()-1));
-            if(lastDigit % 2 == 0){
-                return "FEMALE";
-            }else{
-                return "MALE";
-            }
-        }else
-        {
-            return "INVALID";
-        }
-    }
-    
-    public static LocalDate getDobFromIc(String icNum){
-        if(validateIcNum(icNum) == null){
-            String formatted = icNum.replaceAll("-","");
-            int bornYear = Integer.parseInt(formatted.substring(0,2));
-            int bornMonth = Integer.parseInt(formatted.substring(2,4));
-            int bornDay = Integer.parseInt(formatted.substring(4,6));
-            
-            int currentYear = LocalDate.now().getYear() % 100;
-            int century;
-            
-            if (bornYear > currentYear){
-                century = 1900;
-            }
-            else{
-                century = 2000;
-            }
-            
-            return LocalDate.of(century + bornYear, bornMonth, bornDay);
-        }
-        else{
-            return null;
-        }
     }
     
     public abstract String getRole();
