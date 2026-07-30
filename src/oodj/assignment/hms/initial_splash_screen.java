@@ -4,9 +4,6 @@
  */
 package oodj.assignment.hms;
 
-import java.awt.Color;
-import javax.swing.plaf.basic.BasicProgressBarUI;
-
 /**
  *
  * @author user
@@ -20,13 +17,8 @@ public class initial_splash_screen extends javax.swing.JFrame {
      */
     public initial_splash_screen() {
         initComponents();
-        
-        //progression_bar.setBackground(new Color(0, 204, 204));  
-        //progression_bar.setUI(new BasicProgressBarUI());
-        //progression_bar.setForeground(new Color(0, 204, 204));
-        
+                
         setLocationRelativeTo(null);
-
         startLoading();
     }
 
@@ -140,19 +132,14 @@ public class initial_splash_screen extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new initial_splash_screen().setVisible(true));
     }
     
-    private void openLogin() {
-        
+    private void openLogin() {        
         login_page login = new login_page();
-
         login.setVisible(true);
-        login.fadeIn();
-        dispose();
-
+        dispose(); // close splash screen, display login page
     }
     
     private void startLoading() {
-
-        javax.swing.Timer timer = new javax.swing.Timer(30, null);
+        javax.swing.Timer timer = new javax.swing.Timer(15, null);
         timer.addActionListener(new java.awt.event.ActionListener() {
             int value = 0;
             
