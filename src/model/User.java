@@ -11,9 +11,9 @@ public abstract class User {
     private String name, password, email, phoneNum, gender;
     private LocalDate dob;
     
-    public User (String userId, String name, String icNum, String password, String email, String phoneNum, String emergencyNum, Address address){
+    public User (String userId, String name, String icNum, String password, String email, String phoneNum){
         
-        this.userId = userId; //need a automatic id generator
+        this.userId = userId;
         
         String testIc;
         String icError = Validator.validateIcNum(icNum);
