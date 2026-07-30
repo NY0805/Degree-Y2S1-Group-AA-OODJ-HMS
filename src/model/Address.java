@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
+import util.Validator;
 
 public class Address {
     private String street, postcode, city, state;
@@ -47,37 +48,43 @@ public class Address {
     }
     
     public String setStreet(String street){
-        if (street == null || street.trim().isEmpty()){
-            return "Street address cannot be empty.";
+        String error = Validator.validateStreet(street);
+        if(error != null){
+            return error;
+        }else{
+            this.street = street.trim();
+            return null;
         }
-        this.street = street.trim();
-        return null;
     }
     
     public String setPostcode(String postcode){
-        if (postcode == null || postcode.trim().isEmpty()|| !postcode.trim().matches("\\d{5}")){
-            return "Postcode cannot be empty.";
+        String error = Validator.validatePostcode(postcode);
+        if(error != null){
+            return error;
+        }else{
+            this.postcode = postcode.trim();
+            return null;
         }
-        this.postcode = postcode.trim();
-        return null;
     }
     
     public String setCity(String city){
-        if (city == null || city.trim().isEmpty()){
-            return "City cannot be empty.";
+        String error = Validator.validateCity(city);
+        if(error != null){
+            return error;
+        }else{
+            this.city = city.trim();
+            return null;
         }
-        this.city = city.trim();
-        return null;
     }
     
     public String setState(String state){
-        
-        if (state == null || state.trim().isEmpty()){
-            return "State cannot be empty.";
+        String error = Validator.validateState(state);
+        if(error!= null){
+            return error;
+        }else{
+            this.state = state.trim().toUpperCase();
+            return null;
         }
-        
-        this.state = state.trim().toUpperCase();
-        return null;
     }
     
     @Override
