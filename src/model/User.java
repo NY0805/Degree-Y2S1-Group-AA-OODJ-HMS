@@ -8,9 +8,8 @@ import util.Validator;
 
 public abstract class User {
     private final String userId, icNum; 
-    private String name, password, email, phoneNum, emergencyNum,gender;
+    private String name, password, email, phoneNum, gender;
     private LocalDate dob;
-    private Address address;
     
     public User (String userId, String name, String icNum, String password, String email, String phoneNum, String emergencyNum, Address address){
         
@@ -54,11 +53,6 @@ public abstract class User {
             System.out.println(phoneNumError);
         }
         
-        String emergencyNumError = setEmergencyNum(emergencyNum);
-        if(emergencyNumError != null){
-            System.out.println(emergencyNumError);
-        }
-        
         String addressError = setAddress(address);
         if(addressError != null){
             System.out.println(addressError);
@@ -85,16 +79,8 @@ public abstract class User {
         return phoneNum;
     }
     
-    public String getEmergencyNum(){
-        return emergencyNum;
-    }
-    
     public String getGender(){
         return gender;
-    }
-    
-    public Address getAddress(){
-        return address;
     }
     
     public LocalDate getDob(){
@@ -153,24 +139,6 @@ public abstract class User {
             this.phoneNum = Validator.finalPhoneNum(phoneNum);
             return null;
         }
-    }
-    
-    public String setEmergencyNum(String emergencyNum){
-        String error = Validator.validatePhoneNum(emergencyNum);
-        if(error != null){
-            return error;
-        }else{
-            this.emergencyNum = Validator.finalPhoneNum(emergencyNum);
-            return null;
-        }       
-    }
-    
-    public String setAddress(Address address){
-        if(address == null){
-            return "Address cannot be empty.";
-        }
-        this.address = address;
-        return null;
     }
     
     public abstract String getRole();
