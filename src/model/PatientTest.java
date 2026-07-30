@@ -11,7 +11,7 @@ public class PatientTest extends User {
     public PatientTest(String userId, String name, String icNum, String password, String email,
             String phoneNum, String emergencyNum, Address address){
         
-        super(userId, name, icNum, password, email,phoneNum,emergencyNum,address);
+        super(userId, name, icNum, password, email,phoneNum);
     }
     
     @Override
