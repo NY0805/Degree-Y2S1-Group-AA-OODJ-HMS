@@ -8,10 +8,10 @@ import util.Validator;
 
 public class Patient extends User{
     
-    private String emergencyNum;
+    private String emergencyNum, bloodType, allergies;
     private Address address;
     
-    public Patient(String userId, String name, String icNum, String password, String email, String phoneNum, Address address, String emergencyNum){
+    public Patient(String userId, String name, String icNum, String password, String email, String phoneNum, Address address, String emergencyNum, String bloodType, String allergies){
         
         super(userId, name, icNum, password, email, phoneNum);
         
@@ -35,16 +35,24 @@ public class Patient extends User{
         return address;
     }
     
+    public String getBloodType(){
+        return bloodType;
+    }
+    
+    public String getEmergencyNum(){
+        return emergencyNum;
+    }
+    
+    public String getAllergies(){
+        return allergies;
+    }
+    
     public String setAddress(Address address){
         if(address == null){
             return "Address cannot be empty";
         }
         this.address = address;
         return null;
-    }
-    
-    public String getEmergencyNum(){
-        return emergencyNum;
     }
     
     public String setEmergencyNum(String emergencyNum){
@@ -55,6 +63,25 @@ public class Patient extends User{
             this.emergencyNum = Validator.finalPhoneNum(emergencyNum);
             return null;
         }
+    }
+    
+    public String setBloodType(String bloodType){
+        String error = Validator.validateBloodType(bloodType);
+        if(error != null){
+            return error;
+        }else{
+            this.bloodType = bloodType.trim().toUpperCase();
+            return null;
+        }
+    }
+    
+    public String setAllergies(String allergies){
+        if(allergies != null){
+            this.allergies = allergies.trim();
+        }else{
+            this.allergies = "";
+        }
+        return null;
     }
     
 }
