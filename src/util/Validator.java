@@ -143,4 +143,23 @@ public class Validator {
             return null;
         }
     } 
+    
+    public static String validateBloodType(String bloodType){
+        if(bloodType == null || bloodType.trim().isEmpty()){
+            return null;
+        }
+        
+        String formatted = bloodType.trim().toUpperCase();
+        String[] validBloodType = {"A+","A-","B+","B-","AB+","AB-","O+","O-"};
+        
+        for(String bt : validBloodType){
+            if(bt.equals(formatted)){
+                return null;
+            }
+        }
+        
+        return "Invalid blood type.";
+    }
+    
+    
 }
