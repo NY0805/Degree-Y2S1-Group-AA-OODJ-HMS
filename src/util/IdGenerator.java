@@ -5,26 +5,46 @@
 package util;
 
 import model.User;
+import model.Feedback;
 import java.util.List;
 
 public class IdGenerator {
     
     public static String generateUserId(List<User> existingUsers, String rolePrefix){
-        int nextNum =1;
+        int maxNum = 0;
         
-        for(User u : existingUsers){
+        for (User u: existingUsers){
             String id = u.getUserId();
             
-            if (id != null && id.startsWith(rolePrefix)){
-                String idNum = id.substring(rolePrefix.length());
-                
-                int currentNum = Integer.parseInt(idNum);
-                if(currentNum >= nextNum){
-                    nextNum = currentNum + 1;
+            if(id != null && id.startsWith(rolePrefix)){
+                String numPartOfId = id.substring(rolePrefix.length());
+                int num = Integer.parseInt(numPartOfId);
+                if (num > maxNum){
+                    maxNum = num;
                 }
             }
         }
         
-        return String.format("%s%03d", rolePrefix, nextNum);
+        int nextNum = maxNum + 1;
+        return rolePrefix + String.format("%03d", nextNum);
+    }
+    
+    public static String generateFeedbackId(List<Feedback> existingFeedbacks, String feedbackPrefix){
+        int maxNum = 0;
+        
+        for (Feedback f : existingFeedbacks){
+            String id = f.getFeedbackId();
+            
+            if (id != null && id.startsWith(feedbackPrefix)){
+                String numPartOfId = id.substring(feedbackPrefix.length());
+                int num = Integer.parseInt(numPartOfId);
+                if (num > maxNum){
+                    maxNum = num;
+                }      
+            }
+        }
+
+        int nextNum = maxNum + 1;
+        return feedbackPrefix + String.format("%03d", nextNum);
     }
 }
