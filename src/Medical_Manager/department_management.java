@@ -4,6 +4,9 @@
  */
 package Medical_Manager;
 
+import model.*;
+import javax.swing.ImageIcon;
+
 /**
  *
  * @author user
@@ -12,12 +15,24 @@ public class department_management extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(department_management.class.getName());
 
-    /**
-     * Creates new form department_management
-     */
+    public static final int FRAME_WIDTH = 1028;
+    public static final int FRAME_HEIGHT = 620;
+
+    
     public department_management() {
         initComponents();
+        
+        // set window icon
+        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+        setIconImage(icon.getImage());
+        
+        setLocationRelativeTo(null); // set the window to center
+        
+        
+        setSize(FRAME_WIDTH, FRAME_HEIGHT);
     }
+    
+        
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,17 +43,164 @@ public class department_management extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        main_bg = new javax.swing.JPanel();
+        side_nav = new javax.swing.JPanel();
+        logout_icon = new javax.swing.JLabel();
+        lb_logout = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        logo_panel = new javax.swing.JPanel();
+        lb_HMS = new javax.swing.JLabel();
+        logo = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(1028, 640));
+        setResizable(false);
+
+        main_bg.setBackground(new java.awt.Color(202, 219, 231));
+        main_bg.setPreferredSize(new java.awt.Dimension(1028, 620));
+
+        side_nav.setBackground(new java.awt.Color(13, 59, 102));
+        side_nav.setPreferredSize(new java.awt.Dimension(173, 575));
+
+        logout_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logout_icon.png"))); // NOI18N
+        logout_icon.setText("jLabel3");
+
+        lb_logout.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lb_logout.setForeground(new java.awt.Color(255, 255, 255));
+        lb_logout.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lb_logout.setText("Log Out");
+
+        jLabel1.setBackground(new java.awt.Color(60, 109, 156));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("menu1");
+        jLabel1.setOpaque(true);
+
+        jLabel2.setBackground(new java.awt.Color(60, 109, 156));
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setText("menu2");
+
+        jLabel3.setBackground(new java.awt.Color(60, 109, 156));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setText("menu3");
+
+        jLabel4.setBackground(new java.awt.Color(60, 109, 156));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel4.setText("Profile");
+
+        jLabel5.setBackground(new java.awt.Color(60, 109, 156));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel5.setText("menu4");
+
+        javax.swing.GroupLayout side_navLayout = new javax.swing.GroupLayout(side_nav);
+        side_nav.setLayout(side_navLayout);
+        side_navLayout.setHorizontalGroup(
+            side_navLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(side_navLayout.createSequentialGroup()
+                .addGap(49, 49, 49)
+                .addComponent(logout_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lb_logout)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        side_navLayout.setVerticalGroup(
+            side_navLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(side_navLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 203, Short.MAX_VALUE)
+                .addGroup(side_navLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lb_logout)
+                    .addComponent(logout_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30))
+        );
+
+        logo_panel.setBackground(new java.awt.Color(13, 59, 102));
+        logo_panel.setPreferredSize(new java.awt.Dimension(228, 65));
+
+        lb_HMS.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lb_HMS.setForeground(new java.awt.Color(255, 255, 255));
+        lb_HMS.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lb_HMS.setText("HMS");
+
+        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo_small.png"))); // NOI18N
+        logo.setText("jLabel1");
+
+        javax.swing.GroupLayout logo_panelLayout = new javax.swing.GroupLayout(logo_panel);
+        logo_panel.setLayout(logo_panelLayout);
+        logo_panelLayout.setHorizontalGroup(
+            logo_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(logo_panelLayout.createSequentialGroup()
+                .addGap(40, 40, 40)
+                .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lb_HMS)
+                .addContainerGap(42, Short.MAX_VALUE))
+        );
+        logo_panelLayout.setVerticalGroup(
+            logo_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(logo_panelLayout.createSequentialGroup()
+                .addGap(9, 9, 9)
+                .addGroup(logo_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(lb_HMS))
+                .addGap(0, 0, 0))
+        );
+
+        javax.swing.GroupLayout main_bgLayout = new javax.swing.GroupLayout(main_bg);
+        main_bg.setLayout(main_bgLayout);
+        main_bgLayout.setHorizontalGroup(
+            main_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(main_bgLayout.createSequentialGroup()
+                .addGroup(main_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(side_nav, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
+                    .addComponent(logo_panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 800, Short.MAX_VALUE))
+        );
+        main_bgLayout.setVerticalGroup(
+            main_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, main_bgLayout.createSequentialGroup()
+                .addComponent(logo_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(side_nav, javax.swing.GroupLayout.PREFERRED_SIZE, 555, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(main_bg, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(main_bg, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -70,5 +232,17 @@ public class department_management extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel lb_HMS;
+    private javax.swing.JLabel lb_logout;
+    private javax.swing.JLabel logo;
+    private javax.swing.JPanel logo_panel;
+    private javax.swing.JLabel logout_icon;
+    private javax.swing.JPanel main_bg;
+    private javax.swing.JPanel side_nav;
     // End of variables declaration//GEN-END:variables
 }
