@@ -157,7 +157,6 @@ public class Validator {
                 return null;
             }
         }
-        
         return "Invalid blood type.";
     }
 
@@ -166,5 +165,19 @@ public class Validator {
         return null;
     }
     
+    public static String validateRating(int rating){
+        if (rating < 1 || rating > 5){
+            return "Rating must be between 1 and 5.";
+        }else{
+            return null;
+        }
+    }
     
+    public static String validateDiagnosis(String diagnosis){
+        if(diagnosis == null || diagnosis.trim().isEmpty()){
+            return "Diagnosis cannot be empty.";
+        }else{
+            return null;
+        }
+    }
 }
