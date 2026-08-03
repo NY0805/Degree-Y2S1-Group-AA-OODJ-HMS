@@ -13,7 +13,7 @@ import javax.swing.ImageIcon;
  */
 public class administrator_dashboard extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(department_management.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(administrator_dashboard.class.getName());
 
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;
@@ -228,7 +228,7 @@ public class administrator_dashboard extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new department_management().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new administrator_dashboard().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
