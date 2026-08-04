@@ -60,6 +60,10 @@ public class MedicalHistory {
         return prescription;
     }
     
+    public String getDoctorNotes(){
+        return doctorNotes;
+    }
+    
     public String setDiagnosis(String diagnosis){
         String error = Validator.validateDiagnosis(diagnosis);
         if(error != null){
