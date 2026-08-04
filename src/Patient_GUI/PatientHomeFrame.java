@@ -68,7 +68,6 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         logo = new javax.swing.JLabel();
         lblWelcome = new javax.swing.JLabel();
         pnlUpcomingAppointment = new javax.swing.JPanel();
-        lblStatus = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
@@ -77,20 +76,26 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         lblAppointmentDate1 = new javax.swing.JLabel();
         lblAppointmentTime = new javax.swing.JLabel();
         lblDoctorName = new javax.swing.JLabel();
+        lblStatus2 = new javax.swing.JLabel();
+        lblStatus3 = new javax.swing.JLabel();
         btnViewPrescriptions = new javax.swing.JButton();
         btnBookAppointment = new javax.swing.JButton();
         btnGiveFeedback = new javax.swing.JButton();
         lblQuickAccess = new javax.swing.JLabel();
         lblUpcomingAppointment = new javax.swing.JLabel();
         pnlLastVisit = new javax.swing.JPanel();
+        lblLastVisit = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         pnlHealthTips = new javax.swing.JPanel();
+        lblHealthTips = new javax.swing.JLabel();
         pnlPrescription = new javax.swing.JPanel();
+        lblPrescriptions1 = new javax.swing.JLabel();
         pnlTotalVisits = new javax.swing.JPanel();
+        lblTotalVisits = new javax.swing.JLabel();
         pnlRecentActivity = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -227,10 +232,6 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         pnlUpcomingAppointment.setForeground(new java.awt.Color(255, 255, 255));
         pnlUpcomingAppointment.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblStatus.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblStatus.setForeground(new java.awt.Color(0, 102, 102));
-        pnlUpcomingAppointment.add(lblStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 85, 130, 20));
-
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 102, 102));
         jLabel5.setText("Time:");
@@ -267,6 +268,14 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         lblDoctorName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblDoctorName.setForeground(new java.awt.Color(0, 102, 102));
         pnlUpcomingAppointment.add(lblDoctorName, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 59, 130, 20));
+
+        lblStatus2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblStatus2.setForeground(new java.awt.Color(0, 102, 102));
+        pnlUpcomingAppointment.add(lblStatus2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 85, 130, 20));
+
+        lblStatus3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblStatus3.setForeground(new java.awt.Color(0, 102, 102));
+        pnlUpcomingAppointment.add(lblStatus3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 85, 130, 20));
 
         main_bg.add(pnlUpcomingAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 184, 760, 120));
 
@@ -306,15 +315,21 @@ public class PatientHomeFrame extends javax.swing.JFrame {
 
         pnlLastVisit.setBackground(new java.awt.Color(255, 255, 255));
 
+        lblLastVisit.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblLastVisit.setForeground(new java.awt.Color(0, 102, 102));
+
         javax.swing.GroupLayout pnlLastVisitLayout = new javax.swing.GroupLayout(pnlLastVisit);
         pnlLastVisit.setLayout(pnlLastVisitLayout);
         pnlLastVisitLayout.setHorizontalGroup(
             pnlLastVisitLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlLastVisitLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblLastVisit, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnlLastVisitLayout.setVerticalGroup(
             pnlLastVisitLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addComponent(lblLastVisit, javax.swing.GroupLayout.DEFAULT_SIZE, 40, Short.MAX_VALUE)
         );
 
         main_bg.add(pnlLastVisit, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 430, 236, 40));
@@ -346,45 +361,72 @@ public class PatientHomeFrame extends javax.swing.JFrame {
 
         pnlHealthTips.setBackground(new java.awt.Color(255, 255, 255));
 
+        lblHealthTips.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblHealthTips.setForeground(new java.awt.Color(0, 102, 102));
+
         javax.swing.GroupLayout pnlHealthTipsLayout = new javax.swing.GroupLayout(pnlHealthTips);
         pnlHealthTips.setLayout(pnlHealthTipsLayout);
         pnlHealthTipsLayout.setHorizontalGroup(
             pnlHealthTipsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlHealthTipsLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblHealthTips, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnlHealthTipsLayout.setVerticalGroup(
             pnlHealthTipsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlHealthTipsLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblHealthTips, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         main_bg.add(pnlHealthTips, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 340, 200, 127));
 
         pnlPrescription.setBackground(new java.awt.Color(255, 255, 255));
 
+        lblPrescriptions1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblPrescriptions1.setForeground(new java.awt.Color(0, 102, 102));
+
         javax.swing.GroupLayout pnlPrescriptionLayout = new javax.swing.GroupLayout(pnlPrescription);
         pnlPrescription.setLayout(pnlPrescriptionLayout);
         pnlPrescriptionLayout.setHorizontalGroup(
             pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlPrescriptionLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblPrescriptions1, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnlPrescriptionLayout.setVerticalGroup(
             pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlPrescriptionLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblPrescriptions1, javax.swing.GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         main_bg.add(pnlPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 341, 236, 127));
 
         pnlTotalVisits.setBackground(new java.awt.Color(255, 255, 255));
 
+        lblTotalVisits.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblTotalVisits.setForeground(new java.awt.Color(0, 102, 102));
+
         javax.swing.GroupLayout pnlTotalVisitsLayout = new javax.swing.GroupLayout(pnlTotalVisits);
         pnlTotalVisits.setLayout(pnlTotalVisitsLayout);
         pnlTotalVisitsLayout.setHorizontalGroup(
             pnlTotalVisitsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlTotalVisitsLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblTotalVisits, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnlTotalVisitsLayout.setVerticalGroup(
             pnlTotalVisitsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlTotalVisitsLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblTotalVisits, javax.swing.GroupLayout.DEFAULT_SIZE, 18, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         main_bg.add(pnlTotalVisits, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 340, 236, 40));
@@ -489,11 +531,16 @@ public class PatientHomeFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblAppointmentTime;
     private javax.swing.JLabel lblDoctorName;
     private javax.swing.JLabel lblFeedback;
+    private javax.swing.JLabel lblHealthTips;
     private javax.swing.JLabel lblHome;
+    private javax.swing.JLabel lblLastVisit;
+    private javax.swing.JLabel lblPrescriptions1;
     private javax.swing.JLabel lblProfile;
     private javax.swing.JLabel lblQuickAccess;
     private javax.swing.JLabel lblRecord;
-    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblStatus2;
+    private javax.swing.JLabel lblStatus3;
+    private javax.swing.JLabel lblTotalVisits;
     private javax.swing.JLabel lblUpcomingAppointment;
     private javax.swing.JLabel lblWelcome;
     private javax.swing.JLabel logo;
