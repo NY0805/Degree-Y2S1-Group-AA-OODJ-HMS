@@ -24,6 +24,13 @@ public class Patient extends User{
         if(emergencyNumError != null){
             System.out.println(emergencyNumError);
         }
+        
+        String bloodTypeError = setBloodType(bloodType);
+        if(bloodTypeError != null){
+            System.out.println(bloodTypeError);
+        }
+        
+        this.allergies = setAllergies(allergies);
     }
     
     @Override
