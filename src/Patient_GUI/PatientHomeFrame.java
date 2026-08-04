@@ -86,6 +86,8 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         setResizable(false);
 
         main_bg.setBackground(new java.awt.Color(202, 219, 231));
+        main_bg.setMaximumSize(new java.awt.Dimension(1028, 620));
+        main_bg.setMinimumSize(new java.awt.Dimension(1028, 620));
         main_bg.setPreferredSize(new java.awt.Dimension(1028, 620));
         main_bg.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -236,9 +238,9 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(0, 102, 153));
         jLabel13.setText("View Details");
-        jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 100, -1, -1));
+        jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 100, -1, -1));
 
-        main_bg.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 184, 800, 120));
+        main_bg.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 184, 760, 120));
 
         jButton2.setBackground(new java.awt.Color(255, 255, 255));
         jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -327,7 +329,7 @@ public class PatientHomeFrame extends javax.swing.JFrame {
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
-        main_bg.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 340, 236, 127));
+        main_bg.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 340, 200, 127));
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -372,13 +374,13 @@ public class PatientHomeFrame extends javax.swing.JFrame {
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
-        main_bg.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 500, 800, 90));
+        main_bg.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 500, 760, 90));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(main_bg, javax.swing.GroupLayout.DEFAULT_SIZE, 1057, Short.MAX_VALUE)
+            .addComponent(main_bg, javax.swing.GroupLayout.PREFERRED_SIZE, 1028, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
