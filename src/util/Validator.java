@@ -159,11 +159,6 @@ public class Validator {
         }
         return "Invalid blood type.";
     }
-
-    public static String validateRating(int rating) {
-        // function havent complete
-        return null;
-    }
     
     public static String validateRating(int rating){
         if (rating < 1 || rating > 5){
