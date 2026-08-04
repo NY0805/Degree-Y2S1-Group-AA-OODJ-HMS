@@ -59,7 +59,7 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         logout_icon = new javax.swing.JLabel();
         lb_logout = new javax.swing.JLabel();
         lblHome = new javax.swing.JLabel();
-        lblAppt = new javax.swing.JLabel();
+        lblAppointment = new javax.swing.JLabel();
         lblRecord = new javax.swing.JLabel();
         lblProfile = new javax.swing.JLabel();
         lblFeedback = new javax.swing.JLabel();
@@ -121,11 +121,11 @@ public class PatientHomeFrame extends javax.swing.JFrame {
         lblHome.setText("Home");
         lblHome.setOpaque(true);
 
-        lblAppt.setBackground(new java.awt.Color(60, 109, 156));
-        lblAppt.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
-        lblAppt.setForeground(new java.awt.Color(255, 255, 255));
-        lblAppt.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblAppt.setText("Appointment");
+        lblAppointment.setBackground(new java.awt.Color(60, 109, 156));
+        lblAppointment.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        lblAppointment.setForeground(new java.awt.Color(255, 255, 255));
+        lblAppointment.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAppointment.setText("Appointment");
 
         lblRecord.setBackground(new java.awt.Color(60, 109, 156));
         lblRecord.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
@@ -156,7 +156,7 @@ public class PatientHomeFrame extends javax.swing.JFrame {
                 .addComponent(lb_logout)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addComponent(lblHome, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(lblAppt, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(lblAppointment, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lblRecord, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lblProfile, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lblFeedback, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -167,7 +167,7 @@ public class PatientHomeFrame extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblHome, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblAppt, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblRecord, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -484,9 +484,9 @@ public class PatientHomeFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JLabel lb_HMS;
     private javax.swing.JLabel lb_logout;
+    private javax.swing.JLabel lblAppointment;
     private javax.swing.JLabel lblAppointmentDate1;
     private javax.swing.JLabel lblAppointmentTime;
-    private javax.swing.JLabel lblAppt;
     private javax.swing.JLabel lblDoctorName;
     private javax.swing.JLabel lblFeedback;
     private javax.swing.JLabel lblHome;
