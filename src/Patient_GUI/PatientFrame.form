@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
     <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
@@ -518,22 +518,7 @@
                         </Constraint>
                       </Constraints>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lblStatus2">
-                      <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Segoe UI" size="14" style="0"/>
-                        </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="66" green="66" red="0" type="rgb"/>
-                        </Property>
-                      </Properties>
-                      <Constraints>
-                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="70" y="85" width="130" height="20"/>
-                        </Constraint>
-                      </Constraints>
-                    </Component>
-                    <Component class="javax.swing.JLabel" name="lblStatus3">
+                    <Component class="javax.swing.JLabel" name="lblStatus">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="14" style="0"/>
@@ -1017,23 +1002,23 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="191" max="-2" attributes="0"/>
-                                  <Component id="btnSubmitDocFeedback6" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnSubmitDocFeedback" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace min="-2" pref="160" max="-2" attributes="0"/>
-                                  <Component id="btnClearDocFeedback6" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnClearDocFeedback" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="1" attributes="0">
                                   <EmptySpace min="0" pref="19" max="32767" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="jLabel44" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
-                                      <Component id="cmbDoctorRating6" alignment="0" min="-2" pref="326" max="-2" attributes="0"/>
+                                      <Component id="cmbDoctorRating" alignment="0" min="-2" pref="326" max="-2" attributes="0"/>
                                       <Component id="jLabel43" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="jLabel42" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="jLabel41" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
-                                      <Component id="txtDoctorComment6" alignment="0" min="-2" pref="699" max="-2" attributes="0"/>
+                                      <Component id="txtDoctorComment" alignment="0" min="-2" pref="699" max="-2" attributes="0"/>
                                       <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
                                           <Component id="lblDoctor6" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="cmbAppointment6" alignment="0" pref="326" max="32767" attributes="0"/>
+                                          <Component id="cmbAppointment" alignment="0" pref="326" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
@@ -1046,7 +1031,7 @@
                                   <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                                   <Component id="jLabel41" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="cmbAppointment6" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbAppointment" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="32767" attributes="0"/>
                                   <Component id="jLabel42" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
@@ -1054,15 +1039,15 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabel43" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="cmbDoctorRating6" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbDoctorRating" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabel44" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="txtDoctorComment6" min="-2" pref="194" max="-2" attributes="0"/>
+                                  <Component id="txtDoctorComment" min="-2" pref="194" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="btnClearDocFeedback6" alignment="0" min="-2" max="-2" attributes="0"/>
-                                      <Component id="btnSubmitDocFeedback6" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="btnClearDocFeedback" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="btnSubmitDocFeedback" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                               </Group>
@@ -1081,7 +1066,7 @@
                             <Property name="text" type="java.lang.String" value="Select Appointment:"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JComboBox" name="cmbAppointment6">
+                        <Component class="javax.swing.JComboBox" name="cmbAppointment">
                           <Properties>
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1129,7 +1114,7 @@
                             <Property name="text" type="java.lang.String" value="Rating:"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JComboBox" name="cmbDoctorRating6">
+                        <Component class="javax.swing.JComboBox" name="cmbDoctorRating">
                           <Properties>
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -1158,19 +1143,19 @@
                             <Property name="text" type="java.lang.String" value="Comment:"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JTextField" name="txtDoctorComment6">
+                        <Component class="javax.swing.JTextField" name="txtDoctorComment">
                           <Properties>
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>
                             </Property>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JButton" name="btnSubmitDocFeedback6">
+                        <Component class="javax.swing.JButton" name="btnSubmitDocFeedback">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Submit"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JButton" name="btnClearDocFeedback6">
+                        <Component class="javax.swing.JButton" name="btnClearDocFeedback">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Clear"/>
                           </Properties>
@@ -1445,7 +1430,7 @@
                                                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                                       <Component id="cmbDoctor" alignment="0" max="32767" attributes="0"/>
                                                       <Component id="cmbSpeciality" alignment="0" pref="184" max="32767" attributes="0"/>
-                                                      <Component id="jTextField1" alignment="0" max="32767" attributes="0"/>
+                                                      <Component id="txtDate" alignment="0" max="32767" attributes="0"/>
                                                   </Group>
                                                   <EmptySpace type="separate" max="-2" attributes="0"/>
                                                   <Component id="btnSearch" min="-2" max="-2" attributes="0"/>
@@ -1474,7 +1459,7 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="3" attributes="0">
                                       <Component id="jLabel51" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="jTextField1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="txtDate" alignment="3" min="-2" max="-2" attributes="0"/>
                                       <Component id="btnSearch" alignment="3" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -1550,7 +1535,7 @@
                             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                           </AuxValues>
                         </Component>
-                        <Component class="javax.swing.JTextField" name="jTextField1">
+                        <Component class="javax.swing.JTextField" name="txtDate">
                         </Component>
                         <Component class="javax.swing.JButton" name="btnSearch">
                           <Properties>
@@ -2207,24 +2192,24 @@
                                   <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
                                       <Group type="102" alignment="0" attributes="0">
                                           <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                              <Component id="pnlContactInfo1" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="pnpMedicalInfo1" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="pnlContactInfo" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="pnpMedicalInfo" alignment="0" max="32767" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                          <Component id="pnlAddressInfo1" max="32767" attributes="0"/>
+                                          <Component id="pnlAddressInfo" max="32767" attributes="0"/>
                                       </Group>
                                       <Component id="jLabel65" alignment="0" min="-2" pref="152" max="-2" attributes="0"/>
                                       <Component id="pnlPersonalInfo1" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" pref="63" max="-2" attributes="0"/>
-                                      <Component id="btnEdit1" min="-2" max="-2" attributes="0"/>
+                                      <Component id="btnEdit" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace min="-2" pref="60" max="-2" attributes="0"/>
-                                      <Component id="btnSave1" min="-2" max="-2" attributes="0"/>
+                                      <Component id="btnSave" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
-                                      <Component id="btnCancel1" min="-2" max="-2" attributes="0"/>
+                                      <Component id="btnCancelChanges" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace min="-2" pref="53" max="-2" attributes="0"/>
-                                      <Component id="btnChangePw1" min="-2" max="-2" attributes="0"/>
+                                      <Component id="btnChangePw" min="-2" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace pref="41" max="32767" attributes="0"/>
@@ -2244,18 +2229,18 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
-                                      <Component id="pnlContactInfo1" pref="153" max="32767" attributes="0"/>
+                                      <Component id="pnlContactInfo" pref="153" max="32767" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Component id="pnpMedicalInfo1" min="-2" pref="123" max="-2" attributes="0"/>
+                                      <Component id="pnpMedicalInfo" min="-2" pref="123" max="-2" attributes="0"/>
                                   </Group>
-                                  <Component id="pnlAddressInfo1" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="pnlAddressInfo" alignment="0" max="32767" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="btnEdit1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="btnSave1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="btnCancel1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="btnChangePw1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnEdit" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnSave" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnCancelChanges" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btnChangePw" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="44" max="32767" attributes="0"/>
                           </Group>
@@ -2472,7 +2457,7 @@
                     <Property name="text" type="java.lang.String" value="Profile"/>
                   </Properties>
                 </Component>
-                <Container class="javax.swing.JPanel" name="pnlContactInfo1">
+                <Container class="javax.swing.JPanel" name="pnlContactInfo">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2615,7 +2600,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="javax.swing.JPanel" name="pnpMedicalInfo1">
+                <Container class="javax.swing.JPanel" name="pnpMedicalInfo">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2743,7 +2728,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="javax.swing.JPanel" name="pnlAddressInfo1">
+                <Container class="javax.swing.JPanel" name="pnlAddressInfo">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2768,10 +2753,10 @@
                                           <Component id="jLabel75" alignment="0" min="-2" pref="104" max="-2" attributes="0"/>
                                           <Component id="jLabel77" alignment="0" min="-2" pref="104" max="-2" attributes="0"/>
                                           <Component id="jLabel76" alignment="0" min="-2" pref="104" max="-2" attributes="0"/>
-                                          <Component id="txtStreet2" alignment="0" pref="262" max="32767" attributes="0"/>
+                                          <Component id="txtStreet" alignment="0" pref="262" max="32767" attributes="0"/>
                                           <Component id="txtStreet3" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="txtCity1" alignment="0" max="32767" attributes="0"/>
-                                          <Component id="txtState1" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="txtCity" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="txtState" alignment="0" max="32767" attributes="0"/>
                                       </Group>
                                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                   </Group>
@@ -2787,7 +2772,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jLabel74" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="txtStreet2" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtStreet" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jLabel75" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
@@ -2795,11 +2780,11 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jLabel76" min="-2" max="-2" attributes="0"/>
                               <EmptySpace pref="7" max="32767" attributes="0"/>
-                              <Component id="txtCity1" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtCity" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jLabel77" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="txtState1" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtState" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -2828,7 +2813,7 @@
                         <Property name="text" type="java.lang.String" value="Street:"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtStreet2">
+                    <Component class="javax.swing.JTextField" name="txtStreet">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2876,7 +2861,7 @@
                         <Property name="text" type="java.lang.String" value="City:"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtCity1">
+                    <Component class="javax.swing.JTextField" name="txtCity">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2900,7 +2885,7 @@
                         <Property name="text" type="java.lang.String" value="State:"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JTextField" name="txtState1">
+                    <Component class="javax.swing.JTextField" name="txtState">
                       <Properties>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2915,7 +2900,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Component class="javax.swing.JButton" name="btnEdit1">
+                <Component class="javax.swing.JButton" name="btnEdit">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2929,7 +2914,7 @@
                     <Property name="text" type="java.lang.String" value="Edit Profile"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JButton" name="btnSave1">
+                <Component class="javax.swing.JButton" name="btnSave">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2943,7 +2928,7 @@
                     <Property name="text" type="java.lang.String" value="Save Changes"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JButton" name="btnCancel1">
+                <Component class="javax.swing.JButton" name="btnCancelChanges">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -2957,7 +2942,7 @@
                     <Property name="text" type="java.lang.String" value="Cancel Changes"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JButton" name="btnChangePw1">
+                <Component class="javax.swing.JButton" name="btnChangePw">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
