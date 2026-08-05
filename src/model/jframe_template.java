@@ -22,7 +22,7 @@ public class jframe_template extends javax.swing.JFrame {
         initComponents();
         
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo_small.png"));
         setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
