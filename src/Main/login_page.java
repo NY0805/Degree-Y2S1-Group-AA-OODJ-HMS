@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package oodj.assignment.hms;
+package Main;
 
 import javax.swing.ImageIcon;
 import model.User;
@@ -40,7 +40,7 @@ public class login_page extends javax.swing.JFrame {
     private void initComponents() {
 
         role_selection = new javax.swing.ButtonGroup();
-        loginBackgroundPanel = new oodj.assignment.hms.loginBackgroundPanel();
+        loginBackgroundPanel = new Main.loginBackgroundPanel();
         tp_login_register = new javax.swing.JTabbedPane();
         pn_login = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
@@ -407,9 +407,9 @@ public class login_page extends javax.swing.JFrame {
                     .addComponent(lb_r_pwd))
                 .addGap(0, 0, 0)
                 .addComponent(mes_r_pwd)
-                .addGap(48, 48, 48)
+                .addGap(27, 27, 27)
                 .addComponent(btn_register)
-                .addContainerGap(52, Short.MAX_VALUE))
+                .addContainerGap(33, Short.MAX_VALUE))
         );
 
         pn_register.setViewportView(jPanel1);
@@ -560,7 +560,7 @@ public class login_page extends javax.swing.JFrame {
     private javax.swing.JLabel lb_r_pwd;
     private javax.swing.JLabel lb_title_hms;
     private javax.swing.JLabel lb_welcome;
-    private oodj.assignment.hms.loginBackgroundPanel loginBackgroundPanel;
+    private Main.loginBackgroundPanel loginBackgroundPanel;
     private javax.swing.JLabel mes_address;
     private javax.swing.JLabel mes_emer_phone;
     private javax.swing.JLabel mes_ic;

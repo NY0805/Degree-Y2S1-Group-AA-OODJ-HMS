@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package oodj.assignment.hms;
+package Main;
 
 /**
  *
@@ -39,7 +39,6 @@ public class initial_splash_screen extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
-        setPreferredSize(new java.awt.Dimension(950, 550));
         setSize(new java.awt.Dimension(950, 550));
 
         jPanel1.setBackground(new java.awt.Color(42, 70, 107));

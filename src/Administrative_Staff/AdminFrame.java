@@ -4,6 +4,7 @@
  */
 package Administrative_Staff;
 
+import java.awt.CardLayout;
 import model.*;
 import javax.swing.ImageIcon;
 
@@ -11,19 +12,19 @@ import javax.swing.ImageIcon;
  *
  * @author user
  */
-public class administrator_dashboard extends javax.swing.JFrame {
+public class AdminFrame extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(administrator_dashboard.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminFrame.class.getName());
 
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;
 
     
-    public administrator_dashboard() {
+    public AdminFrame() {
         initComponents();
         
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo_small.png"));
         setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
@@ -55,16 +56,22 @@ public class administrator_dashboard extends javax.swing.JFrame {
         logo_panel = new javax.swing.JPanel();
         lb_HMS = new javax.swing.JLabel();
         logo = new javax.swing.JLabel();
+        card_layout_container = new javax.swing.JPanel();
+        dashboard = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMinimumSize(new java.awt.Dimension(1028, 640));
+        setMinimumSize(new java.awt.Dimension(1028, 620));
         setResizable(false);
 
         main_bg.setBackground(new java.awt.Color(202, 219, 231));
+        main_bg.setMaximumSize(new java.awt.Dimension(1028, 620));
+        main_bg.setMinimumSize(new java.awt.Dimension(1028, 620));
         main_bg.setPreferredSize(new java.awt.Dimension(1028, 620));
 
         side_nav.setBackground(new java.awt.Color(13, 59, 102));
-        side_nav.setPreferredSize(new java.awt.Dimension(173, 575));
+        side_nav.setMaximumSize(new java.awt.Dimension(228, 555));
+        side_nav.setMinimumSize(new java.awt.Dimension(228, 555));
+        side_nav.setPreferredSize(new java.awt.Dimension(228, 555));
 
         logout_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logout_icon.png"))); // NOI18N
         logout_icon.setText("jLabel3");
@@ -78,8 +85,13 @@ public class administrator_dashboard extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("menu1");
+        jLabel1.setText("Dashboard");
         jLabel1.setOpaque(true);
+        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel1MouseClicked(evt);
+            }
+        });
 
         jLabel2.setBackground(new java.awt.Color(60, 109, 156));
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
@@ -142,6 +154,8 @@ public class administrator_dashboard extends javax.swing.JFrame {
         );
 
         logo_panel.setBackground(new java.awt.Color(13, 59, 102));
+        logo_panel.setMaximumSize(new java.awt.Dimension(228, 65));
+        logo_panel.setMinimumSize(new java.awt.Dimension(228, 65));
         logo_panel.setPreferredSize(new java.awt.Dimension(228, 65));
 
         lb_HMS.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -173,30 +187,56 @@ public class administrator_dashboard extends javax.swing.JFrame {
                 .addGap(0, 0, 0))
         );
 
+        card_layout_container.setMaximumSize(new java.awt.Dimension(800, 620));
+        card_layout_container.setMinimumSize(new java.awt.Dimension(800, 620));
+        card_layout_container.setPreferredSize(new java.awt.Dimension(800, 620));
+        card_layout_container.setLayout(new java.awt.CardLayout());
+
+        dashboard.setBackground(new java.awt.Color(202, 219, 231));
+
+        javax.swing.GroupLayout dashboardLayout = new javax.swing.GroupLayout(dashboard);
+        dashboard.setLayout(dashboardLayout);
+        dashboardLayout.setHorizontalGroup(
+            dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 800, Short.MAX_VALUE)
+        );
+        dashboardLayout.setVerticalGroup(
+            dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 620, Short.MAX_VALUE)
+        );
+
+        card_layout_container.add(dashboard, "dashboard");
+
         javax.swing.GroupLayout main_bgLayout = new javax.swing.GroupLayout(main_bg);
         main_bg.setLayout(main_bgLayout);
         main_bgLayout.setHorizontalGroup(
             main_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(main_bgLayout.createSequentialGroup()
                 .addGroup(main_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(side_nav, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
+                    .addComponent(side_nav, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(logo_panel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(0, 803, Short.MAX_VALUE))
+                .addGap(0, 0, 0)
+                .addComponent(card_layout_container, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         main_bgLayout.setVerticalGroup(
             main_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, main_bgLayout.createSequentialGroup()
-                .addComponent(logo_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(side_nav, javax.swing.GroupLayout.PREFERRED_SIZE, 555, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0))
+            .addGroup(main_bgLayout.createSequentialGroup()
+                .addGroup(main_bgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(main_bgLayout.createSequentialGroup()
+                        .addComponent(logo_panel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, 0)
+                        .addComponent(side_nav, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(card_layout_container, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(225, 225, 225))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(main_bg, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(main_bg, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(0, 0, 0))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -205,6 +245,11 @@ public class administrator_dashboard extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+        CardLayout dashboardCard = (CardLayout) card_layout_container.getLayout();
+        dashboardCard.show(card_layout_container, "department");
+    }//GEN-LAST:event_jLabel1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -228,10 +273,12 @@ public class administrator_dashboard extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new administrator_dashboard().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new AdminFrame().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel card_layout_container;
+    private javax.swing.JPanel dashboard;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
