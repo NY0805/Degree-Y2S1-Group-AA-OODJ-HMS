@@ -5,7 +5,6 @@
 package Patient_GUI;
 
 import java.awt.CardLayout;
-import model.*;
 import javax.swing.ImageIcon;
 
 /**
@@ -24,7 +23,7 @@ public class PatientFrame extends javax.swing.JFrame {
         initComponents();
         
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo_small.png"));
+        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
         setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
@@ -1689,7 +1688,7 @@ public class PatientFrame extends javax.swing.JFrame {
         int selectedRow = tblMedicalHistory.getSelectedRow();
 
         lblRecordId.setText(tblMedicalHistory.getValueAt(selectedRow,0).toString());
-        lblDoctor.setText(tblMedicalHistory.getValueAt(selectedRow,1).toString());
+        lblDoctor7.setText(tblMedicalHistory.getValueAt(selectedRow,1).toString());
         lblDate.setText(tblMedicalHistory.getValueAt(selectedRow,2).toString());
         txtDiagnosis.setText(tblMedicalHistory.getValueAt(selectedRow,3).toString());
         //        txtPrescription.setText(____.getPrescription());
