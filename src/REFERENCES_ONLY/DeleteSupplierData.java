@@ -14,10 +14,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
-/**
- *
- * @author user
- */
+
 public class DeleteSupplierData {
     public void DeleteSupplier (String filename, String supplier_id, JComboBox<String> combobox, 
                            JTextField name, JTextField contact, JTextField email, 
