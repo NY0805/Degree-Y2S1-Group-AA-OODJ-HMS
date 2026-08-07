@@ -14,44 +14,14 @@ public abstract class User {
     public User (String userId, String name, String icNum, String password, String email, String phoneNum){
         
         this.userId = userId;
+        this.icNum = Validator.formatIcNum(icNum);
+        this.dob = Validator.getDobFromIc(this.icNum);
+        this.gender = Validator.getGenderFromIc(this.icNum);
         
-        String testIc;
-        String icError = Validator.validateIcNum(icNum);
-        if(icError != null){
-            System.out.println(icError);
-            testIc = null;
-        }else{
-            testIc = Validator.formatIcNum(icNum);
-        }
-        this.icNum = testIc;
-              
-        if (this.icNum != null){
-            this.dob = Validator.getDobFromIc(this.icNum);
-            this.gender = Validator.getGenderFromIc(this.icNum);
-        }else{
-            this.dob = null;
-            this.gender = null;
-        }
-        
-        String nameError = setName(name);
-        if (nameError != null){
-            System.out.println(nameError);
-        }
-        
-        String passwordError = setPassword(password);
-        if (passwordError != null){
-            System.out.println(passwordError);
-        }
-        
-        String emailError = setEmail(email);
-        if(emailError != null){
-            System.out.println(emailError);
-        }
-        
-        String phoneNumError = setPhoneNum(phoneNum);
-        if(phoneNumError != null){
-            System.out.println(phoneNumError);
-        }
+        setName(name);
+        setPassword(password);
+        setEmail(email);
+        setPhoneNum(phoneNum);
     }
     
     public String getName(){
