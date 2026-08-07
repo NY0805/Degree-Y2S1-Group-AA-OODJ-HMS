@@ -4,27 +4,34 @@
  */
 package util;
 
-import model.User;
 import model.Feedback;
 import java.util.List;
+import model.Role;
 
 public class IdGenerator {
     
-    public static String generateUserId(List<User> existingUsers, String rolePrefix){
+    public static String generateUserId(List<String> existingUsers, Role role){
         int maxNum = 0;
+
+        String rolePrefix = role.getPrefix();
         
-        for (User u: existingUsers){
-            String id = u.getUserId();
-            
-            if(id != null && id.startsWith(rolePrefix)){
-                String numPartOfId = id.substring(rolePrefix.length());
-                int num = Integer.parseInt(numPartOfId);
-                if (num > maxNum){
-                    maxNum = num;
+        for (String line : existingUsers){
+            String[] data = line.split("\\|", -1);
+
+            if(data.length >= 1){
+                String id = data[0];
+
+                if(id.startsWith(rolePrefix)){
+                    String numPart = id.substring(rolePrefix.length());
+
+                    int num = Integer.parseInt(numPart);
+
+                    if(num > maxNum){
+                        maxNum = num;
+                    }
                 }
             }
         }
-        
         int nextNum = maxNum + 1;
         return rolePrefix + String.format("%03d", nextNum);
     }

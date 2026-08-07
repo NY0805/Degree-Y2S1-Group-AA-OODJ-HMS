@@ -64,7 +64,7 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
-        lblAppointmentDate1 = new javax.swing.JLabel();
+        lblAppointmentDate = new javax.swing.JLabel();
         lblAppointmentTime = new javax.swing.JLabel();
         lblDoctorName = new javax.swing.JLabel();
         lblStatus = new javax.swing.JLabel();
@@ -83,10 +83,11 @@ public class PatientFrame extends javax.swing.JFrame {
         pnlHealthTips = new javax.swing.JPanel();
         lblHealthTips = new javax.swing.JLabel();
         pnlPrescription = new javax.swing.JPanel();
-        lblPrescriptions1 = new javax.swing.JLabel();
+        lblPrescriptions = new javax.swing.JLabel();
         pnlTotalVisits = new javax.swing.JPanel();
         lblTotalVisits = new javax.swing.JLabel();
         pnlRecentActivity = new javax.swing.JPanel();
+        lblRecentActivity = new javax.swing.JLabel();
         feedback = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
         tabbedFeedback6 = new javax.swing.JTabbedPane();
@@ -127,7 +128,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnBook = new javax.swing.JButton();
         pnlMyAppointment = new javax.swing.JPanel();
         scrMyAppointment = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblAppointments = new javax.swing.JTable();
         btnViewDetails = new javax.swing.JButton();
         btnReschedule = new javax.swing.JButton();
         btnCancel = new javax.swing.JButton();
@@ -151,7 +152,7 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel54 = new javax.swing.JLabel();
         lblRecordId = new javax.swing.JLabel();
         lblDate = new javax.swing.JLabel();
-        lblDoctor7 = new javax.swing.JLabel();
+        lblDoctor = new javax.swing.JLabel();
         scrDiagnosis = new javax.swing.JScrollPane();
         txtDiagnosis = new javax.swing.JTextArea();
         jLabel55 = new javax.swing.JLabel();
@@ -170,32 +171,32 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel62 = new javax.swing.JLabel();
         jLabel63 = new javax.swing.JLabel();
         jLabel64 = new javax.swing.JLabel();
-        lblICNum1 = new javax.swing.JLabel();
-        lblGender1 = new javax.swing.JLabel();
-        lblUserID1 = new javax.swing.JLabel();
-        lblDOB1 = new javax.swing.JLabel();
-        txtName4 = new javax.swing.JTextField();
+        lblICNum = new javax.swing.JLabel();
+        lblGender = new javax.swing.JLabel();
+        lblUserID = new javax.swing.JLabel();
+        lblDOB = new javax.swing.JLabel();
+        txtName = new javax.swing.JTextField();
         jLabel65 = new javax.swing.JLabel();
         pnlContactInfo = new javax.swing.JPanel();
         jLabel66 = new javax.swing.JLabel();
         jLabel67 = new javax.swing.JLabel();
         jLabel68 = new javax.swing.JLabel();
         jLabel69 = new javax.swing.JLabel();
-        txtName5 = new javax.swing.JTextField();
-        txtEmail1 = new javax.swing.JTextField();
-        txtName6 = new javax.swing.JTextField();
+        txtPhoneNum = new javax.swing.JTextField();
+        txtEmail = new javax.swing.JTextField();
+        txtEmergencyNum = new javax.swing.JTextField();
         pnpMedicalInfo = new javax.swing.JPanel();
         jLabel70 = new javax.swing.JLabel();
         jLabel71 = new javax.swing.JLabel();
         jLabel72 = new javax.swing.JLabel();
-        txtAllergies1 = new javax.swing.JTextField();
-        jComboBox2 = new javax.swing.JComboBox<>();
+        txtAllergies = new javax.swing.JTextField();
+        cmbBloodType = new javax.swing.JComboBox<>();
         pnlAddressInfo = new javax.swing.JPanel();
         jLabel73 = new javax.swing.JLabel();
         jLabel74 = new javax.swing.JLabel();
         txtStreet = new javax.swing.JTextField();
         jLabel75 = new javax.swing.JLabel();
-        txtStreet3 = new javax.swing.JTextField();
+        txtPostcode = new javax.swing.JTextField();
         jLabel76 = new javax.swing.JLabel();
         txtCity = new javax.swing.JTextField();
         jLabel77 = new javax.swing.JLabel();
@@ -396,9 +397,9 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel14.setText("Date: ");
         pnlUpcomingAppointment.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 7, -1, -1));
 
-        lblAppointmentDate1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblAppointmentDate1.setForeground(new java.awt.Color(0, 102, 102));
-        pnlUpcomingAppointment.add(lblAppointmentDate1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 7, 130, 20));
+        lblAppointmentDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblAppointmentDate.setForeground(new java.awt.Color(0, 102, 102));
+        pnlUpcomingAppointment.add(lblAppointmentDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 7, 130, 20));
 
         lblAppointmentTime.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblAppointmentTime.setForeground(new java.awt.Color(0, 102, 102));
@@ -414,7 +415,6 @@ public class PatientFrame extends javax.swing.JFrame {
 
         home.add(pnlUpcomingAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 760, 120));
 
-        btnViewPrescriptions.setBackground(new java.awt.Color(255, 255, 255));
         btnViewPrescriptions.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnViewPrescriptions.setForeground(new java.awt.Color(0, 102, 153));
         btnViewPrescriptions.setText("View Prescriptions");
@@ -422,7 +422,6 @@ public class PatientFrame extends javax.swing.JFrame {
         btnViewPrescriptions.setPreferredSize(new java.awt.Dimension(125, 28));
         home.add(btnViewPrescriptions, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 90, 138, -1));
 
-        btnBookAppointment.setBackground(new java.awt.Color(255, 255, 255));
         btnBookAppointment.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBookAppointment.setForeground(new java.awt.Color(0, 102, 153));
         btnBookAppointment.setText("Book Appointment");
@@ -430,7 +429,6 @@ public class PatientFrame extends javax.swing.JFrame {
         btnBookAppointment.setPreferredSize(new java.awt.Dimension(125, 28));
         home.add(btnBookAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 140, -1));
 
-        btnGiveFeedback.setBackground(new java.awt.Color(255, 255, 255));
         btnGiveFeedback.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnGiveFeedback.setForeground(new java.awt.Color(0, 102, 153));
         btnGiveFeedback.setText("Give Feedback");
@@ -517,23 +515,23 @@ public class PatientFrame extends javax.swing.JFrame {
 
         pnlPrescription.setBackground(new java.awt.Color(255, 255, 255));
 
-        lblPrescriptions1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblPrescriptions1.setForeground(new java.awt.Color(0, 102, 102));
+        lblPrescriptions.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblPrescriptions.setForeground(new java.awt.Color(0, 102, 102));
 
         javax.swing.GroupLayout pnlPrescriptionLayout = new javax.swing.GroupLayout(pnlPrescription);
         pnlPrescription.setLayout(pnlPrescriptionLayout);
         pnlPrescriptionLayout.setHorizontalGroup(
             pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlPrescriptionLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(lblPrescriptions1, javax.swing.GroupLayout.DEFAULT_SIZE, 214, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrescriptionLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblPrescriptions, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
                 .addContainerGap())
         );
         pnlPrescriptionLayout.setVerticalGroup(
             pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlPrescriptionLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(lblPrescriptions1, javax.swing.GroupLayout.DEFAULT_SIZE, 105, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrescriptionLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblPrescriptions, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -563,11 +561,17 @@ public class PatientFrame extends javax.swing.JFrame {
         pnlRecentActivity.setLayout(pnlRecentActivityLayout);
         pnlRecentActivityLayout.setHorizontalGroup(
             pnlRecentActivityLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlRecentActivityLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblRecentActivity, javax.swing.GroupLayout.DEFAULT_SIZE, 748, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnlRecentActivityLayout.setVerticalGroup(
             pnlRecentActivityLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(pnlRecentActivityLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblRecentActivity, javax.swing.GroupLayout.DEFAULT_SIZE, 78, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         home.add(pnlRecentActivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 760, 90));
@@ -576,8 +580,8 @@ public class PatientFrame extends javax.swing.JFrame {
 
         feedback.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel28.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel28.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel28.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel28.setForeground(new java.awt.Color(13, 59, 102));
         jLabel28.setText("Feedback");
 
         tabbedFeedback6.setBackground(new java.awt.Color(255, 255, 255));
@@ -590,7 +594,6 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel41.setForeground(new java.awt.Color(0, 102, 153));
         jLabel41.setText("Select Appointment:");
 
-        cmbAppointment.setBackground(new java.awt.Color(255, 255, 255));
         cmbAppointment.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel42.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -604,14 +607,11 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel43.setForeground(new java.awt.Color(0, 102, 153));
         jLabel43.setText("Rating:");
 
-        cmbDoctorRating.setBackground(new java.awt.Color(255, 255, 255));
         cmbDoctorRating.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel44.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel44.setForeground(new java.awt.Color(0, 102, 153));
         jLabel44.setText("Comment:");
-
-        txtDoctorComment.setBackground(new java.awt.Color(255, 255, 255));
 
         btnSubmitDocFeedback.setText("Submit");
 
@@ -675,7 +675,6 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel45.setForeground(new java.awt.Color(0, 102, 153));
         jLabel45.setText("Select Clinic Visit");
 
-        cmbClinicVisit.setBackground(new java.awt.Color(255, 255, 255));
         cmbClinicVisit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel46.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -689,14 +688,11 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel47.setForeground(new java.awt.Color(0, 102, 153));
         jLabel47.setText("Rating:");
 
-        cmbClinicRating.setBackground(new java.awt.Color(255, 255, 255));
         cmbClinicRating.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel48.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel48.setForeground(new java.awt.Color(0, 102, 153));
         jLabel48.setText("Comment:");
-
-        txtClinicComment.setBackground(new java.awt.Color(255, 255, 255));
 
         btnSubmitClinicFeedback.setText("Submit");
 
@@ -758,25 +754,21 @@ public class PatientFrame extends javax.swing.JFrame {
         feedback.setLayout(feedbackLayout);
         feedbackLayout.setHorizontalGroup(
             feedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 800, Short.MAX_VALUE)
-            .addGroup(feedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(feedbackLayout.createSequentialGroup()
-                    .addGap(28, 28, 28)
-                    .addGroup(feedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel28)
-                        .addComponent(tabbedFeedback6, javax.swing.GroupLayout.PREFERRED_SIZE, 738, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addContainerGap(34, Short.MAX_VALUE)))
+            .addGroup(feedbackLayout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(feedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tabbedFeedback6, javax.swing.GroupLayout.PREFERRED_SIZE, 738, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(36, Short.MAX_VALUE))
         );
         feedbackLayout.setVerticalGroup(
             feedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
-            .addGroup(feedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(feedbackLayout.createSequentialGroup()
-                    .addGap(39, 39, 39)
-                    .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                    .addComponent(tabbedFeedback6, javax.swing.GroupLayout.PREFERRED_SIZE, 501, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(46, Short.MAX_VALUE)))
+            .addGroup(feedbackLayout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(tabbedFeedback6, javax.swing.GroupLayout.PREFERRED_SIZE, 501, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(49, Short.MAX_VALUE))
         );
 
         card_layout_container.add(feedback, "feedback");
@@ -863,7 +855,7 @@ public class PatientFrame extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addComponent(btnSearch))
                             .addComponent(scrAvailableSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 720, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(10, Short.MAX_VALUE))))
+                        .addContainerGap(13, Short.MAX_VALUE))))
         );
         pnlBookAppointmentLayout.setVerticalGroup(
             pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -892,7 +884,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
         pnlMyAppointment.setBackground(new java.awt.Color(255, 255, 255));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblAppointments.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
@@ -918,7 +910,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        scrMyAppointment.setViewportView(jTable1);
+        scrMyAppointment.setViewportView(tblAppointments);
 
         btnViewDetails.setText("View Details");
 
@@ -994,7 +986,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnSearch1.setText("Search");
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 80, 143));
+        jLabel1.setForeground(new java.awt.Color(13, 59, 102));
         jLabel1.setText("Medical History");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -1071,10 +1063,10 @@ public class PatientFrame extends javax.swing.JFrame {
         lblDate.setForeground(new java.awt.Color(0, 102, 153));
         lblDate.setText("-");
 
-        lblDoctor7.setBackground(new java.awt.Color(255, 255, 255));
-        lblDoctor7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblDoctor7.setForeground(new java.awt.Color(0, 102, 153));
-        lblDoctor7.setText("-");
+        lblDoctor.setBackground(new java.awt.Color(255, 255, 255));
+        lblDoctor.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblDoctor.setForeground(new java.awt.Color(0, 102, 153));
+        lblDoctor.setText("-");
 
         txtDiagnosis.setEditable(false);
         txtDiagnosis.setBackground(new java.awt.Color(255, 255, 255));
@@ -1124,7 +1116,7 @@ public class PatientFrame extends javax.swing.JFrame {
                     .addComponent(jLabel57, javax.swing.GroupLayout.DEFAULT_SIZE, 131, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblDoctor7, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblDoctor, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblDate, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblRecordId, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -1147,7 +1139,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel54)
-                    .addComponent(lblDoctor7))
+                    .addComponent(lblDoctor))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlDetailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(scrDiagnosis, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1220,7 +1212,7 @@ public class PatientFrame extends javax.swing.JFrame {
                     .addComponent(cmbDoctor1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnClear)
                     .addComponent(btnSearch1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(medicalHistoryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(scrMedicalHisotry, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnViewDetails1, javax.swing.GroupLayout.Alignment.TRAILING))
@@ -1261,25 +1253,24 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel64.setForeground(new java.awt.Color(0, 102, 204));
         jLabel64.setText("Personal Information");
 
-        lblICNum1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblICNum1.setForeground(new java.awt.Color(0, 102, 153));
-        lblICNum1.setText("-");
+        lblICNum.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblICNum.setForeground(new java.awt.Color(0, 102, 153));
+        lblICNum.setText("-");
 
-        lblGender1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblGender1.setForeground(new java.awt.Color(0, 102, 153));
-        lblGender1.setText("-");
+        lblGender.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblGender.setForeground(new java.awt.Color(0, 102, 153));
+        lblGender.setText("-");
 
-        lblUserID1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblUserID1.setForeground(new java.awt.Color(0, 102, 153));
-        lblUserID1.setText("-");
+        lblUserID.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblUserID.setForeground(new java.awt.Color(0, 102, 153));
+        lblUserID.setText("-");
 
-        lblDOB1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblDOB1.setForeground(new java.awt.Color(0, 102, 153));
-        lblDOB1.setText("-");
+        lblDOB.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblDOB.setForeground(new java.awt.Color(0, 102, 153));
+        lblDOB.setText("-");
 
-        txtName4.setBackground(new java.awt.Color(255, 255, 255));
-        txtName4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtName4.setForeground(new java.awt.Color(0, 102, 153));
+        txtName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtName.setForeground(new java.awt.Color(0, 102, 153));
 
         javax.swing.GroupLayout pnlPersonalInfo1Layout = new javax.swing.GroupLayout(pnlPersonalInfo1);
         pnlPersonalInfo1.setLayout(pnlPersonalInfo1Layout);
@@ -1298,11 +1289,11 @@ public class PatientFrame extends javax.swing.JFrame {
                             .addComponent(jLabel59, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlPersonalInfo1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lblICNum1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblGender1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblUserID1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblDOB1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtName4, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE))))
+                            .addComponent(lblICNum, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblGender, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblUserID, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblDOB, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtName, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE))))
                 .addContainerGap(334, Short.MAX_VALUE))
         );
         pnlPersonalInfo1Layout.setVerticalGroup(
@@ -1313,28 +1304,28 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlPersonalInfo1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel59)
-                    .addComponent(lblUserID1))
+                    .addComponent(lblUserID))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlPersonalInfo1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel60)
-                    .addComponent(txtName4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlPersonalInfo1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel61)
-                    .addComponent(lblICNum1))
+                    .addComponent(lblICNum))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlPersonalInfo1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblGender1)
+                    .addComponent(lblGender)
                     .addComponent(jLabel62, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlPersonalInfo1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblDOB1)
+                    .addComponent(lblDOB)
                     .addComponent(jLabel63))
                 .addContainerGap(12, Short.MAX_VALUE))
         );
 
-        jLabel65.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
-        jLabel65.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel65.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel65.setForeground(new java.awt.Color(13, 59, 102));
         jLabel65.setText("Profile");
 
         pnlContactInfo.setBackground(new java.awt.Color(255, 255, 255));
@@ -1355,17 +1346,14 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel69.setForeground(new java.awt.Color(0, 102, 204));
         jLabel69.setText("Contact Information");
 
-        txtName5.setBackground(new java.awt.Color(255, 255, 255));
-        txtName5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtName5.setForeground(new java.awt.Color(0, 102, 153));
+        txtPhoneNum.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtPhoneNum.setForeground(new java.awt.Color(0, 102, 153));
 
-        txtEmail1.setBackground(new java.awt.Color(255, 255, 255));
-        txtEmail1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtEmail1.setForeground(new java.awt.Color(0, 102, 153));
+        txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtEmail.setForeground(new java.awt.Color(0, 102, 153));
 
-        txtName6.setBackground(new java.awt.Color(255, 255, 255));
-        txtName6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtName6.setForeground(new java.awt.Color(0, 102, 153));
+        txtEmergencyNum.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtEmergencyNum.setForeground(new java.awt.Color(0, 102, 153));
 
         javax.swing.GroupLayout pnlContactInfoLayout = new javax.swing.GroupLayout(pnlContactInfo);
         pnlContactInfo.setLayout(pnlContactInfoLayout);
@@ -1382,9 +1370,9 @@ public class PatientFrame extends javax.swing.JFrame {
                             .addComponent(jLabel66, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlContactInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtName5)
-                            .addComponent(txtEmail1, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE)
-                            .addComponent(txtName6))))
+                            .addComponent(txtPhoneNum)
+                            .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE)
+                            .addComponent(txtEmergencyNum))))
                 .addContainerGap(16, Short.MAX_VALUE))
         );
         pnlContactInfoLayout.setVerticalGroup(
@@ -1395,15 +1383,15 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlContactInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel66)
-                    .addComponent(txtEmail1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlContactInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtName5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPhoneNum, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel67))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlContactInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel68)
-                    .addComponent(txtName6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtEmergencyNum, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(52, 52, 52))
         );
 
@@ -1421,14 +1409,12 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel72.setForeground(new java.awt.Color(0, 102, 204));
         jLabel72.setText("Medical Information");
 
-        txtAllergies1.setBackground(new java.awt.Color(255, 255, 255));
-        txtAllergies1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtAllergies1.setForeground(new java.awt.Color(0, 102, 153));
+        txtAllergies.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtAllergies.setForeground(new java.awt.Color(0, 102, 153));
 
-        jComboBox2.setBackground(new java.awt.Color(255, 255, 255));
-        jComboBox2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jComboBox2.setForeground(new java.awt.Color(0, 102, 153));
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Blood Type", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" }));
+        cmbBloodType.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        cmbBloodType.setForeground(new java.awt.Color(0, 102, 153));
+        cmbBloodType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Blood Type", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" }));
 
         javax.swing.GroupLayout pnpMedicalInfoLayout = new javax.swing.GroupLayout(pnpMedicalInfo);
         pnpMedicalInfo.setLayout(pnpMedicalInfoLayout);
@@ -1444,8 +1430,8 @@ public class PatientFrame extends javax.swing.JFrame {
                             .addComponent(jLabel70, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnpMedicalInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtAllergies1)
-                            .addComponent(jComboBox2, 0, 254, Short.MAX_VALUE))))
+                            .addComponent(txtAllergies)
+                            .addComponent(cmbBloodType, 0, 254, Short.MAX_VALUE))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnpMedicalInfoLayout.setVerticalGroup(
@@ -1456,10 +1442,10 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnpMedicalInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel70)
-                    .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbBloodType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnpMedicalInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtAllergies1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtAllergies, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel71))
                 .addGap(96, 96, 96))
         );
@@ -1474,7 +1460,6 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel74.setForeground(new java.awt.Color(0, 102, 153));
         jLabel74.setText("Street:");
 
-        txtStreet.setBackground(new java.awt.Color(255, 255, 255));
         txtStreet.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtStreet.setForeground(new java.awt.Color(0, 102, 153));
 
@@ -1482,15 +1467,13 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel75.setForeground(new java.awt.Color(0, 102, 153));
         jLabel75.setText("Postcode:");
 
-        txtStreet3.setBackground(new java.awt.Color(255, 255, 255));
-        txtStreet3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtStreet3.setForeground(new java.awt.Color(0, 102, 153));
+        txtPostcode.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtPostcode.setForeground(new java.awt.Color(0, 102, 153));
 
         jLabel76.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel76.setForeground(new java.awt.Color(0, 102, 153));
         jLabel76.setText("City:");
 
-        txtCity.setBackground(new java.awt.Color(255, 255, 255));
         txtCity.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtCity.setForeground(new java.awt.Color(0, 102, 153));
 
@@ -1498,7 +1481,6 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel77.setForeground(new java.awt.Color(0, 102, 153));
         jLabel77.setText("State:");
 
-        txtState.setBackground(new java.awt.Color(255, 255, 255));
         txtState.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txtState.setForeground(new java.awt.Color(0, 102, 153));
 
@@ -1520,7 +1502,7 @@ public class PatientFrame extends javax.swing.JFrame {
                             .addComponent(jLabel77, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel76, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtStreet, javax.swing.GroupLayout.DEFAULT_SIZE, 262, Short.MAX_VALUE)
-                            .addComponent(txtStreet3)
+                            .addComponent(txtPostcode)
                             .addComponent(txtCity)
                             .addComponent(txtState))
                         .addGap(0, 0, Short.MAX_VALUE))))
@@ -1537,7 +1519,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel75)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtStreet3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtPostcode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel76)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
@@ -1549,22 +1531,18 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18))
         );
 
-        btnEdit.setBackground(new java.awt.Color(255, 255, 255));
         btnEdit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnEdit.setForeground(new java.awt.Color(0, 102, 153));
         btnEdit.setText("Edit Profile");
 
-        btnSave.setBackground(new java.awt.Color(255, 255, 255));
         btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnSave.setForeground(new java.awt.Color(0, 102, 153));
         btnSave.setText("Save Changes");
 
-        btnCancelChanges.setBackground(new java.awt.Color(255, 255, 255));
         btnCancelChanges.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnCancelChanges.setForeground(new java.awt.Color(0, 102, 153));
         btnCancelChanges.setText("Cancel Changes");
 
-        btnChangePw.setBackground(new java.awt.Color(255, 255, 255));
         btnChangePw.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnChangePw.setForeground(new java.awt.Color(0, 102, 153));
         btnChangePw.setText("Change Password");
@@ -1610,7 +1588,7 @@ public class PatientFrame extends javax.swing.JFrame {
                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                     .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addGroup(profileLayout.createSequentialGroup()
-                            .addComponent(pnlContactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 153, Short.MAX_VALUE)
+                            .addComponent(pnlContactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 169, Short.MAX_VALUE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(pnlAddressInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -1620,7 +1598,7 @@ public class PatientFrame extends javax.swing.JFrame {
                         .addComponent(btnSave)
                         .addComponent(btnCancelChanges)
                         .addComponent(btnChangePw))
-                    .addContainerGap(44, Short.MAX_VALUE)))
+                    .addContainerGap(21, Short.MAX_VALUE)))
         );
 
         card_layout_container.add(profile, "profile");
@@ -1688,7 +1666,7 @@ public class PatientFrame extends javax.swing.JFrame {
         int selectedRow = tblMedicalHistory.getSelectedRow();
 
         lblRecordId.setText(tblMedicalHistory.getValueAt(selectedRow,0).toString());
-        lblDoctor7.setText(tblMedicalHistory.getValueAt(selectedRow,1).toString());
+        lblDoctor.setText(tblMedicalHistory.getValueAt(selectedRow,1).toString());
         lblDate.setText(tblMedicalHistory.getValueAt(selectedRow,2).toString());
         txtDiagnosis.setText(tblMedicalHistory.getValueAt(selectedRow,3).toString());
         //        txtPrescription.setText(____.getPrescription());
@@ -1751,6 +1729,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnViewPrescriptions;
     private javax.swing.JPanel card_layout_container;
     private javax.swing.JComboBox<String> cmbAppointment;
+    private javax.swing.JComboBox<String> cmbBloodType;
     private javax.swing.JComboBox<String> cmbClinicRating;
     private javax.swing.JComboBox<String> cmbClinicVisit;
     private javax.swing.JComboBox<String> cmbDoctor;
@@ -1759,7 +1738,6 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbSpeciality;
     private javax.swing.JPanel feedback;
     private javax.swing.JPanel home;
-    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -1813,33 +1791,33 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel77;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lb_HMS;
     private javax.swing.JLabel lb_logout;
     private javax.swing.JLabel lblAppointment;
-    private javax.swing.JLabel lblAppointmentDate1;
+    private javax.swing.JLabel lblAppointmentDate;
     private javax.swing.JLabel lblAppointmentTime;
     private javax.swing.JLabel lblClinic;
-    private javax.swing.JLabel lblDOB1;
+    private javax.swing.JLabel lblDOB;
     private javax.swing.JLabel lblDate;
+    private javax.swing.JLabel lblDoctor;
     private javax.swing.JLabel lblDoctor6;
-    private javax.swing.JLabel lblDoctor7;
     private javax.swing.JLabel lblDoctorName;
     private javax.swing.JLabel lblFeedback;
-    private javax.swing.JLabel lblGender1;
+    private javax.swing.JLabel lblGender;
     private javax.swing.JLabel lblHealthTips;
     private javax.swing.JLabel lblHistory;
     private javax.swing.JLabel lblHome;
-    private javax.swing.JLabel lblICNum1;
+    private javax.swing.JLabel lblICNum;
     private javax.swing.JLabel lblLastVisit;
-    private javax.swing.JLabel lblPrescriptions1;
+    private javax.swing.JLabel lblPrescriptions;
     private javax.swing.JLabel lblProfile;
     private javax.swing.JLabel lblQuickAccess;
+    private javax.swing.JLabel lblRecentActivity;
     private javax.swing.JLabel lblRecordId;
     private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTotalVisits;
     private javax.swing.JLabel lblUpcomingAppointment;
-    private javax.swing.JLabel lblUserID1;
+    private javax.swing.JLabel lblUserID;
     private javax.swing.JLabel lblWelcome;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel logo_panel;
@@ -1871,24 +1849,25 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JPanel side_nav;
     private javax.swing.JTabbedPane tabbedAppointment;
     private javax.swing.JTabbedPane tabbedFeedback6;
+    private javax.swing.JTable tblAppointments;
     private javax.swing.JTable tblAvailableSlots;
     private javax.swing.JTable tblMedicalHistory;
-    private javax.swing.JTextField txtAllergies1;
+    private javax.swing.JTextField txtAllergies;
     private javax.swing.JTextField txtCity;
     private javax.swing.JTextField txtClinicComment;
     private javax.swing.JTextField txtDate;
     private javax.swing.JTextArea txtDiagnosis;
     private javax.swing.JTextField txtDoctorComment;
     private javax.swing.JTextArea txtDoctorNotes;
-    private javax.swing.JTextField txtEmail1;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtEmergencyNum;
     private javax.swing.JTextField txtFromDate;
-    private javax.swing.JTextField txtName4;
-    private javax.swing.JTextField txtName5;
-    private javax.swing.JTextField txtName6;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtPhoneNum;
+    private javax.swing.JTextField txtPostcode;
     private javax.swing.JTextArea txtPrescription;
     private javax.swing.JTextField txtState;
     private javax.swing.JTextField txtStreet;
-    private javax.swing.JTextField txtStreet3;
     private javax.swing.JTextField txtToDate;
     // End of variables declaration//GEN-END:variables
 }
