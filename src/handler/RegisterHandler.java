@@ -4,8 +4,10 @@
  */
 package handler;
 import java.util.ArrayList;
-import model.User;
 import util.FileManager;
+import util.Validator;
+import model.Role;
+import util.IdGenerator;
 
 
 public class RegisterHandler {
@@ -13,6 +15,85 @@ public class RegisterHandler {
     private static final String USER_FILE = "data/users.txt";
     private static final String PATIENT_FILE = "data/patients.txt";
     
+    
+    public static String registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password){
+        String error;
+        
+        error = Validator.validateName(name);
+        if(error != null){
+            return error;
+        }
+        
+        error = Validator.validateIcNum(icNum);
+        if(error != null){
+            return error;
+        }
+        
+        error = Validator.validateEmail(email);
+        if(error != null){
+            return error;
+        }
+        
+        error = Validator.validatePhoneNum(phoneNum);
+        if(error != null){
+            return error;
+        }
+        
+        error = Validator.validatePhoneNum(emergencyNum);
+        if(error != null){
+            return error;
+        }
+        
+        error = Validator.validatePassword(password);
+        if(error != null){
+            return error;
+        }
+        
+        // TO BE CONFIRMED
+        if(address == null || address.trim().isEmpty()){
+            return "Address cannot be empty.";
+        }
+        
+        // Check for duplicate info
+        if(emailExists(email)){
+            return "Email is already registered.";
+        }
+        
+        if(icExists(icNum)){
+            return "IC number is already registered.";
+        }
+        
+        ArrayList<String> existingIds = getExistingUserIds();
+        
+        String patientId = IdGenerator.generateUserId(existingIds, Role.PATIENT);
+        
+        String userRecord = 
+                patientId + "|"
+                + "Patient" + "|"
+                + name.trim().toUpperCase() + "|"
+                + Validator.formatIcNum(icNum) + "|"
+                + email.trim() + "|"
+                + Validator.finalPhoneNum(phoneNum) + "|"
+                + password;
+        
+        boolean userSaved = FileManager.appendLine(USER_FILE, userRecord);
+        if(!userSaved){
+            return "Unable to save user information.";
+        }
+        
+        
+        String patientRecord=
+                patientId + "|"
+                + Validator.finalPhoneNum(emergencyNum) + "|"
+                + address.trim();
+        
+        boolean patientSaved = FileManager.appendLine(PATIENT_FILE, patientRecord);
+        if(!patientSaved){
+            return "Unable to save patient information";
+        }
+        
+        return null;
+    }
     // Check whether email already exists before registration
     public static boolean emailExists(String email){
     
