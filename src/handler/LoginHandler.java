@@ -42,7 +42,7 @@ public class LoginHandler {
                 String storedPassword = data[6];
                 
                 if(!role.equals("Patient") && storedId.equals(userId.trim()) && storedPassword.equals(password)){
-                    return role;
+                    return data[0];
                 }
             }
         }
