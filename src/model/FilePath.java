@@ -15,7 +15,7 @@ public enum FilePath {
         this.path = path;
     }
     
-    public String getPath(){
+    public String get(){
         return path;
     }
 }
