@@ -7,11 +7,14 @@ package util;
 import model.User;
 import model.Feedback;
 import java.util.List;
+import model.Role;
 
 public class IdGenerator {
     
-    public static String generateUserId(List<User> existingUsers, String rolePrefix){
+    public static String generateUserId(List<User> existingUsers, Role role){
         int maxNum = 0;
+        
+        String rolePrefix = role.getPrefix();
         
         for (User u: existingUsers){
             String id = u.getUserId();
