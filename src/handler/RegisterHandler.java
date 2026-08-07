@@ -12,8 +12,8 @@ import util.IdGenerator;
 
 public class RegisterHandler {
     
-    private static final String USER_FILE = "data/users.txt";
-    private static final String PATIENT_FILE = "data/patients.txt";
+    private static final String USER_FILE = "src/data/users.txt";
+    private static final String PATIENT_FILE = "src/data/patients.txt";
     
     
     public static String registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password){
