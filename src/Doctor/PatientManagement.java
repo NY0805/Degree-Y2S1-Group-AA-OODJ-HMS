@@ -179,6 +179,8 @@ public class PatientManagement extends javax.swing.JFrame {
                 .addGap(0, 0, 0))
         );
 
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
         jTextField2.setBackground(new java.awt.Color(246, 246, 246));
         jTextField2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jTextField2.setForeground(new java.awt.Color(0, 102, 153));
@@ -203,7 +205,10 @@ public class PatientManagement extends javax.swing.JFrame {
                 .addContainerGap(146, Short.MAX_VALUE))
         );
 
+        jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setForeground(new java.awt.Color(0, 102, 153));
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jTextField1.setBackground(new java.awt.Color(246, 246, 246));
         jTextField1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
