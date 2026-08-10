@@ -7,7 +7,8 @@ package model;
 public enum FilePath {
     
     USER("src/data/users.txt"),
-    PATIENT("src/data/patients.txt");
+    PATIENT("src/data/patients.txt"),
+    MEDICAL_HISTORY("src/data/medical_history.txt");
     
     private final String path;
     
