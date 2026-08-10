@@ -306,12 +306,12 @@ public class UserManagement extends javax.swing.JFrame {
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel11.setText("Role");
 
-        jTextField2.setText("UserID");
+        jTextField2.setText("Name");
         jTextField2.addActionListener(this::jTextField2ActionPerformed);
 
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        jTextField5.setText("UserID");
+        jTextField5.setText("****");
         jTextField5.addActionListener(this::jTextField5ActionPerformed);
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -320,7 +320,7 @@ public class UserManagement extends javax.swing.JFrame {
         jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel13.setText("Email");
 
-        jTextField6.setText("UserID");
+        jTextField6.setText("@");
         jTextField6.addActionListener(this::jTextField6ActionPerformed);
 
         jPasswordField1.setText("jPasswordField1");
