@@ -1,0 +1,24 @@
+Department ID: D156
+Department Name: cardiology
+Description: heyhye
+H.O.D: James
+Location: 
+Operating Hours: 22:27 - 22:27
+No. of Doctors: 0
+--------------------------------------------------
+Department ID: D933
+Department Name: 
+Description: 
+H.O.D: James
+Location: 
+Operating Hours: 22:41 - 22:41
+No. of Doctors: 0
+--------------------------------------------------
+Department ID: D528
+Department Name: 
+Description: 
+H.O.D: James
+Location: 
+Operating Hours: 03:44 - 17:44
+No. of Doctors: 0
+--------------------------------------------------

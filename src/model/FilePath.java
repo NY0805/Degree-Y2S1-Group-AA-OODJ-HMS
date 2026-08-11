@@ -8,7 +8,8 @@ public enum FilePath {
     
     USER("src/data/users.txt"),
     PATIENT("src/data/patients.txt"),
-    MEDICAL_HISTORY("src/data/medical_history.txt");
+    MEDICAL_HISTORY("src/data/medical_history.txt"),
+    DEPARTMENT("src/data/department.txt");
     
     private final String path;
     

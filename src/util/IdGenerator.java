@@ -6,9 +6,12 @@ package util;
 
 import model.Feedback;
 import java.util.List;
+import java.util.Random;
 import model.Role;
 
 public class IdGenerator {
+    
+    private static final Random random_num = new Random();
     
     public static String generateUserId(List<String> existingUsers, Role role){
         int maxNum = 0;
@@ -53,5 +56,10 @@ public class IdGenerator {
 
         int nextNum = maxNum + 1;
         return feedbackPrefix + String.format("%03d", nextNum);
+    }
+    
+    public static String generateDepartmentId() {
+        int randomID = 000 + random_num.nextInt(1000);
+        return String.format("D%d", randomID);
     }
 }
