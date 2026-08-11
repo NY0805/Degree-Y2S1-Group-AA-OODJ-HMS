@@ -22,6 +22,12 @@ public class Feedback {
         this.appointmentId = appointmentId;
         this.submitTime = submitTime;
         
+        
+        String ratingError = setRating(rating);
+        if(ratingError != null){
+            System.out.println(ratingError);
+        }
+        
         String commentError = setComment(comment);
         if (commentError != null){
             System.out.println(commentError);
@@ -73,5 +79,9 @@ public class Feedback {
             this.comment = "";
         }
         return null;
+    }
+    
+    public String toFileString(){
+        return feedbackId + "|" + patientId + "|" + doctorId + "|" + appointmentId + "|" + rating + "|" + comment + "|" + submitTime;
     }
 }
