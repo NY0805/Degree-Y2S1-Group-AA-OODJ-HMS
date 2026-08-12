@@ -24,20 +24,20 @@ public class Department {
         this.totalDoctors = 0;
     }
     
-//    public Department(String id, String department_name, String departmentDesc, String HOD, String location, String operating_hours, int total_doctors) {
-//        this.id = id;
-//        this.departmentName = department_name;
-//        this.departmentDesc = departmentDesc;
-//        this.headOfDepartment = HOD;
-//        this.location = location;
-//        this.operatingHours = operating_hours;
-//        this.totalDoctors = total_doctors;
-//    }
+    public Department(String id, String department_name, String departmentDesc, String HOD, String location, String operating_hours, int total_doctors) {
+        this.id = id;
+        this.departmentName = department_name;
+        this.departmentDesc = departmentDesc;
+        this.headOfDepartment = HOD;
+        this.location = location;
+        this.operatingHours = operating_hours;
+        this.totalDoctors = total_doctors;
+    }
     
     public int getTotalDoctor() {
         return totalDoctors;
     }
-    
+        
     public void createDepartment(String id, String[] departmentData) throws IOException {
         
         FileManager writeDepartmentFile = new FileManager();

@@ -60,9 +60,10 @@ public class RegisterHandler {
             return "IC number is already registered.";
         }
         
-        ArrayList<String> existingIds = getExistingUserIds();
+        //ArrayList<String> existingIds = getExistingUserIds();        
+        //String patientId = IdGenerator.generateUserId(existingIds, Role.PATIENT);
         
-        String patientId = IdGenerator.generateUserId(existingIds, Role.PATIENT);
+        String patientId = IdGenerator.generateId("patient");
         
         String userRecord = 
                 patientId + "|"
@@ -130,21 +131,21 @@ public class RegisterHandler {
         return false;
     }
     
-    private static ArrayList<String> getExistingUserIds(){
-        
-        ArrayList<String> users = FileManager.readLines(FilePath.USER.get());
-        ArrayList<String> userIds = new ArrayList<>();
-        
-        for(String line : users){
-            
-            String[] data = line.split("\\|", -1);
-            if(data.length == 7){
-                userIds.add(data[0]);
-            }
-        }
-        
-        return userIds;
-    }
+//    private static ArrayList<String> getExistingUserIds(){
+//        
+//        ArrayList<String> users = FileManager.readLines(FilePath.USER.get());
+//        ArrayList<String> userIds = new ArrayList<>();
+//        
+//        for(String line : users){
+//            
+//            String[] data = line.split("\\|", -1);
+//            if(data.length == 7){
+//                userIds.add(data[0]);
+//            }
+//        }
+//        
+//        return userIds;
+//    }
 }
     
 
