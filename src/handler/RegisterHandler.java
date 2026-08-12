@@ -3,17 +3,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package handler;
+import java.io.IOException;
 import java.util.ArrayList;
 import model.FilePath;
 import util.FileManager;
 import util.Validator;
-import model.Role;
 import util.IdGenerator;
 
 
 public class RegisterHandler {
     
-    public static String registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password){
+    private static final String[] userHeader = {"User ID","Role","Name","IC Number","Email","Phone Number","Password"};
+    private static final String[] patientHeader = {"Patient ID", "Emergency Number", "Address"};
+    
+    public static String registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password) throws IOException{
         String error;
         
         error = Validator.validateName(name);
@@ -60,51 +63,42 @@ public class RegisterHandler {
             return "IC number is already registered.";
         }
         
-        //ArrayList<String> existingIds = getExistingUserIds();        
-        //String patientId = IdGenerator.generateUserId(existingIds, Role.PATIENT);
+        String patientId = generateUserId("patient");
         
-        String patientId = IdGenerator.generateId("patient");
+        String[] userData = {
+            patientId,
+            "Patient",
+            name.trim().toUpperCase(),
+            Validator.formatIcNum(icNum),
+            email.trim(),
+            Validator.finalPhoneNum(phoneNum),
+            password
+        };
         
-        String userRecord = 
-                patientId + "|"
-                + "Patient" + "|"
-                + name.trim().toUpperCase() + "|"
-                + Validator.formatIcNum(icNum) + "|"
-                + email.trim() + "|"
-                + Validator.finalPhoneNum(phoneNum) + "|"
-                + password;
+        String[] patientData= {
+            patientId,
+            Validator.finalPhoneNum(emergencyNum),
+            address.trim()
+        };
+                
+        FileManager fileManager = new FileManager();
         
-        boolean userSaved = FileManager.appendLine(FilePath.USER.get(), userRecord);
-        if(!userSaved){
-            return "Unable to save user information.";
-        }
-        
-        
-        String patientRecord=
-                patientId + "|"
-                + Validator.finalPhoneNum(emergencyNum) + "|"
-                + address.trim();
-        
-        boolean patientSaved = FileManager.appendLine(FilePath.PATIENT.get(), patientRecord);
-        if(!patientSaved){
-            return "Unable to save patient information";
-        }
-        
+        fileManager.updateData(false, patientId, userHeader, userData, FilePath.USER.get(), null, "User registered successfully.");
+        fileManager.updateData(false, patientId, patientHeader, patientData, FilePath.PATIENT.get(),null, "Patient registered successfully.");
         return null;
     }
-    // Check whether email already exists before registration
-    public static boolean emailExists(String email){
     
-        ArrayList<String> users = FileManager.readLines(FilePath.USER.get());
+    // Check whether email already exists before registration
+    public static boolean emailExists(String email) throws IOException{
+    
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         
-        for (String line : users){
+        for (String[] user : users){
             
-            String[] data = line.split("\\|", -1); // -1 --> preserved the empty info
-            if(data.length == 7){
-                String storedEmail = data[4];
-                if(storedEmail.equals(email)){
-                    return true;
-                }
+            String storedEmail = user[4];
+            
+            if(storedEmail.equals(email.trim())){
+                return true;
             }
         }
         
@@ -112,40 +106,46 @@ public class RegisterHandler {
     }
     
     // Check whether ic number already exists before registration
-    public static boolean icExists(String icNum){
+    public static boolean icExists(String icNum) throws IOException{
         
-        ArrayList<String> users = FileManager.readLines(FilePath.USER.get());
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         
-        for (String line : users){
+        String formattedIc = Validator.formatIcNum(icNum);
+        
+        for (String[] user : users){
             
-            String[] data = line.split("\\|", -1 );
-            if(data.length == 7){
-                String storedIc = data[3];
-                
-                if(storedIc.equals(icNum)){
-                    return true;
-                }
+            String storedIc = user[3];
+            
+            if(storedIc.equals(formattedIc)){
+                return true;
             }
         }
         
         return false;
     }
     
-//    private static ArrayList<String> getExistingUserIds(){
-//        
-//        ArrayList<String> users = FileManager.readLines(FilePath.USER.get());
-//        ArrayList<String> userIds = new ArrayList<>();
-//        
-//        for(String line : users){
-//            
-//            String[] data = line.split("\\|", -1);
-//            if(data.length == 7){
-//                userIds.add(data[0]);
-//            }
-//        }
-//        
-//        return userIds;
-//    }
-}
+    public static String generateUserId(String role) throws IOException{
+        
+        String userId;
     
-
+        do{
+            userId = IdGenerator.generateId(role);
+        }while(userIdExists(userId));
+        
+        return userId;
+    }
+    
+    public static boolean userIdExists(String userId)throws IOException{
+        
+        ArrayList<String[]> users =  FileManager.readFile(FilePath.USER.get());
+        
+        for (String[] user : users){
+            
+            if (user.length > 0 && user[0].equals(userId)){
+                return true;
+            }
+        }
+        
+        return false;
+    }
+}
