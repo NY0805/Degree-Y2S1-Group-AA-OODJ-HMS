@@ -1,0 +1,120 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package handler;
+
+import Patient.Patient;
+import java.io.IOException;
+import java.util.ArrayList;
+import model.Address;
+import model.FilePath;
+import util.FileManager;
+
+
+public class ProfileHandler {
+    
+    
+    // Try to split the full address
+    public static String[] prefillAddress(String fullAddress){
+        
+        String street = fullAddress.trim();
+        String postcode = "";
+        String city = "";
+        String state = "";
+        
+        String[] addressParts = fullAddress.split(",");
+        
+        int postcodeIndex = -1;
+        
+        for(int i = 0; i < addressParts.length; i++){
+            
+            String currentPart = addressParts[i].trim();
+            
+            if(currentPart.matches("^\\d{5}.*")){
+                
+                postcodeIndex = i;
+                
+                String[] postcodeCity = currentPart.split("\\s+",2);
+                
+                postcode = postcodeCity[0];
+                
+                if(postcodeCity.length > 1){
+                    city = postcodeCity[1];
+                }
+                
+                break;
+            }
+        }
+        
+        if (postcodeIndex != -1){
+            street = "";
+            
+            for(int i = 0; i < postcodeIndex; i++){
+                
+                street += addressParts[i].trim();
+                
+                if (i < postcodeIndex - 1){
+                    street += ", ";
+                }
+            }
+            
+            if(postcodeIndex + 1 < addressParts.length){
+                state = addressParts[postcodeIndex + 1].trim();
+            }
+        }
+        
+        return new String[]{
+            street,
+            postcode,
+            city,
+            state
+        };
+    }
+    
+    public static Patient getPatientData(String patientId) throws IOException{
+        
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        ArrayList<String[]> patients = FileManager.readFile(FilePath.PATIENT.get());
+        
+        String[] userData = null;
+        String[] patientData = null;
+        
+        for(String[] user : users){
+            
+            if(user.length > 0 && user[0].equals(patientId)){
+                userData = user;
+                break;
+            }
+        }
+        
+        for(String[] patient : patients){
+            
+            if(patient.length > 0 && patient[0].equals(patientId)){
+                patientData = patient;
+                break;
+            }
+        }
+        
+        if (userData == null || patientData == null){
+            return null;
+        }
+        
+        String userId = userData[0];
+        String name = userData[2];
+        String icNum = userData[3];
+        String email = userData[4];
+        String phoneNum = userData[5];
+        String password = userData[6];
+        String emergencyNum = patientData[1];
+        
+        String fullAddress = patientData[2];
+        String[] addressParts = prefillAddress(fullAddress);
+        Address address = new Address(addressParts[0], addressParts[1], addressParts[2], addressParts[3]);
+        
+        String bloodType = "";
+        String allergies = "";
+        
+        return new Patient(userId, name, icNum, password, email, phoneNum, address, emergencyNum, bloodType, allergies);
+    }
+}
