@@ -9,26 +9,10 @@ public class Address {
     private String street, postcode, city, state;
     
     public Address(String street, String postcode, String city, String state){
-        
-        String streetError = setStreet(street);
-        if(streetError != null){
-            System.out.println(streetError);
-        }
-        
-        String postcodeError = setPostcode(postcode);
-        if(postcodeError != null){
-            System.out.println(postcodeError);
-        }
-        
-        String cityError = setCity(city);
-        if(cityError != null){
-            System.out.println(cityError);
-        }
-        
-        String stateError = setState(state);
-        if(stateError != null){
-            System.out.println(stateError);
-        }
+        this.street = street.trim();
+        this.postcode = postcode.trim();
+        this.city = city.trim();
+        this.state = state.trim();
     }
     
     public String getStreet(){
