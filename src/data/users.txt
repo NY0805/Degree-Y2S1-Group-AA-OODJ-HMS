@@ -1,1 +1,8 @@
-P001|Patient|JYP|711213-10-1234|jyp@gmail.com|+60123456789|P@ssw0rd123
+User ID: PA369
+Role: Patient
+Name: JYP
+IC Number: 711213-10-1234
+Email: jyp@gmail.com
+Phone Number: +60123456789
+Password: P@ssw0rd
+--------------------------------------------------
