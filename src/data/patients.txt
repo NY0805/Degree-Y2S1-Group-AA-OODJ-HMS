@@ -1,4 +1,4 @@
 Patient ID: PA369
 Emergency Number: +60198765432
-Address: 123 Jalan JYPE
+Address: 123, Jalan SKZ, Taman JYPE, 41200 Klang, Selangor
 --------------------------------------------------
