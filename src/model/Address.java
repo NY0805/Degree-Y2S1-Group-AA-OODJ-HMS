@@ -3,16 +3,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
-import util.Validator;
 
 public class Address {
     private String street, postcode, city, state;
     
     public Address(String street, String postcode, String city, String state){
-        this.street = street.trim();
-        this.postcode = postcode.trim();
-        this.city = city.trim();
-        this.state = state.trim();
+        
+        setStreet(street);
+        setPostcode(postcode);
+        setCity(city);
+        setState(state);
     }
     
     public String getStreet(){
@@ -31,43 +31,35 @@ public class Address {
         return state;
     }
     
-    public String setStreet(String street){
-        String error = Validator.validateStreet(street);
-        if(error != null){
-            return error;
-        }else{
+    public void setStreet(String street){
+        if (street != null){
             this.street = street.trim();
-            return null;
+        }else{
+            this.street = "";
         }
     }
     
-    public String setPostcode(String postcode){
-        String error = Validator.validatePostcode(postcode);
-        if(error != null){
-            return error;
-        }else{
+    public void setPostcode(String postcode){
+        if (postcode != null){
             this.postcode = postcode.trim();
-            return null;
+        }else{
+            this.postcode = "";
         }
     }
     
-    public String setCity(String city){
-        String error = Validator.validateCity(city);
-        if(error != null){
-            return error;
-        }else{
+    public void setCity(String city){
+        if (city != null){
             this.city = city.trim();
-            return null;
+        }else{
+            this.city = "";
         }
     }
     
-    public String setState(String state){
-        String error = Validator.validateState(state);
-        if(error!= null){
-            return error;
+    public void setState(String state){
+        if(state != null){
+            this.state = state.trim();
         }else{
-            this.state = state.trim().toUpperCase();
-            return null;
+            this.state = "";
         }
     }
     
