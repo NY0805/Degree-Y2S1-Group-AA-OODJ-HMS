@@ -5,15 +5,21 @@
 package test;
 
 import handler.RegisterHandler;
+import java.io.IOException;
 
 public class RegisterTest {
 
     public static void main(String[] args) {
-        String info = RegisterHandler.registerPatient("JYP","711213101234","jyp@gmail.com","0123456789","0198765432","123, Jalan 456, Taman 789, 41200 Klang, Selangor", "P@ssw0rd123");
-        if(info == null){
-            System.out.println("Registration successful.");
-        }else{
-            System.out.println("Registration failed: " + info);
+        try{
+            String registerResult = RegisterHandler.registerPatient("JYP","711213101234","jyp@gmail.com","0123456789","0198765432","123 Jalan JYPE", "P@ssw0rd");
+            
+            if (registerResult == null){
+                System.out.println("Registration successful.");
+            }else{
+                System.out.println("Registration failed: " + registerResult);
+            }
+        }catch(IOException e){
+            System.out.println("Error: " + e.getMessage());
         }
     }
     
