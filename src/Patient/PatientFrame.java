@@ -4,7 +4,9 @@
  */
 package Patient;
 
+import handler.ProfileHandler;
 import java.awt.CardLayout;
+import java.io.IOException;
 import javax.swing.ImageIcon;
 
 /**
@@ -17,10 +19,14 @@ public class PatientFrame extends javax.swing.JFrame {
 
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;
+    
+    private Patient currentPatient;
+    private String currentPatientId;
 
     
-    public PatientFrame() {
+    public PatientFrame(String patientId) {
         initComponents();
+        this.currentPatientId = patientId;
         
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
@@ -32,8 +38,57 @@ public class PatientFrame extends javax.swing.JFrame {
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
     }
     
-        
+    private void loadProfile(){
+        try{
+            currentPatient = ProfileHandler.getPatientData(currentPatientId);
 
+            if(currentPatient == null){
+                System.out.println("Patient not found.");
+                return;
+            }
+
+            // Personal Information
+            lblUserID.setText(currentPatient.getUserId());
+            txtName.setText(currentPatient.getName());
+            lblICNum.setText(currentPatient.getIcNum());
+            lblGender.setText(currentPatient.getGender());
+            lblDOB.setText(currentPatient.getDob().toString());
+
+            // Contact Information
+            txtEmail.setText(currentPatient.getEmail());
+            txtPhoneNum.setText(currentPatient.getPhoneNum());
+            txtPhoneNum.setText(currentPatient.getEmergencyNum());
+
+            // Medical Information
+            if(currentPatient.getBloodType().isEmpty()){
+                cmbBloodType.setSelectedIndex(0);
+            }else{
+                cmbBloodType.setSelectedItem(currentPatient.getBloodType());
+            }
+
+            if(currentPatient.getAllergies() == null || currentPatient.getAllergies().trim().isEmpty()){
+                txtAllergies.setText("-");
+            }else{
+                txtAllergies.setText(currentPatient.getAllergies());
+            }
+
+            // Address Information
+            if (currentPatient.getAddress() != null){
+                txtStreet.setText(currentPatient.getAddress().getStreet());
+                txtPostcode.setText(currentPatient.getAddress().getPostcode());
+                txtCity.setText(currentPatient.getAddress().getCity());
+                txtState.setText(currentPatient.getAddress().getState());
+            }else{
+                txtStreet.setText("");
+                txtPostcode.setText("");
+                txtCity.setText("");
+                txtState.setText("");
+            } 
+        }catch(IOException e){
+            System.out.println("Error loading profile: " + e.getMessage());
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -1677,6 +1732,7 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_txtFromDateActionPerformed
 
     private void lblProfileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblProfileMouseClicked
+        loadProfile();
         CardLayout profileCard = (CardLayout) card_layout_container.getLayout();
         profileCard.show(card_layout_container, "profile");
     }//GEN-LAST:event_lblProfileMouseClicked
@@ -1703,7 +1759,7 @@ public class PatientFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PatientFrame().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PatientFrame("P1234").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
