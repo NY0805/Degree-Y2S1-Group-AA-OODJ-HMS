@@ -57,7 +57,7 @@ public class PatientFrame extends javax.swing.JFrame {
             // Contact Information
             txtEmail.setText(currentPatient.getEmail());
             txtPhoneNum.setText(currentPatient.getPhoneNum());
-            txtPhoneNum.setText(currentPatient.getEmergencyNum());
+            txtEmergencyNum.setText(currentPatient.getEmergencyNum());
 
             // Medical Information
             if(currentPatient.getBloodType().isEmpty()){
@@ -1304,7 +1304,7 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel63.setForeground(new java.awt.Color(0, 102, 153));
         jLabel63.setText("Date of Birth:");
 
-        jLabel64.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel64.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel64.setForeground(new java.awt.Color(0, 102, 204));
         jLabel64.setText("Personal Information");
 
@@ -1379,7 +1379,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addContainerGap(12, Short.MAX_VALUE))
         );
 
-        jLabel65.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel65.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel65.setForeground(new java.awt.Color(13, 59, 102));
         jLabel65.setText("Profile");
 
@@ -1397,7 +1397,7 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel68.setForeground(new java.awt.Color(0, 102, 153));
         jLabel68.setText("Emergency Number:");
 
-        jLabel69.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel69.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel69.setForeground(new java.awt.Color(0, 102, 204));
         jLabel69.setText("Contact Information");
 
@@ -1428,7 +1428,7 @@ public class PatientFrame extends javax.swing.JFrame {
                             .addComponent(txtPhoneNum)
                             .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 254, Short.MAX_VALUE)
                             .addComponent(txtEmergencyNum))))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlContactInfoLayout.setVerticalGroup(
             pnlContactInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1460,7 +1460,7 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel71.setForeground(new java.awt.Color(0, 102, 153));
         jLabel71.setText("Allergies:");
 
-        jLabel72.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel72.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel72.setForeground(new java.awt.Color(0, 102, 204));
         jLabel72.setText("Medical Information");
 
@@ -1487,7 +1487,7 @@ public class PatientFrame extends javax.swing.JFrame {
                         .addGroup(pnpMedicalInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtAllergies)
                             .addComponent(cmbBloodType, 0, 254, Short.MAX_VALUE))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
         pnpMedicalInfoLayout.setVerticalGroup(
             pnpMedicalInfoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1507,7 +1507,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
         pnlAddressInfo.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel73.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel73.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel73.setForeground(new java.awt.Color(0, 102, 204));
         jLabel73.setText("Address Information");
 
@@ -1577,13 +1577,13 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addComponent(txtPostcode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel76)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
-                .addComponent(txtCity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtCity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel77)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtState, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
 
         btnEdit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -1606,54 +1606,50 @@ public class PatientFrame extends javax.swing.JFrame {
         profile.setLayout(profileLayout);
         profileLayout.setHorizontalGroup(
             profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 800, Short.MAX_VALUE)
-            .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(profileLayout.createSequentialGroup()
-                    .addGap(33, 33, 33)
-                    .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(profileLayout.createSequentialGroup()
-                                .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(pnlContactInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(pnlAddressInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jLabel65, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(pnlPersonalInfo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(profileLayout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addGroup(profileLayout.createSequentialGroup()
-                            .addGap(63, 63, 63)
-                            .addComponent(btnEdit)
-                            .addGap(60, 60, 60)
-                            .addComponent(btnSave)
-                            .addGap(50, 50, 50)
-                            .addComponent(btnCancelChanges)
-                            .addGap(53, 53, 53)
-                            .addComponent(btnChangePw)))
-                    .addContainerGap(41, Short.MAX_VALUE)))
+                            .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(pnlContactInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(pnlAddressInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jLabel65, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlPersonalInfo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(profileLayout.createSequentialGroup()
+                        .addGap(63, 63, 63)
+                        .addComponent(btnEdit)
+                        .addGap(60, 60, 60)
+                        .addComponent(btnSave)
+                        .addGap(50, 50, 50)
+                        .addComponent(btnCancelChanges)
+                        .addGap(53, 53, 53)
+                        .addComponent(btnChangePw)))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         profileLayout.setVerticalGroup(
             profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
-            .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(profileLayout.createSequentialGroup()
-                    .addGap(21, 21, 21)
-                    .addComponent(jLabel65)
-                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                    .addComponent(pnlPersonalInfo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                    .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(profileLayout.createSequentialGroup()
-                            .addComponent(pnlContactInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 169, Short.MAX_VALUE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addComponent(pnlAddressInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGap(18, 18, 18)
-                    .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnEdit)
-                        .addComponent(btnSave)
-                        .addComponent(btnCancelChanges)
-                        .addComponent(btnChangePw))
-                    .addContainerGap(21, Short.MAX_VALUE)))
+            .addGroup(profileLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel65)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlPersonalInfo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(profileLayout.createSequentialGroup()
+                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnlAddressInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnEdit)
+                    .addComponent(btnSave)
+                    .addComponent(btnCancelChanges)
+                    .addComponent(btnChangePw))
+                .addContainerGap(74, Short.MAX_VALUE))
         );
 
         card_layout_container.add(profile, "profile");
@@ -1759,7 +1755,7 @@ public class PatientFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PatientFrame("P1234").setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
