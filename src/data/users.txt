@@ -1,7 +1,7 @@
 User ID: PA369
 Role: Patient
 Name: JYP
-IC Number: 711213-10-1234
+IC Number: 711213-10-1233
 Email: jyp@gmail.com
 Phone Number: +60123456789
 Password: P@ssw0rd
