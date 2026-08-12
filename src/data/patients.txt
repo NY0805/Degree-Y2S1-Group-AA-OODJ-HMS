@@ -1,1 +1,4 @@
-P001|+60198765432|123, Jalan 456, Taman 789, 41200 Klang, Selangor
+Patient ID: PA369
+Emergency Number: +60198765432
+Address: 123 Jalan JYPE
+--------------------------------------------------
