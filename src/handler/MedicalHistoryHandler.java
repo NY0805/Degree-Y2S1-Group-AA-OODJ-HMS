@@ -46,7 +46,7 @@ public class MedicalHistoryHandler {
     }
     
     // Get one history by using record ID
-    public static MedicalHistory getMedicalHistoryByRecordId(String recordId){
+    public static MedicalHistory getMedicalHistoryByRecordId(String recordId) throws IOException{
         ArrayList<String[]> histories = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
         
         for(String[] data : histories){
