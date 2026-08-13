@@ -4,6 +4,7 @@
  */
 package handler;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import model.FilePath;
@@ -27,12 +28,11 @@ public class MedicalHistoryHandler {
     }
     
     // Get all histories of one patient
-    public static ArrayList<MedicalHistory> getMedicalHistoryByPatientId(String patientId){
+    public static ArrayList<MedicalHistory> getMedicalHistoryByPatientId(String patientId) throws IOException{
         ArrayList<MedicalHistory> fullHistory = new ArrayList<>();
         
-        ArrayList<String> lines = FileManager.readLines(FilePath.MEDICAL_HISTORY.get());
-        for(String line : lines){
-            String[] data = line.split("\\|", -1);
+        ArrayList<String[]> histories = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+        for(String[] data : histories){
             if(data.length == 7){
                 String storedPatientId = data[1];
                 if(storedPatientId.equals(patientId)){
@@ -47,10 +47,9 @@ public class MedicalHistoryHandler {
     
     // Get one history by using record ID
     public static MedicalHistory getMedicalHistoryByRecordId(String recordId){
-        ArrayList<String> lines = FileManager.readLines(FilePath.MEDICAL_HISTORY.get());
+        ArrayList<String[]> histories = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
         
-        for(String line : lines){
-            String[] data = line.split("\\|", -1);
+        for(String[] data : histories){
             if(data.length == 7){
                 String storedRecordId = data[0];
                 
@@ -64,7 +63,7 @@ public class MedicalHistoryHandler {
     }
         
     // search medical history
-    public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, LocalDate fromDate, LocalDate toDate, String doctorId){
+    public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, LocalDate fromDate, LocalDate toDate, String doctorId) throws IOException{
         ArrayList<MedicalHistory> fullHistories = getMedicalHistoryByPatientId(patientId);
         
         ArrayList<MedicalHistory> filteredHistories =  new ArrayList<>();
