@@ -10,6 +10,8 @@ import java.util.regex.Pattern;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.RowFilter;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import static util.FileManager.readFile;
@@ -55,18 +57,39 @@ public class SearchFunction {
             }
         }
         return null;
-    }
-    
-    public static void search(JTextField searchTextFiled, JTable searchTable) {        
+    }    
+        
+    public static void searchAction(JTextField searchTextField, JTable searchTable) {
         DefaultTableModel model = (DefaultTableModel) searchTable.getModel();
         TableRowSorter<DefaultTableModel> displayResult = new TableRowSorter<>(model);
         searchTable.setRowSorter(displayResult);
             
-        String result = searchTextFiled.getText().trim().toLowerCase();
-        if (result.isEmpty()) {
-            displayResult.setRowFilter(null);
-        } else {
-            displayResult.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(result)));
-        }
+        searchTextField.getDocument().addDocumentListener(new DocumentListener() {
+            
+            private void search() {
+                String result = searchTextField.getText().trim().toLowerCase();
+                if (result.isEmpty()) {
+                    displayResult.setRowFilter(null);
+                } else {
+                    displayResult.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(result)));
+                }
+            }
+
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                search();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                search();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                search();
+            }
+        });
     }
+
 }

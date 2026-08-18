@@ -1,4 +1,4 @@
-Department ID: D156
+Department ID: DP156
 Department Name: cardiology
 Description: heyhye
 H.O.D: Peter
@@ -6,7 +6,7 @@ Location: block c
 Operating Hours: 22:27 - 22:27
 No. of Doctors: 7
 --------------------------------------------------
-Department ID: D933
+Department ID: DP933
 Department Name: neurology
 Description: hmh
 H.O.D: James
@@ -14,11 +14,27 @@ Location: block Z
 Operating Hours: 21:33 - 21:37
 No. of Doctors: 10
 --------------------------------------------------
-Department ID: D528
+Department ID: DP528
 Department Name: dermatology
 Description: xyz
 H.O.D: Lily
 Location: block B
 Operating Hours: 03:44 - 21:44
 No. of Doctors: 3
+--------------------------------------------------
+Department ID: DP760
+Department Name: zaa
+Description: bbb
+H.O.D: Emily
+Location: vcc
+Operating Hours: 08:27 - 22:27
+No. of Doctors: 0
+--------------------------------------------------
+Department ID: DP737
+Department Name: bbb
+Description: bbb
+H.O.D: James
+Location: bbb
+Operating Hours: 08:59 - 08:59
+No. of Doctors: 0
 --------------------------------------------------

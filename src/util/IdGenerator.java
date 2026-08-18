@@ -32,6 +32,9 @@ public class IdGenerator {
             case "feedback": {
                 return String.format("FE%d", randomID);
             }
+            case "shiftRoster": {
+                return String.format("SR%d", randomID);
+            }
             default:
                 return "Invalid ID";
         }
