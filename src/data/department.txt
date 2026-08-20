@@ -26,7 +26,7 @@ Department ID: DP760
 Department Name: zaa
 Description: bbb
 H.O.D: Emily
-Location: vcc
+Location: vc
 Operating Hours: 08:27 - 22:27
 No. of Doctors: 0
 --------------------------------------------------
@@ -36,5 +36,13 @@ Description: bbb
 H.O.D: James
 Location: bbb
 Operating Hours: 08:59 - 08:59
+No. of Doctors: 0
+--------------------------------------------------
+Department ID: DP599
+Department Name: Avx
+Description: sdfwdfc
+H.O.D: James
+Location: dscdwefdc
+Operating Hours: 21:14 - 21:14
 No. of Doctors: 0
 --------------------------------------------------

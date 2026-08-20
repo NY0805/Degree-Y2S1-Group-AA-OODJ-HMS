@@ -1,0 +1,21 @@
+Assessment ID: AS153
+Assessment Name: aaaaa
+Description: xxx
+Assessment Fee (RM): 40.00
+Assessment Duration (minutes): 20
+Status: Active
+--------------------------------------------------
+Assessment ID: AS591
+Assessment Name: Routine Health Checkup
+Description: aaa
+Assessment Fee (RM): 10.00
+Assessment Duration (minutes): 20
+Status: Active
+--------------------------------------------------
+Assessment ID: AS573
+Assessment Name: www
+Description: bbb
+Assessment Fee (RM): 40.00
+Assessment Duration (minutes): 50
+Status: Active
+--------------------------------------------------

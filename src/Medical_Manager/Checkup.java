@@ -1,0 +1,112 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package Medical_Manager;
+
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.io.IOException;
+import java.util.ArrayList;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import model.FilePath;
+import util.FileManager;
+
+/**
+ *
+ * @author user
+ */
+public class Checkup {
+    private String id, checkupName, checkupDesc, checkupCategory, checkupStatus;
+    private double checkupFee;
+    private int checkupDuration;
+    private ArrayList<String> checkupAssessment;
+    private JPanel panel;
+    private JLabel labelFee, labelDuration;
+    
+    private String[] headers = {"Checkup ID", "Checkup Name", "Description", "Checkup Category", 
+        "Assessment(s)", "Checkup Fee (RM)", "Checkup Duration (minutes)", "Status"};
+    private String checkupFile = FilePath.CHECKUP.get();
+    
+    public Checkup() {
+        this.checkupAssessment = new ArrayList<>();
+    }
+    
+    public Checkup(JPanel panel, JLabel label, JLabel duration) {
+        this.panel = panel;
+        this.labelFee = label;
+        this.labelDuration = duration;
+    }
+    
+    public void createCheckup(String id, String[] checkupData) throws IOException {   
+        FileManager writeCheckupFile = new FileManager();
+        writeCheckupFile.updateData(false, id, headers, checkupData, checkupFile, null, "Checkup created successfully!");        
+    }
+    
+    public void updateCheckup(String id, String[] checkupData) throws IOException {
+        FileManager updateCheckupFile = new FileManager();
+        updateCheckupFile.updateData(true, id, headers, checkupData, checkupFile, "Checkup updated successfully!", null);    
+    }
+    
+    public void retrieveAssessment() throws IOException {
+        panel.removeAll();
+        FileManager readAssessmentFile = new FileManager();
+        ArrayList<String[]> dataList = readAssessmentFile.readFile(FilePath.ASSESSMENT.get());
+
+        for (String[] assessment : dataList) {
+            if ("Active".equals(assessment[5])) {
+                double fee = Double.parseDouble(assessment[3]);
+                int duration = Integer.parseInt(assessment[4]);
+                
+                JCheckBox assCheckbox = new JCheckBox(assessment[1]);
+                assCheckbox.setFont(assCheckbox.getFont().deriveFont(14f));
+                assCheckbox.putClientProperty("fee", fee);
+                assCheckbox.putClientProperty("duration", duration);
+                //can use addActionListener also. Item listener add action when state changed, action listener add action when clicked
+                assCheckbox.addItemListener(e -> calculateTotalFeeTotalDuration()); 
+                
+                JPanel checkboxPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+                checkboxPanel.setOpaque(false);
+                checkboxPanel.add(assCheckbox);
+                
+                panel.add(checkboxPanel);
+            }
+        }
+        panel.repaint();
+        panel.revalidate();
+    }
+    
+    public void calculateTotalFeeTotalDuration() {
+        double totalFee = 0.0;
+        int totalDuration = 0;
+        
+        for (Component chkboxContainer : panel.getComponents()) {
+            if (chkboxContainer instanceof JPanel checkboxPanel) {
+                for (Component chkbox : checkboxPanel.getComponents()) {
+                    if (chkbox instanceof JCheckBox checkBox && checkBox.isSelected()) {
+                        double fee = (Double) checkBox.getClientProperty("fee");
+                        int duration = (Integer) checkBox.getClientProperty("duration");
+                        
+                        totalFee += fee;
+                        totalDuration += duration;
+                    }
+                }                
+            }
+        }            
+        labelFee.setText(String.format("%.2f", totalFee));
+        labelDuration.setText(String.valueOf(totalDuration));
+    }
+    
+    public void retrieveDepartment(JComboBox combobox) throws IOException {
+        FileManager readDepartmentFile = new FileManager();
+        ArrayList<String[]> departmentDataList = readDepartmentFile.readFile(FilePath.DEPARTMENT.get());
+        
+        combobox.removeAllItems();
+        for (String[] department : departmentDataList) {            
+            combobox.addItem(department[1]);
+        }
+    }
+}

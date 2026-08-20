@@ -6,6 +6,7 @@ package util;
 
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -92,6 +93,7 @@ public class TableLoader {
             }
         };
         header.setHorizontalAlignment(SwingConstants.CENTER);
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 25));
         table.getTableHeader().setDefaultRenderer(header);
         
         //load data into table

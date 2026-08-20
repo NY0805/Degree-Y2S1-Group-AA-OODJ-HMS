@@ -1,0 +1,36 @@
+Checkup ID: CH885
+Checkup Name: xcvcsd
+Description: sdfcsd
+Checkup Category: Cardiology
+Assessment(s): aaaaa
+Checkup Fee (RM): 40.00
+Checkup Duration (minutes): 20
+Status: Active
+--------------------------------------------------
+Checkup ID: CH544
+Checkup Name: klsdnfklsdfc
+Description: kdnvokslmdvlsdcv
+Checkup Category: Neurology
+Assessment(s): Routine Health Checkup
+Checkup Fee (RM): 10.00
+Checkup Duration (minutes): 20
+Status: Active
+--------------------------------------------------
+Checkup ID: CH978
+Checkup Name: sdfvsc x
+Description: dxcvsd
+Checkup Category: Cardiology
+Assessment(s): www, aaaaa
+Checkup Fee (RM): 0
+Checkup Duration (minutes): 0
+Status: Active
+--------------------------------------------------
+Checkup ID: CH399
+Checkup Name: dfdvsdc
+Description: sdgewrfdv
+Checkup Category: Dermatology
+Assessment(s): aaaaa, Routine Health Checkup
+Checkup Fee (RM): 50.00
+Checkup Duration (minutes): 40
+Status: Active
+--------------------------------------------------
