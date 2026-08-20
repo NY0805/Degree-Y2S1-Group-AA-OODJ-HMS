@@ -10,7 +10,9 @@ public enum FilePath {
     PATIENT("src/data/patients.txt"),
     MEDICAL_HISTORY("src/data/medical_history.txt"),
     DEPARTMENT("src/data/department.txt"),
-    SHIFT_ROSTER("src/data/shift_roster.txt");
+    SHIFT_ROSTER("src/data/shift_roster.txt"),
+    CHECKUP("src/data/checkup.txt"),
+    ASSESSMENT("src/data/assessment.txt");
     
     private final String path;
     
