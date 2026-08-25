@@ -52,6 +52,10 @@ public abstract class User {
         return dob;
     }
     
+    public String getPassword() {
+        return password;
+    }
+    
     public String setEmail(String email){
         String error = Validator.validateEmail(email);
         if(error != null){

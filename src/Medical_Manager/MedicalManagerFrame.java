@@ -60,8 +60,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
             @Override
             public void insertUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();
-                
+                updateLabel();                
             }
             @Override
             public void removeUpdate(javax.swing.event.DocumentEvent e) {
