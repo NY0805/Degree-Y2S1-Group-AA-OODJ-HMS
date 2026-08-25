@@ -1,0 +1,32 @@
+Request ID: LR153
+Applicant: Emily Tan
+Leave Type: Annual
+Request Date: 2/3/2026
+Description: cccccc
+Days: 3
+Status: Rejected
+--------------------------------------------------
+Request ID: LR234
+Applicant:  James 
+Leave Type: Medical
+Request Date: 2/3/2026
+Description: cccccc
+Days: 3
+Status: Pending
+--------------------------------------------------
+Request ID: LR456
+Applicant: Ben
+Leave Type: Maternity
+Request Date: 2/3/2026
+Description: cccccc
+Days: 3
+Status: Pending
+--------------------------------------------------
+Request ID: LR167
+Applicant: Lily
+Leave Type: Unpaid
+Request Date: 2/3/2026
+Description: cccccc
+Days: 3
+Status: Approved
+--------------------------------------------------

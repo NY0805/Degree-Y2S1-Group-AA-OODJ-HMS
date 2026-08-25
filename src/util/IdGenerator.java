@@ -41,6 +41,9 @@ public class IdGenerator {
             case "checkup": {
                 return String.format("CH%d", randomID);
             }
+            case "leave_request": {
+                return String.format("LR%d", randomID);
+            }
             default:
                 return "Invalid ID";
         }
