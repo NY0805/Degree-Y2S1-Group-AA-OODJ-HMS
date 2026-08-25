@@ -8,6 +8,7 @@ import model.Address;
 import model.User;
 import util.Validator;
 
+
 public class Patient extends User{
     
     private String emergencyNum, bloodType, allergies;
