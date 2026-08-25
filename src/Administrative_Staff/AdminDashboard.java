@@ -20,6 +20,7 @@ public class AdminDashboard extends javax.swing.JFrame {
     public static final int FRAME_HEIGHT = 620;
 
     
+    
     public AdminDashboard() {
         initComponents();
         
