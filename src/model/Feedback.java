@@ -21,17 +21,8 @@ public class Feedback {
         this.doctorId = doctorId;
         this.appointmentId = appointmentId;
         this.submitTime = submitTime;
-        
-        
-        String ratingError = setRating(rating);
-        if(ratingError != null){
-            System.out.println(ratingError);
-        }
-        
-        String commentError = setComment(comment);
-        if (commentError != null){
-            System.out.println(commentError);
-        } 
+        setRating(rating);
+        setComment(comment);
     }
     
     public String getFeedbackId(){
@@ -79,9 +70,5 @@ public class Feedback {
             this.comment = "";
         }
         return null;
-    }
-    
-    public String toFileString(){
-        return feedbackId + "|" + patientId + "|" + doctorId + "|" + appointmentId + "|" + rating + "|" + comment + "|" + submitTime;
     }
 }
