@@ -6,3 +6,11 @@ Email: jyp@gmail.com
 Phone Number: +60123456789
 Password: P@ssw0rd
 --------------------------------------------------
+User ID: AD123
+Role: Admin
+Name: aaaaaaa
+IC Number: 124552-49-3803
+Email: aaaaaaa@gmail.com
+Phone Number: +60123456789
+Password: bbbbbb
+--------------------------------------------------

@@ -4,8 +4,12 @@
  */
 package Main;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 import model.User;
+import util.FileManager;
 
 /**
  *
@@ -102,6 +106,7 @@ public class login_page extends javax.swing.JFrame {
         btn_login.setForeground(new java.awt.Color(255, 255, 255));
         btn_login.setText("LOGIN");
         btn_login.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_login.addActionListener(this::btn_loginActionPerformed);
 
         tf_l_empid.setBackground(new java.awt.Color(255, 255, 255));
         tf_l_empid.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -493,6 +498,51 @@ public class login_page extends javax.swing.JFrame {
     private void btn_role_patientItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btn_role_patientItemStateChanged
         updateVisibility();
     }//GEN-LAST:event_btn_role_patientItemStateChanged
+
+    private void btn_loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_loginActionPerformed
+        String email = tf_l_email.getText();
+        String password = new String(tf_l_pwd.getPassword());
+        String empId = tf_l_empid.getText();
+        
+        try {
+            ArrayList<String[]> userFile = FileManager.readFile("src/data/users.txt");
+            for (String[] user : userFile) {
+                for (int i = 0; i < user.length; i++) {
+                    if (btn_role_patient.isSelected()) {
+                        if (email.contains(user[4]) && password.contains(user[6])) {
+                            JOptionPane.showMessageDialog(
+                                null, "Login successfully!", 
+                                null, JOptionPane.INFORMATION_MESSAGE);
+                            System.out.println(user);
+                            
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                null, "Invalid username or password. Please enter again.", 
+                                null, JOptionPane.ERROR_MESSAGE);
+                        }
+                    } else if (btn_role_staff.isSelected()) {
+                        if (empId.contains(user[0]) && password.contains(user[6])) {
+                            JOptionPane.showMessageDialog(
+                                null, "Login successfully!", 
+                                null, JOptionPane.INFORMATION_MESSAGE);
+                            System.out.println(user);
+                            
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                null, "Invalid username or password. Please enter again.", 
+                                null, JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                    break;
+                }
+                break;
+            }
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+        
+        
+    }//GEN-LAST:event_btn_loginActionPerformed
     
     private void updateVisibility() {
         if (btn_role_patient.isSelected()) {
