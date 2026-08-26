@@ -13,7 +13,8 @@ public enum FilePath {
     SHIFT_ROSTER("src/data/shift_roster.txt"),
     CHECKUP("src/data/checkup.txt"),
     ASSESSMENT("src/data/assessment.txt"),
-    LEAVE_REQUEST("src/data/leave_request.txt");
+    LEAVE_REQUEST("src/data/leave_request.txt"),
+    FEEDBACK("src/data/feedback.txt");
     
     private final String path;
     
