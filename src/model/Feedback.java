@@ -9,17 +9,18 @@ import util.Validator;
 
 public class Feedback {
    
-    private final String feedbackId, patientId, doctorId, appointmentId;
+    private final String feedbackId, feedbackType, patientId, appointmentId, targetId;
     private int rating;
     private String comment;
     private final LocalDateTime submitTime;
     
-    public Feedback(String feedbackId, String patientId, String doctorId, String appointmentId, int rating, String comment, LocalDateTime submitTime){
+    public Feedback(String feedbackId, String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment, LocalDateTime submitTime){
         
         this.feedbackId = feedbackId;
+        this.feedbackType = feedbackType;
         this.patientId = patientId;
-        this.doctorId = doctorId;
         this.appointmentId = appointmentId;
+        this.targetId = targetId;
         this.submitTime = submitTime;
         setRating(rating);
         setComment(comment);
@@ -29,16 +30,20 @@ public class Feedback {
         return feedbackId;
     }
     
+    public String getFeedbackType(){
+        return feedbackType;
+    }
+    
     public String getPatientId(){
         return patientId;
     }
     
-    public String getDoctorId(){
-        return doctorId;
-    }
-    
     public String getAppointmentId(){
         return appointmentId;
+    }
+    
+    public String getTargetId(){
+        return targetId;
     }
     
     public int getRating(){
