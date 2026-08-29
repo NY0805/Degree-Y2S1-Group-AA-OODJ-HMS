@@ -9,7 +9,13 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.io.IOException;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.Locale;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -21,8 +27,9 @@ import static util.FileManager.readFile;
  * @author user
  */
 public class TableLoader {
-    protected String filepath;
-    protected JTable table;
+    private String filepath;
+    private JTable table;
+    //private LocalDate currentWeekStart;
     
     public TableLoader(String filepath, JTable table) {
         this.filepath = filepath;
@@ -50,7 +57,7 @@ public class TableLoader {
     }
     
     //SHIFT ROSTER
-    public void loadShiftToTable() throws IOException {
+    public void loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd) throws IOException {
         
         //highlight cells that are "LEAVE"
         for (int i = 2; i <= 8; i++) {
@@ -61,7 +68,6 @@ public class TableLoader {
 
                     Component cellToRender = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
                     
-
                     if (value.equals("LEAVE")) {
                         cellToRender.setBackground(Color.RED);
                         cellToRender.setForeground(Color.WHITE);
@@ -97,11 +103,20 @@ public class TableLoader {
         table.getTableHeader().setDefaultRenderer(header);
         
         //load data into table
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
         ArrayList<String[]> dataList = FileManager.readFile(filepath);
+       
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
 
         for (String[] row : dataList) {
+            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+            
+            // Skip records outside the selected week
+            if (scheduleDate.isBefore(currentWeekStart) || scheduleDate.isAfter(currentWeekEnd)) {
+                continue;
+            }
+            
             String employee = row[3];
             String department = row[2];
             String hours;

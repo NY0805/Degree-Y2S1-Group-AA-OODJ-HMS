@@ -653,6 +653,7 @@ public class login_page extends javax.swing.JFrame {
             String error = RegisterHandler.registerPatient(name, icNum, email, phoneNum, emergencyNum, address, password);
             
             if(error == null){
+                
                 tf_name.setText("");
                 tf_ic.setText("");
                 tf_r_email.setText("");
