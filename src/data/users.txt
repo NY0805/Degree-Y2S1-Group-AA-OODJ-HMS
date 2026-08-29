@@ -14,3 +14,27 @@ Email: aaaaaaa@gmail.com
 Phone Number: +60123456789
 Password: bbbbbb
 --------------------------------------------------
+User ID: PA366
+Role: Patient
+Name: LEE SOO MAN
+IC Number: 520618-10-1111
+Email: smlee@gmail.com
+Phone Number: +60122223344
+Password: S00M@n123
+--------------------------------------------------
+User ID: PA427
+Role: Patient
+Name: SPONGEBOB
+IC Number: 990630-14-6543
+Email: fsfs@gmail.com
+Phone Number: +60123456789
+Password: Qwer123##
+--------------------------------------------------
+User ID: PA448
+Role: Patient
+Name: SQUAREPANTS
+IC Number: 970803-07-5891
+Email: squarepants@gmail.com
+Phone Number: +60123456789
+Password: Squarep@nt1234
+--------------------------------------------------

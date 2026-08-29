@@ -40,7 +40,7 @@ public class LoginHandler {
                 String storedId = user[0];
                 String storedPassword = user[6];
                 
-                if(role.equals("Patient") && storedId.equals(userId.trim()) && storedPassword.equals(password)){
+                if(!role.equals("Patient") && storedId.equals(userId.trim()) && storedPassword.equals(password)){
                     return user[0];
                 }
             }
@@ -49,4 +49,19 @@ public class LoginHandler {
         return null;
     }
     
+    public static String getUserRole(String userId) throws IOException{
+        
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        for(String[] user: users){
+            if(user.length == 7){
+                String storedId = user[0];
+                
+                if(storedId.equals(userId)){
+                    return user[1];
+                }
+            }
+        }
+        
+        return null;
+    }
 }

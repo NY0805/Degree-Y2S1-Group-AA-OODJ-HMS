@@ -67,9 +67,7 @@ public class FileManager {
             for (int i = 0; i < headers.length; i++) {
                 writeFile.write(headers[i] + ": " + data[i] + "\n");            
             }
-            writeFile.write("--------------------------------------------------\n");
-            
-            System.out.println("Data saved to " + filePath);
+            writeFile.write("--------------------------------------------------\n");            
         }
     }
     
@@ -96,6 +94,9 @@ public class FileManager {
         for (String[] singleData: objectData) {
             writeFile(filepath, dataHeaders, singleData);
         }
-        JOptionPane.showMessageDialog(null, isEdit ? updateMessage : addMessage);
+        if (updateMessage != null || addMessage != null) {
+            JOptionPane.showMessageDialog(null, isEdit ? updateMessage : addMessage);
+        }
+        
     }
 }

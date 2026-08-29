@@ -4,6 +4,12 @@
  */
 package Main;
 
+import Administrative_Staff.AdminFrame;
+import Doctor.DoctorFrame;
+import Medical_Manager.MedicalManagerFrame;
+import Patient.PatientFrame;
+import handler.LoginHandler;
+import handler.RegisterHandler;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.ImageIcon;
@@ -277,6 +283,7 @@ public class login_page extends javax.swing.JFrame {
         btn_register.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btn_register.setForeground(new java.awt.Color(255, 255, 255));
         btn_register.setText("Register");
+        btn_register.addActionListener(this::btn_registerActionPerformed);
 
         tf_name.setBackground(new java.awt.Color(255, 255, 255));
         tf_name.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -530,47 +537,100 @@ public class login_page extends javax.swing.JFrame {
         String password = new String(tf_l_pwd.getPassword());
         String empId = tf_l_empid.getText();
         
-        try {
-            ArrayList<String[]> userFile = FileManager.readFile("src/data/users.txt");
-            for (String[] user : userFile) {
-                for (int i = 0; i < user.length; i++) {
-                    if (btn_role_patient.isSelected()) {
-                        if (email.contains(user[4]) && password.contains(user[6])) {
-                            JOptionPane.showMessageDialog(
-                                null, "Login successfully!", 
-                                null, JOptionPane.INFORMATION_MESSAGE);
-                            System.out.println(user);
-                            
-                        } else {
-                            JOptionPane.showMessageDialog(
-                                null, "Invalid username or password. Please enter again.", 
-                                null, JOptionPane.ERROR_MESSAGE);
-                        }
-                    } else if (btn_role_staff.isSelected()) {
-                        if (empId.contains(user[0]) && password.contains(user[6])) {
-                            JOptionPane.showMessageDialog(
-                                null, "Login successfully!", 
-                                null, JOptionPane.INFORMATION_MESSAGE);
-                            System.out.println(user);
-                            
-                        } else {
-                            JOptionPane.showMessageDialog(
-                                null, "Invalid ID or password. Please enter again.", 
-                                null, JOptionPane.ERROR_MESSAGE);
-                        }
-                    }
-                    break;
+        try{
+            if(btn_role_patient.isSelected()){
+                String patientId = LoginHandler.loginPatient(email, password);
+                
+                if(patientId != null){
+                    JOptionPane.showMessageDialog(this, "Login successful!");
+                    
+                    PatientFrame patientFrame = new PatientFrame(patientId);
+                    patientFrame.setVisible(true);
+                    dispose();
+                }else{
+                    JOptionPane.showMessageDialog(this, "Invalid email or password. Please try again.");
+                    tf_l_email.setText("");
+                    tf_l_pwd.setText("");
+                    tf_l_email.requestFocus();
                 }
-                break;
+            }else if(btn_role_staff.isSelected()){
+                String staffId = LoginHandler.loginStaff(empId, password);
+                
+                if(staffId != null){
+                    
+                    String role = LoginHandler.getUserRole(staffId);
+                    
+                    if(role.equals("Doctor")){
+                        JOptionPane.showMessageDialog(this, "Login successful!");
+                        DoctorFrame doctorFrame = new DoctorFrame();
+                        doctorFrame.setVisible(true);
+                        dispose();
+    
+                    }else if(role.equals("Admin")){
+                        JOptionPane.showMessageDialog(this, "Login successful!");                        
+                        AdminFrame adminFrame = new AdminFrame();
+                        adminFrame.setVisible(true);
+                        dispose();
+                        
+                    }else if(role.equals("Medical Manager")){
+                        JOptionPane.showMessageDialog(this, "Login successful!");                        
+                        MedicalManagerFrame medicalManagerFrame = new MedicalManagerFrame();
+                        medicalManagerFrame.setVisible(true);
+                        dispose();
+                    }
+                }else{
+                    JOptionPane.showMessageDialog(this, "Invalid ID or password. Please try again.");
+                    tf_l_email.setText("");
+                    tf_l_empid.setText("");
+                    tf_l_pwd.setText("");
+                    tf_l_empid.requestFocus();
+                }
             }
-        } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, e.getMessage());
         }
+        
+//        try {
+//            ArrayList<String[]> userFile = FileManager.readFile("src/data/users.txt");
+//            for (String[] user : userFile) {
+//                for (int i = 0; i < user.length; i++) {
+//                    if (btn_role_patient.isSelected()) {
+//                        if (email.contains(user[4]) && password.contains(user[6])) {
+//                            JOptionPane.showMessageDialog(
+//                                null, "Login successfully!", 
+//                                null, JOptionPane.INFORMATION_MESSAGE);
+//                            System.out.println(user);
+//                            
+//                        } else {
+//                            JOptionPane.showMessageDialog(
+//                                null, "Invalid username or password. Please enter again.", 
+//                                null, JOptionPane.ERROR_MESSAGE);
+//                        }
+//                    } else if (btn_role_staff.isSelected()) {
+//                        if (empId.contains(user[0]) && password.contains(user[6])) {
+//                            JOptionPane.showMessageDialog(
+//                                null, "Login successfully!", 
+//                                null, JOptionPane.INFORMATION_MESSAGE);
+//                            System.out.println(user);
+//                            
+//                        } else {
+//                            JOptionPane.showMessageDialog(
+//                                null, "Invalid username or password. Please enter again.", 
+//                                null, JOptionPane.ERROR_MESSAGE);
+//                        }
+//                    }
+//                    break;
+//                }
+//                break;
+//            }
+//        } catch (IOException e) {
+//            System.err.println("Error: " + e.getMessage());
+//        }
         
         
     }//GEN-LAST:event_btn_loginActionPerformed
 
-    private void btn_role_staffItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btn_role_staffItemStateChanged
+    private void btn_role_staffItemStateChanged(java.awt.event.ItemEvent evt) {                                                
         updateVisibility();
         
         int index = tp_login_register.indexOfComponent(pn_register);
@@ -578,7 +638,38 @@ public class login_page extends javax.swing.JFrame {
         if (index != -1) {
             tp_login_register.removeTabAt(index);
         }
-    }//GEN-LAST:event_btn_role_staffItemStateChanged
+    }
+    
+    private void btn_registerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_registerActionPerformed
+        String name = tf_name.getText();
+        String icNum = tf_ic.getText();
+        String email = tf_r_email.getText();
+        String phoneNum = tf_phone.getText();
+        String emergencyNum = tf_emer_phone.getText();
+        String address = tf_address.getText();
+        String password = new String(tf_r_pwd.getPassword());
+        
+        try{
+            String error = RegisterHandler.registerPatient(name, icNum, email, phoneNum, emergencyNum, address, password);
+            
+            if(error == null){
+                tf_name.setText("");
+                tf_ic.setText("");
+                tf_r_email.setText("");
+                tf_phone.setText(""); 
+                tf_emer_phone.setText("");
+                tf_address.setText("");
+                tf_r_pwd.setText("");
+                
+                tp_login_register.setSelectedComponent(pn_login);
+            }else{
+                JOptionPane.showMessageDialog(this, error);
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }//GEN-LAST:event_btn_registerActionPerformed
+                                                  
     
     
     

@@ -16,9 +16,9 @@ import util.Validator;
 
 public class FeedbackHandler {
 
-    private static final String[] feedbackHeader = {"Feedback ID", "Patient ID", "Doctor ID", "Appointment ID", "Rating", "Comment", "Submit Time"};
+    private static final String[] feedbackHeader = {"Feedback ID", "Feedback Type", "Patient ID", "Appointment ID", "ID", "Rating", "Comment", "Submit Time"};
     
-    public String submitFeedback(String patientId, String doctorId, String appointmentId, int rating, String comment) throws IOException{
+    public String submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
         
         String error;
         error = Validator.validateRating(rating);
@@ -28,12 +28,13 @@ public class FeedbackHandler {
         
         String feedbackId = generateFeedbackId();
         LocalDateTime submitTime = LocalDateTime.now();
-        Feedback feedback = new Feedback(feedbackId, patientId, doctorId, appointmentId, rating, comment, submitTime);
+        Feedback feedback = new Feedback(feedbackId, feedbackType, patientId, appointmentId, targetId, rating, comment, submitTime);
         String[] feedbackData = {
             feedback.getFeedbackId(),
+            feedback.getFeedbackType(),
             feedback.getPatientId(),
-            feedback.getDoctorId(),
             feedback.getAppointmentId(),
+            feedback.getTargetId(),
             String.valueOf(feedback.getRating()),
             feedback.getComment(),
             feedback.getSubmitTime().toString()

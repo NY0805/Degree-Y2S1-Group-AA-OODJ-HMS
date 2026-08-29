@@ -83,8 +83,8 @@ public class RegisterHandler {
                 
         FileManager fileManager = new FileManager();
         
-        fileManager.updateData(false, patientId, userHeader, userData, FilePath.USER.get(), null, "User registered successfully.");
-        fileManager.updateData(false, patientId, patientHeader, patientData, FilePath.PATIENT.get(),null, "Patient registered successfully.");
+        fileManager.updateData(false, patientId, userHeader, userData, FilePath.USER.get(), null, null);
+        fileManager.updateData(false, patientId, patientHeader, patientData, FilePath.PATIENT.get(),null, "Account registered successfully!");
         return null;
     }
     
