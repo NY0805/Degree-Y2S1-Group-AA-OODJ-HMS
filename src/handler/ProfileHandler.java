@@ -112,8 +112,8 @@ public class ProfileHandler {
         String[] addressParts = prefillAddress(fullAddress);
         Address address = new Address(addressParts[0], addressParts[1], addressParts[2], addressParts[3]);
         
-        String bloodType = "";
-        String allergies = "";
+        String bloodType = patientData[3];
+        String allergies = patientData[4];
         
         return new Patient(userId, name, icNum, password, email, phoneNum, address, emergencyNum, bloodType, allergies);
     }
