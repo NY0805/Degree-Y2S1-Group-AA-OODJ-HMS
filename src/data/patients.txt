@@ -1,20 +1,30 @@
 Patient ID: PA369
 Emergency Number: +60198765432
 Address: 123, Jalan SKZ, Taman JYPE, 41200 Klang, Selangor
-Blood Type:
-Allergies:
+Blood Type: 
+Allergies: 
 --------------------------------------------------
 Patient ID: PA366
 Emergency Number: +60112223456
 Address: 123, Jalan ABC, Taman 456, 41200 Klang, Selangor.
-Blood Type:
-Allergies:
+Blood Type: 
+Allergies: 
 --------------------------------------------------
 Patient ID: PA427
 Emergency Number: +60123456789
 Address: sgvdc
+Blood Type: 
+Allergies: 
 --------------------------------------------------
 Patient ID: PA448
 Emergency Number: +60123456789
 Address: sdfsdfv
+Blood Type: 
+Allergies: 
+--------------------------------------------------
+Patient ID: PA998
+Emergency Number: +601233445566
+Address: 123, Jalan Mickey, Taman Disney, 41200 Klang, Selasngor.
+Blood Type: 
+Allergies: 
 --------------------------------------------------

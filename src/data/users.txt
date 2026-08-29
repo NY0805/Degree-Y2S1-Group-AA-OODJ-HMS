@@ -38,3 +38,11 @@ Email: squarepants@gmail.com
 Phone Number: +60123456789
 Password: Squarep@nt1234
 --------------------------------------------------
+User ID: PA998
+Role: Patient
+Name: MINNIE MOUSE
+IC Number: 281128-10-2222
+Email: minniemouse@gmail.com
+Phone Number: +60112223333
+Password: P@ssw0rd
+--------------------------------------------------

@@ -37,7 +37,7 @@ public class FileManager {
                     data.clear();
                 }
             } else {
-                String[] parts = line.split(": ", 2);
+                String[] parts = line.split(":", 2);
                 if (parts.length == 2) {
                     data.add(parts[1].trim()); // Store only values
                 }
