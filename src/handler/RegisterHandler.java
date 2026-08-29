@@ -14,7 +14,7 @@ import util.IdGenerator;
 public class RegisterHandler {
     
     private static final String[] userHeader = {"User ID","Role","Name","IC Number","Email","Phone Number","Password"};
-    private static final String[] patientHeader = {"Patient ID", "Emergency Number", "Address"};
+    private static final String[] patientHeader = {"Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"};
     
     public static String registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password) throws IOException{
         String error;
@@ -78,7 +78,9 @@ public class RegisterHandler {
         String[] patientData= {
             patientId,
             Validator.finalPhoneNum(emergencyNum),
-            address.trim()
+            address.trim(),
+            "",
+            ""
         };
                 
         FileManager fileManager = new FileManager();
