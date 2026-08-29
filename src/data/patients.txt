@@ -13,8 +13,12 @@ Allergies:
 Patient ID: PA427
 Emergency Number: +60123456789
 Address: sgvdc
+Blood Type:
+Allergies:
 --------------------------------------------------
 Patient ID: PA448
 Emergency Number: +60123456789
 Address: sdfsdfv
+Blood Type:
+Allergies:
 --------------------------------------------------
