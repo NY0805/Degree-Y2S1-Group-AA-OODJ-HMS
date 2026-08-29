@@ -14,3 +14,11 @@ Email: aaaaaaa@gmail.com
 Phone Number: +60123456789
 Password: bbbbbb
 --------------------------------------------------
+User ID: PA366
+Role: Patient
+Name: LEE SOO MAN
+IC Number: 520618-10-1111
+Email: smlee@gmail.com
+Phone Number: +60122223344
+Password: S00M@n123
+--------------------------------------------------
