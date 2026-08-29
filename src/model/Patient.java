@@ -15,22 +15,10 @@ public class Patient extends User{
         
         super(userId, name, icNum, password, email, phoneNum);
         
-        String addressError = setAddress(address);
-        if(addressError != null){
-            System.out.println(addressError);
-        }
-        
-        String emergencyNumError = setEmergencyNum(emergencyNum);
-        if(emergencyNumError != null){
-            System.out.println(emergencyNumError);
-        }
-        
-        String bloodTypeError = setBloodType(bloodType);
-        if(bloodTypeError != null){
-            System.out.println(bloodTypeError);
-        }
-        
-        this.allergies = setAllergies(allergies);
+        setAddress(address);
+        setEmergencyNum(emergencyNum);
+        setBloodType(bloodType);
+        setAllergies(allergies);
     }
     
     @Override
