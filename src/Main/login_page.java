@@ -19,9 +19,28 @@ public class login_page extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(login_page.class.getName());
 
-    /**
-     * Creates new form login_page
-     */
+    private void updateVisibility() {
+        if (btn_role_patient.isSelected()) {
+            lb_l_empid.setVisible(false);
+            tf_l_empid.setVisible(false);
+            
+            lb_l_email.setVisible(true);
+            tf_l_email.setVisible(true);
+            lb_no_acc_statement.setVisible(true);
+            lb_register_link.setVisible(true);
+                        
+        } else if (btn_role_staff.isSelected()) {
+            lb_l_empid.setVisible(true);
+            tf_l_empid.setVisible(true);
+            
+            lb_l_email.setVisible(false);
+            tf_l_email.setVisible(false);
+            lb_no_acc_statement.setVisible(false);
+            lb_register_link.setVisible(false);
+            
+        }
+    }
+    
     public login_page() {
         initComponents();
         
@@ -57,8 +76,8 @@ public class login_page extends javax.swing.JFrame {
         lb_l_pwd = new javax.swing.JLabel();
         lb_title_hms = new javax.swing.JLabel();
         lb_welcome = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        lb_no_acc_statement = new javax.swing.JLabel();
+        lb_register_link = new javax.swing.JLabel();
         pn_register = new javax.swing.JScrollPane();
         jPanel1 = new javax.swing.JPanel();
         lb_name = new javax.swing.JLabel();
@@ -138,15 +157,15 @@ public class login_page extends javax.swing.JFrame {
         lb_welcome.setForeground(new java.awt.Color(0, 0, 0));
         lb_welcome.setText("Welcome to");
 
-        jLabel1.setForeground(new java.awt.Color(102, 102, 102));
-        jLabel1.setText("Don't have an account?");
+        lb_no_acc_statement.setForeground(new java.awt.Color(102, 102, 102));
+        lb_no_acc_statement.setText("Don't have an account?");
 
-        jLabel2.setForeground(new java.awt.Color(0, 0, 255));
-        jLabel2.setText("Register");
-        jLabel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+        lb_register_link.setForeground(new java.awt.Color(0, 0, 255));
+        lb_register_link.setText("Register");
+        lb_register_link.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lb_register_link.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jLabel2MouseClicked(evt);
+                lb_register_linkMouseClicked(evt);
             }
         });
 
@@ -184,9 +203,9 @@ public class login_page extends javax.swing.JFrame {
                                 .addGap(23, 23, 23)
                                 .addComponent(btn_login, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel1)
+                                .addComponent(lb_no_acc_statement)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel2)))))
+                                .addComponent(lb_register_link)))))
                 .addContainerGap(67, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -212,8 +231,8 @@ public class login_page extends javax.swing.JFrame {
                 .addComponent(btn_login)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(jLabel2))
+                    .addComponent(lb_no_acc_statement)
+                    .addComponent(lb_register_link))
                 .addContainerGap(36, Short.MAX_VALUE))
         );
 
@@ -439,6 +458,7 @@ public class login_page extends javax.swing.JFrame {
         btn_role_staff.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btn_role_staff.setDoubleBuffered(true);
         btn_role_staff.setIconTextGap(10);
+        btn_role_staff.addItemListener(this::btn_role_staffItemStateChanged);
 
         loginBackgroundPanel.setLayer(tp_login_register, javax.swing.JLayeredPane.DEFAULT_LAYER);
         loginBackgroundPanel.setLayer(btn_role_patient, javax.swing.JLayeredPane.DEFAULT_LAYER);
@@ -491,12 +511,18 @@ public class login_page extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
-        tp_login_register.setSelectedIndex(0);
-    }//GEN-LAST:event_jLabel2MouseClicked
+    private void lb_register_linkMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_register_linkMouseClicked
+        tp_login_register.setSelectedIndex(1);
+    }//GEN-LAST:event_lb_register_linkMouseClicked
 
     private void btn_role_patientItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btn_role_patientItemStateChanged
         updateVisibility();
+        
+        int index = tp_login_register.indexOfComponent(pn_register);
+
+        if (index == -1) { // -1 means the tab not found
+            tp_login_register.addTab("Register", pn_register);
+        }
     }//GEN-LAST:event_btn_role_patientItemStateChanged
 
     private void btn_loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_loginActionPerformed
@@ -529,7 +555,7 @@ public class login_page extends javax.swing.JFrame {
                             
                         } else {
                             JOptionPane.showMessageDialog(
-                                null, "Invalid username or password. Please enter again.", 
+                                null, "Invalid ID or password. Please enter again.", 
                                 null, JOptionPane.ERROR_MESSAGE);
                         }
                     }
@@ -543,25 +569,18 @@ public class login_page extends javax.swing.JFrame {
         
         
     }//GEN-LAST:event_btn_loginActionPerformed
-    
-    private void updateVisibility() {
-        if (btn_role_patient.isSelected()) {
-            lb_l_empid.setVisible(false);
-            tf_l_empid.setVisible(false);
-            lb_l_email.setVisible(true);
-            tf_l_email.setVisible(true);
-            jLabel1.setVisible(true);
-            jLabel2.setVisible(true);
-        } else {
-            lb_l_empid.setVisible(true);
-            tf_l_empid.setVisible(true);
-            
-            lb_l_email.setVisible(false);
-            tf_l_email.setVisible(false);
-            jLabel1.setVisible(false);
-            jLabel2.setVisible(false);
+
+    private void btn_role_staffItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btn_role_staffItemStateChanged
+        updateVisibility();
+        
+        int index = tp_login_register.indexOfComponent(pn_register);
+
+        if (index != -1) {
+            tp_login_register.removeTabAt(index);
         }
-    }
+    }//GEN-LAST:event_btn_role_staffItemStateChanged
+    
+    
     
     /**
      * @param args the command line arguments
@@ -594,8 +613,6 @@ public class login_page extends javax.swing.JFrame {
     private javax.swing.JButton btn_register;
     private javax.swing.JRadioButton btn_role_patient;
     private javax.swing.JRadioButton btn_role_staff;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lb_address;
@@ -605,9 +622,11 @@ public class login_page extends javax.swing.JFrame {
     private javax.swing.JLabel lb_l_empid;
     private javax.swing.JLabel lb_l_pwd;
     private javax.swing.JLabel lb_name;
+    private javax.swing.JLabel lb_no_acc_statement;
     private javax.swing.JLabel lb_phone;
     private javax.swing.JLabel lb_r_email;
     private javax.swing.JLabel lb_r_pwd;
+    private javax.swing.JLabel lb_register_link;
     private javax.swing.JLabel lb_title_hms;
     private javax.swing.JLabel lb_welcome;
     private Main.loginBackgroundPanel loginBackgroundPanel;

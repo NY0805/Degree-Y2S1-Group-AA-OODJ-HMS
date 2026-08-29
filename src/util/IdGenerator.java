@@ -11,38 +11,38 @@ public class IdGenerator {
     private static final Random random_num = new Random();
     
     public static String generateId(String target) {
-        int randomID = 000 + random_num.nextInt(1000);
+        int randomID = 1+ random_num.nextInt(1000);
         
         switch (target) {
             case "admin": {
-                return String.format("AD%d", randomID);
+                return String.format("AD%03d", randomID);
             }
             case "manager": {
-                return String.format("MA%d", randomID);
+                return String.format("MA%03d", randomID);
             }
             case "doctor": {
-                return String.format("DT%d", randomID);
+                return String.format("DT%03d", randomID);
             }
             case "patient": {
-                return String.format("PA%d", randomID);
+                return String.format("PA%03d", randomID);
             }
             case "department": {
-                return String.format("DP%d", randomID);
+                return String.format("DP%03d", randomID);
             }
             case "feedback": {
-                return String.format("FE%d", randomID);
+                return String.format("FE%03d", randomID);
             }
             case "shiftRoster": {
-                return String.format("SR%d", randomID);
+                return String.format("SR%03d", randomID);
             }
             case "assessment": {
-                return String.format("AS%d", randomID);
+                return String.format("AS%03d", randomID);
             }
             case "checkup": {
-                return String.format("CH%d", randomID);
+                return String.format("CH%03d", randomID);
             }
             case "leave_request": {
-                return String.format("LR%d", randomID);
+                return String.format("LR%03d", randomID);
             }
             default:
                 return "Invalid ID";
