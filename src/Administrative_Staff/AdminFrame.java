@@ -40,6 +40,8 @@ public class AdminFrame extends javax.swing.JFrame {
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         setLocationRelativeTo(null);
     }
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminFrame.class.getName());
 
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;
