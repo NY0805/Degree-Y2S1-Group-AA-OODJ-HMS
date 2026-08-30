@@ -20,42 +20,122 @@ public class AdminHandler {
     /**
      * Registers base user info in users.txt and appends extra details to the specific role file.
      */
-    public boolean registerUser(String userId, String name, String icNum, String password, 
-                                String email, String phoneNum, String role, 
-                                String extra1, String extra2, String extra3) {
-        
-        // Base user account record (saved in users.txt)
-        String userRecord = String.join("|", userId, name, icNum, password, email, phoneNum, role);
+    public boolean registerUser(String userId, String name, String icNum, String password,
+                                String email, String phoneNum, String role,
+                                String extra1, String extra2, String extra3, String status) {
+
+        // Safety net: reject duplicate IDs (the Frame checks this first for a nicer message)
+        if (userExists(userId)) return false;
+
+        // Base user record — 8 fields now: id|name|ic|password|email|phone|role|status
+        String userRecord = String.join("|", userId, name, icNum, password, email, phoneNum, role, status);
         if (!appendLine(USERS_FILE_PATH, userRecord)) return false;
 
-        // Route extra details to role-specific text files
+        return appendRoleRecord(userId, name, role, extra1, extra2, extra3);
+    }
+
+    private boolean appendRoleRecord(String userId, String name, String role,
+                                     String extra1, String extra2, String extra3) {
         switch (role.toUpperCase()) {
             case "DOCTOR":
-                // extra1 = specialization, extra2 = schedule, extra3 = roomNo
-                String docRecord = String.join("|", userId, name, extra1, extra2, extra3);
-                return appendLine(DOCTOR_FILE_PATH, docRecord);
-
+                return appendLine(DOCTOR_FILE_PATH, String.join("|", userId, name, extra1, extra2, extra3));
             case "PATIENT":
-                // extra1 = bloodType, extra2 = emergencyContact, extra3 = medicalHistory
-                String patientRecord = String.join("|", userId, name, extra1, extra2, extra3);
-                return appendLine(PATIENT_FILE_PATH, patientRecord);
-
+                return appendLine(PATIENT_FILE_PATH, String.join("|", userId, name, extra1, extra2, extra3));
             case "ADMIN":
-                // extra1 = department, extra2 = accessLevel
-                String adminRecord = String.join("|", userId, name, extra1, extra2);
-                return appendLine(ADMIN_FILE_PATH, adminRecord);
-
+                return appendLine(ADMIN_FILE_PATH, String.join("|", userId, name, extra1, extra2));
             case "MEDICAL MANAGER":
             case "MEDICAL_MANAGER":
-                // extra1 = department, extra2 = qualification
-                String mmRecord = String.join("|", userId, name, extra1, extra2);
-                return appendLine(MEDICAL_MANAGER_FILE_PATH, mmRecord);
-
-            case "RECEPTIONIST":
+                return appendLine(MEDICAL_MANAGER_FILE_PATH, String.join("|", userId, name, extra1, extra2));
             default:
-                // Basic info in users.txt is sufficient
                 return true;
         }
+    }
+    
+    public boolean userExists(String userId) {
+        File file = new File(USERS_FILE_PATH);
+        if (!file.exists()) return false;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|");
+                if (data.length > 0 && data[0].equalsIgnoreCase(userId)) return true;
+            }
+        } catch (IOException e) {
+            System.err.println("Error checking users.txt: " + e.getMessage());
+        }
+        return false;
+    }
+    
+    public boolean updateUser(String userId, String name, String icNum, String password,
+                              String email, String phone, String role, String status) {
+        File file = new File(USERS_FILE_PATH);
+        if (!file.exists()) return false;
+
+        List<String> lines = new ArrayList<>();
+        String oldRole = null;
+        boolean found = false;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|", -1);
+                if (data.length >= 7 && data[0].equalsIgnoreCase(userId)) {
+                    found = true;
+                    oldRole = data[6];
+                    // Blank or "-" icNum/password means "keep the existing value"
+                    String keptIc = (icNum == null || icNum.trim().isEmpty() || icNum.equals("-")) ? data[2] : icNum;
+                    String keptPw = (password == null || password.trim().isEmpty()) ? data[3] : password;
+                    lines.add(String.join("|", userId, name, keptIc, keptPw, email, phone, role, status));
+                } else {
+                    lines.add(line);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading users.txt: " + e.getMessage());
+            return false;
+        }
+
+        if (!found) return false;
+        if (!overWriteFile(USERS_FILE_PATH, lines)) return false;
+
+        // If the role changed, move the role-specific record too
+        if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
+            String oldPath = roleFilePath(oldRole);
+            if (oldPath != null) removeLineById(oldPath, userId);
+            // NOTE: extras reset to "-" — the form has no specialization/etc. fields yet
+            appendRoleRecord(userId, name, role, "-", "-", "-");
+        }
+        return true;
+    }
+    
+    public boolean setUserStatus(String userId, String status) {
+        File file = new File(USERS_FILE_PATH);
+        if (!file.exists()) return false;
+
+        List<String> lines = new ArrayList<>();
+        boolean found = false;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|", -1);
+                if (data.length >= 7 && data[0].equalsIgnoreCase(userId)) {
+                    found = true;
+                    String[] record = new String[8];
+                    for (int i = 0; i < 7; i++) record[i] = data[i];
+                    record[7] = status;
+                    lines.add(String.join("|", record));
+                } else {
+                    lines.add(line);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading users.txt: " + e.getMessage());
+            return false;
+        }
+
+        return found && overWriteFile(USERS_FILE_PATH, lines);
     }
 
     // FETCHING & READING DATA
@@ -118,16 +198,12 @@ public class AdminHandler {
      * Returns total active doctor count from doctor.txt.
      */
     public int getActiveDoctorCount() {
-        File file = new File(DOCTOR_FILE_PATH);
-        if (!file.exists()) return 0;
-        
         int count = 0;
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            while (reader.readLine() != null) {
-                count++;
+        for (String[] user : getAllUsers()) {
+            if (user.length >= 7 && "Doctor".equalsIgnoreCase(user[6])) {
+                String status = user.length >= 8 ? user[7] : "Active";
+                if ("Active".equalsIgnoreCase(status)) count++;
             }
-        } catch (IOException e) {
-            System.err.println("Error counting doctors: " + e.getMessage());
         }
         return count;
     }
@@ -147,9 +223,7 @@ public class AdminHandler {
                 // Assuming record format: claimId|userId|amount|status
                 if (data.length >= 4 && "Pending".equalsIgnoreCase(data[3].trim())) {
                     count++;
-                } else if (data.length > 0 && line.toLowerCase().contains("pending")) {
-                    count++;
-                }
+                }   
             }
         } catch (IOException e) {
             System.err.println("Error reading claims data: " + e.getMessage());
@@ -170,8 +244,6 @@ public class AdminHandler {
             while ((line = reader.readLine()) != null) {
                 String[] data = line.split("\\|");
                 if (data.length >= 3 && "Available".equalsIgnoreCase(data[2].trim())) {
-                    count++;
-                } else if (!line.trim().isEmpty()) {
                     count++;
                 }
             }
@@ -200,9 +272,9 @@ public class AdminHandler {
 
     public boolean createAdmin(Admin admin) {
         return registerUser(
-            admin.getUserId(), admin.getName(), admin.getIcNum(), 
-            admin.getPassword(), admin.getEmail(), admin.getPhoneNum(), 
-            "Admin", admin.getDepartment(), admin.getAccessLevel(), ""
+            admin.getUserId(), admin.getName(), admin.getIcNum(),
+            admin.getPassword(), admin.getEmail(), admin.getPhoneNum(),
+            "Admin", admin.getDepartment(), admin.getAccessLevel(), "", "Active"
         );
     }
 
@@ -238,6 +310,16 @@ public class AdminHandler {
     }
 
     // PRIVATE HELPER METHODS
+    
+    private String roleFilePath(String role) {
+        switch (role.toUpperCase()) {
+            case "DOCTOR":          return DOCTOR_FILE_PATH;
+            case "PATIENT":         return PATIENT_FILE_PATH;
+            case "ADMIN":           return ADMIN_FILE_PATH;
+            case "MEDICAL_MANAGER": return MEDICAL_MANAGER_FILE_PATH;
+            default:                return null;
+        }
+    }
 
     private boolean appendLine(String filePath, String record) {
         // Ensure directory exists
