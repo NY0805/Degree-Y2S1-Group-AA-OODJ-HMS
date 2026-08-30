@@ -4,6 +4,7 @@
  */
 package util;
 
+import Medical_Manager.ShiftRoster;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -15,6 +16,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Locale;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
@@ -56,63 +58,66 @@ public class TableLoader {
         }
     }
     
-    //SHIFT ROSTER
-    public void loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd) throws IOException {
-        
-        //highlight cells that are "LEAVE"
-        for (int i = 2; i <= 8; i++) {
-            table.getColumnModel().getColumn(i).setCellRenderer(new DefaultTableCellRenderer() {
-                @Override
-                public Component getTableCellRendererComponent(JTable table, Object value, 
-                        boolean isSelected, boolean hasFocus, int row, int column) {
+    //DEPARTMENT DOCTOR LIST
+    public void loadDptDoctorList(int... selectedColumns) throws IOException {
+        ArrayList<String[]> dataList = readFile(filepath);
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.setRowCount(0);
 
-                    Component cellToRender = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                    
-                    if (value.equals("LEAVE")) {
-                        cellToRender.setBackground(Color.RED);
-                        cellToRender.setForeground(Color.WHITE);
-                    } else if (isSelected) {
-                        cellToRender.setBackground(table.getSelectionBackground());
-                        cellToRender.setForeground(table.getSelectionForeground());
-                    } else {
-                        cellToRender.setBackground(table.getBackground());
-                        cellToRender.setForeground(table.getForeground());
-                    }
-
-                    return cellToRender;
-                    }
-            });
+        for (String[] row : dataList) {
+            String id = row[0];
+            String doctorName = row[1];
+            
+            //model.addRow(selectedRow);
         }
+    }
+    
+    //SHIFT ROSTER
+    public void loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd, JLabel weekChooser) throws IOException {
         
-        //design table header
-        DefaultTableCellRenderer header = new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value, 
-                    boolean isSelected, boolean hasFocus, int row, int column) {
-
-                Component component = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                component.setFont(component.getFont().deriveFont(Font.BOLD));
-                component.setBackground(new Color(31, 78, 121));
-                component.setForeground(new Color(187, 214, 233));
-
-                return component;
-            }
-        };
-        header.setHorizontalAlignment(SwingConstants.CENTER);
-        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 25));
-        table.getTableHeader().setDefaultRenderer(header);
+        ShiftRoster.designShiftTable(table);
         
-        //load data into table
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
-        ArrayList<String[]> dataList = FileManager.readFile(filepath);
-       
+        ArrayList<String[]> dataList = FileManager.readFile(filepath);       
+        LocalDate latestWeekStart = null;
+        
+        for (String[] row : dataList) {
+            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+            LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+
+            if (latestWeekStart == null || weekStart.isAfter(latestWeekStart)) {
+                latestWeekStart = weekStart;
+            }
+        }
+
+        //if current week has no data, use the latest week with data
+        boolean currentWeekHasData = false;
+        for (String[] row : dataList) {
+
+            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+
+            if (!scheduleDate.isBefore(currentWeekStart) && !scheduleDate.isAfter(currentWeekEnd)) {
+                currentWeekHasData = true;
+                break;
+            }
+        }
+
+        if (!currentWeekHasData && latestWeekStart != null) {
+            currentWeekStart = latestWeekStart;
+            currentWeekEnd = currentWeekStart.plusDays(6);
+        }
+
+        //update the week label
+        ShiftRoster.updateWeekDisplay(weekChooser, currentWeekStart);
+
+        //load data into table
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
 
         for (String[] row : dataList) {
             LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
             
-            // Skip records outside the selected week
+            //skip records outside the selected week
             if (scheduleDate.isBefore(currentWeekStart) || scheduleDate.isAfter(currentWeekEnd)) {
                 continue;
             }
@@ -181,4 +186,5 @@ public class TableLoader {
             }
         }
     }
+    
 }

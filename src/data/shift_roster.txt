@@ -41,10 +41,10 @@ Working Hours: 14:08 - 14:08
 Schedule Date: 29/08/2026, Saturday
 --------------------------------------------------
 Shift ID: SR711
-Shift Type: Night
+Shift Type: Leave
 Department: Cardiology
 Doctor Assigned: Ben
-Working Hours: 15:28 - 22:28
+Working Hours: -
 Schedule Date: 25/08/2026, Tuesday
 --------------------------------------------------
 Shift ID: SR811
