@@ -158,30 +158,28 @@ public class AdminHandler {
     }
     
     /**
-    * Reads assets.txt and counts available assets.
-    */
-   public int getAvailableAssetsCount() {
-       File file = new File(ASSETS_FILE_PATH);
-       if (!file.exists()) return 0;
+     * Reads assets.txt and counts available assets.
+     */
+    public int getAvailableAssetsCount() {
+        File file = new File(ASSETS_FILE_PATH);
+        if (!file.exists()) return 0;
 
-       int count = 0;
-       try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-           String line;
-           while ((line = reader.readLine()) != null) {
-               String[] data = line.split("\\|");
-               // Format check: assetId|name|status
-               if (data.length >= 3 && "Available".equalsIgnoreCase(data[2].trim())) {
-                   count++;
-               } else if (!line.trim().isEmpty()) {
-                   // If every line in assets.txt represents an asset, count all non-empty lines
-                   count++;
-               }
-           }
-       } catch (IOException e) {
-           System.err.println("Error reading assets data: " + e.getMessage());
-       }
-       return count;
-   }
+        int count = 0;
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|");
+                if (data.length >= 3 && "Available".equalsIgnoreCase(data[2].trim())) {
+                    count++;
+                } else if (!line.trim().isEmpty()) {
+                    count++;
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading assets data: " + e.getMessage());
+        }
+        return count;
+    }
 
     // DELETION & UPDATING
 
@@ -199,7 +197,6 @@ public class AdminHandler {
     }
 
     // ADMIN MODEL 
-    
 
     public boolean createAdmin(Admin admin) {
         return registerUser(
@@ -243,6 +240,12 @@ public class AdminHandler {
     // PRIVATE HELPER METHODS
 
     private boolean appendLine(String filePath, String record) {
+        // Ensure directory exists
+        File file = new File(filePath);
+        if (file.getParentFile() != null && !file.getParentFile().exists()) {
+            file.getParentFile().mkdirs();
+        }
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
             writer.write(record);
             writer.newLine();
