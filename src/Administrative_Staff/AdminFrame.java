@@ -50,6 +50,7 @@ public class AdminFrame extends javax.swing.JFrame {
         cmbRole.setModel(new DefaultComboBoxModel<>(new String[] { "Doctor", "Patient", "Admin", "Medical Manager", "Receptionist" }));
         cmbRoleFilter.setModel(new DefaultComboBoxModel<>(new String[] { "All Roles", "Doctor", "Patient", "Admin", "Medical Manager", "Receptionist" }));
         cmbStatus.setModel(new DefaultComboBoxModel<>(new String[] { "Active", "Inactive" }));
+        cmbRoleFilter.setEditable(false);
     }
 
     public void refreshDashboardMetrics() {
@@ -75,14 +76,15 @@ public class AdminFrame extends javax.swing.JFrame {
                 String email = user[4];
                 String phone = user[5];
                 String role = user[6];
+                String status = user.length >= 8 ? user[7] : "Active"; // NEW: read real status
 
                 boolean matchesRole = selectedFilter.equalsIgnoreCase("All Roles") || role.equalsIgnoreCase(selectedFilter);
-                boolean matchesSearch = searchText.isEmpty() || searchText.equals("search") || 
-                                        uId.toLowerCase().contains(searchText) || 
+                boolean matchesSearch = searchText.isEmpty() || searchText.equals("search") ||
+                                        uId.toLowerCase().contains(searchText) ||
                                         name.toLowerCase().contains(searchText);
 
                 if (matchesRole && matchesSearch) {
-                    model.addRow(new Object[]{uId, name, role, phone, email, "Active"});
+                    model.addRow(new Object[]{uId, name, role, phone, email, status}); // was hardcoded "Active"
                 }
             }
         }
@@ -1795,6 +1797,8 @@ public class AdminFrame extends javax.swing.JFrame {
             cmbRole.setSelectedItem(UsersTbl.getValueAt(row, 2).toString());
             txtContact.setText(UsersTbl.getValueAt(row, 3).toString());
             txtEmail.setText(UsersTbl.getValueAt(row, 4).toString());
+            cmbStatus.setSelectedItem(UsersTbl.getValueAt(row, 5).toString()); // NEW
+            txtPassword.setText(""); // never show passwords; blank = keep current on Update
         }
     }//GEN-LAST:event_UsersTblMouseClicked
 
@@ -1809,13 +1813,19 @@ public class AdminFrame extends javax.swing.JFrame {
         String phone = txtContact.getText().trim();
         String email = txtEmail.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
+        String status = cmbStatus.getSelectedItem().toString(); // NEW
 
         if (uId.isEmpty() || name.isEmpty() || password.isEmpty()) {
             JOptionPane.showMessageDialog(this, "User ID, Name, and Password cannot be empty.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        boolean success = adminHandler.registerUser(uId, name, "-", password, email, phone, role, "-", "-", "-");
+        if (adminHandler.userExists(uId)) { // NEW: duplicate check
+            JOptionPane.showMessageDialog(this, "User ID '" + uId + "' already exists.", "Duplicate User ID", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        boolean success = adminHandler.registerUser(uId, name, "-", password, email, phone, role, "-", "-", "-", status);
         if (success) {
             JOptionPane.showMessageDialog(this, "User " + name + " registered successfully!");
             clearUserForm();
@@ -1828,31 +1838,54 @@ public class AdminFrame extends javax.swing.JFrame {
 
     private void UpdateUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateUserBtnActionPerformed
         String uId = txtUserID.getText().trim();
-        if (uId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select or enter a User ID to update.", "Error", JOptionPane.WARNING_MESSAGE);
+        String name = txtFullName.getText().trim();
+        String role = cmbRole.getSelectedItem().toString();
+        String phone = txtContact.getText().trim();
+        String email = txtEmail.getText().trim();
+        String password = new String(txtPassword.getPassword()).trim();
+        String status = cmbStatus.getSelectedItem().toString();
+
+        if (uId.isEmpty() || name.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "User ID and Name are required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        adminHandler.deleteUser(uId);
-        AddUserBtnActionPerformed(evt);
+
+        if (!adminHandler.userExists(uId)) {
+            JOptionPane.showMessageDialog(this, "User ID '" + uId + "' does not exist. Use Add User instead.", "Not Found", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this, "Save changes to user: " + uId + "?", "Confirm Update", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        // icNum passed as "-" = keep existing IC (form doesn't collect it)
+        if (adminHandler.updateUser(uId, name, "-", password, email, phone, role, status)) {
+            JOptionPane.showMessageDialog(this, "User " + name + " updated successfully!");
+            clearUserForm();
+            loadUsersTable();
+            refreshDashboardMetrics();
+        } else {
+            JOptionPane.showMessageDialog(this, "Failed to update user.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_UpdateUserBtnActionPerformed
 
     private void DeactivateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeactivateBtnActionPerformed
         String uId = txtUserID.getText().trim();
         if (uId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select a user to deactivate/delete.", "Error", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Select a user to deactivate.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to remove user: " + uId + "?", "Confirm", JOptionPane.YES_NO_OPTION);
-        if (confirm == JOptionPane.YES_OPTION) {
-            if (adminHandler.deleteUser(uId)) {
-                JOptionPane.showMessageDialog(this, "User removed successfully.");
-                clearUserForm();
-                loadUsersTable();
-                refreshDashboardMetrics();
-            } else {
-                JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
-            }
+        int confirm = JOptionPane.showConfirmDialog(this, "Set user '" + uId + "' to INACTIVE?", "Confirm Deactivate", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        if (adminHandler.setUserStatus(uId, "Inactive")) {
+            JOptionPane.showMessageDialog(this, "User deactivated.");
+            clearUserForm();
+            loadUsersTable();
+            refreshDashboardMetrics();
+        } else {
+            JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_DeactivateBtnActionPerformed
 
