@@ -7,14 +7,14 @@ import java.util.List;
 
 public class AdminHandler {
 
-    // Text file storage paths
     private static final String USERS_FILE_PATH = "src/data/users.txt";
     private static final String DOCTOR_FILE_PATH = "src/data/doctor.txt";
     private static final String PATIENT_FILE_PATH = "src/data/patient.txt";
     private static final String ADMIN_FILE_PATH = "src/data/admin.txt";
+    private static final String MEDICAL_MANAGER_FILE_PATH = "src/data/medical_manager.txt";
+    private static final String CLAIMS_FILE_PATH = "src/data/claims.txt";
 
     // REGISTRATION & ROLE-BASED SAVING
-   
 
     /**
      * Registers base user info in users.txt and appends extra details to the specific role file.
@@ -23,11 +23,11 @@ public class AdminHandler {
                                 String email, String phoneNum, String role, 
                                 String extra1, String extra2, String extra3) {
         
-        // 1. Base user account record (saved in users.txt)
+        // Base user account record (saved in users.txt)
         String userRecord = String.join("|", userId, name, icNum, password, email, phoneNum, role);
         if (!appendLine(USERS_FILE_PATH, userRecord)) return false;
 
-        // 2. Route extra details to role-specific text files
+        // Route extra details to role-specific text files
         switch (role.toUpperCase()) {
             case "DOCTOR":
                 // extra1 = specialization, extra2 = schedule, extra3 = roomNo
@@ -43,6 +43,12 @@ public class AdminHandler {
                 // extra1 = department, extra2 = accessLevel
                 String adminRecord = String.join("|", userId, name, extra1, extra2);
                 return appendLine(ADMIN_FILE_PATH, adminRecord);
+
+            case "MEDICAL MANAGER":
+            case "MEDICAL_MANAGER":
+                // extra1 = department, extra2 = qualification
+                String mmRecord = String.join("|", userId, name, extra1, extra2);
+                return appendLine(MEDICAL_MANAGER_FILE_PATH, mmRecord);
 
             case "RECEPTIONIST":
             default:
@@ -125,8 +131,42 @@ public class AdminHandler {
         return count;
     }
 
+    /**
+     * Reads claims.txt and counts records where status is 'Pending'.
+     */
+    public int getPendingClaimsCount() {
+        File file = new File(CLAIMS_FILE_PATH);
+        if (!file.exists()) return 0;
+
+        int count = 0;
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|");
+                // Assuming record format: claimId|userId|amount|status
+                if (data.length >= 4 && "Pending".equalsIgnoreCase(data[3].trim())) {
+                    count++;
+                } else if (data.length > 0 && line.toLowerCase().contains("pending")) {
+                    count++;
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading claims data: " + e.getMessage());
+        }
+        return count;
+    }
+
+    /**
+     * Placeholder method for your second metric (e.g. Total Appointments / System Logs).
+     * Rename this method to match whatever you named it in AdminFrame!
+     */
+    public int getSecondMetricCount() {
+        // Implement your count logic here
+        return 0;
+    }
+
     // DELETION & UPDATING
- 
+
     /**
      * Deletes a user by userId from users.txt and all role-specific files.
      */
@@ -135,12 +175,13 @@ public class AdminHandler {
         removeLineById(DOCTOR_FILE_PATH, userId);
         removeLineById(PATIENT_FILE_PATH, userId);
         removeLineById(ADMIN_FILE_PATH, userId);
+        removeLineById(MEDICAL_MANAGER_FILE_PATH, userId);
 
         return deletedFromUsers;
     }
 
-    // ADMIN MODEL
-
+    // ADMIN MODEL 
+    
 
     public boolean createAdmin(Admin admin) {
         return registerUser(
