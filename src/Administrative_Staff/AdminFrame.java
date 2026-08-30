@@ -9,12 +9,9 @@ import java.awt.CardLayout;
 import model.*;
 import javax.swing.ImageIcon;
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.event.MouseAdapter;
+import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
+import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -25,23 +22,84 @@ import javax.swing.table.DefaultTableModel;
  */
 public class AdminFrame extends javax.swing.JFrame {
 
-    private AdminHandler adminHandler = new AdminHandler();
+    private final AdminHandler adminHandler = new AdminHandler();
 
     public AdminFrame() {
         initComponents();
+        setupRoleComboBoxes();
         refreshDashboardMetrics();
+        loadUsersTable();
         
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-        setIconImage(icon.getImage());
+        try {
+            ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+            setIconImage(icon.getImage());
+        } catch (Exception e) {
+            // Fallback if image path is missing
+        }
         
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
-        setLocationRelativeTo(null); // set the window to center
+        setLocationRelativeTo(null);
     }
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminFrame.class.getName());
 
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;
+
+    private void setupRoleComboBoxes() {
+        cmbRole.setModel(new DefaultComboBoxModel<>(new String[] { "Doctor", "Patient", "Admin", "Medical Manager", "Receptionist" }));
+        cmbRoleFilter.setModel(new DefaultComboBoxModel<>(new String[] { "All Roles", "Doctor", "Patient", "Admin", "Medical Manager", "Receptionist" }));
+        cmbStatus.setModel(new DefaultComboBoxModel<>(new String[] { "Active", "Inactive" }));
+    }
+
+    public void refreshDashboardMetrics() {
+        TotalUsersValueLbl.setText(String.valueOf(adminHandler.getTotalUserCount()));
+        ActiveDoctorsValueLbl.setText(String.valueOf(adminHandler.getActiveDoctorCount()));
+        PendingClaimsValueLbl.setText(String.valueOf(adminHandler.getPendingClaimsCount()));
+        AvailableAssetsValueLbl.setText(String.valueOf(adminHandler.getAvailableAssetsCount()));
+    }
+
+    public void loadUsersTable() {
+        DefaultTableModel model = (DefaultTableModel) UsersTbl.getModel();
+        model.setRowCount(0);
+
+        List<String[]> users = adminHandler.getAllUsers();
+        String selectedFilter = cmbRoleFilter.getSelectedItem() != null ? cmbRoleFilter.getSelectedItem().toString() : "All Roles";
+        String searchText = txtSearch.getText().trim().toLowerCase();
+
+        for (String[] user : users) {
+            // Format: userId|name|icNum|password|email|phoneNum|role
+            if (user.length >= 7) {
+                String uId = user[0];
+                String name = user[1];
+                String email = user[4];
+                String phone = user[5];
+                String role = user[6];
+
+                boolean matchesRole = selectedFilter.equalsIgnoreCase("All Roles") || role.equalsIgnoreCase(selectedFilter);
+                boolean matchesSearch = searchText.isEmpty() || searchText.equals("search") || 
+                                        uId.toLowerCase().contains(searchText) || 
+                                        name.toLowerCase().contains(searchText);
+
+                if (matchesRole && matchesSearch) {
+                    model.addRow(new Object[]{uId, name, role, phone, email, "Active"});
+                }
+            }
+        }
+    }
+
+    private void switchCard(String cardName) {
+        CardLayout cardLayout = (CardLayout) card_layout_container.getLayout();
+        cardLayout.show(card_layout_container, cardName);
+    }
+
+    private void clearUserForm() {
+        txtUserID.setText("");
+        txtFullName.setText("");
+        txtContact.setText("");
+        txtEmail.setText("");
+        txtPassword.setText("");
+        cmbRole.setSelectedIndex(0);
+        cmbStatus.setSelectedIndex(0);
+    }
 
 
     /**
@@ -1690,93 +1748,32 @@ public class AdminFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void setActiveSidebarItem(javax.swing.JLabel activeLabel) {
-        // List all your sidebar navigation labels here
-        javax.swing.JLabel[] sideNavItems = {jLabel1, UserManagementNav, DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav};
-
-        java.awt.Color defaultBg = new java.awt.Color(13, 59, 102); // Dark blue background
-        java.awt.Color activeBg = new java.awt.Color(60, 109, 156);  // Lighter blue for active tab
-
-        // Reset all labels to normal
-        for (javax.swing.JLabel label : sideNavItems) {
-            if (label != null) {
-                label.setBackground(defaultBg);
-                label.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 16));
-                label.setOpaque(true);
-            }
-        }
-
-        // Highlight the clicked label
-        if (activeLabel != null) {
-            activeLabel.setBackground(activeBg);
-            activeLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 16));
-            activeLabel.setOpaque(true);
-        }
-
-        // Refresh layout
-        if (card_layout_container != null) {
-            card_layout_container.revalidate();
-            card_layout_container.repaint();
-        }
-    }
-    
-    public void refreshDashboardMetrics() {
-        int totalUsers = adminHandler.getTotalUserCount();
-        int activeDoctors = adminHandler.getActiveDoctorCount();
-        int availableAssets = adminHandler.getAvailableAssetsCount();
-        int pendingClaims = adminHandler.getPendingClaimsCount();
-
-        TotalUsersValueLbl.setText(String.valueOf(totalUsers));
-        ActiveDoctorsValueLbl.setText(String.valueOf(activeDoctors));
-        AvailableAssetsLbl.setText(String.valueOf(totalUsers));
-        PendingClaimsLbl.setText(String.valueOf(activeDoctors));
-    }
-    
-    public void addLogEntry(String action, String performedBy) {
-        DefaultTableModel model = (DefaultTableModel) ActivityLogTbl.getModel();
-        String timestamp = java.time.LocalDateTime.now().format(
-            java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
-        );
-        model.insertRow(0, new Object[]{timestamp, action, performedBy}); // Inserts new events at top
-}
-    
     private void ProfileNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ProfileNavMouseClicked
-        CardLayout adminProfileCard = (CardLayout) card_layout_container.getLayout();
-        adminProfileCard.show(card_layout_container, "adminProfile");
+        switchCard("adminProfile");
     }//GEN-LAST:event_ProfileNavMouseClicked
 
     private void AssetManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AssetManagementNavMouseClicked
-        CardLayout assetManagementCard = (CardLayout) card_layout_container.getLayout();
-        assetManagementCard.show(card_layout_container, "assetManagement");
+        switchCard("assetManagement");
     }//GEN-LAST:event_AssetManagementNavMouseClicked
 
     private void BillingNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BillingNavMouseClicked
-        CardLayout billingInsuranceCard = (CardLayout) card_layout_container.getLayout();
-        billingInsuranceCard.show(card_layout_container, "billingInsurance");
+        switchCard("billingInsurance");
     }//GEN-LAST:event_BillingNavMouseClicked
 
     private void DoctorAssignmentNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentNavMouseClicked
-        CardLayout doctorAssignmentCard = (CardLayout) card_layout_container.getLayout();
-        doctorAssignmentCard.show(card_layout_container, "doctorAssignment");
+        switchCard("doctorAssignment");
     }//GEN-LAST:event_DoctorAssignmentNavMouseClicked
 
     private void UserManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UserManagementNavMouseClicked
-        CardLayout cl = (CardLayout) card_layout_container.getLayout();
-        cl.show(card_layout_container, "userManagement");
-        
-        setActiveSidebarItem(UserManagementNav);
+        switchCard("userManagement");
     }//GEN-LAST:event_UserManagementNavMouseClicked
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
-        CardLayout dashboardCard = (CardLayout) card_layout_container.getLayout();
-        dashboardCard.show(card_layout_container, "dashboard");
+        switchCard("dashboard");
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void RegisterNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterNewUserBtnActionPerformed
-        CardLayout cl = (CardLayout) card_layout_container.getLayout();
-        cl.show(card_layout_container, "userManagement");
-        
-        txtUserID.requestFocus();
+        switchCard("userManagement");
     }//GEN-LAST:event_RegisterNewUserBtnActionPerformed
 
     private void AddNewUserBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AddNewUserBtnMouseClicked
@@ -1784,126 +1781,96 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AddNewUserBtnMouseClicked
 
     private void AddNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddNewUserBtnActionPerformed
+        clearUserForm();
         txtUserID.requestFocus();
     }//GEN-LAST:event_AddNewUserBtnActionPerformed
 
     private void UsersTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UsersTblMouseClicked
-        int selectedRow = UsersTbl.getSelectedRow();
-        if (selectedRow != -1) {
-            txtUserID.setText(UsersTbl.getValueAt(selectedRow, 0).toString());
-            txtFullName.setText(UsersTbl.getValueAt(selectedRow, 1).toString());
-            cmbRole.setSelectedItem(UsersTbl.getValueAt(selectedRow, 2).toString());
-            txtContact.setText(UsersTbl.getValueAt(selectedRow, 3).toString());
-            txtEmail.setText(UsersTbl.getValueAt(selectedRow, 4).toString());
-            cmbStatus.setSelectedItem(UsersTbl.getValueAt(selectedRow, 5).toString());
+        int row = UsersTbl.getSelectedRow();
+        if (row != -1) {
+            txtUserID.setText(UsersTbl.getValueAt(row, 0).toString());
+            txtFullName.setText(UsersTbl.getValueAt(row, 1).toString());
+            cmbRole.setSelectedItem(UsersTbl.getValueAt(row, 2).toString());
+            txtContact.setText(UsersTbl.getValueAt(row, 3).toString());
+            txtEmail.setText(UsersTbl.getValueAt(row, 4).toString());
         }
     }//GEN-LAST:event_UsersTblMouseClicked
 
     private void ClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearFormBtnActionPerformed
-        txtUserID.setText("");
-        txtFullName.setText("");
-        txtContact.setText("");
-        txtEmail.setText("");
-        txtPassword.setText("");
-        if (cmbRole.getItemCount() > 0) cmbRole.setSelectedIndex(0);
-        if (cmbStatus.getItemCount() > 0) cmbStatus.setSelectedIndex(0);
-        UsersTbl.clearSelection();
+        clearUserForm();
     }//GEN-LAST:event_ClearFormBtnActionPerformed
 
     private void AddUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddUserBtnActionPerformed
-        if (txtUserID.getText().trim().isEmpty() || txtFullName.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please fill in User ID and Full Name!", "Input Error", JOptionPane.ERROR_MESSAGE);
+        String uId = txtUserID.getText().trim();
+        String name = txtFullName.getText().trim();
+        String role = cmbRole.getSelectedItem().toString();
+        String phone = txtContact.getText().trim();
+        String email = txtEmail.getText().trim();
+        String password = new String(txtPassword.getPassword()).trim();
+
+        if (uId.isEmpty() || name.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "User ID, Name, and Password cannot be empty.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) UsersTbl.getModel();
-        model.addRow(new Object[]{
-            txtUserID.getText().trim(),
-            txtFullName.getText().trim(),
-            cmbRole.getSelectedItem().toString(),
-            txtContact.getText().trim(),
-            txtEmail.getText().trim(),
-            cmbStatus.getSelectedItem().toString()
-        });
-
-        JOptionPane.showMessageDialog(this, "User added successfully!");
-        ClearFormBtnActionPerformed(evt);
+        boolean success = adminHandler.registerUser(uId, name, "-", password, email, phone, role, "-", "-", "-");
+        if (success) {
+            JOptionPane.showMessageDialog(this, "User " + name + " registered successfully!");
+            clearUserForm();
+            loadUsersTable();
+            refreshDashboardMetrics();
+        } else {
+            JOptionPane.showMessageDialog(this, "Failed to register user.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_AddUserBtnActionPerformed
 
     private void UpdateUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateUserBtnActionPerformed
-        int selectedRow = UsersTbl.getSelectedRow();
-        if (selectedRow == -1) {
-            JOptionPane.showMessageDialog(this, "Select a user from the table to update!", "Selection Error", JOptionPane.WARNING_MESSAGE);
+        String uId = txtUserID.getText().trim();
+        if (uId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select or enter a User ID to update.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
-
-        UsersTbl.setValueAt(txtUserID.getText().trim(), selectedRow, 0);
-        UsersTbl.setValueAt(txtFullName.getText().trim(), selectedRow, 1);
-        UsersTbl.setValueAt(cmbRole.getSelectedItem().toString(), selectedRow, 2);
-        UsersTbl.setValueAt(txtContact.getText().trim(), selectedRow, 3);
-        UsersTbl.setValueAt(txtEmail.getText().trim(), selectedRow, 4);
-        UsersTbl.setValueAt(cmbStatus.getSelectedItem().toString(), selectedRow, 5);
-
-        JOptionPane.showMessageDialog(this, "User updated successfully!");
+        adminHandler.deleteUser(uId);
+        AddUserBtnActionPerformed(evt);
     }//GEN-LAST:event_UpdateUserBtnActionPerformed
 
     private void DeactivateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeactivateBtnActionPerformed
-        int selectedRow = UsersTbl.getSelectedRow();
-        if (selectedRow == -1) {
-            JOptionPane.showMessageDialog(this, "Select a user to deactivate!", "Selection Error", JOptionPane.WARNING_MESSAGE);
+        String uId = txtUserID.getText().trim();
+        if (uId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a user to deactivate/delete.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        UsersTbl.setValueAt("Inactive", selectedRow, 5);
-        cmbStatus.setSelectedItem("Inactive");
-        JOptionPane.showMessageDialog(this, "User status set to Inactive.");
+        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to remove user: " + uId + "?", "Confirm", JOptionPane.YES_NO_OPTION);
+        if (confirm == JOptionPane.YES_OPTION) {
+            if (adminHandler.deleteUser(uId)) {
+                JOptionPane.showMessageDialog(this, "User removed successfully.");
+                clearUserForm();
+                loadUsersTable();
+                refreshDashboardMetrics();
+            } else {
+                JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }//GEN-LAST:event_DeactivateBtnActionPerformed
 
     private void txtSearchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchKeyReleased
-        String query = txtSearch.getText().toLowerCase();
-        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) UsersTbl.getModel();
-        javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> sorter = new javax.swing.table.TableRowSorter<>(model);
-        UsersTbl.setRowSorter(sorter);
-
-        if (query.trim().length() == 0) {
-            sorter.setRowFilter(null);
-        } else {
-            sorter.setRowFilter(javax.swing.RowFilter.regexFilter("(?i)" + query));
-        }
+        loadUsersTable();
     }//GEN-LAST:event_txtSearchKeyReleased
 
     private void lb_logout2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logout2MouseClicked
-        /*int confirm = JOptionPane.showConfirmDialog(
-            this, 
-            "Are you sure you want to log out?", 
-            "Confirm Logout", 
-            JOptionPane.YES_NO_OPTION
-        );
+        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Logout", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
-            this.dispose(); // Close AdminFrame
-            new LoginFrame().setVisible(true); // Return to login screen
-        }*/
+            this.dispose();
+        }
     }//GEN-LAST:event_lb_logout2MouseClicked
 
     private void AssignDoctorToManagerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignDoctorToManagerBtnActionPerformed
-        CardLayout cl = (CardLayout) card_layout_container.getLayout();
-        cl.show(card_layout_container, "assignDoctorToManager");
-        // loadDoctorAndManagerData();
+        switchCard("doctorAssignment");
     }//GEN-LAST:event_AssignDoctorToManagerBtnActionPerformed
 
     private void TriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TriggerEmergencySurgeBtnActionPerformed
-        int confirm = javax.swing.JOptionPane.showConfirmDialog(
-            this, 
-            "Are you sure you want to trigger an Emergency Surge alert?", 
-            "Confirm Emergency Surge", 
-            javax.swing.JOptionPane.YES_NO_OPTION, 
-            javax.swing.JOptionPane.WARNING_MESSAGE
-        );
-
-        if (confirm == javax.swing.JOptionPane.YES_OPTION) {
-            CardLayout cl = (CardLayout) card_layout_container.getLayout();
-            cl.show(card_layout_container, "emergencySurge");
-        }
+        JOptionPane.showMessageDialog(this, "Emergency Surge Alert triggered across system!", "Emergency Surge", JOptionPane.WARNING_MESSAGE);
     }//GEN-LAST:event_TriggerEmergencySurgeBtnActionPerformed
 
     /**
