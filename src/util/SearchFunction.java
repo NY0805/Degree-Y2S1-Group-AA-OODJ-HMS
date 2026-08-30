@@ -64,33 +64,16 @@ public class SearchFunction {
         String department = tableName.getValueAt(selectedRow, 1).toString();
 
         // Convert table column to day
-        String day;
-
-        switch (selectedColumn) {
-            case 2:
-                day = "Sunday";
-                break;
-            case 3:
-                day = "Monday";
-                break;
-            case 4:
-                day = "Tuesday";
-                break;
-            case 5:
-                day = "Wednesday";
-                break;
-            case 6:
-                day = "Thursday";
-                break;
-            case 7:
-                day = "Friday";
-                break;
-            case 8:
-                day = "Saturday";
-                break;
-            default:
-                return null;
-        }
+        String day = switch (selectedColumn) {
+            case 2 -> "Sunday";
+            case 3 -> "Monday";
+            case 4 -> "Tuesday";
+            case 5 -> "Wednesday";
+            case 6 -> "Thursday";
+            case 7 -> "Friday";
+            case 8 -> "Saturday";
+            default -> null;
+        };
 
         ArrayList<String[]> dataList = readFile(filepath);
 
@@ -100,12 +83,9 @@ public class SearchFunction {
             String rowEmployee = row[3];
             String rowDay = row[5].split(", ")[1].trim();
 
-            if (rowEmployee.equals(employee)
-                    && rowDepartment.equals(department)
-                    && rowDay.equals(day)) {
+            if (rowEmployee.equals(employee) && rowDepartment.equals(department) && rowDay.equals(day)) {
 
                 id = row[0];
-
                 return searchDataById();
             }
         }
@@ -122,39 +102,5 @@ public class SearchFunction {
             }
         }
         return null;
-    }    
-        
-    public static void searchAction(JTextField searchTextField, JTable searchTable) {
-        DefaultTableModel model = (DefaultTableModel) searchTable.getModel();
-        TableRowSorter<DefaultTableModel> displayResult = new TableRowSorter<>(model);
-        searchTable.setRowSorter(displayResult);
-            
-        searchTextField.getDocument().addDocumentListener(new DocumentListener() {
-            
-            private void search() {
-                String result = searchTextField.getText().trim().toLowerCase();
-                if (result.isEmpty()) {
-                    displayResult.setRowFilter(null);
-                } else {
-                    displayResult.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(result)));
-                }
-            }
-
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                search();
-            }
-
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                search();
-            }
-
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                search();
-            }
-        });
     }
-
 }

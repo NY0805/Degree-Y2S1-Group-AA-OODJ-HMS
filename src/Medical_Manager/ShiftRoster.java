@@ -21,6 +21,8 @@ import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
 import util.TableLoader;
@@ -33,16 +35,43 @@ public class ShiftRoster {
     private String id, shiftType, shiftDepartment, shiftDoctorAssigned, shiftHours, shiftScheduleDate;
     private String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor Assigned", "Working Hours", "Schedule Date"};
     private String shiftRosterFile = FilePath.SHIFT_ROSTER.get();
-        
+    private JTable shiftRosterTable;    
+    private DefaultTableModel model;
+    private TableRowSorter<DefaultTableModel> shiftTableSorter;        
     private JLabel weekChooser;
+        
+    public ShiftRoster() {
+        this.id = "SR000";
+        this.shiftType = null;
+        this.shiftDepartment = null;
+        this.shiftDoctorAssigned = null;
+        this.shiftHours = null;
+        this.shiftScheduleDate = null;
+    }
+    
+    public ShiftRoster(JTable shiftRosterTable) {
+        this.shiftRosterTable = shiftRosterTable;
+        
+        this.model = (DefaultTableModel) shiftRosterTable.getModel();
+        this.shiftTableSorter = new TableRowSorter<>(model);
+        shiftRosterTable.setRowSorter(shiftTableSorter);
+    }
+    
+    public JTable getShiftRosterTable() {
+        return shiftRosterTable;
+    }
+    
+    public TableRowSorter<DefaultTableModel> getShiftTableSorter() {
+        return shiftTableSorter;
+    }
     
     public JLabel getWeekChooser() {
         return weekChooser;
     }
     
-    public void setWeekChooser(JLabel weekChooser) {
-        this.weekChooser = weekChooser;
-    }
+//    public void setWeekChooser(JLabel weekChooser) {
+//        this.weekChooser = weekChooser;
+//    }
         
     public void addShift(String id, String[] shiftData) throws IOException {
         FileManager writeShiftFile = new FileManager();

@@ -20,9 +20,9 @@ Checkup ID: CH978
 Checkup Name: sdfvsc x
 Description: dxcvsd
 Checkup Category: Cardiology
-Assessment(s): www, aaaaa
-Checkup Fee (RM): 0
-Checkup Duration (minutes): 0
+Assessment(s): aaaaa, www
+Checkup Fee (RM): 80.00
+Checkup Duration (minutes): 70
 Status: Active
 --------------------------------------------------
 Checkup ID: CH399

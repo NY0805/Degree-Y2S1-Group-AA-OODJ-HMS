@@ -4,8 +4,17 @@
  */
 package Medical_Manager;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+import javax.swing.JComboBox;
+import javax.swing.JTable;
+import javax.swing.RowFilter;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
+import util.FilterFunction;
+import util.SearchFunction;
 
 
 public class Department {
@@ -13,26 +22,35 @@ public class Department {
     private int totalDoctors;
     private String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors"};
     private String departmentFile = FilePath.DEPARTMENT.get();
+    private JTable departmentTable;    
+    private DefaultTableModel model;
+    private TableRowSorter<DefaultTableModel> dptTableSorter;
     
     public Department() {
         this.id = "DP000";
-        this.departmentName = "Unknown Department";
-        this.departmentDesc = "-";
-        this.headOfDepartment = "-";
-        this.location = "-";
-        this.operatingHours = "-";
+        this.departmentName = null;
+        this.departmentDesc = null;
+        this.headOfDepartment = null;
+        this.location = null;
+        this.operatingHours = null;
         this.totalDoctors = 0;
     }
     
-//    public Department(String id, String department_name, String departmentDesc, String HOD, String location, String operating_hours, int total_doctors) {
-//        this.id = id;
-//        this.departmentName = department_name;
-//        this.departmentDesc = departmentDesc;
-//        this.headOfDepartment = HOD;
-//        this.location = location;
-//        this.operatingHours = operating_hours;
-//        this.totalDoctors = total_doctors;
-//    }
+    public Department(JTable departmentTable) {
+        this.departmentTable = departmentTable;
+        
+        this.model = (DefaultTableModel) departmentTable.getModel();
+        this.dptTableSorter = new TableRowSorter<>(model);
+        departmentTable.setRowSorter(dptTableSorter);
+    }
+    
+    public JTable getDepartmentTable() {
+        return departmentTable;
+    }
+    
+    public TableRowSorter<DefaultTableModel> getDptTableSorter() {
+        return dptTableSorter;
+    }
     
     public int getTotalDoctor() {
         return totalDoctors;
@@ -46,5 +64,16 @@ public class Department {
     public void updateDepartment(String id, String[] departmentData) throws IOException {
         FileManager updateDepartmentFile = new FileManager();
         updateDepartmentFile.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
+    }
+    
+    public void filterDptComboBox(JComboBox cb_department) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(departmentFile);
+
+        cb_department.removeAllItems();
+
+        cb_department.addItem("All Location"); //default  selection
+        for (String[] row : dataList) {
+            cb_department.addItem(row[4]);
+        }
     }
 }

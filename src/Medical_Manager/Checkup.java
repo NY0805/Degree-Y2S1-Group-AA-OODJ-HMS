@@ -12,6 +12,9 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
 
@@ -26,12 +29,19 @@ public class Checkup {
     private ArrayList<String> checkupAssessment;
     private JPanel panel;
     private JLabel labelFee, labelDuration;
-    
+    private JTable checkupTable;    
+    private DefaultTableModel model;
+    private TableRowSorter<DefaultTableModel> checkupTableSorter;    
     private String[] headers = {"Checkup ID", "Checkup Name", "Description", "Checkup Category", 
         "Assessment(s)", "Checkup Fee (RM)", "Checkup Duration (minutes)", "Status"};
     private String checkupFile = FilePath.CHECKUP.get();
     
     public Checkup() {
+        this.id = "CH000";
+        this.checkupName = null;
+        this.checkupDesc = null;
+        this.checkupCategory = null;
+        this.checkupStatus = null;
         this.checkupAssessment = new ArrayList<>();
     }
     
@@ -39,6 +49,22 @@ public class Checkup {
         this.panel = panel;
         this.labelFee = label;
         this.labelDuration = duration;
+    }
+    
+    public Checkup(JTable checkupTable) {
+        this.checkupTable = checkupTable;
+        
+        this.model = (DefaultTableModel) checkupTable.getModel();
+        this.checkupTableSorter = new TableRowSorter<>(model);
+        checkupTable.setRowSorter(checkupTableSorter);
+    }
+    
+    public JTable getcheckupTable() {
+        return checkupTable;
+    }
+    
+    public TableRowSorter<DefaultTableModel> getCheckupTableSorter() {
+        return checkupTableSorter;
     }
     
     public void createCheckup(String id, String[] checkupData) throws IOException {   
@@ -99,14 +125,23 @@ public class Checkup {
         labelFee.setText(String.format("%.2f", totalFee));
         labelDuration.setText(String.valueOf(totalDuration));
     }
-    
-    public void retrieveDepartment(JComboBox combobox) throws IOException {
-        FileManager readDepartmentFile = new FileManager();
-        ArrayList<String[]> departmentDataList = readDepartmentFile.readFile(FilePath.DEPARTMENT.get());
+       
+    public void filterCheckupComboBox(JComboBox cb_department, JComboBox cb_status, boolean isCreate) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
+
+        cb_department.removeAllItems();
+        cb_status.removeAllItems();
         
-        combobox.removeAllItems();
-        for (String[] department : departmentDataList) {            
-            combobox.addItem(department[1]);
+        if (!isCreate) {
+            cb_department.addItem("All Department"); //default  selection
+            cb_status.addItem("All Status"); //default  selection
+            
+            cb_status.addItem("Active");
+            cb_status.addItem("Inactive");
+        }
+        
+        for (String[] row : dataList) {
+            cb_department.addItem(row[1]);
         }
     }
 }

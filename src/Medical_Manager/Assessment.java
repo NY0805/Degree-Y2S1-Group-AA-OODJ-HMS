@@ -5,6 +5,11 @@
 package Medical_Manager;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import javax.swing.JComboBox;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
 
@@ -16,9 +21,37 @@ public class Assessment {
     private String id, assessmentName, assessmentDesc, assessementStatus;
     private double assessmentFee;
     private int assessmentDuration;
+    private JTable assessmentTable;    
+    private DefaultTableModel model;
+    private TableRowSorter<DefaultTableModel> assessmentTableSorter;    
     private String[] headers = {"Assessment ID", "Assessment Name", "Description", "Assessment Fee (RM)", 
         "Assessment Duration (minutes)", "Status"};
     private String assessmentFile = FilePath.ASSESSMENT.get();
+    
+    public Assessment() {
+        this.id = "AS000";
+        this.assessmentName = null;
+        this.assessmentDesc = null;
+        this.assessementStatus = null;
+        this.assessmentFee = 0.00;
+        this.assessmentDuration = 0;
+    }
+    
+    public Assessment(JTable assessmentTable) {
+        this.assessmentTable = assessmentTable;
+        
+        this.model = (DefaultTableModel) assessmentTable.getModel();
+        this.assessmentTableSorter = new TableRowSorter<>(model);
+        assessmentTable.setRowSorter(assessmentTableSorter);
+    }
+    
+    public JTable getAssessmentTable() {
+        return assessmentTable;
+    }
+    
+    public TableRowSorter<DefaultTableModel> getAssessmentTableSorter() {
+        return assessmentTableSorter;
+    }
     
     public void createAssessment(String id, String[] assessmentData) throws IOException {        
         FileManager writeAssessmentFile = new FileManager();
@@ -28,5 +61,14 @@ public class Assessment {
     public void updateAssessment(String id, String[] assessmentData) throws IOException {
         FileManager updateAssessmentFile = new FileManager();
         updateAssessmentFile.updateData(true, id, headers, assessmentData, assessmentFile, "Assessment updated successfully!", null);    
+    }
+    
+    public void filterAssComboBox(JComboBox cb_assessment) throws IOException {
+
+        cb_assessment.removeAllItems();
+
+        cb_assessment.addItem("All Status"); //default  selection
+        cb_assessment.addItem("Active");
+        cb_assessment.addItem("Inactive");
     }
 }
