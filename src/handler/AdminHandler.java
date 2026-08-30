@@ -13,6 +13,7 @@ public class AdminHandler {
     private static final String ADMIN_FILE_PATH = "src/data/admin.txt";
     private static final String MEDICAL_MANAGER_FILE_PATH = "src/data/medical_manager.txt";
     private static final String CLAIMS_FILE_PATH = "src/data/claims.txt";
+    private static final String ASSETS_FILE_PATH = "src/data/assets.txt";
 
     // REGISTRATION & ROLE-BASED SAVING
 
@@ -155,15 +156,32 @@ public class AdminHandler {
         }
         return count;
     }
-
+    
     /**
-     * Placeholder method for your second metric (e.g. Total Appointments / System Logs).
-     * Rename this method to match whatever you named it in AdminFrame!
-     */
-    public int getSecondMetricCount() {
-        // Implement your count logic here
-        return 0;
-    }
+    * Reads assets.txt and counts available assets.
+    */
+   public int getAvailableAssetsCount() {
+       File file = new File(ASSETS_FILE_PATH);
+       if (!file.exists()) return 0;
+
+       int count = 0;
+       try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+           String line;
+           while ((line = reader.readLine()) != null) {
+               String[] data = line.split("\\|");
+               // Format check: assetId|name|status
+               if (data.length >= 3 && "Available".equalsIgnoreCase(data[2].trim())) {
+                   count++;
+               } else if (!line.trim().isEmpty()) {
+                   // If every line in assets.txt represents an asset, count all non-empty lines
+                   count++;
+               }
+           }
+       } catch (IOException e) {
+           System.err.println("Error reading assets data: " + e.getMessage());
+       }
+       return count;
+   }
 
     // DELETION & UPDATING
 
