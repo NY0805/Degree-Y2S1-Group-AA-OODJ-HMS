@@ -139,7 +139,7 @@ public class AdminHandler {
         return deletedFromUsers;
     }
 
-    // ADMIN MODEL SUPPORT
+    // ADMIN MODEL
 
 
     public boolean createAdmin(Admin admin) {
