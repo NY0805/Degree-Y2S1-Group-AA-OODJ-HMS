@@ -5,6 +5,9 @@
 package Administrative_Staff;
 
 import handler.AdminHandler;
+import handler.RegisterHandler;
+import util.FilterFunction;
+import util.Validator;
 import java.awt.CardLayout;
 import model.*;
 import javax.swing.ImageIcon;
@@ -13,6 +16,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
 import java.util.List;
 import javax.swing.*;
+import javax.swing.table.TableRowSorter;
 import javax.swing.table.DefaultTableModel;
 
 
@@ -23,12 +27,24 @@ import javax.swing.table.DefaultTableModel;
 public class AdminFrame extends javax.swing.JFrame {
 
     private final AdminHandler adminHandler = new AdminHandler();
+    private final FilterFunction userTableFilter = new FilterFunction();
+    private TableRowSorter<DefaultTableModel> usersSorter;
 
     public AdminFrame() {
         initComponents();
         setupRoleComboBoxes();
         refreshDashboardMetrics();
         loadUsersTable();
+        
+        txtSearch.setText(""); // clear "Search" placeholder so the filter starts empty
+        usersSorter = new TableRowSorter<>((DefaultTableModel) UsersTbl.getModel());
+        UsersTbl.setRowSorter(usersSorter);
+        userTableFilter.setSearchFilter(txtSearch, usersSorter);
+        userTableFilter.setComboFilter(cmbRoleFilter, usersSorter, "All Roles", 2); // col 2 = Role
+
+        // re-apply the combo filter when the user picks a different role
+        cmbRoleFilter.addActionListener(evt ->
+            userTableFilter.setComboFilter(cmbRoleFilter, usersSorter, "All Roles", 2));
         
         try {
             ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
@@ -47,8 +63,8 @@ public class AdminFrame extends javax.swing.JFrame {
     public static final int FRAME_HEIGHT = 620;
 
     private void setupRoleComboBoxes() {
-        cmbRole.setModel(new DefaultComboBoxModel<>(new String[] { "Doctor", "Patient", "Admin", "Medical Manager", "Receptionist" }));
-        cmbRoleFilter.setModel(new DefaultComboBoxModel<>(new String[] { "All Roles", "Doctor", "Patient", "Admin", "Medical Manager", "Receptionist" }));
+        cmbRole.setModel(new DefaultComboBoxModel<>(new String[] { "Doctor", "Patient", "Admin", "Medical Manager" }));
+        cmbRoleFilter.setModel(new DefaultComboBoxModel<>(new String[] { "All Roles", "Doctor", "Patient", "Admin", "Medical Manager" }));
         cmbStatus.setModel(new DefaultComboBoxModel<>(new String[] { "Active", "Inactive" }));
         cmbRoleFilter.setEditable(false);
     }
@@ -64,28 +80,10 @@ public class AdminFrame extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) UsersTbl.getModel();
         model.setRowCount(0);
 
-        List<String[]> users = adminHandler.getAllUsers();
-        String selectedFilter = cmbRoleFilter.getSelectedItem() != null ? cmbRoleFilter.getSelectedItem().toString() : "All Roles";
-        String searchText = txtSearch.getText().trim().toLowerCase();
-
-        for (String[] user : users) {
-            // Format: userId|name|icNum|password|email|phoneNum|role
+        for (String[] user : adminHandler.getAllUsers()) {
             if (user.length >= 7) {
-                String uId = user[0];
-                String name = user[1];
-                String email = user[4];
-                String phone = user[5];
-                String role = user[6];
-                String status = user.length >= 8 ? user[7] : "Active"; // NEW: read real status
-
-                boolean matchesRole = selectedFilter.equalsIgnoreCase("All Roles") || role.equalsIgnoreCase(selectedFilter);
-                boolean matchesSearch = searchText.isEmpty() || searchText.equals("search") ||
-                                        uId.toLowerCase().contains(searchText) ||
-                                        name.toLowerCase().contains(searchText);
-
-                if (matchesRole && matchesSearch) {
-                    model.addRow(new Object[]{uId, name, role, phone, email, status}); // was hardcoded "Active"
-                }
+                String status = user.length >= 8 ? user[7] : "Active";
+                model.addRow(new Object[]{user[0], user[2], user[1], user[5], user[4], status});
             }
         }
     }
@@ -98,6 +96,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private void clearUserForm() {
         txtUserID.setText("");
         txtFullName.setText("");
+        txtICNum.setText("");
         txtContact.setText("");
         txtEmail.setText("");
         txtPassword.setText("");
@@ -179,6 +178,8 @@ public class AdminFrame extends javax.swing.JFrame {
         jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
         cmbStatus = new javax.swing.JComboBox<>();
+        jLabel43 = new javax.swing.JLabel();
+        txtICNum = new javax.swing.JTextField();
         doctorAssignment = new javax.swing.JPanel();
         dashboard1 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
@@ -719,21 +720,11 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         txtSearch.setText("Search");
-        txtSearch.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtSearchKeyReleased(evt);
-            }
-        });
 
         cmbRoleFilter.setEditable(true);
         cmbRoleFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Role Filter", "Doctors", "Item 3", "Item 4" }));
 
         AddNewUserBtn.setText("+ Add New User  ");
-        AddNewUserBtn.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                AddNewUserBtnMouseClicked(evt);
-            }
-        });
         AddNewUserBtn.addActionListener(this::AddNewUserBtnActionPerformed);
 
         AddUserBtn.setText("Add User");
@@ -783,6 +774,11 @@ public class AdminFrame extends javax.swing.JFrame {
 
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        jLabel43.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel43.setText("IC Number");
+
+        txtICNum.setText("IC");
+
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
         jPanel6Layout.setHorizontalGroup(
@@ -801,18 +797,21 @@ public class AdminFrame extends javax.swing.JFrame {
                             .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 218, Short.MAX_VALUE)
                             .addComponent(cmbStatus, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel20)
-                            .addComponent(jLabel8)
-                            .addComponent(jLabel18)
-                            .addComponent(jLabel19))
-                        .addGap(50, 50, 50)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jLabel20)
+                                .addComponent(jLabel8)
+                                .addComponent(jLabel18)
+                                .addComponent(jLabel19))
+                            .addComponent(jLabel43))
+                        .addGap(44, 44, 44)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtICNum)
                             .addComponent(txtUserID)
                             .addComponent(txtFullName)
                             .addComponent(cmbRole, 0, 218, Short.MAX_VALUE)
                             .addComponent(txtContact))))
-                .addContainerGap(48, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -825,6 +824,10 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel18)
                     .addComponent(txtFullName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel43)
+                    .addComponent(txtICNum, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel19)
@@ -845,7 +848,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel23)
                     .addComponent(cmbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addGap(35, 35, 35))
         );
 
         javax.swing.GroupLayout dashboard2Layout = new javax.swing.GroupLayout(dashboard2);
@@ -873,7 +876,7 @@ public class AdminFrame extends javax.swing.JFrame {
                             .addComponent(UpdateUserBtn)
                             .addComponent(DeactivateBtn)
                             .addComponent(ClearFormBtn))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(7, Short.MAX_VALUE))
         );
         dashboard2Layout.setVerticalGroup(
             dashboard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -888,7 +891,6 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(33, 33, 33)
                 .addGroup(dashboard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(dashboard2Layout.createSequentialGroup()
                         .addComponent(AddUserBtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -896,8 +898,9 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(DeactivateBtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(ClearFormBtn)))
-                .addContainerGap(53, Short.MAX_VALUE))
+                        .addComponent(ClearFormBtn))
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout userManagementLayout = new javax.swing.GroupLayout(userManagement);
@@ -916,7 +919,7 @@ public class AdminFrame extends javax.swing.JFrame {
             .addGap(0, 620, Short.MAX_VALUE)
             .addGroup(userManagementLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userManagementLayout.createSequentialGroup()
-                    .addGap(0, 16, Short.MAX_VALUE)
+                    .addGap(0, 14, Short.MAX_VALUE)
                     .addComponent(dashboard2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
@@ -1780,10 +1783,6 @@ public class AdminFrame extends javax.swing.JFrame {
         switchCard("userManagement");
     }//GEN-LAST:event_RegisterNewUserBtnActionPerformed
 
-    private void AddNewUserBtnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AddNewUserBtnMouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AddNewUserBtnMouseClicked
-
     private void AddNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddNewUserBtnActionPerformed
         clearUserForm();
         txtUserID.requestFocus();
@@ -1794,6 +1793,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (row != -1) {
             txtUserID.setText(UsersTbl.getValueAt(row, 0).toString());
             txtFullName.setText(UsersTbl.getValueAt(row, 1).toString());
+            txtICNum.setText("");
             cmbRole.setSelectedItem(UsersTbl.getValueAt(row, 2).toString());
             txtContact.setText(UsersTbl.getValueAt(row, 3).toString());
             txtEmail.setText(UsersTbl.getValueAt(row, 4).toString());
@@ -1807,27 +1807,53 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_ClearFormBtnActionPerformed
 
     private void AddUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddUserBtnActionPerformed
-        String uId = txtUserID.getText().trim();
         String name = txtFullName.getText().trim();
+        String icNum = txtICNum.getText().trim();
         String role = cmbRole.getSelectedItem().toString();
         String phone = txtContact.getText().trim();
         String email = txtEmail.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
-        String status = cmbStatus.getSelectedItem().toString(); // NEW
+        String status = cmbStatus.getSelectedItem().toString();
 
-        if (uId.isEmpty() || name.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "User ID, Name, and Password cannot be empty.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+        String error = Validator.validateName(name);
+        if (error == null) error = Validator.validateIcNum(icNum);
+        if (error == null) error = Validator.validateEmail(email);
+        if (error == null) error = Validator.validatePhoneNum(phone);
+        if (error == null) error = Validator.validatePassword(password);
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        name = name.toUpperCase();
+        
+        try {
+            if (RegisterHandler.emailExists(email)) {
+                JOptionPane.showMessageDialog(this, "Email is already registered.", "Duplicate", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (RegisterHandler.icExists(icNum)) {
+                JOptionPane.showMessageDialog(this, "IC number is already registered.", "Duplicate", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (java.io.IOException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        if (adminHandler.userExists(uId)) { // NEW: duplicate check
-            JOptionPane.showMessageDialog(this, "User ID '" + uId + "' already exists.", "Duplicate User ID", JOptionPane.ERROR_MESSAGE);
+        String uId = txtUserID.getText().trim();
+        if (uId.isEmpty()) {
+            uId = adminHandler.generateUserId(role);
+            if (uId == null) {
+                JOptionPane.showMessageDialog(this, "Cannot generate an ID for role: " + role, "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } else if (adminHandler.userExists(uId)) {
+            JOptionPane.showMessageDialog(this, "User ID '" + uId + "' already exists.", "Duplicate", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        boolean success = adminHandler.registerUser(uId, name, "-", password, email, phone, role, "-", "-", "-", status);
-        if (success) {
-            JOptionPane.showMessageDialog(this, "User " + name + " registered successfully!");
+        if (adminHandler.registerUser(uId, name, icNum, password, email, phone, role, "-", "-", "-", status)) {
+            JOptionPane.showMessageDialog(this, "User " + name + " registered as " + uId + "!");
             clearUserForm();
             loadUsersTable();
             refreshDashboardMetrics();
@@ -1850,6 +1876,13 @@ public class AdminFrame extends javax.swing.JFrame {
             return;
         }
 
+        String error = Validator.validateEmail(email);
+        if (error == null) error = Validator.validatePhoneNum(phone);
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         if (!adminHandler.userExists(uId)) {
             JOptionPane.showMessageDialog(this, "User ID '" + uId + "' does not exist. Use Add User instead.", "Not Found", JOptionPane.WARNING_MESSAGE);
             return;
@@ -1858,8 +1891,13 @@ public class AdminFrame extends javax.swing.JFrame {
         int confirm = JOptionPane.showConfirmDialog(this, "Save changes to user: " + uId + "?", "Confirm Update", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
 
-        // icNum passed as "-" = keep existing IC (form doesn't collect it)
-        if (adminHandler.updateUser(uId, name, "-", password, email, phone, role, status)) {
+        String icNum = txtICNum.getText().trim();
+        if (!icNum.isEmpty()) {
+            String icError = Validator.validateIcNum(icNum);
+            if (icError != null) { JOptionPane.showMessageDialog(this, icError, "Validation Error", JOptionPane.ERROR_MESSAGE); return; }
+        }
+
+        if (adminHandler.updateUser(uId, name, icNum, password, email, phone, role, status)) {
             JOptionPane.showMessageDialog(this, "User " + name + " updated successfully!");
             clearUserForm();
             loadUsersTable();
@@ -1888,10 +1926,6 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_DeactivateBtnActionPerformed
-
-    private void txtSearchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchKeyReleased
-        loadUsersTable();
-    }//GEN-LAST:event_txtSearchKeyReleased
 
     private void lb_logout2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logout2MouseClicked
         int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Logout", JOptionPane.YES_NO_OPTION);
@@ -2017,6 +2051,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel40;
     private javax.swing.JLabel jLabel41;
     private javax.swing.JLabel jLabel42;
+    private javax.swing.JLabel jLabel43;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
@@ -2081,6 +2116,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JTextField txtContact;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtFullName;
+    private javax.swing.JTextField txtICNum;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtSearch;
     private javax.swing.JTextField txtUserID;
