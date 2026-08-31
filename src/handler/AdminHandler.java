@@ -1,206 +1,230 @@
 package handler;
 
 import model.Admin;
-import java.io.*;
+import model.FilePath;
+import util.FileManager;
+import util.IdGenerator;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class AdminHandler {
 
-    private static final String USERS_FILE_PATH = "src/data/users.txt";
-    private static final String DOCTOR_FILE_PATH = "src/data/doctor.txt";
-    private static final String PATIENT_FILE_PATH = "src/data/patient.txt";
-    private static final String ADMIN_FILE_PATH = "src/data/admin.txt";
-    private static final String MEDICAL_MANAGER_FILE_PATH = "src/data/medical_manager.txt";
-    private static final String CLAIMS_FILE_PATH = "src/data/claims.txt";
-    private static final String ASSETS_FILE_PATH = "src/data/assets.txt";
-
-    // REGISTRATION & ROLE-BASED SAVING
-
-    /**
-     * Registers base user info in users.txt and appends extra details to the specific role file.
+    /*
+     * ALL files use util.FileManager's key:value block format. The String[] arrays
+     * below are the column ORDERS (the contract); position is what matters on read.
+     *
+     * users.txt — TEAM columns + "Status" added by this module (optional 8th field).
+     * Requires FileManager.writeFile hardened with Math.min(headers.length, data.length).
      */
+    private static final String[] USER_HEADER = {
+        "User ID", "Role", "Name", "IC Number", "Email", "Phone Number", "Password", "Status"
+    };
+    private static final String[] PATIENT_HEADER = {   // TEAM patients.txt layout
+        "Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"
+    };
+    private static final String[] DOCTOR_HEADER = {
+        "Doctor ID", "Name", "Specialization", "Schedule", "Room No"   // TODO: sync with Doctor module
+    };
+    private static final String[] ADMIN_HEADER = {
+        "Admin ID", "Department", "Access Level"
+    };
+    private static final String[] MANAGER_HEADER = {
+        "Manager ID", "Name", "Department", "Qualification"            // TODO: sync with MM module
+    };
+    private static final String[] CLAIMS_HEADER = {
+        "Claim ID", "User ID", "Amount", "Status"
+    };
+    private static final String[] ASSETS_HEADER = {
+        "Asset ID", "Asset Name", "Status"
+    };
+
+    private static final String USERS_FILE    = FilePath.USER.get();
+    private static final String PATIENTS_FILE = FilePath.PATIENT.get();
+    private static final String DOCTOR_FILE   = "src/data/doctor.txt";
+    private static final String ADMIN_FILE    = "src/data/admin.txt";
+    private static final String MANAGER_FILE  = "src/data/medical_manager.txt";
+    private static final String CLAIMS_FILE   = "src/data/claims.txt";
+    private static final String ASSETS_FILE   = "src/data/assets.txt";
+
+    private final FileManager fileManager = new FileManager();
+
+    // REGISTRATION
+
     public boolean registerUser(String userId, String name, String icNum, String password,
                                 String email, String phoneNum, String role,
                                 String extra1, String extra2, String extra3, String status) {
-
-        // Safety net: reject duplicate IDs (the Frame checks this first for a nicer message)
         if (userExists(userId)) return false;
 
-        // Base user record — 8 fields now: id|name|ic|password|email|phone|role|status
-        String userRecord = String.join("|", userId, name, icNum, password, email, phoneNum, role, status);
-        if (!appendLine(USERS_FILE_PATH, userRecord)) return false;
-
+        String[] userRecord = {
+            nz(userId), nz(role), nz(name), nz(icNum),
+            nz(email), nz(phoneNum), nz(password), nz(status)
+        };
+        try {
+            fileManager.updateData(false, userId, USER_HEADER, userRecord, USERS_FILE, null, null);
+        } catch (IOException e) {
+            System.err.println("registerUser failed: " + e.getMessage());
+            return false;
+        }
         return appendRoleRecord(userId, name, role, extra1, extra2, extra3);
     }
 
     private boolean appendRoleRecord(String userId, String name, String role,
                                      String extra1, String extra2, String extra3) {
-        switch (role.toUpperCase()) {
-            case "DOCTOR":
-                return appendLine(DOCTOR_FILE_PATH, String.join("|", userId, name, extra1, extra2, extra3));
-            case "PATIENT":
-                return appendLine(PATIENT_FILE_PATH, String.join("|", userId, name, extra1, extra2, extra3));
-            case "ADMIN":
-                return appendLine(ADMIN_FILE_PATH, String.join("|", userId, name, extra1, extra2));
-            case "MEDICAL MANAGER":
-            case "MEDICAL_MANAGER":
-                return appendLine(MEDICAL_MANAGER_FILE_PATH, String.join("|", userId, name, extra1, extra2));
-            default:
-                return true;
-        }
-    }
-    
-    public boolean userExists(String userId) {
-        File file = new File(USERS_FILE_PATH);
-        if (!file.exists()) return false;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|");
-                if (data.length > 0 && data[0].equalsIgnoreCase(userId)) return true;
+        try {
+            switch (role.toUpperCase()) {
+                case "DOCTOR":
+                    fileManager.updateData(false, userId, DOCTOR_HEADER,
+                            new String[]{userId, nz(name), nz(extra1), nz(extra2), nz(extra3)},
+                            DOCTOR_FILE, null, null);
+                    return true;
+                case "PATIENT":
+                    fileManager.updateData(false, userId, PATIENT_HEADER,
+                            new String[]{userId, nz(extra1), nz(extra2), nz(extra3), "-"},
+                            PATIENTS_FILE, null, null);
+                    return true;
+                case "ADMIN":
+                    fileManager.updateData(false, userId, ADMIN_HEADER,
+                            new String[]{userId, nz(extra1), nz(extra2)},
+                            ADMIN_FILE, null, null);
+                    return true;
+                case "MEDICAL MANAGER":
+                case "MEDICAL_MANAGER":
+                    fileManager.updateData(false, userId, MANAGER_HEADER,
+                            new String[]{userId, nz(name), nz(extra1), nz(extra2)},
+                            MANAGER_FILE, null, null);
+                    return true;
+                default:
+                    return true;
             }
         } catch (IOException e) {
-            System.err.println("Error checking users.txt: " + e.getMessage());
+            System.err.println("appendRoleRecord failed: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /** Auto-generates a non-colliding ID using the team's IdGenerator prefixes. */
+    public String generateUserId(String role) {
+        String key;
+        switch (role.toUpperCase()) {
+            case "DOCTOR":                        key = "doctor";  break;
+            case "PATIENT":                       key = "patient"; break;
+            case "ADMIN":                         key = "admin";   break;
+            case "MEDICAL MANAGER":
+            case "MEDICAL_MANAGER":               key = "manager"; break;
+            default: return null;
+        }
+        String id;
+        do {
+            id = IdGenerator.generateId(key);
+            if ("Invalid ID".equals(id)) return null;
+        } while (userExists(id));
+        return id;
+    }
+
+    public boolean userExists(String userId) {
+        try {
+            for (String[] rec : FileManager.readFile(USERS_FILE)) {
+                if (rec.length > 0 && rec[0].equalsIgnoreCase(userId)) return true;
+            }
+        } catch (IOException e) {
+            System.err.println("userExists failed: " + e.getMessage());
         }
         return false;
     }
-    
+
+    // UPDATING
+
     public boolean updateUser(String userId, String name, String icNum, String password,
                               String email, String phone, String role, String status) {
-        File file = new File(USERS_FILE_PATH);
-        if (!file.exists()) return false;
-
-        List<String> lines = new ArrayList<>();
-        String oldRole = null;
-        boolean found = false;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|", -1);
-                if (data.length >= 7 && data[0].equalsIgnoreCase(userId)) {
-                    found = true;
-                    oldRole = data[6];
-                    // Blank or "-" icNum/password means "keep the existing value"
-                    String keptIc = (icNum == null || icNum.trim().isEmpty() || icNum.equals("-")) ? data[2] : icNum;
-                    String keptPw = (password == null || password.trim().isEmpty()) ? data[3] : password;
-                    lines.add(String.join("|", userId, name, keptIc, keptPw, email, phone, role, status));
-                } else {
-                    lines.add(line);
+        try {
+            String[] target = null;
+            String oldRole = null;
+            for (String[] rec : FileManager.readFile(USERS_FILE)) {
+                if (rec.length >= 7 && rec[0].equalsIgnoreCase(userId)) {
+                    target = rec;
+                    oldRole = rec[1];
+                    break;
                 }
             }
+            if (target == null) return false;
+
+            // Blank or "-" = keep existing value
+            String keptIc = (icNum == null || icNum.trim().isEmpty() || icNum.equals("-")) ? target[3] : icNum;
+            String keptPw = (password == null || password.trim().isEmpty()) ? target[6] : password;
+
+            String[] updated = { userId, nz(role), nz(name), nz(keptIc), nz(email), nz(phone), nz(keptPw), nz(status) };
+            fileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
+
+            if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
+                removeFromRoleFile(oldRole, userId);
+                appendRoleRecord(userId, name, role, "-", "-", "-");
+            }
+            return true;
         } catch (IOException e) {
-            System.err.println("Error reading users.txt: " + e.getMessage());
+            System.err.println("updateUser failed: " + e.getMessage());
             return false;
         }
-
-        if (!found) return false;
-        if (!overWriteFile(USERS_FILE_PATH, lines)) return false;
-
-        // If the role changed, move the role-specific record too
-        if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
-            String oldPath = roleFilePath(oldRole);
-            if (oldPath != null) removeLineById(oldPath, userId);
-            // NOTE: extras reset to "-" — the form has no specialization/etc. fields yet
-            appendRoleRecord(userId, name, role, "-", "-", "-");
-        }
-        return true;
     }
-    
+
     public boolean setUserStatus(String userId, String status) {
-        File file = new File(USERS_FILE_PATH);
-        if (!file.exists()) return false;
-
-        List<String> lines = new ArrayList<>();
-        boolean found = false;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|", -1);
-                if (data.length >= 7 && data[0].equalsIgnoreCase(userId)) {
-                    found = true;
-                    String[] record = new String[8];
-                    for (int i = 0; i < 7; i++) record[i] = data[i];
-                    record[7] = status;
-                    lines.add(String.join("|", record));
-                } else {
-                    lines.add(line);
+        try {
+            for (String[] rec : FileManager.readFile(USERS_FILE)) {
+                if (rec.length >= 7 && rec[0].equalsIgnoreCase(userId)) {
+                    String[] updated;
+                    if (rec.length >= 8) {
+                        updated = rec.clone();
+                        updated[7] = status;
+                    } else {
+                        updated = new String[]{ rec[0], rec[1], rec[2], rec[3], rec[4], rec[5], rec[6], status };
+                    }
+                    fileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
+                    return true;
                 }
             }
+            return false;
         } catch (IOException e) {
-            System.err.println("Error reading users.txt: " + e.getMessage());
+            System.err.println("setUserStatus failed: " + e.getMessage());
             return false;
         }
-
-        return found && overWriteFile(USERS_FILE_PATH, lines);
     }
 
-    // FETCHING & READING DATA
+    // FETCHING
 
-    /**
-     * Reads users.txt and returns all registered users for JTable display.
-     */
     public List<String[]> getAllUsers() {
-        List<String[]> userList = new ArrayList<>();
-        File file = new File(USERS_FILE_PATH);
-
-        if (!file.exists()) return userList;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|");
-                if (data.length >= 7) {
-                    userList.add(data);
-                }
+        List<String[]> users = new ArrayList<>();
+        try {
+            for (String[] rec : FileManager.readFile(USERS_FILE)) {
+                if (rec.length >= 7) users.add(rec);
             }
         } catch (IOException e) {
-            System.err.println("Error reading users.txt: " + e.getMessage());
+            System.err.println("getAllUsers failed: " + e.getMessage());
         }
-
-        return userList;
+        return users;
     }
 
-    /**
-     * Reads doctor details from doctor.txt by matching userId.
-     */
     public String[] getDoctorDetailsById(String userId) {
-        File file = new File(DOCTOR_FILE_PATH);
-        if (!file.exists()) return null;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|");
-                if (data.length >= 5 && data[0].equalsIgnoreCase(userId)) {
-                    return data;
-                }
+        try {
+            for (String[] rec : FileManager.readFile(DOCTOR_FILE)) {
+                if (rec.length >= 5 && rec[0].equalsIgnoreCase(userId)) return rec;
             }
         } catch (IOException e) {
-            System.err.println("Error reading doctor.txt: " + e.getMessage());
+            System.err.println("getDoctorDetailsById failed: " + e.getMessage());
         }
         return null;
     }
 
     // DASHBOARD METRICS
 
-    /**
-     * Returns total registered user count from users.txt.
-     */
     public int getTotalUserCount() {
         return getAllUsers().size();
     }
 
-    /**
-     * Returns total active doctor count from doctor.txt.
-     */
     public int getActiveDoctorCount() {
         int count = 0;
         for (String[] user : getAllUsers()) {
-            if (user.length >= 7 && "Doctor".equalsIgnoreCase(user[6])) {
+            if ("Doctor".equalsIgnoreCase(user[1])) {
                 String status = user.length >= 8 ? user[7] : "Active";
                 if ("Active".equalsIgnoreCase(status)) count++;
             }
@@ -208,172 +232,140 @@ public class AdminHandler {
         return count;
     }
 
-    /**
-     * Reads claims.txt and counts records where status is 'Pending'.
-     */
     public int getPendingClaimsCount() {
-        File file = new File(CLAIMS_FILE_PATH);
-        if (!file.exists()) return 0;
-
-        int count = 0;
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|");
-                // Assuming record format: claimId|userId|amount|status
-                if (data.length >= 4 && "Pending".equalsIgnoreCase(data[3].trim())) {
-                    count++;
-                }   
+        try {
+            int count = 0;
+            for (String[] rec : FileManager.readFile(CLAIMS_FILE)) {
+                if (rec.length >= 4 && "Pending".equalsIgnoreCase(rec[3].trim())) count++;
             }
-        } catch (IOException e) {
-            System.err.println("Error reading claims data: " + e.getMessage());
-        }
-        return count;
+            return count;
+        } catch (IOException e) { return 0; }
     }
-    
-    /**
-     * Reads assets.txt and counts available assets.
-     */
+
     public int getAvailableAssetsCount() {
-        File file = new File(ASSETS_FILE_PATH);
-        if (!file.exists()) return 0;
-
-        int count = 0;
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|");
-                if (data.length >= 3 && "Available".equalsIgnoreCase(data[2].trim())) {
-                    count++;
-                }
+        try {
+            int count = 0;
+            for (String[] rec : FileManager.readFile(ASSETS_FILE)) {
+                if (rec.length >= 3 && "Available".equalsIgnoreCase(rec[2].trim())) count++;
             }
-        } catch (IOException e) {
-            System.err.println("Error reading assets data: " + e.getMessage());
-        }
-        return count;
+            return count;
+        } catch (IOException e) { return 0; }
     }
 
-    // DELETION & UPDATING
+    // DELETION
 
-    /**
-     * Deletes a user by userId from users.txt and all role-specific files.
-     */
     public boolean deleteUser(String userId) {
-        boolean deletedFromUsers = removeLineById(USERS_FILE_PATH, userId);
-        removeLineById(DOCTOR_FILE_PATH, userId);
-        removeLineById(PATIENT_FILE_PATH, userId);
-        removeLineById(ADMIN_FILE_PATH, userId);
-        removeLineById(MEDICAL_MANAGER_FILE_PATH, userId);
+        boolean deleted = false;
+        try {
+            List<String[]> kept = new ArrayList<>();
+            for (String[] rec : FileManager.readFile(USERS_FILE)) {
+                if (rec.length > 0 && rec[0].equalsIgnoreCase(userId)) deleted = true;
+                else kept.add(rec);
+            }
+            if (deleted) rewriteFile(USERS_FILE, USER_HEADER, kept);
 
-        return deletedFromUsers;
+            removeFromRoleFile("Doctor", userId);
+            removeFromRoleFile("Patient", userId);
+            removeFromRoleFile("Admin", userId);
+            removeFromRoleFile("Medical Manager", userId);
+        } catch (IOException e) {
+            System.err.println("deleteUser failed: " + e.getMessage());
+        }
+        return deleted;
     }
 
-    // ADMIN MODEL 
+    // ADMIN MODEL
 
     public boolean createAdmin(Admin admin) {
-        return registerUser(
-            admin.getUserId(), admin.getName(), admin.getIcNum(),
-            admin.getPassword(), admin.getEmail(), admin.getPhoneNum(),
-            "Admin", admin.getDepartment(), admin.getAccessLevel(), "", "Active"
-        );
+        return registerUser(admin.getUserId(), admin.getName(), admin.getIcNum(),
+                admin.getPassword(), admin.getEmail(), admin.getPhoneNum(),
+                "Admin", admin.getDepartment(), admin.getAccessLevel(), "-", "Active");
     }
 
+    /**
+     * Rebuilds Admin objects with the REAL IC from users.txt. Never construct Admin
+     * with a fake IC — User's constructor parses the IC via Validator and crashes.
+     */
     public List<Admin> getAllAdmins() {
         List<Admin> admins = new ArrayList<>();
-        File file = new File(ADMIN_FILE_PATH);
-
-        if (!file.exists()) return admins;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|");
-                if (data.length >= 4) {
-                    Admin admin = new Admin(
-                        data[0], // userId
-                        data[1], // name
-                        "",      // icNum
-                        "",      // password
-                        "",      // email
-                        "",      // phoneNum
-                        data[2], // department
-                        data[3]  // accessLevel
-                    );
-                    admins.add(admin);
+        try {
+            List<String[]> extras = FileManager.readFile(ADMIN_FILE);
+            for (String[] user : FileManager.readFile(USERS_FILE)) {
+                if (user.length >= 7 && "Admin".equalsIgnoreCase(user[1])) {
+                    String dept = "-", access = "-";
+                    for (String[] ex : extras) {
+                        if (ex.length >= 3 && ex[0].equalsIgnoreCase(user[0])) {
+                            dept = ex[1];
+                            access = ex[2];
+                            break;
+                        }
+                    }
+                    admins.add(new Admin(user[0], user[2], user[3], user[6], user[4], user[5], dept, access));
                 }
             }
         } catch (IOException e) {
-            System.err.println("Error reading admin data: " + e.getMessage());
+            System.err.println("getAllAdmins failed: " + e.getMessage());
         }
-
         return admins;
     }
 
-    // PRIVATE HELPER METHODS
-    
+    // PRIVATE HELPERS
+
+    private void removeFromRoleFile(String role, String userId) {
+        String path = roleFilePath(role);
+        String[] header = roleHeader(role);
+        if (path == null || header == null) return;
+        try {
+            List<String[]> kept = new ArrayList<>();
+            boolean found = false;
+            for (String[] rec : FileManager.readFile(path)) {
+                if (rec.length > 0 && rec[0].equalsIgnoreCase(userId)) found = true;
+                else kept.add(rec);
+            }
+            if (found) rewriteFile(path, header, kept);
+        } catch (IOException e) {
+            System.err.println("removeFromRoleFile failed: " + e.getMessage());
+        }
+    }
+
     private String roleFilePath(String role) {
         switch (role.toUpperCase()) {
-            case "DOCTOR":          return DOCTOR_FILE_PATH;
-            case "PATIENT":         return PATIENT_FILE_PATH;
-            case "ADMIN":           return ADMIN_FILE_PATH;
-            case "MEDICAL_MANAGER": return MEDICAL_MANAGER_FILE_PATH;
+            case "DOCTOR":          return DOCTOR_FILE;
+            case "PATIENT":         return PATIENTS_FILE;
+            case "ADMIN":           return ADMIN_FILE;
+            case "MEDICAL MANAGER":
+            case "MEDICAL_MANAGER": return MANAGER_FILE;
             default:                return null;
         }
     }
 
-    private boolean appendLine(String filePath, String record) {
-        // Ensure directory exists
-        File file = new File(filePath);
-        if (file.getParentFile() != null && !file.getParentFile().exists()) {
-            file.getParentFile().mkdirs();
+    private String[] roleHeader(String role) {
+        switch (role.toUpperCase()) {
+            case "DOCTOR":          return DOCTOR_HEADER;
+            case "PATIENT":         return PATIENT_HEADER;
+            case "ADMIN":           return ADMIN_HEADER;
+            case "MEDICAL MANAGER":
+            case "MEDICAL_MANAGER": return MANAGER_HEADER;
+            default:                return null;
         }
+    }
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, true))) {
-            writer.write(record);
-            writer.newLine();
+    /** Truncates and rewrites a file — same pattern FileManager.updateData uses. */
+    private boolean rewriteFile(String filePath, String[] headers, List<String[]> records) {
+        try {
+            new FileWriter(filePath, false).close(); // truncate
+            for (String[] rec : records) {
+                fileManager.writeFile(filePath, headers, rec);
+            }
             return true;
         } catch (IOException e) {
-            System.err.println("Error writing to " + filePath + ": " + e.getMessage());
+            System.err.println("rewriteFile failed for " + filePath + ": " + e.getMessage());
             return false;
         }
     }
 
-    private boolean removeLineById(String filePath, String userId) {
-        File file = new File(filePath);
-        if (!file.exists()) return false;
-
-        List<String> linesToKeep = new ArrayList<>();
-        boolean found = false;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split("\\|");
-                if (data.length > 0 && data[0].equalsIgnoreCase(userId)) {
-                    found = true;
-                } else {
-                    linesToKeep.add(line);
-                }
-            }
-        } catch (IOException e) {
-            return false;
-        }
-
-        if (found) {
-            return overWriteFile(filePath, linesToKeep);
-        }
-        return false;
-    }
-
-    private boolean overWriteFile(String filePath, List<String> lines) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
-            for (String line : lines) {
-                writer.write(line);
-                writer.newLine();
-            }
-            return true;
-        } catch (IOException e) {
-            return false;
-        }
+    /** null/blank → "-" so no field is ever null and no record ever has zero-length values. */
+    private static String nz(String s) {
+        return (s == null || s.trim().isEmpty()) ? "-" : s.trim();
     }
 }
