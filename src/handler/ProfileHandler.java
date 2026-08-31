@@ -194,7 +194,8 @@ public class ProfileHandler {
                     user[3],
                     email.trim(),
                     Validator.finalPhoneNum(phoneNum),
-                    user[6]
+                    user[6],
+                    user.length >= 8 ? user[7] : "Active"
                 };
                 
                 fileManager.updateData(true, patientId, userHeader, userData, FilePath.USER.get(), null, null);
