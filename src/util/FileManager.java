@@ -64,7 +64,8 @@ public class FileManager {
         }
         
         try (BufferedWriter writeFile = new BufferedWriter(new FileWriter(filePath, true))) {
-            for (int i = 0; i < headers.length; i++) {
+            int fieldCount = Math.min(headers.length, data.length);
+            for (int i = 0; i < fieldCount; i++) {
                 writeFile.write(headers[i] + ": " + data[i] + "\n");            
             }
             writeFile.write("--------------------------------------------------\n");            
