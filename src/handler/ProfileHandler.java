@@ -22,7 +22,8 @@ public class ProfileHandler {
         "IC Number",
         "Email",
         "Phone Number",
-        "Password"
+        "Password",
+        "Status"
     };
     
     private static final String[] patientHeader = {
