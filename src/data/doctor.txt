@@ -1,0 +1,7 @@
+Doctor ID: DT031
+Name: STITCH
+Specialization: -
+Schedule: -
+Room No: -
+Status: Active
+--------------------------------------------------

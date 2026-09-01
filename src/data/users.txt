@@ -46,3 +46,11 @@ Email: minniemouse@gmail.com
 Phone Number: +60112223333
 Password: P@ssw0rd
 --------------------------------------------------
+User ID: DT031
+Role: Doctor
+Name: STITCH
+IC Number: 011022-07-0183
+Email: stitch@gmail.com
+Phone Number: +60123456789
+Password: Stitch@1234
+--------------------------------------------------
