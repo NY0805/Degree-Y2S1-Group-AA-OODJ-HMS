@@ -137,49 +137,13 @@ public class ProfileHandler {
         return new Patient(userId, name, icNum, password, email, phoneNum, address, emergencyNum, bloodType, allergies);
     }
     
-    public static String updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
-        String error;
+    public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
         
-        error = Validator.validateName(name);
-        if(error != null){
-            return error;
+        if(!Validator.validateName(name) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || !Validator.validatePhoneNum(emergencyNum) ||
+                !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || !Validator.validateCity(city) || !Validator.validateBloodType(bloodType)) {
+            return;
         }
-        
-        error = Validator.validateEmail(email);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validatePhoneNum(phoneNum);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validatePhoneNum(emergencyNum);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validateStreet(street);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validatePostcode(postcode);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validateCity(city);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validateBloodType(bloodType);
-        if(error != null){
-            return error;
-        }
-        
+                
         String fullAddress = street.trim() + ", " + postcode.trim() + " " + city.trim() + ", " + state.trim();
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         ArrayList<String[]> patients = FileManager.readFile(FilePath.PATIENT.get());
@@ -219,7 +183,5 @@ public class ProfileHandler {
                 break;
             }
         }
-        
-        return null;
     }
 }

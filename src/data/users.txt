@@ -77,7 +77,6 @@ IC Number: 970803-07-2113
 Email: hmh@gmail.com
 Phone Number: 012-3456789
 Password: NeoHmh$0803
-Status: Active
 --------------------------------------------------
 User ID: MA002
 Role: Medical Manager
@@ -86,7 +85,6 @@ IC Number: 970803-07-2113
 Email: oggy@gmail.com
 Phone Number: 012-3456789
 Password: Oggyy$0803
-Status: Active
 --------------------------------------------------
 User ID: MA003
 Role: Medical Manager
@@ -95,5 +93,4 @@ IC Number: 970803-07-2113
 Email: monkey@gmail.com
 Phone Number: 012-3456789
 Password: Monkey$0803
-Status: Active
 --------------------------------------------------

@@ -4,6 +4,7 @@
  */
 package model;
 import java.time.LocalDate;
+import javax.swing.JOptionPane;
 import util.Validator;
 
 public abstract class User {
@@ -56,43 +57,39 @@ public abstract class User {
         return password;
     }
     
-    public String setEmail(String email){
-        String error = Validator.validateEmail(email);
-        if(error != null){
-            return error;
+    public void setEmail(String email){
+        if(!Validator.validateEmail(email)){
+            return;
         }else{
             this.email = email.trim();
-            return null;
         }
     }
     
-    public String setName(String name){
-        String error = Validator.validateName(name);
-        if(error != null){
-            return error;
+    public void setName(String name){
+        if(!Validator.validateName(name)){
+            return;
         }else{
             this.name = name.trim().toUpperCase();
-            return null;
         }
     }
     
-    private String setPassword(String password){
-        String error = Validator.validatePassword(password);
-        if(error != null){
-            return error;
+    private void setPassword(String password){
+        if(!Validator.validatePassword(password)){
+            return;
         }else{
             this.password = password;
-            return null;
         }
     }
     
-    public String changePassword(String oldPassword, String newPassword){
+    public void changePassword(String oldPassword, String newPassword){
         if(!verifyPassword(oldPassword)){
-            return "Current password is incorrect.";
+            JOptionPane.showMessageDialog(null, "Current password is incorrect.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return;
         }else if(newPassword != null && newPassword.equals(oldPassword)){
-            return "New password should be different from old password.";
+            JOptionPane.showMessageDialog(null, "New password should be different from old password.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return;
         }else{
-            return setPassword(newPassword);
+            setPassword(newPassword);
         }
     }
     
@@ -100,13 +97,11 @@ public abstract class User {
         return (attempt != null && this.password != null && attempt.equals(this.password));
     }
     
-    public String setPhoneNum(String phoneNum){
-        String error = Validator.validatePhoneNum(phoneNum);
-        if(error != null){
-            return error;
+    public void setPhoneNum(String phoneNum){
+        if(!Validator.validatePhoneNum(phoneNum)){
+            return;
         }else{
             this.phoneNum = Validator.finalPhoneNum(phoneNum);
-            return null;
         }
     }
     

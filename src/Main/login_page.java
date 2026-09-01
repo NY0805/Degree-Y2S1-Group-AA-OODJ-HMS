@@ -13,6 +13,7 @@ import handler.RegisterHandler;
 import java.io.IOException;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import util.Validator;
 
 /**
  *
@@ -532,6 +533,10 @@ public class login_page extends javax.swing.JFrame {
         String email = tf_l_email.getText();
         String password = new String(tf_l_pwd.getPassword());
         String empId = tf_l_empid.getText();
+        
+        if (!Validator.validateEmail(email) || !Validator.validatePassword(password)) {
+            return;
+        }
         
         try{
             if(btn_role_patient.isSelected()){

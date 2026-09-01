@@ -4,6 +4,7 @@
  */
 package Patient;
 
+import javax.swing.JOptionPane;
 import model.Address;
 import model.User;
 import util.Validator;
@@ -18,22 +19,10 @@ public class Patient extends User{
         
         super(userId, name, icNum, password, email, phoneNum);
         
-        String addressError = setAddress(address);
-        if(addressError != null){
-            System.out.println(addressError);
-        }
-        
-        String emergencyNumError = setEmergencyNum(emergencyNum);
-        if(emergencyNumError != null){
-            System.out.println(emergencyNumError);
-        }
-        
-        String bloodTypeError = setBloodType(bloodType);
-        if(bloodTypeError != null){
-            System.out.println(bloodTypeError);
-        }
-        
-        this.allergies = setAllergies(allergies);
+        setAddress(address);
+        setEmergencyNum(emergencyNum);        
+        setBloodType(bloodType);       
+        setAllergies(allergies);
     }
     
     @Override
@@ -57,41 +46,41 @@ public class Patient extends User{
         return allergies;
     }
     
-    public String setAddress(Address address){
+    public boolean setAddress(Address address){
         if(address == null){
-            return "Address cannot be empty";
+            JOptionPane.showMessageDialog(null, "Address cannot be empty", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
         this.address = address;
-        return null;
+        return true;
     }
     
-    public String setEmergencyNum(String emergencyNum){
-        String error = Validator.validatePhoneNum(emergencyNum);
-        if(error != null){
-            return error;
+    public boolean setEmergencyNum(String emergencyNum){
+        if (!Validator.validatePhoneNum(emergencyNum)) {
+            return false;
         }else{
             this.emergencyNum = Validator.finalPhoneNum(emergencyNum);
-            return null;
+            return true;
         }
     }
     
-    public String setBloodType(String bloodType){
-        String error = Validator.validateBloodType(bloodType);
-        if(error != null){
-            return error;
+    public boolean setBloodType(String bloodType){
+        if(!Validator.validateBloodType(bloodType)){
+            return false;
         }else{
             this.bloodType = bloodType.trim().toUpperCase();
-            return null;
+            return true;
         }
     }
     
-    public String setAllergies(String allergies){
+    public boolean setAllergies(String allergies){
         if(allergies != null){
             this.allergies = allergies.trim();
+            return true;
         }else{
             this.allergies = "";
+            return true;
         }
-        return null;
     }
     
 }

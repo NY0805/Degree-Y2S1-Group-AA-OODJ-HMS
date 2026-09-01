@@ -5,50 +5,143 @@
 package util;
 
 import java.time.LocalDate;
+import javax.swing.JOptionPane;
 
 public class Validator {
 
-    public static String validateName(String name){
-        if (name == null || name.trim().isEmpty()){
-            return "Name cannot be empty.";
+    public static boolean validateName(String name){
+        if(name == null || name.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Name cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else if(!name.matches("[a-zA-Z ]+")) {
+            JOptionPane.showMessageDialog(null, "Name cannot contain numbers or symbols.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }else{
-            return null;
+            return true;
         }
     }
 
-    public static String validateEmail(String email){
+    public static boolean validateEmail(String email){
         if(email== null || email.trim().isEmpty()){
-            return "Email cannot be empty.";
+            JOptionPane.showMessageDialog(null, "Email cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }else if(!email.contains("@")||(!email.contains("."))){
-            return "Email format is invalid.";
-        }else{
-            return null;
+            JOptionPane.showMessageDialog(null, "Email format is invalid.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{            
+            return true;
         }
     }
 
-    public static String validatePassword(String password){
+    public static boolean validatePassword(String password){
         if(password == null || password.trim().isEmpty()){
-            return "Password cannot be empty.";
+            JOptionPane.showMessageDialog(null, "Password cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }else{
             String passwordFormat = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=()\\-])(?=\\S+$).{8,20}$";
             if(!password.matches(passwordFormat)){
-                return "Password must be 8-20 characters with uppercase, lowercase, digit and special character.";
+                JOptionPane.showMessageDialog(null, "Password must be 8-20 characters with uppercase, lowercase, digit and special character.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
             }else{
-                return null;
+                return true;
             }
         }
     }
 
-    public static String validatePhoneNum(String phoneNum){
+    public static boolean validatePhoneNum(String phoneNum){
         if(phoneNum == null || phoneNum.trim().isEmpty()){
-            return "Phone number cannot be empty.";
+            JOptionPane.showMessageDialog(null, "Phone number cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }else{
             String formatted = formatPhoneNum(phoneNum);
             if(!formatted.matches("1[0-9]{8,9}")){
-                return "Invalid phone number format.";
+                JOptionPane.showMessageDialog(null, "Invalid phone number format.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
             }else{
-                return null;
+                return true;
             }
+        }
+    }
+    
+    public static boolean validateIcNum(String icNum){
+        if(icNum == null || icNum.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "IC Number cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            String formatted = icNum.trim().replaceAll("-","");       
+            if (!formatted.matches("^\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\d{6}$")){
+                JOptionPane.showMessageDialog(null, "Invalid IC format.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }else{
+                return true;
+            }
+        }
+    }
+    
+    public static boolean validateStreet(String street){
+        if (street == null || street.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Street address cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
+        }
+    }
+    
+    public static boolean validatePostcode(String postcode){
+        if(postcode == null || !postcode.trim().matches("\\d{5}")){
+            JOptionPane.showMessageDialog(null, "Postcode must be 5 digits.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
+        }
+    }
+    
+    public static boolean validateCity(String city){
+        if(city == null || city.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "City cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
+        }
+    }
+    
+    public static boolean validateState(String state){
+        if(state == null || state.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "State cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
+        }
+    } 
+    
+    public static boolean validateBloodType(String bloodType){
+        if(bloodType == null || bloodType.trim().isEmpty()){
+            return true;
+        }else{
+            String type = bloodType.trim().toUpperCase();
+            if(!type.matches("A\\+|A-|B\\+|B-|AB\\+|AB-|O\\+|O-")){
+                JOptionPane.showMessageDialog(null, "Invalid blood type.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+        }
+        return true;
+    }
+    
+    public static boolean validateRating(int rating){
+        if (rating < 1 || rating > 5){
+            JOptionPane.showMessageDialog(null, "Rating must be between 1 and 5.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
+        }
+    }
+    
+    public static boolean validateDiagnosis(String diagnosis){
+        if(diagnosis == null || diagnosis.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Diagnosis cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
         }
     }
     
@@ -64,19 +157,6 @@ public class Validator {
     
     public static String finalPhoneNum(String phoneNum){
         return "+60" + formatPhoneNum(phoneNum);
-    }
-    
-    public static String validateIcNum(String icNum){
-        if(icNum == null || icNum.trim().isEmpty()){
-            return "IC Number cannot be empty.";
-        }else{
-            String formatted = icNum.trim().replaceAll("-","");       
-            if (!formatted.matches("^\\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\\d|3[01])\\d{6}$")){
-                return "Invalid IC format.";
-            }else{
-                return null;
-            }
-        }
     }
     
     public static String formatIcNum(String icNum){
@@ -112,67 +192,4 @@ public class Validator {
         return LocalDate.of(century + bornYear, bornMonth, bornDay);
     }
     
-    public static String validateStreet(String street){
-        if (street == null || street.trim().isEmpty()){
-            return "Street address cannot be empty.";
-        }else{
-            return null;
-        }
-    }
-    
-    public static String validatePostcode(String postcode){
-        if(postcode == null || !postcode.trim().matches("\\d{5}")){
-            return "Postcode must be 5 digits.";
-        }else{
-            return null;
-        }
-    }
-    
-    public static String validateCity(String city){
-        if(city == null || city.trim().isEmpty()){
-            return "City cannot be empty.";
-        }else{
-            return null;
-        }
-    }
-    
-    public static String validateState(String state){
-        if(state == null || state.trim().isEmpty()){
-            return "State cannot be empty.";
-        }else{
-            return null;
-        }
-    } 
-    
-    public static String validateBloodType(String bloodType){
-        if(bloodType == null || bloodType.trim().isEmpty()){
-            return null;
-        }
-        
-        String formatted = bloodType.trim().toUpperCase();
-        String[] validBloodType = {"A+","A-","B+","B-","AB+","AB-","O+","O-"};
-        
-        for(String bt : validBloodType){
-            if(bt.equals(formatted)){
-                return null;
-            }
-        }
-        return "Invalid blood type.";
-    }
-    
-    public static String validateRating(int rating){
-        if (rating < 1 || rating > 5){
-            return "Rating must be between 1 and 5.";
-        }else{
-            return null;
-        }
-    }
-    
-    public static String validateDiagnosis(String diagnosis){
-        if(diagnosis == null || diagnosis.trim().isEmpty()){
-            return "Diagnosis cannot be empty.";
-        }else{
-            return null;
-        }
-    }
 }

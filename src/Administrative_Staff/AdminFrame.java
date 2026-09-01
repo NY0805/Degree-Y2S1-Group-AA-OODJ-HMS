@@ -1811,15 +1811,10 @@ public class AdminFrame extends javax.swing.JFrame {
         String password = new String(txtPassword.getPassword()).trim();
         String status = cmbStatus.getSelectedItem().toString();
 
-        String error = Validator.validateName(name);
-        if (error == null) error = Validator.validateIcNum(icNum);
-        if (error == null) error = Validator.validateEmail(email);
-        if (error == null) error = Validator.validatePhoneNum(phone);
-        if (error == null) error = Validator.validatePassword(password);
-        if (error != null) {
-            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
+        if (!Validator.validateIcNum(icNum) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phone) || !Validator.validatePassword(password)) {
             return;
         }
+        
         name = name.toUpperCase();
         
         try {
@@ -1872,10 +1867,7 @@ public class AdminFrame extends javax.swing.JFrame {
             return;
         }
 
-        String error = Validator.validateEmail(email);
-        if (error == null) error = Validator.validatePhoneNum(phone);
-        if (error != null) {
-            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
+        if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
             return;
         }
 
@@ -1888,9 +1880,9 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
 
         String icNum = txtICNum.getText().trim();
-        if (!icNum.isEmpty()) {
-            String icError = Validator.validateIcNum(icNum);
-            if (icError != null) { JOptionPane.showMessageDialog(this, icError, "Validation Error", JOptionPane.ERROR_MESSAGE); return; }
+        
+        if (!Validator.validateIcNum(icNum)) {
+            return;
         }
 
         if (adminHandler.updateUser(uId, name, icNum, password, email, phone, role, status)) {
