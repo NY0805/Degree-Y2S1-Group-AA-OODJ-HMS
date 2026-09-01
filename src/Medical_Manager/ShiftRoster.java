@@ -49,8 +49,9 @@ public class ShiftRoster {
         this.shiftScheduleDate = null;
     }
     
-    public ShiftRoster(JTable shiftRosterTable) {
+    public ShiftRoster(JTable shiftRosterTable, JLabel weekChooser) {
         this.shiftRosterTable = shiftRosterTable;
+        this.weekChooser = weekChooser;
         
         this.model = (DefaultTableModel) shiftRosterTable.getModel();
         this.shiftTableSorter = new TableRowSorter<>(model);
@@ -69,10 +70,6 @@ public class ShiftRoster {
         return weekChooser;
     }
     
-//    public void setWeekChooser(JLabel weekChooser) {
-//        this.weekChooser = weekChooser;
-//    }
-        
     public void addShift(String id, String[] shiftData) throws IOException {
         FileManager writeShiftFile = new FileManager();
         writeShiftFile.updateData(false, id, headers, shiftData, shiftRosterFile, null, "Shift added successfully!"); 
@@ -101,7 +98,7 @@ public class ShiftRoster {
         }
     }
     
-    public static void updateWeekDisplay(JLabel weekChooser, LocalDate weekStart) {
+    public void updateWeekDisplay(LocalDate weekStart) {
         LocalDate weekEnd = weekStart.plusDays(6);
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd MMM", Locale.ENGLISH);
         weekChooser.setText("Week " + weekStart.format(formatter) + "–" + weekEnd.format(formatter));

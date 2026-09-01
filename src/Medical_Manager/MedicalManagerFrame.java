@@ -16,7 +16,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import javax.swing.ImageIcon;
@@ -25,8 +24,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
-import javax.swing.SpinnerDateModel;
-import javax.swing.SpinnerNumberModel;
 import javax.swing.border.TitledBorder;
 import model.FilePath;
 import util.*;
@@ -43,9 +40,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;
     
-    private String selectedDepartmentId, selectedShiftId, selectedAssessmentId, selectedCheckupId, selectedRequestId;
-    
+    private String selectedDepartmentId, selectedShiftId, selectedAssessmentId, selectedCheckupId, selectedRequestId;    
     private JLabel[] navigationLabels;
+    
+    private String medicalManagerId;
     
     private Department departmentObj;
     private ShiftRoster shiftRosterObj;
@@ -62,9 +60,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private LocalDate currentWeekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
     private LocalDate currentWeekEnd = currentWeekStart.plusDays(6);;
         
-    public MedicalManagerFrame() throws IOException {        
+    public MedicalManagerFrame(String id) throws IOException {        
         initComponents();       
 
+        this.medicalManagerId = id;
+        MedicalManager.loadProfile(medicalManagerId, lb_profile_emp_id, tf_profile_name, tf_profile_phone, tf_profile_email);
+        
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
         setIconImage(icon.getImage());        
@@ -76,7 +77,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         //initialize each object
         departmentObj = new Department(table_department_list);
-        shiftRosterObj = new ShiftRoster(table_shift_roster);
+        shiftRosterObj = new ShiftRoster(table_shift_roster, lb_shift_week);
         checkupObj = new Checkup(table_checkup_list);
         assessmentObj = new Assessment(table_ass_list);
         leaveRequestObj = new LeaveRequest(table_leave_request_list);        
@@ -106,8 +107,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         
-        //loaf shift roster into table initially based on current week
-        ShiftRoster.updateWeekDisplay(lb_shift_week, currentWeekStart);
+        //load shift roster into table initially based on current week
+        shiftRosterObj.updateWeekDisplay(currentWeekStart);
         
         // time spinner setting        
         spinner_start_hour.setEditor(new JSpinner.DateEditor(spinner_start_hour, "HH:mm"));
@@ -124,20 +125,20 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         // load data to table
         //department
         TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-        departmentTableLoader.loadDataToTable(0, 1, 3, 4, 5, 6);
+        departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6);
         //shift rosters
         TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
         shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, lb_shift_week);
         table_shift_roster.setFocusable(false);
         //assessment
         TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
-        assessmentTableLoader.loadDataToTable(0, 1, 3, 4, 5);
+        assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
         //checkup
         TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
-        checkupTableLoader.loadDataToTable(0, 1, 3, 5, 6, 7);
+        checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
         //leave request
         TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
-        leaveTableLoader.loadDataToTable(0, 1, 2, 3, 5, 6);
+        leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);
         leaveRequestObj.sortLeaveRequestTable(table_leave_request_list);
         
         //update total department panel
@@ -184,6 +185,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             String[] time = departmentDisplay[5].split(" - ");
                             spinner_start_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[0]));
                             spinner_end_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[1]));
+                            
+                            TableLoader dptDoctorTable = new TableLoader("src/data/users.txt", table_dpt_doctor_list);
+                            dptDoctorTable.loadDataToTable("doctor", 0, 2, 4, 5);
                             
                             modify_department_dialog.pack();
                             modify_department_dialog.setVisible(true);
@@ -427,7 +431,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         ta_dpt_desc1 = new javax.swing.JTextArea();
         lb_name3 = new javax.swing.JLabel();
         shift_table_container1 = new javax.swing.JScrollPane();
-        table_shift_overview1 = new javax.swing.JTable();
+        table_dpt_doctor_list = new javax.swing.JTable();
         btn_save_modify_dpt = new javax.swing.JButton();
         pn_dpt_details1 = new javax.swing.JPanel();
         lb_dpt_name1 = new javax.swing.JLabel();
@@ -1101,7 +1105,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_name3.setForeground(new java.awt.Color(31, 78, 121));
         lb_name3.setText("Department Doctor List");
 
-        table_shift_overview1.setModel(new javax.swing.table.DefaultTableModel(
+        table_dpt_doctor_list.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"DT012", "James", null, null},
                 {"DT793", "Emily", null, null},
@@ -1127,14 +1131,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        table_shift_overview1.setRowHeight(25);
-        shift_table_container1.setViewportView(table_shift_overview1);
-        if (table_shift_overview1.getColumnModel().getColumnCount() > 0) {
-            table_shift_overview1.getColumnModel().getColumn(0).setResizable(false);
-            table_shift_overview1.getColumnModel().getColumn(1).setResizable(false);
-            table_shift_overview1.getColumnModel().getColumn(1).setPreferredWidth(300);
-            table_shift_overview1.getColumnModel().getColumn(2).setResizable(false);
-            table_shift_overview1.getColumnModel().getColumn(3).setResizable(false);
+        table_dpt_doctor_list.setRowHeight(25);
+        shift_table_container1.setViewportView(table_dpt_doctor_list);
+        if (table_dpt_doctor_list.getColumnModel().getColumnCount() > 0) {
+            table_dpt_doctor_list.getColumnModel().getColumn(0).setResizable(false);
+            table_dpt_doctor_list.getColumnModel().getColumn(1).setResizable(false);
+            table_dpt_doctor_list.getColumnModel().getColumn(1).setPreferredWidth(300);
+            table_dpt_doctor_list.getColumnModel().getColumn(2).setResizable(false);
+            table_dpt_doctor_list.getColumnModel().getColumn(3).setResizable(false);
         }
 
         btn_save_modify_dpt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -4017,24 +4021,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         lb_profile_emp_id.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_profile_emp_id.setForeground(new java.awt.Color(0, 0, 0));
-        lb_profile_emp_id.setText("M001");
 
         tf_profile_name.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        tf_profile_name.setText("James");
 
         lb_profile_gender.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_profile_gender.setForeground(new java.awt.Color(0, 0, 0));
-        lb_profile_gender.setText("Male");
 
         lb_profile_dob.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_profile_dob.setForeground(new java.awt.Color(0, 0, 0));
-        lb_profile_dob.setText("03/08/2026");
 
         tf_profile_phone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        tf_profile_phone.setText("012-3456789");
 
         tf_profile_email.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        tf_profile_email.setText("james@hospital.com");
 
         javax.swing.GroupLayout jPanel20Layout = new javax.swing.GroupLayout(jPanel20);
         jPanel20.setLayout(jPanel20Layout);
@@ -4075,7 +4073,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addGroup(jPanel20Layout.createSequentialGroup()
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel70)
-                            .addComponent(lb_profile_emp_id))
+                            .addComponent(lb_profile_emp_id, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel69)
@@ -4087,7 +4085,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             .addComponent(jLabel71))
                         .addGap(12, 12, 12)
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lb_profile_dob)
+                            .addComponent(lb_profile_dob, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel73))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -4403,6 +4401,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         profileCard.show(card_layout_container, "profile");
         
         NavigationHandler.activeLabel(lb_profile, navigationLabels);
+        
+        //show profile info
+        
     }//GEN-LAST:event_lb_profileMouseClicked
 
     private void lb_assessmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_assessmentMouseClicked
@@ -4459,7 +4460,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             //reload table
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-            departmentTableLoader.loadDataToTable(0, 1, 3, 4, 5, 6);
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4490,7 +4491,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             //reload table
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-            departmentTableLoader.loadDataToTable(0, 1, 3, 4, 5, 6);
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4594,7 +4595,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         
             //reload table
             TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
-            assessmentTableLoader.loadDataToTable(0, 1, 3, 4, 5);
+            assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4629,7 +4630,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             //reload table
             TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
-            assessmentTableLoader.loadDataToTable(0, 1, 3, 4, 5);
+            assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4685,7 +4686,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         
             //reload table
             TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
-            checkupTableLoader.loadDataToTable(0, 1, 3, 5, 6, 7);
+            checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4732,7 +4733,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             //reload table
             TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
-            checkupTableLoader.loadDataToTable(0, 1, 3, 5, 6, 7);
+            checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4767,7 +4768,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                     
             //reload table
             TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
-            leaveTableLoader.loadDataToTable(0, 1, 2, 3, 5, 6);
+            leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4807,9 +4808,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
             currentWeekStart = previousWeekStart;
             currentWeekEnd = previousWeekEnd;
-            ShiftRoster prevWeekShift = new ShiftRoster();
-            prevWeekShift.goToPreviousWeek(currentWeekStart, currentWeekEnd, table_shift_roster);
-            prevWeekShift.updateWeekDisplay(lb_shift_week, previousWeekStart);
+            shiftRosterObj.goToPreviousWeek(currentWeekStart, currentWeekEnd, table_shift_roster);
+            shiftRosterObj.updateWeekDisplay(previousWeekStart);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4840,9 +4840,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
             currentWeekStart = nextWeekStart;
             currentWeekEnd = nextWeekEnd;
-            ShiftRoster nextWeekShift = new ShiftRoster();
-            nextWeekShift.goToNextWeek(currentWeekStart, currentWeekEnd, table_shift_roster);
-            nextWeekShift.updateWeekDisplay(lb_shift_week, nextWeekStart);
+            shiftRosterObj.goToNextWeek(currentWeekStart, currentWeekEnd, table_shift_roster);
+            shiftRosterObj.updateWeekDisplay(nextWeekStart);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -4935,13 +4934,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {
-            try {
-                new MedicalManagerFrame().setVisible(true);
-            } catch (IOException ex) {
-                System.getLogger(MedicalManagerFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
-        });
+        //java.awt.EventQueue.invokeLater(() -> new MedicalManagerFrame(medicalManagerId).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -5261,8 +5254,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JTable table_ass_list;
     private javax.swing.JTable table_checkup_list;
     private javax.swing.JTable table_department_list;
+    private javax.swing.JTable table_dpt_doctor_list;
     private javax.swing.JTable table_leave_request_list;
-    private javax.swing.JTable table_shift_overview1;
     private javax.swing.JTable table_shift_roster;
     private javax.swing.JTextField tf_ass_name;
     private javax.swing.JTextField tf_ass_name1;

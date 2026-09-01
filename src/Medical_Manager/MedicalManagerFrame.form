@@ -921,7 +921,7 @@
 
                   <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                   <SubComponents>
-                    <Component class="javax.swing.JTable" name="table_shift_overview1">
+                    <Component class="javax.swing.JTable" name="table_dpt_doctor_list">
                       <Properties>
                         <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                           <Table columnCount="4" rowCount="4">
@@ -6665,7 +6665,7 @@
                                   <Group type="102" attributes="0">
                                       <Group type="103" groupAlignment="3" attributes="0">
                                           <Component id="jLabel70" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="lb_profile_emp_id" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lb_profile_emp_id" alignment="3" min="-2" pref="20" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="3" attributes="0">
@@ -6681,7 +6681,7 @@
                                       </Group>
                                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="3" attributes="0">
-                                          <Component id="lb_profile_dob" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="lb_profile_dob" alignment="3" min="-2" pref="20" max="-2" attributes="0"/>
                                           <Component id="jLabel73" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -6776,7 +6776,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="0" green="0" red="0" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="M001"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JTextField" name="tf_profile_name">
@@ -6784,7 +6783,6 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="14" style="0"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="James"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="lb_profile_gender">
@@ -6795,7 +6793,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="0" green="0" red="0" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="Male"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="lb_profile_dob">
@@ -6806,7 +6803,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="0" green="0" red="0" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="03/08/2026"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JTextField" name="tf_profile_phone">
@@ -6814,7 +6810,6 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="14" style="0"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="012-3456789"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JTextField" name="tf_profile_email">
@@ -6822,7 +6817,6 @@
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="14" style="0"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="james@hospital.com"/>
                       </Properties>
                     </Component>
                   </SubComponents>

@@ -51,6 +51,7 @@ public class FileManager {
     }
     
     // Write all data
+    // don't use this function, it already be used in the updateData() below
     public void writeFile(String filePath, String[] headers, String[] data) throws IOException {
         if (data.length == 0) {
             System.out.println("No data to write!");
@@ -73,6 +74,8 @@ public class FileManager {
     }
     
     // Add or update record
+    // isEdit = false   ->   add data
+    // isEdit = true    ->   modify data
     public void updateData(boolean isEdit, String currentId, String[] headers, String[] dataToUpdate, String filepath, String updateMessage, String addMessage) throws IOException {
         ArrayList<String[]> objectData = readFile(filepath);
         String[] dataHeaders = headers;

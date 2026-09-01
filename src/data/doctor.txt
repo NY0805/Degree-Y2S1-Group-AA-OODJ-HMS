@@ -5,3 +5,17 @@ Schedule: -
 Room No: -
 Status: Active
 --------------------------------------------------
+Doctor ID: DT032
+Name: BANANA
+Specialization: -
+Schedule: -
+Room No: -
+Status: Active
+--------------------------------------------------
+Doctor ID: DT033
+Name: JERRY
+Specialization: -
+Schedule: -
+Room No: -
+Status: Active
+--------------------------------------------------

@@ -54,3 +54,46 @@ Email: stitch@gmail.com
 Phone Number: +60123456789
 Password: Stitch@1234
 --------------------------------------------------
+User ID: DT032
+Role: Doctor
+Name: BANANA
+IC Number: 011022-07-0183
+Email: banana@gmail.com
+Phone Number: +60123456789
+Password: Banana@1234
+--------------------------------------------------
+User ID: DT033
+Role: Doctor
+Name: JERRY
+IC Number: 011022-07-0183
+Email: jerry@gmail.com
+Phone Number: +60123456789
+Password: Jerry@1234
+--------------------------------------------------
+User ID: MA001
+Role: Medical Manager
+Name: HMH
+IC Number: 970803-07-2113
+Email: hmh@gmail.com
+Phone Number: 012-3456789
+Password: NeoHmh$0803
+Status: Active
+--------------------------------------------------
+User ID: MA002
+Role: Medical Manager
+Name: OGGY
+IC Number: 970803-07-2113
+Email: oggy@gmail.com
+Phone Number: 012-3456789
+Password: Oggyy$0803
+Status: Active
+--------------------------------------------------
+User ID: MA003
+Role: Medical Manager
+Name: MONKEY
+IC Number: 970803-07-2113
+Email: monkey@gmail.com
+Phone Number: 012-3456789
+Password: Monkey$0803
+Status: Active
+--------------------------------------------------

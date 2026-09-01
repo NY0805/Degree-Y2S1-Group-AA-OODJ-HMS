@@ -64,4 +64,17 @@ public class LoginHandler {
         
         return null;
     }
+    
+    public static String[] getUserProfile(String userId) throws IOException {
+        
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.USER.get());
+
+        for (String[] row : dataList) {
+            if (row[0].equals(userId)) {
+                return row;
+            }
+        }
+
+        return null;
+    }
 }

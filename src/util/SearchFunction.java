@@ -6,15 +6,7 @@ package util;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
 import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.RowFilter;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableRowSorter;
-import model.FilePath;
 import static util.FileManager.readFile;
 
 /**

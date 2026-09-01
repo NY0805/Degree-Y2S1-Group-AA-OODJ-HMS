@@ -25,6 +25,7 @@ public class FilterFunction {
     private RowFilter<DefaultTableModel, Object> searchFilter;
     private RowFilter<DefaultTableModel, Object> comboFilter;
 
+    //search bar function
     public void setSearchFilter(JTextField searchTextField, TableRowSorter<DefaultTableModel> tableSorter) {
         String text = searchTextField.getText();
         if (text.isEmpty()) {
@@ -58,6 +59,7 @@ public class FilterFunction {
         updateFilter(tableSorter);
     }
 
+    //dropdown filter (combobox)
     public void setComboFilter(JComboBox comboboxFilter, 
             TableRowSorter<DefaultTableModel> tableSorter, String defaultSelection, int tableColumnToFilter) {
         
@@ -71,7 +73,8 @@ public class FilterFunction {
 
         updateFilter(tableSorter);
     }
-        
+    
+    //can filter within search or search within filter (combine search and filter)
     public void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
 
         if (searchFilter != null && comboFilter != null) {

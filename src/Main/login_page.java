@@ -11,11 +11,8 @@ import Patient.PatientFrame;
 import handler.LoginHandler;
 import handler.RegisterHandler;
 import java.io.IOException;
-import java.util.ArrayList;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
-import model.User;
-import util.FileManager;
 
 /**
  *
@@ -526,7 +523,6 @@ public class login_page extends javax.swing.JFrame {
         updateVisibility();
         
         int index = tp_login_register.indexOfComponent(pn_register);
-
         if (index == -1) { // -1 means the tab not found
             tp_login_register.addTab("Register", pn_register);
         }
@@ -574,7 +570,7 @@ public class login_page extends javax.swing.JFrame {
                         
                     }else if(role.equals("Medical Manager")){
                         JOptionPane.showMessageDialog(this, "Login successful!");                        
-                        MedicalManagerFrame medicalManagerFrame = new MedicalManagerFrame();
+                        MedicalManagerFrame medicalManagerFrame = new MedicalManagerFrame(staffId);
                         medicalManagerFrame.setVisible(true);
                         dispose();
                     }
@@ -589,52 +585,12 @@ public class login_page extends javax.swing.JFrame {
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, e.getMessage());
         }
-        
-//        try {
-//            ArrayList<String[]> userFile = FileManager.readFile("src/data/users.txt");
-//            for (String[] user : userFile) {
-//                for (int i = 0; i < user.length; i++) {
-//                    if (btn_role_patient.isSelected()) {
-//                        if (email.contains(user[4]) && password.contains(user[6])) {
-//                            JOptionPane.showMessageDialog(
-//                                null, "Login successfully!", 
-//                                null, JOptionPane.INFORMATION_MESSAGE);
-//                            System.out.println(user);
-//                            
-//                        } else {
-//                            JOptionPane.showMessageDialog(
-//                                null, "Invalid username or password. Please enter again.", 
-//                                null, JOptionPane.ERROR_MESSAGE);
-//                        }
-//                    } else if (btn_role_staff.isSelected()) {
-//                        if (empId.contains(user[0]) && password.contains(user[6])) {
-//                            JOptionPane.showMessageDialog(
-//                                null, "Login successfully!", 
-//                                null, JOptionPane.INFORMATION_MESSAGE);
-//                            System.out.println(user);
-//                            
-//                        } else {
-//                            JOptionPane.showMessageDialog(
-//                                null, "Invalid username or password. Please enter again.", 
-//                                null, JOptionPane.ERROR_MESSAGE);
-//                        }
-//                    }
-//                    break;
-//                }
-//                break;
-//            }
-//        } catch (IOException e) {
-//            System.err.println("Error: " + e.getMessage());
-//        }
-        
-        
     }//GEN-LAST:event_btn_loginActionPerformed
 
     private void btn_role_staffItemStateChanged(java.awt.event.ItemEvent evt) {                                                
         updateVisibility();
         
         int index = tp_login_register.indexOfComponent(pn_register);
-
         if (index != -1) {
             tp_login_register.removeTabAt(index);
         }
