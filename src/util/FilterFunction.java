@@ -75,6 +75,7 @@ public class FilterFunction {
     }
     
     //can filter within search or search within filter (combine search and filter)
+    //no need call this function
     public void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
 
         if (searchFilter != null && comboFilter != null) {

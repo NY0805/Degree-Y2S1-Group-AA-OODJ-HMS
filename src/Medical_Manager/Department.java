@@ -12,7 +12,6 @@ import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
 
-
 public class Department {
     private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours;
     private int totalDoctors;
@@ -21,7 +20,9 @@ public class Department {
     private JTable departmentTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> dptTableSorter;
+    private String[] originalData;
     
+    //constructor
     public Department() {
         this.id = "DP000";
         this.departmentName = null;
@@ -40,6 +41,7 @@ public class Department {
         departmentTable.setRowSorter(dptTableSorter);
     }
     
+     //getter
     public JTable getDepartmentTable() {
         return departmentTable;
     }
@@ -51,7 +53,23 @@ public class Department {
     public int getTotalDoctor() {
         return totalDoctors;
     }
-        
+    
+    public String[] getOriginalData() {
+        if (originalData == null) {
+            return null;
+        }
+        return originalData.clone();
+    }
+    
+    //setter
+    public void setOriginalData(String[] data) {
+        if (data == null) {
+            originalData = null;
+        } else {
+             originalData = data.clone();
+        }
+    }
+    
     public void createDepartment(String id, String[] departmentData) throws IOException {                
         FileManager writeDepartmentFile = new FileManager();
         writeDepartmentFile.updateData(false, id, headers, departmentData, departmentFile, null, "Department created successfully!");        
@@ -71,5 +89,23 @@ public class Department {
         for (String[] row : dataList) {
             cb_department.addItem(row[4]);
         }
+    }
+        
+    public boolean checkDuplicate(String id, String department, boolean isEdit) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
+
+        for (String[] row : dataList) {
+            if (isEdit) {
+                if (!row[0].equals(id) && row[1].equalsIgnoreCase(department)) {
+                    return true;
+                }
+            } else {
+                if (row[1].equalsIgnoreCase(department)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

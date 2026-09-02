@@ -493,12 +493,16 @@ public class login_page extends javax.swing.JFrame {
         String password = new String(tf_l_pwd.getPassword());
         String empId = tf_l_empid.getText();
         
-        if (!Validator.validateEmail(email) || !Validator.validatePassword(password)) {
+        if (!Validator.validatePassword(password)) {
             return;
         }
         
         try{
             if(btn_role_patient.isSelected()){
+                if (!Validator.validateEmail(email)) {
+                    return;
+                }
+                
                 String patientId = LoginHandler.loginPatient(email, password);
                 
                 if(patientId != null){
@@ -514,8 +518,16 @@ public class login_page extends javax.swing.JFrame {
                     tf_l_email.requestFocus();
                 }
             }else if(btn_role_staff.isSelected()){
+                
+                //check input is null or not
+                if (empId == null) {
+                    JOptionPane.showMessageDialog(null, "Employee ID cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
                 String staffId = LoginHandler.loginStaff(empId, password);
                 
+                //check return id is null orn ot
                 if(staffId != null){
                     
                     String role = LoginHandler.getUserRole(staffId);

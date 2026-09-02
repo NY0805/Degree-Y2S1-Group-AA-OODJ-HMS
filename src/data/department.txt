@@ -2,7 +2,7 @@ Department ID: DP156
 Department Name: Cardiology
 Description: Heyhye
 H.O.D: Peter
-Location: Block c
+Location: Block A, Level 3
 Operating Hours: 22:27 - 22:27
 No. of Doctors: 7
 --------------------------------------------------
@@ -10,7 +10,7 @@ Department ID: DP933
 Department Name: Neurology
 Description: hmh
 H.O.D: James
-Location: Block Z
+Location: Block B, Level 5
 Operating Hours: 21:33 - 21:37
 No. of Doctors: 10
 --------------------------------------------------
@@ -18,7 +18,7 @@ Department ID: DP528
 Department Name: Dermatology
 Description: xyz
 H.O.D: Lily
-Location: Block B
+Location: Block A, Level 6
 Operating Hours: 03:44 - 21:44
 No. of Doctors: 3
 --------------------------------------------------
@@ -26,7 +26,7 @@ Department ID: DP760
 Department Name: Zaa
 Description: bbb
 H.O.D: Emily
-Location: Vc
+Location: Block C, Level 4
 Operating Hours: 08:27 - 22:27
 No. of Doctors: 0
 --------------------------------------------------
@@ -34,7 +34,7 @@ Department ID: DP737
 Department Name: Bbb
 Description: bbb
 H.O.D: James
-Location: Bbb
+Location: Block D, Level 3
 Operating Hours: 08:59 - 08:59
 No. of Doctors: 0
 --------------------------------------------------
@@ -42,7 +42,31 @@ Department ID: DP599
 Department Name: Avx
 Description: sdfwdfc
 H.O.D: James
-Location: Dscdwefdc
+Location: Block A, Level 6
 Operating Hours: 21:14 - 21:14
+No. of Doctors: 0
+--------------------------------------------------
+Department ID: DP857
+Department Name: A
+Description: 
+H.O.D: James
+Location: Block B, Level 6
+Operating Hours: 22:17 - 22:17
+No. of Doctors: 0
+--------------------------------------------------
+Department ID: DP440
+Department Name: Neurology
+Description: 
+H.O.D: James
+Location: Block A, Level 3
+Operating Hours: 22:18 - 22:18
+No. of Doctors: 0
+--------------------------------------------------
+Department ID: DP524
+Department Name: Neurology
+Description: 
+H.O.D: James
+Location: Block A, Level 3
+Operating Hours: 22:20 - 22:20
 No. of Doctors: 0
 --------------------------------------------------

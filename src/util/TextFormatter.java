@@ -10,15 +10,18 @@ package util;
  */
 public class TextFormatter {
     
-    public static String firstLetterUpper(String context) {
-        String[] words = context.toLowerCase().split(" ");
-        String result = "";
+    public static String firstLetterUpper(String context) {        
 
+        if (context == null || context.isEmpty()) {
+            return "";
+        }
+        String[] words = context.toLowerCase().split("\\s+");
+        String result = "";
         for (String word : words) {
             result += word.substring(0, 1).toUpperCase()
                     + word.substring(1) + " ";
         }
-
+        
         return result.trim();
     }
     
