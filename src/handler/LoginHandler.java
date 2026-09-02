@@ -16,12 +16,13 @@ public class LoginHandler {
     public static String loginPatient(String email, String password) throws IOException{
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         for (String[] user : users){
-            if(user.length >= 7){
+            if(user.length >= 10){
                 String role = user[1];
-                String storedEmail = user[4];
-                String storedPassword = user[6];
+                String storedEmail = user[6];
+                String storedPassword = user[8];
+                String status = user[9];
                 
-                if(role.equals("Patient") && storedEmail.equals(email.trim()) && storedPassword.equals(password)){
+                if(role.equals("Patient") && storedEmail.equals(email.trim()) && storedPassword.equals(password) && status.equals("Active")){
                     return user[0];
                 }
             }
@@ -38,9 +39,10 @@ public class LoginHandler {
             if(user.length >= 7){
                 String role = user[1];
                 String storedId = user[0];
-                String storedPassword = user[6];
+                String storedPassword = user[8];
+                String status = user[9];
                 
-                if(!role.equals("Patient") && storedId.equals(userId.trim()) && storedPassword.equals(password)){
+                if(!role.equals("Patient") && storedId.equals(userId.trim()) && storedPassword.equals(password) && status.equals("Active")){
                     return user[0];
                 }
             }
