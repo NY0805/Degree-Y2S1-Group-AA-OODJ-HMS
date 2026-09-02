@@ -14,23 +14,26 @@ import util.IdGenerator;
 
 public class RegisterHandler {
     
-    private static final String[] userHeader = {"User ID","Role","Name","IC Number","Email","Phone Number","Password","Status"};
+    private static final String[] userHeader = {"User ID","Role","Name","IC Number","Gender","Date of Birth","Email","Phone Number","Password","Status"};
     private static final String[] patientHeader = {"Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"};
     
     public static boolean registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password) throws IOException{
         
-        if (!Validator.validateName(name, "Name") || !Validator.validateIcNum(icNum) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) ||
-                !Validator.validatePhoneNum(emergencyNum) || !Validator.validatePassword(password)) {
+        if (!Validator.validateName(name, "Name") || 
+                !Validator.validateIcNum(icNum) || 
+                !Validator.validateEmail(email) || 
+                !Validator.validatePhoneNum(phoneNum) ||
+                !Validator.validatePhoneNum(emergencyNum) 
+                || !Validator.validatePassword(password)) {
+            
             return false;
         }
         
-        // TO BE CONFIRMED
         if(address == null || address.trim().isEmpty()){
             JOptionPane.showMessageDialog(null, "Address cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }
         
-        // Check for duplicate info
         if(emailExists(email)){
             JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
@@ -43,11 +46,19 @@ public class RegisterHandler {
         
         String patientId = generateUserId("patient");
         
+        String formattedIc = Validator.formatIcNum(icNum);
+        
+        String gender = Validator.getGenderFromIc(formattedIc);
+        
+        String dob = Validator.getDobFromIc(formattedIc).toString();
+        
         String[] userData = {
             patientId,
             "Patient",
             name.trim().toUpperCase(),
-            Validator.formatIcNum(icNum),
+            formattedIc,
+            gender,
+            dob,
             email.trim(),
             Validator.finalPhoneNum(phoneNum),
             password,
