@@ -9,12 +9,12 @@ import javax.swing.JOptionPane;
 
 public class Validator {
 
-    public static boolean validateName(String name){
+    public static boolean validateName(String name, String objName){
         if(name == null || name.trim().isEmpty()){
-            JOptionPane.showMessageDialog(null, "Name cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, objName + " cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }else if(!name.matches("[a-zA-Z ]+")) {
-            JOptionPane.showMessageDialog(null, "Name cannot contain numbers or symbols.", "Failed", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, objName + " cannot contain numbers or symbols.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }else{
             return true;

@@ -5,16 +5,12 @@
 package Medical_Manager;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
-import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
-import util.FilterFunction;
-import util.SearchFunction;
 
 
 public class Department {

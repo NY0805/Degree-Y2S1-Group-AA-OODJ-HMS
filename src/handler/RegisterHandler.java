@@ -19,7 +19,7 @@ public class RegisterHandler {
     
     public static boolean registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password) throws IOException{
         
-        if (!Validator.validateName(name) || !Validator.validateIcNum(icNum) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) ||
+        if (!Validator.validateName(name, "Name") || !Validator.validateIcNum(icNum) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) ||
                 !Validator.validatePhoneNum(emergencyNum) || !Validator.validatePassword(password)) {
             return false;
         }

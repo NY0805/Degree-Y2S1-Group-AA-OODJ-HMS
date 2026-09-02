@@ -367,7 +367,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         
-        //load selection of combobox
+        //load selection into combobox
         departmentObj.filterDptComboBox(cb_select_department);
         checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false);
         assessmentObj.filterAssComboBox(cb_ass_status);
@@ -4400,10 +4400,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         CardLayout profileCard = (CardLayout) card_layout_container.getLayout();
         profileCard.show(card_layout_container, "profile");
         
-        NavigationHandler.activeLabel(lb_profile, navigationLabels);
-        
-        //show profile info
-        
+        NavigationHandler.activeLabel(lb_profile, navigationLabels);        
     }//GEN-LAST:event_lb_profileMouseClicked
 
     private void lb_assessmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_assessmentMouseClicked
@@ -4434,18 +4431,22 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String departmentName = TextFormatter.firstLetterUpper(tf_dpt_name.getText());
         String departmentDesc = ta_dpt_desc.getText();
         String headOfDepartment = cb_HOD.getSelectedItem().toString();
-        String location = TextFormatter.firstLetterUpper(tf_location.getText());                
+        String location = TextFormatter.firstLetterUpper(tf_location.getText());   //might change to combobox             
         String hourStart = new SimpleDateFormat("HH:mm").format(spinner_start_hour.getValue());
         String hourEnd = new SimpleDateFormat("HH:mm").format(spinner_end_hour.getValue());
         String operatingHours = hourStart + " - " + hourEnd;
-                
+        
+        if (!Validator.validateName(departmentName, "Department name")) {
+            return;
+        }
+        
         Department addDepartment = new Department();
         String[] departmentData = {departmentId, departmentName, departmentDesc, headOfDepartment, 
             location, operatingHours, String.valueOf(addDepartment.getTotalDoctor())};        
         
-        try {
+        try {            
+            addDepartment.createDepartment(departmentId, departmentData);
             add_department_dialog.dispose();
-            addDepartment.createDepartment(departmentId, departmentData);  
             
             //clear all input
             tf_dpt_name.setText("");

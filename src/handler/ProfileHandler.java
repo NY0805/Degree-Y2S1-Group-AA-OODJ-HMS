@@ -139,7 +139,7 @@ public class ProfileHandler {
     
     public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
         
-        if(!Validator.validateName(name) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || !Validator.validatePhoneNum(emergencyNum) ||
+        if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || !Validator.validatePhoneNum(emergencyNum) ||
                 !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || !Validator.validateCity(city) || !Validator.validateBloodType(bloodType)) {
             return;
         }

@@ -66,7 +66,7 @@ public abstract class User {
     }
     
     public void setName(String name){
-        if(!Validator.validateName(name)){
+        if(!Validator.validateName(name, "Name")){
             return;
         }else{
             this.name = name.trim().toUpperCase();
