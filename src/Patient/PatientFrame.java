@@ -8,6 +8,7 @@ import handler.ProfileHandler;
 import java.awt.CardLayout;
 import java.io.IOException;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -23,7 +24,6 @@ public class PatientFrame extends javax.swing.JFrame {
     private Patient currentPatient;
     private String currentPatientId;
 
-    
     public PatientFrame(String patientId) {
         initComponents();
         this.currentPatientId = patientId;
@@ -34,6 +34,7 @@ public class PatientFrame extends javax.swing.JFrame {
         
         setLocationRelativeTo(null); // set the window to center
         
+        setEditMode(false);
         
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
     }
@@ -87,6 +88,22 @@ public class PatientFrame extends javax.swing.JFrame {
         }catch(IOException e){
             System.out.println("Error loading profile: " + e.getMessage());
         }
+    }
+    
+    private void setEditMode(boolean editing){
+        txtName.setEditable(editing);
+        txtEmail.setEditable(editing);
+        txtPhoneNum.setEditable(editing);
+        txtEmergencyNum.setEditable(editing);
+        cmbBloodType.setEnabled(editing);
+        txtAllergies.setEditable(editing);
+        txtStreet.setEditable(editing);
+        txtPostcode.setEditable(editing);
+        txtCity.setEditable(editing);
+        txtState.setEditable(editing);
+        btnEdit.setEnabled(!editing);
+        btnSave.setEnabled(editing);
+        btnCancelChanges.setEnabled(editing);
     }
     
     /**
@@ -1609,10 +1626,12 @@ public class PatientFrame extends javax.swing.JFrame {
         btnEdit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnEdit.setForeground(new java.awt.Color(0, 102, 153));
         btnEdit.setText("Edit Profile");
+        btnEdit.addActionListener(this::btnEditActionPerformed);
 
         btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnSave.setForeground(new java.awt.Color(0, 102, 153));
         btnSave.setText("Save Changes");
+        btnSave.addActionListener(this::btnSaveActionPerformed);
 
         btnCancelChanges.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnCancelChanges.setForeground(new java.awt.Color(0, 102, 153));
@@ -1749,9 +1768,43 @@ public class PatientFrame extends javax.swing.JFrame {
 
     private void lblProfileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblProfileMouseClicked
         loadProfile();
+        setEditMode(false);
         CardLayout profileCard = (CardLayout) card_layout_container.getLayout();
         profileCard.show(card_layout_container, "profile");
     }//GEN-LAST:event_lblProfileMouseClicked
+
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        String name = txtName.getText();
+        String email = txtEmail.getText();
+        String phoneNum = txtPhoneNum.getText();
+        String emergencyPhoneNum = txtEmergencyNum.getText();
+        
+        String street = txtStreet.getText();
+        String postcode = txtPostcode.getText();
+        String city = txtCity.getText();
+        String state = txtState.getText();
+        
+        String bloodType = cmbBloodType.getSelectedItem().toString();
+        String allergies = txtAllergies.getText();
+        
+        try{
+            String error = ProfileHandler.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
+            
+            if (error == null){
+                JOptionPane.showMessageDialog(this, "Profile updated successfully.");
+                loadProfile();
+                setEditMode(false);
+            }else{
+                JOptionPane.showMessageDialog(this, error);
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        setEditMode(true);
+    }//GEN-LAST:event_btnEditActionPerformed
 
     /**
      * @param args the command line arguments
