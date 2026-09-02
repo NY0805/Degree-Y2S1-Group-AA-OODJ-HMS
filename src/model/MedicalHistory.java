@@ -20,20 +20,10 @@ public class MedicalHistory {
         this.doctorId = doctorId;
         this.date = date;
         
-        String diagnosisError = setDiagnosis(diagnosis);
-        if(diagnosisError != null){
-            System.out.println(diagnosisError);
-        }
+        setDiagnosis(diagnosis);        
+        setPrescription(prescription);        
+        setDoctorNotes(doctorNotes);
         
-        String prescriptionError = setPrescription(prescription);
-        if(prescriptionError != null){
-            System.out.println(prescriptionError);
-        }
-        
-        String doctorNotesError = setDoctorNotes(doctorNotes);
-        if(doctorNotesError != null){
-            System.out.println(doctorNotesError);
-        }
     }
     
     public String getRecordId(){
@@ -64,31 +54,30 @@ public class MedicalHistory {
         return doctorNotes;
     }
     
-    public String setDiagnosis(String diagnosis){
-        String error = Validator.validateDiagnosis(diagnosis);
-        if(error != null){
-            return error;
+    public boolean setDiagnosis(String diagnosis){
+        if(!Validator.validateDiagnosis(diagnosis)){
+            return false;
         }else{
             this.diagnosis = diagnosis;
-            return null;
+            return true;
         }
     }
     
-    public String setPrescription(String prescription){
+    public boolean setPrescription(String prescription){
         if(prescription != null){
             this.prescription = prescription.trim();
         }else{
             this.prescription = "";
         }
-        return null;
+        return true;
     }
     
-    public String setDoctorNotes(String doctorNotes){
+    public boolean setDoctorNotes(String doctorNotes){
         if(doctorNotes != null){
             this.doctorNotes = doctorNotes.trim();
         }else{
             this.doctorNotes = "";
         }
-        return null;
+        return true;
     }
 }

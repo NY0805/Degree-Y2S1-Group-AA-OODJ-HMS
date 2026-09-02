@@ -611,24 +611,23 @@ public class login_page extends javax.swing.JFrame {
         String password = new String(tf_r_pwd.getPassword());
         
         try{
-            String error = RegisterHandler.registerPatient(name, icNum, email, phoneNum, emergencyNum, address, password);
+            boolean successRegisterPatient = RegisterHandler.registerPatient(name, icNum, email, phoneNum, emergencyNum, address, password);
             
-            if(error == null){
-                
-                tf_name.setText("");
-                tf_ic.setText("");
-                tf_r_email.setText("");
-                tf_phone.setText(""); 
-                tf_emer_phone.setText("");
-                tf_address.setText("");
-                tf_r_pwd.setText("");
-                
-                tp_login_register.setSelectedComponent(pn_login);
-            }else{
-                JOptionPane.showMessageDialog(this, error);
+            if (!successRegisterPatient) {
+                return;
             }
+            tf_name.setText("");
+            tf_ic.setText("");
+            tf_r_email.setText("");
+            tf_phone.setText(""); 
+            tf_emer_phone.setText("");
+            tf_address.setText("");
+            tf_r_pwd.setText("");
+
+            tp_login_register.setSelectedComponent(pn_login);
+            
         }catch(IOException e){
-            JOptionPane.showMessageDialog(this, e.getMessage());
+            System.err.println("Error: " + e.getMessage());
         }
     }//GEN-LAST:event_btn_registerActionPerformed
                                                   

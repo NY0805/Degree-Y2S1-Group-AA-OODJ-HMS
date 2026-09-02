@@ -58,22 +58,19 @@ public class Feedback {
         return submitTime;
     }
     
-    public String setRating(int rating){
-        String error = Validator.validateRating(rating);
-        if(error != null){
-            return error;
+    public void setRating(int rating){
+        if (!Validator.validateRating(rating)) {
+            return;
         }else{
             this.rating = rating;
-            return null;
         }
     }
     
-    public String setComment(String comment){
+    public void setComment(String comment){
         if(comment != null){
             this.comment = comment.trim();
         }else{
             this.comment = "";
         }
-        return null;
     }
 }

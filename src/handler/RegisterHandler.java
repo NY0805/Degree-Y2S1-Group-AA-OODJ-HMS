@@ -5,6 +5,7 @@
 package handler;
 import java.io.IOException;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import model.FilePath;
 import util.FileManager;
 import util.Validator;
@@ -16,51 +17,28 @@ public class RegisterHandler {
     private static final String[] userHeader = {"User ID","Role","Name","IC Number","Email","Phone Number","Password"};
     private static final String[] patientHeader = {"Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"};
     
-    public static String registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password) throws IOException{
-        String error;
+    public static boolean registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password) throws IOException{
         
-        error = Validator.validateName(name);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validateIcNum(icNum);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validateEmail(email);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validatePhoneNum(phoneNum);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validatePhoneNum(emergencyNum);
-        if(error != null){
-            return error;
-        }
-        
-        error = Validator.validatePassword(password);
-        if(error != null){
-            return error;
+        if (!Validator.validateName(name) || !Validator.validateIcNum(icNum) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) ||
+                !Validator.validatePhoneNum(emergencyNum) || !Validator.validatePassword(password)) {
+            return false;
         }
         
         // TO BE CONFIRMED
         if(address == null || address.trim().isEmpty()){
-            return "Address cannot be empty.";
+            JOptionPane.showMessageDialog(null, "Address cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
         
         // Check for duplicate info
         if(emailExists(email)){
-            return "Email is already registered.";
+            JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
         
         if(icExists(icNum)){
-            return "IC number is already registered.";
+            JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
         
         String patientId = generateUserId("patient");
@@ -86,8 +64,8 @@ public class RegisterHandler {
         FileManager fileManager = new FileManager();
         
         fileManager.updateData(false, patientId, userHeader, userData, FilePath.USER.get(), null, null);
-        fileManager.updateData(false, patientId, patientHeader, patientData, FilePath.PATIENT.get(),null, "Account registered successfully!");
-        return null;
+        fileManager.updateData(false, patientId, patientHeader, patientData, FilePath.PATIENT.get(),null, "Account registered successfully! Please login.");
+        return true;
     }
     
     // Check whether email already exists before registration

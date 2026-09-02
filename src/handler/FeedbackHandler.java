@@ -18,12 +18,10 @@ public class FeedbackHandler {
 
     private static final String[] feedbackHeader = {"Feedback ID", "Feedback Type", "Patient ID", "Appointment ID", "ID", "Rating", "Comment", "Submit Time"};
     
-    public String submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
+    public boolean submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
         
-        String error;
-        error = Validator.validateRating(rating);
-        if(error != null){
-            return error;
+        if (!Validator.validateRating(rating)){
+            return false;
         }
         
         String feedbackId = generateFeedbackId();
@@ -52,7 +50,7 @@ public class FeedbackHandler {
             "Feedback submitted successfully."
         );
         
-        return null;
+        return true;
     }
     
     private static String generateFeedbackId() throws IOException{
