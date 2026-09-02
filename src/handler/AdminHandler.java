@@ -11,27 +11,20 @@ import java.util.List;
 
 public class AdminHandler {
 
-    /*
-     * ALL files use util.FileManager's key:value block format. The String[] arrays
-     * below are the column ORDERS (the contract); position is what matters on read.
-     *
-     * users.txt — TEAM columns + "Status" added by this module (optional 8th field).
-     * Requires FileManager.writeFile hardened with Math.min(headers.length, data.length).
-     */
     private static final String[] USER_HEADER = {
         "User ID", "Role", "Name", "IC Number", "Email", "Phone Number", "Password", "Status"
     };
-    private static final String[] PATIENT_HEADER = {   // TEAM patients.txt layout
+    private static final String[] PATIENT_HEADER = {   
         "Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"
     };
     private static final String[] DOCTOR_HEADER = {
-        "Doctor ID", "Name", "Specialization", "Schedule", "Room No"   // TODO: sync with Doctor module
+        "Doctor ID", "Name", "Specialization", "Schedule", "Room No", "Status"  
     };
     private static final String[] ADMIN_HEADER = {
         "Admin ID", "Department", "Access Level"
     };
     private static final String[] MANAGER_HEADER = {
-        "Manager ID", "Name", "Department", "Qualification"            // TODO: sync with MM module
+        "Manager ID", "Name", "Department", "Qualification"            
     };
     private static final String[] CLAIMS_HEADER = {
         "Claim ID", "User ID", "Amount", "Status"
@@ -67,16 +60,16 @@ public class AdminHandler {
             System.err.println("registerUser failed: " + e.getMessage());
             return false;
         }
-        return appendRoleRecord(userId, name, role, extra1, extra2, extra3);
+        return appendRoleRecord(userId, name, role, extra1, extra2, extra3, status);
     }
 
     private boolean appendRoleRecord(String userId, String name, String role,
-                                     String extra1, String extra2, String extra3) {
+                                     String extra1, String extra2, String extra3, String status) {
         try {
             switch (role.toUpperCase()) {
                 case "DOCTOR":
                     fileManager.updateData(false, userId, DOCTOR_HEADER,
-                            new String[]{userId, nz(name), nz(extra1), nz(extra2), nz(extra3)},
+                            new String[]{userId, nz(name), nz(extra1), nz(extra2), nz(extra3), nz(status)},
                             DOCTOR_FILE, null, null);
                     return true;
                 case "PATIENT":
@@ -89,7 +82,6 @@ public class AdminHandler {
                             new String[]{userId, nz(extra1), nz(extra2)},
                             ADMIN_FILE, null, null);
                     return true;
-                case "MEDICAL MANAGER":
                 case "MEDICAL_MANAGER":
                     fileManager.updateData(false, userId, MANAGER_HEADER,
                             new String[]{userId, nz(name), nz(extra1), nz(extra2)},
@@ -159,7 +151,7 @@ public class AdminHandler {
 
             if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
                 removeFromRoleFile(oldRole, userId);
-                appendRoleRecord(userId, name, role, "-", "-", "-");
+                appendRoleRecord(userId, name, role, "-", "-", "-", status);
             }
             return true;
         } catch (IOException e) {
