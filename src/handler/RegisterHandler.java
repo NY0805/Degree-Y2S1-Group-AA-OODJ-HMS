@@ -14,7 +14,7 @@ import util.IdGenerator;
 
 public class RegisterHandler {
     
-    private static final String[] userHeader = {"User ID","Role","Name","IC Number","Email","Phone Number","Password"};
+    private static final String[] userHeader = {"User ID","Role","Name","IC Number","Email","Phone Number","Password","Status"};
     private static final String[] patientHeader = {"Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"};
     
     public static boolean registerPatient(String name, String icNum, String email, String phoneNum, String emergencyNum, String address, String password) throws IOException{
@@ -50,7 +50,8 @@ public class RegisterHandler {
             Validator.formatIcNum(icNum),
             email.trim(),
             Validator.finalPhoneNum(phoneNum),
-            password
+            password,
+            "Active"
         };
         
         String[] patientData= {
