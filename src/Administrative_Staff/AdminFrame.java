@@ -1813,14 +1813,12 @@ public class AdminFrame extends javax.swing.JFrame {
         String password = new String(txtPassword.getPassword()).trim();
         String status = cmbStatus.getSelectedItem().toString();
 
-        // Each Validator method returns an error message String, or null if the field is valid
-        String error = Validator.validateName(name);
-        if (error == null) error = Validator.validateIcNum(icNum);
-        if (error == null) error = Validator.validateEmail(email);
-        if (error == null) error = Validator.validatePhoneNum(phone);
-        if (error == null) error = Validator.validatePassword(password);
-        if (error != null) {
-            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
+        // Validator shows the specific error dialog itself; false = invalid
+        if (!Validator.validateName(name, "Name")
+                || !Validator.validateIcNum(icNum)
+                || !Validator.validateEmail(email)
+                || !Validator.validatePhoneNum(phone)
+                || !Validator.validatePassword(password)) {
             return;
         }
         name = name.toUpperCase(); // team convention: names stored uppercase
@@ -1871,10 +1869,7 @@ public class AdminFrame extends javax.swing.JFrame {
             return;
         }
 
-        String error = Validator.validateEmail(email);
-        if (error == null) error = Validator.validatePhoneNum(phone);
-        if (error != null) {
-            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
+        if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
             return;
         }
 
@@ -1886,14 +1881,10 @@ public class AdminFrame extends javax.swing.JFrame {
         int confirm = JOptionPane.showConfirmDialog(this, "Save changes to user: " + uId + "?", "Confirm Update", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
 
-        // Blank IC = keep the stored IC (UsersTblMouseClicked clears the field on purpose)
+        // Blank IC = keep the stored IC; otherwise Validator shows its own error dialog
         String icNum = txtICNum.getText().trim();
-        if (!icNum.isEmpty()) {
-            String icError = Validator.validateIcNum(icNum);
-            if (icError != null) {
-                JOptionPane.showMessageDialog(this, icError, "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+        if (!icNum.isEmpty() && !Validator.validateIcNum(icNum)) {
+            return;
         }
 
         if (adminHandler.updateUser(uId, name, icNum, password, email, phone, role, status)) {
