@@ -32,6 +32,9 @@ public class AdminFrame extends javax.swing.JFrame {
 
     public AdminFrame() {
         initComponents();
+        clearUserForm();
+        txtUserID.setEditable(false);
+        
         setupRoleComboBoxes();
         refreshDashboardMetrics();
         loadUsersTable();
@@ -41,8 +44,6 @@ public class AdminFrame extends javax.swing.JFrame {
         UsersTbl.setRowSorter(usersSorter);
         userTableFilter.setSearchFilter(txtSearch, usersSorter);
         userTableFilter.setComboFilter(cmbRoleFilter, usersSorter, "All Roles", 2); // col 2 = Role
-
-        // re-apply the combo filter when the user picks a different role
         cmbRoleFilter.addActionListener(evt ->
             userTableFilter.setComboFilter(cmbRoleFilter, usersSorter, "All Roles", 2));
         
@@ -530,7 +531,7 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGap(6, 6, 6)
                         .addComponent(ActiveDoctorsValueLbl))
                     .addComponent(ActiveDoctorsLbl))
-                .addContainerGap(28, Short.MAX_VALUE))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1021,6 +1022,7 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         jButton9.setText("Assign Doctor");
+        jButton9.addActionListener(this::jButton9ActionPerformed);
 
         jButton10.setText("Clear Form");
 
@@ -1345,7 +1347,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel32)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
         jPanel12Layout.setVerticalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1811,12 +1813,19 @@ public class AdminFrame extends javax.swing.JFrame {
         String password = new String(txtPassword.getPassword()).trim();
         String status = cmbStatus.getSelectedItem().toString();
 
-        if (!Validator.validateIcNum(icNum) || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phone) || !Validator.validatePassword(password)) {
+        // Each Validator method returns an error message String, or null if the field is valid
+        String error = Validator.validateName(name);
+        if (error == null) error = Validator.validateIcNum(icNum);
+        if (error == null) error = Validator.validateEmail(email);
+        if (error == null) error = Validator.validatePhoneNum(phone);
+        if (error == null) error = Validator.validatePassword(password);
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        name = name.toUpperCase(); // team convention: names stored uppercase
         
-        name = name.toUpperCase();
-        
+        // Duplicate email/IC checks — same rules as patient self-registration
         try {
             if (RegisterHandler.emailExists(email)) {
                 JOptionPane.showMessageDialog(this, "Email is already registered.", "Duplicate", JOptionPane.ERROR_MESSAGE);
@@ -1831,15 +1840,10 @@ public class AdminFrame extends javax.swing.JFrame {
             return;
         }
 
-        String uId = txtUserID.getText().trim();
-        if (uId.isEmpty()) {
-            uId = adminHandler.generateUserId(role);
-            if (uId == null) {
-                JOptionPane.showMessageDialog(this, "Cannot generate an ID for role: " + role, "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-        } else if (adminHandler.userExists(uId)) {
-            JOptionPane.showMessageDialog(this, "User ID '" + uId + "' already exists.", "Duplicate", JOptionPane.ERROR_MESSAGE);
+        // ID always generated from IdGenerator (DTxxx/PAxxx/ADxxx/MAxxx) — collision-checked
+        String uId = adminHandler.generateUserId(role);
+        if (uId == null) {
+            JOptionPane.showMessageDialog(this, "Cannot generate an ID for role: " + role, "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -1867,7 +1871,10 @@ public class AdminFrame extends javax.swing.JFrame {
             return;
         }
 
-        if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
+        String error = Validator.validateEmail(email);
+        if (error == null) error = Validator.validatePhoneNum(phone);
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error, "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -1879,10 +1886,14 @@ public class AdminFrame extends javax.swing.JFrame {
         int confirm = JOptionPane.showConfirmDialog(this, "Save changes to user: " + uId + "?", "Confirm Update", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
 
+        // Blank IC = keep the stored IC (UsersTblMouseClicked clears the field on purpose)
         String icNum = txtICNum.getText().trim();
-        
-        if (!Validator.validateIcNum(icNum)) {
-            return;
+        if (!icNum.isEmpty()) {
+            String icError = Validator.validateIcNum(icNum);
+            if (icError != null) {
+                JOptionPane.showMessageDialog(this, icError, "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
         }
 
         if (adminHandler.updateUser(uId, name, icNum, password, email, phone, role, status)) {
@@ -1929,6 +1940,10 @@ public class AdminFrame extends javax.swing.JFrame {
     private void TriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TriggerEmergencySurgeBtnActionPerformed
         JOptionPane.showMessageDialog(this, "Emergency Surge Alert triggered across system!", "Emergency Surge", JOptionPane.WARNING_MESSAGE);
     }//GEN-LAST:event_TriggerEmergencySurgeBtnActionPerformed
+
+    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton9ActionPerformed
 
     /**
      * @param args the command line arguments
