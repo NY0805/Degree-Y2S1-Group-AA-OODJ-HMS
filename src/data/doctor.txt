@@ -1,21 +1,42 @@
 Doctor ID: DT031
 Name: STITCH
-Specialization: -
+Specialization: Cardiology
 Schedule: -
 Room No: -
-Status: Active
 --------------------------------------------------
 Doctor ID: DT032
-Name: BANANA
-Specialization: -
+Name: MINION
+Specialization: Neurology
 Schedule: -
 Room No: -
-Status: Active
 --------------------------------------------------
 Doctor ID: DT033
 Name: JERRY
-Specialization: -
+Specialization: Dermatology
 Schedule: -
 Room No: -
-Status: Active
+--------------------------------------------------
+Doctor ID: DT034
+Name: WINNIE
+Specialization: Dermatology
+Schedule: -
+Room No: -
+--------------------------------------------------
+Doctor ID: DT035
+Name: PANTHER
+Specialization: Neurology
+Schedule: -
+Room No: -
+--------------------------------------------------
+Doctor ID: DT036
+Name: BEAN
+Specialization: Cardiology
+Schedule: -
+Room No: -
+--------------------------------------------------
+Doctor ID: DT037
+Name: TOM
+Specialization: Dermatology
+Schedule: -
+Room No: -
 --------------------------------------------------

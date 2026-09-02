@@ -5,6 +5,7 @@
 package Medical_Manager;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.TreeSet;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
@@ -82,12 +83,15 @@ public class Department {
     
     public void filterDptComboBox(JComboBox cb_department) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(departmentFile);
+        TreeSet<String> locations = new TreeSet<>(); //treeset is a java collection that store unique values in sorted order
 
         cb_department.removeAllItems();
-
         cb_department.addItem("All Location"); //default  selection
         for (String[] row : dataList) {
-            cb_department.addItem(row[4]);
+            locations.add(row[4]);            
+        }
+        for (String location : locations) {
+            cb_department.addItem(location);
         }
     }
         

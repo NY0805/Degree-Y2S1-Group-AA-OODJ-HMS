@@ -26,6 +26,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.border.TitledBorder;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import model.FilePath;
 import util.*;
 import static util.FileManager.readFile;
@@ -153,10 +155,74 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));       
         
         //search bar        
-        departmentFilter.setSearchFilter(dpt_search, departmentObj.getDptTableSorter());
-        shiftRosterFilter.setSearchFilter(shift_search, shiftRosterObj.getShiftTableSorter());
-        checkupFilter.setSearchFilter(checkup_search, checkupObj.getCheckupTableSorter());
-        assessmentFilter.setSearchFilter(assessment_search, assessmentObj.getAssessmentTableSorter());
+        dpt_search.getDocument().addDocumentListener(new DocumentListener() {
+            private void search() {
+                departmentFilter.setSearchFilter(dpt_search, departmentObj.getDptTableSorter());
+            }
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                search();
+            }
+        });
+        shift_search.getDocument().addDocumentListener(new DocumentListener() {
+            private void search() {
+                shiftRosterFilter.setSearchFilter(shift_search, shiftRosterObj.getShiftTableSorter());
+            }
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                search();
+            }
+        });
+        checkup_search.getDocument().addDocumentListener(new DocumentListener() {
+            private void search() {
+                checkupFilter.setSearchFilter(checkup_search, checkupObj.getCheckupTableSorter());
+            }
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                search();
+            }
+        });
+        assessment_search.getDocument().addDocumentListener(new DocumentListener() {
+            private void search() {
+                assessmentFilter.setSearchFilter(assessment_search, assessmentObj.getAssessmentTableSorter());
+            }
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                search();
+            }
+        });
         
         //hide shift roster / checkup / assessment details initially unless specific row is selected
         modify_shift_pane.setVisible(false);
@@ -191,7 +257,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             spinner_end_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[1]));
                             
                             TableLoader dptDoctorTable = new TableLoader("src/data/users.txt", table_dpt_doctor_list);
-                            dptDoctorTable.loadDataToTable("doctor", 0, 2, 4, 5);
+                            dptDoctorTable.loadDoctorToTable(departmentDisplay[1], 0, 2, 4, 5);
                             
                             modify_department_dialog.pack();
                             modify_department_dialog.setVisible(true);
@@ -963,7 +1029,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         ta_dpt_desc.setColumns(20);
         ta_dpt_desc.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        ta_dpt_desc.setLineWrap(true);
         ta_dpt_desc.setRows(3);
+        ta_dpt_desc.setWrapStyleWord(true);
         jScrollPane12.setViewportView(ta_dpt_desc);
 
         cb_location_block.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -4448,11 +4516,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String location = cb_location_block.getSelectedItem().toString() + ", " + cb_location_level.getSelectedItem().toString();
         String hourStart = new SimpleDateFormat("HH:mm").format(spinner_start_hour.getValue());
         String hourEnd = new SimpleDateFormat("HH:mm").format(spinner_end_hour.getValue());
+        
+        if(!Validator.validateStartEndTime(hourStart, hourEnd)) {
+            return;
+        }
         String operatingHours = hourStart + " - " + hourEnd;
         
         if (!Validator.validateName(departmentName, "Department name")) {
             return;
         }
+        
         try {
             if (departmentObj.checkDuplicate(selectedDepartmentId, departmentName, false)) {
                 JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
@@ -4503,6 +4576,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String location = cb_location_block1.getSelectedItem().toString() + ", " + cb_location_level1.getSelectedItem().toString();                
         String hourStart = new SimpleDateFormat("HH:mm").format(spinner_start_hour1.getValue());
         String hourEnd = new SimpleDateFormat("HH:mm").format(spinner_end_hour1.getValue());
+        
+        if(!Validator.validateStartEndTime(hourStart, hourEnd)) {
+            return;
+        }
         String operatingHours = hourStart + " - " + hourEnd;
         
         if (!Validator.validateName(departmentName, "Department name")) {
@@ -4511,8 +4588,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         String[] originalData = departmentObj.getOriginalData();
         String[] departmentData = {selectedDepartmentId, departmentName, departmentDesc, headOfDepartment, 
-            location, operatingHours, lb_total_doctor.getText().replaceAll("\\D+", "")};
-        
+            location, operatingHours, lb_total_doctor.getText().replaceAll("\\D+", "")};        
         //if data is not modified, don't save
         if (Arrays.equals(originalData, departmentData)) {
             return;

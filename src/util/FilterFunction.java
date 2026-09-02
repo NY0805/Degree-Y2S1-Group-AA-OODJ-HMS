@@ -33,29 +33,6 @@ public class FilterFunction {
         } else {
             searchFilter = RowFilter.regexFilter("(?i)" + Pattern.quote(text));
         }
-        
-        searchTextField.getDocument().addDocumentListener(new DocumentListener() {
-
-            private void search() {
-                setSearchFilter(searchTextField, tableSorter);
-            }
-
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                search();
-            }
-
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                search();
-            }
-
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                search();
-            }
-        });
-
         updateFilter(tableSorter);
     }
 

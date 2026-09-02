@@ -15,6 +15,7 @@ import java.util.Locale;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+import model.FilePath;
 import static util.FileManager.readFile;
 
 /**
@@ -33,7 +34,7 @@ public class TableLoader {
     // int... selectedCOlumns = int[] selectedColumns
     // int... can directly write integer as parameters, while int[] need to declare new int[]
     //GENERAL
-    public void loadDataToTable(String userRole, int... selectedColumns) throws IOException {
+    public void loadDataToTable(String userRole, int... selectedColumns) throws IOException {  //userRole can be null
         ArrayList<String[]> dataList = readFile(filepath);
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0); // remove all existing row
@@ -43,7 +44,7 @@ public class TableLoader {
             if (userRole != null && !row[1].equalsIgnoreCase(userRole)) {
                 continue;
             }
-            
+                        
             String[] selectedRow = new String[selectedColumns.length];
 
             for (int i = 0; i < selectedColumns.length; i++) {
@@ -53,6 +54,45 @@ public class TableLoader {
             }
             model.addRow(selectedRow);
         }
+    }
+    
+    //DEPARTMENT modify_dialog doctor list
+    public void loadDoctorToTable(String department, int... selectedColumns) throws IOException {  //userRole can be null
+        ArrayList<String[]> dataList = readFile(filepath);
+        ArrayList<String[]> doctorList = readFile(FilePath.DOCTOR.get());
+        
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.setRowCount(0);
+        
+        for (String[] doctor : doctorList) {
+            if (doctor[2].equalsIgnoreCase(department)) {
+                for (String[] row : dataList) {                    
+                    if (doctor[0].equals(row[0])) {
+                        String[] selectedRow = new String[selectedColumns.length];
+                        for (int i = 0; i < selectedColumns.length; i++) {
+                            if (selectedColumns[i] < row.length) {
+                                selectedRow[i] = row[selectedColumns[i]];
+                            }
+                        }
+                        model.addRow(selectedRow);
+                    }
+                }
+            }
+        }
+
+//        for (String[] row : dataList) {
+//            
+//            if (row[2].equalsIgnoreCase(department)) {
+//                String[] selectedRow = new String[selectedColumns.length];
+//
+//                for (int i = 0; i < selectedColumns.length; i++) {
+//                    if (selectedColumns[i] < row.length) {
+//                        selectedRow[i] = row[selectedColumns[i]];
+//                    }                
+//                }
+//                model.addRow(selectedRow);
+//            }
+//        }
     }
     
     //SHIFT ROSTER

@@ -56,7 +56,7 @@ Password: Stitch@1234
 --------------------------------------------------
 User ID: DT032
 Role: Doctor
-Name: BANANA
+Name: MINION
 IC Number: 011022-07-0183
 Email: banana@gmail.com
 Phone Number: +60123456789
@@ -69,6 +69,38 @@ IC Number: 011022-07-0183
 Email: jerry@gmail.com
 Phone Number: +60123456789
 Password: Jerry@1234
+--------------------------------------------------
+User ID: DT034
+Role: Doctor
+Name: WINNIE
+IC Number: 011022-07-0183
+Email: winnie@gmail.com
+Phone Number: +60123456789
+Password: Winnie@1234
+--------------------------------------------------
+User ID: DT035
+Role: Doctor
+Name: PANTHER
+IC Number: 011022-07-0183
+Email: panther@gmail.com
+Phone Number: +60123456789
+Password: Panther@1234
+--------------------------------------------------
+User ID: DT036
+Role: Doctor
+Name: BEAN
+IC Number: 011022-07-0183
+Email: bean@gmail.com
+Phone Number: +60123456789
+Password: Bean@1234
+--------------------------------------------------
+User ID: DT037
+Role: Doctor
+Name: TOM
+IC Number: 011022-07-0183
+Email: tom@gmail.com
+Phone Number: +60123456789
+Password: Tom@1234
 --------------------------------------------------
 User ID: MA001
 Role: Medical Manager
