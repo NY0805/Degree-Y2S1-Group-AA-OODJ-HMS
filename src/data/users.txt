@@ -13,7 +13,7 @@ User ID: AD123
 Role: Admin
 Name: aaaaaaa
 IC Number: 900101-01-1234
-Gender: MALE
+Gender: FEMALE
 Date of Birth: 1990-01-01
 Email: aaaaaaa@gmail.com
 Phone Number: +60123456789
@@ -57,8 +57,8 @@ User ID: PA998
 Role: Patient
 Name: MINNIE MOUSE
 IC Number: 281128-10-2222
-Gender: MALE
-Date of Birth: 2028-18-28
+Gender: FEMALE
+Date of Birth: 1928-11-28
 Email: minniemouse@gmail.com
 Phone Number: +60112223333
 Password: P@ssw0rd

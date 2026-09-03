@@ -20,6 +20,8 @@ public class ProfileHandler {
         "Role",
         "Name",
         "IC Number",
+        "Gender",
+        "Date of Birth",
         "Email",
         "Phone Number",
         "Password",
@@ -115,16 +117,16 @@ public class ProfileHandler {
             }
         }
         
-        if (userData == null || patientData == null){
+        if (userData == null || userData.length < 10 || patientData == null || patientData.length < 5){
             return null;
         }
         
         String userId = userData[0];
         String name = userData[2];
         String icNum = userData[3];
-        String email = userData[4];
-        String phoneNum = userData[5];
-        String password = userData[6];
+        String email = userData[6];
+        String phoneNum = userData[7];
+        String password = userData[8];
         String emergencyNum = patientData[1];
         
         String fullAddress = patientData[2];
@@ -140,26 +142,28 @@ public class ProfileHandler {
     public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
         
         if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || !Validator.validatePhoneNum(emergencyNum) ||
-                !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || !Validator.validateCity(city) || !Validator.validateBloodType(bloodType)) {
+                !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || !Validator.validateCity(city) || !Validator.validateState(state)|| !Validator.validateBloodType(bloodType)) {
             return;
         }
-                
+              
         String fullAddress = street.trim() + ", " + postcode.trim() + " " + city.trim() + ", " + state.trim();
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         ArrayList<String[]> patients = FileManager.readFile(FilePath.PATIENT.get());
         FileManager fileManager = new FileManager();
         
         for(String[] user : users){
-            if (user[0].equals(patientId)){
+            if (user.length >= 10 && user[0].equals(patientId)){
                 String[] userData = {
                     patientId, 
                     user[1],
                     name.trim().toUpperCase(),
                     user[3],
+                    user[4],
+                    user[5],
                     email.trim(),
                     Validator.finalPhoneNum(phoneNum),
-                    user[6],
-                    user.length >= 8 ? user[7] : "Active"
+                    user[8],
+                    user[9]
                 };
                 
                 fileManager.updateData(true, patientId, userHeader, userData, FilePath.USER.get(), null, null);
