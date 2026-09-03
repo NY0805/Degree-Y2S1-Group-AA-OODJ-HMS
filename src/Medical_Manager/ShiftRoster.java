@@ -37,6 +37,7 @@ public class ShiftRoster {
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> shiftTableSorter;        
     private JLabel weekChooser;
+    private String[] originalData;
         
     public ShiftRoster() {
         this.id = "SR000";
@@ -68,6 +69,22 @@ public class ShiftRoster {
     
     public JLabel getWeekChooser() {
         return weekChooser;
+    }
+    
+    public String[] getOriginalData() {
+        if (originalData == null) {
+            return null;
+        }
+        return originalData.clone();
+    }
+    
+    //setter
+    public void setOriginalData(String[] data) {
+        if (data == null) {
+            originalData = null;
+        } else {
+             originalData = data.clone();
+        }
     }
     
     public void addShift(String id, String[] shiftData) throws IOException {
@@ -149,12 +166,10 @@ public class ShiftRoster {
         
     }
     
-    //combobox settings
-    
+    //combobox settings    
     public void filterAddShiftDoctorComboBox(JComboBox cb_add_shift_doctor_assigned) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
-        ArrayList<String[]> shiftRosterList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
         TreeSet<String> doctors = new TreeSet<>();
 
         cb_add_shift_doctor_assigned.removeAllItems();
@@ -162,7 +177,7 @@ public class ShiftRoster {
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
-                    if (user[0].equals(doctorRow[0])) {
+                    if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-")) {
                         doctors.add(doctorRow[1]);
                     }
                 }
@@ -172,5 +187,18 @@ public class ShiftRoster {
         for (String doctor : doctors) {
             cb_add_shift_doctor_assigned.addItem(doctor);
         }
+    }
+    
+    public boolean checkDuplicateShift(String[] shiftData) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+
+        for (String[] row : dataList) {
+            if (row[1].equals(shiftData[1]) && row[2].equals(shiftData[2]) && 
+                    row[3].equals(shiftData[3]) && row[4].equals(shiftData[4]) && row[5].equals(shiftData[5])) {                
+                return true;
+            }
+        }
+
+        return false;
     }
 }

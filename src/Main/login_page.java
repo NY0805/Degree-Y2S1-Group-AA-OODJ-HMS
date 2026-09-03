@@ -527,7 +527,7 @@ public class login_page extends javax.swing.JFrame {
                 
                 String staffId = LoginHandler.loginStaff(empId, password);
                 
-                //check return id is null orn ot
+                //check return id is null or not
                 if(staffId != null){
                     
                     String role = LoginHandler.getUserRole(staffId);

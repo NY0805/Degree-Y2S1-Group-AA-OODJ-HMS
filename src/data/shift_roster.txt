@@ -1,56 +1,56 @@
 Shift ID: SR685
 Shift Type: Morning
 Department: Cardiology
-Doctor Assigned: Emily
-Working Hours: 13:39 - 13:39
+Doctor Assigned: STITCH
+Working Hours: 12:39 - 13:39
 Schedule Date: 09/08/2026, Sunday
 --------------------------------------------------
 Shift ID: SR369
 Shift Type: Morning
 Department: Dermatology
-Doctor Assigned: Ben
+Doctor Assigned: JERRY
 Working Hours: 14:50 - 14:50
 Schedule Date: 15/08/2026, Saturday
 --------------------------------------------------
 Shift ID: SR979
 Shift Type: Leave
 Department: Cardiology
-Doctor Assigned: James
+Doctor Assigned: STITCH
 Working Hours: -
 Schedule Date: 18/08/2026, Tuesday
 --------------------------------------------------
 Shift ID: SR582
 Shift Type: Leave
-Department: Cardiology
-Doctor Assigned: James
-Working Hours: 14:50 - 14:50
+Department: Dermatology
+Doctor Assigned: JERRY
+Working Hours: -
 Schedule Date: 19/08/2026, Wednesday
 --------------------------------------------------
 Shift ID: SR127
 Shift Type: Morning
-Department: Cardiology
-Doctor Assigned: James
+Department: Neurology
+Doctor Assigned: PANTHER
 Working Hours: 18:54 - 18:54
 Schedule Date: 21/08/2026, Friday
 --------------------------------------------------
 Shift ID: SR193
 Shift Type: Morning
 Department: Cardiology
-Doctor Assigned: Emily
+Doctor Assigned: STITCH
 Working Hours: 14:08 - 14:08
 Schedule Date: 29/08/2026, Saturday
 --------------------------------------------------
 Shift ID: SR711
 Shift Type: Leave
-Department: Cardiology
-Doctor Assigned: Ben
+Department: Neurology
+Doctor Assigned: MINION
 Working Hours: -
 Schedule Date: 25/08/2026, Tuesday
 --------------------------------------------------
 Shift ID: SR811
 Shift Type: Morning
-Department: Cardiology
-Doctor Assigned: Ben
+Department: Dermatology
+Doctor Assigned: WINNIE
 Working Hours: 15:24 - 15:24
 Schedule Date: 26/08/2026, Wednesday
 --------------------------------------------------

@@ -95,18 +95,12 @@ public class Department {
         }
     }
         
-    public boolean checkDuplicate(String id, String department, boolean isEdit) throws IOException {
+    public boolean checkDuplicateDptName(String departmentName) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
 
         for (String[] row : dataList) {
-            if (isEdit) {
-                if (!row[0].equals(id) && row[1].equalsIgnoreCase(department)) {
-                    return true;
-                }
-            } else {
-                if (row[1].equalsIgnoreCase(department)) {
-                    return true;
-                }
+            if (row[1].equalsIgnoreCase(departmentName)) {
+                return true;
             }
         }
 

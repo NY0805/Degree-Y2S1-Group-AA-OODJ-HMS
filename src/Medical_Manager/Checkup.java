@@ -35,7 +35,9 @@ public class Checkup {
     private String[] headers = {"Checkup ID", "Checkup Name", "Description", "Checkup Category", 
         "Assessment(s)", "Checkup Fee (RM)", "Checkup Duration (minutes)", "Status"};
     private String checkupFile = FilePath.CHECKUP.get();
+    private String[] originalData;
     
+    //constructor
     public Checkup() {
         this.id = "CH000";
         this.checkupName = null;
@@ -59,12 +61,29 @@ public class Checkup {
         checkupTable.setRowSorter(checkupTableSorter);
     }
     
+    //getter
     public JTable getcheckupTable() {
         return checkupTable;
     }
     
     public TableRowSorter<DefaultTableModel> getCheckupTableSorter() {
         return checkupTableSorter;
+    }
+    
+    public String[] getOriginalData() {
+        if (originalData == null) {
+            return null;
+        }
+        return originalData.clone();
+    }
+    
+    //setter
+    public void setOriginalData(String[] data) {
+        if (data == null) {
+            originalData = null;
+        } else {
+             originalData = data.clone();
+        }
     }
     
     public void createCheckup(String id, String[] checkupData) throws IOException {   
@@ -126,22 +145,32 @@ public class Checkup {
         labelDuration.setText(String.valueOf(totalDuration));
     }
        
-    public void filterCheckupComboBox(JComboBox cb_department, JComboBox cb_status, boolean isCreate) throws IOException {
+    public void filterCheckupComboBox(JComboBox cb_department, JComboBox cb_status, boolean isEdit) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
 
         cb_department.removeAllItems();
         cb_status.removeAllItems();
         
-        if (!isCreate) {
-            cb_department.addItem("All Department"); //default  selection
-            cb_status.addItem("All Status"); //default  selection
-            
-            cb_status.addItem("Active");
-            cb_status.addItem("Inactive");
-        }
-        
+        if(!isEdit) {
+            cb_department.addItem("All Department"); //default  selection           
+        }        
         for (String[] row : dataList) {
             cb_department.addItem(row[1]);
         }
+        cb_status.addItem("All Status"); //default  selection 
+        cb_status.addItem("Active");
+        cb_status.addItem("Inactive");
+    }
+    
+    public boolean checkDuplicateCheckupName(String checkupName) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.CHECKUP.get());
+
+        for (String[] row : dataList) {
+            if (row[1].equalsIgnoreCase(checkupName)) {
+                    return true;
+            }
+        }
+
+        return false;
     }
 }

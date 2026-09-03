@@ -27,7 +27,9 @@ public class Assessment {
     private String[] headers = {"Assessment ID", "Assessment Name", "Description", "Assessment Fee (RM)", 
         "Assessment Duration (minutes)", "Status"};
     private String assessmentFile = FilePath.ASSESSMENT.get();
+    private String[] originalData;
     
+    //constructor
     public Assessment() {
         this.id = "AS000";
         this.assessmentName = null;
@@ -45,12 +47,29 @@ public class Assessment {
         assessmentTable.setRowSorter(assessmentTableSorter);
     }
     
+    //getter
     public JTable getAssessmentTable() {
         return assessmentTable;
     }
     
     public TableRowSorter<DefaultTableModel> getAssessmentTableSorter() {
         return assessmentTableSorter;
+    }
+    
+    public String[] getOriginalData() {
+        if (originalData == null) {
+            return null;
+        }
+        return originalData.clone();
+    }
+    
+    //setter
+    public void setOriginalData(String[] data) {
+        if (data == null) {
+            originalData = null;
+        } else {
+             originalData = data.clone();
+        }
     }
     
     public void createAssessment(String id, String[] assessmentData) throws IOException {        
@@ -70,5 +89,17 @@ public class Assessment {
         cb_assessment.addItem("All Status"); //default  selection
         cb_assessment.addItem("Active");
         cb_assessment.addItem("Inactive");
+    }
+    
+    public boolean checkDuplicateAssName(String assName) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());
+
+        for (String[] row : dataList) {
+            if (row[1].equalsIgnoreCase(assName)) {
+                    return true;
+            }
+        }
+
+        return false;
     }
 }
