@@ -1788,15 +1788,12 @@ public class PatientFrame extends javax.swing.JFrame {
         String allergies = txtAllergies.getText();
         
         try{
-            String error = ProfileHandler.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
+            ProfileHandler.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
             
-            if (error == null){
-                JOptionPane.showMessageDialog(this, "Profile updated successfully.");
-                loadProfile();
-                setEditMode(false);
-            }else{
-                JOptionPane.showMessageDialog(this, error);
-            }
+            JOptionPane.showMessageDialog(this, "Profile updated successfully.");
+            loadProfile();
+            setEditMode(false);
+            
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, e.getMessage());
         }

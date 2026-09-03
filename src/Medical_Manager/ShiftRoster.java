@@ -9,15 +9,13 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.io.IOException;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.TemporalAdjusters;
-import java.util.Date;
+import java.util.ArrayList;
 import java.util.Locale;
+import java.util.TreeSet;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -49,6 +47,7 @@ public class ShiftRoster {
         this.shiftScheduleDate = null;
     }
     
+    //constructor
     public ShiftRoster(JTable shiftRosterTable, JLabel weekChooser) {
         this.shiftRosterTable = shiftRosterTable;
         this.weekChooser = weekChooser;
@@ -58,6 +57,7 @@ public class ShiftRoster {
         shiftRosterTable.setRowSorter(shiftTableSorter);
     }
     
+    //getter
     public JTable getShiftRosterTable() {
         return shiftRosterTable;
     }
@@ -83,7 +83,7 @@ public class ShiftRoster {
     public void goToPreviousWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table) {
         TableLoader prevShiftTable = new TableLoader(shiftRosterFile, table);
         try {
-            prevShiftTable.loadShiftToTable(currentWeekStart, currentWeekEnd, weekChooser);
+            prevShiftTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this);
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
         }
@@ -92,7 +92,7 @@ public class ShiftRoster {
     public void goToNextWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table) {
         TableLoader nextShiftTable = new TableLoader(shiftRosterFile, table);
         try {
-            nextShiftTable.loadShiftToTable(currentWeekStart, currentWeekEnd, weekChooser);
+            nextShiftTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this);
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
         }
@@ -149,4 +149,28 @@ public class ShiftRoster {
         
     }
     
+    //combobox settings
+    
+    public void filterAddShiftDoctorComboBox(JComboBox cb_add_shift_doctor_assigned) throws IOException {
+        ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
+        ArrayList<String[]> shiftRosterList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+        TreeSet<String> doctors = new TreeSet<>();
+
+        cb_add_shift_doctor_assigned.removeAllItems();
+        
+        for (String[] user : userList) {
+            if (user[1].equals("Doctor") && user[9].equals("Active")) {
+                for (String[] doctorRow : doctorList) {
+                    if (user[0].equals(doctorRow[0])) {
+                        doctors.add(doctorRow[1]);
+                    }
+                }
+            }
+        }
+        
+        for (String doctor : doctors) {
+            cb_add_shift_doctor_assigned.addItem(doctor);
+        }
+    }
 }

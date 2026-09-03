@@ -79,27 +79,11 @@ public class TableLoader {
                 }
             }
         }
-
-//        for (String[] row : dataList) {
-//            
-//            if (row[2].equalsIgnoreCase(department)) {
-//                String[] selectedRow = new String[selectedColumns.length];
-//
-//                for (int i = 0; i < selectedColumns.length; i++) {
-//                    if (selectedColumns[i] < row.length) {
-//                        selectedRow[i] = row[selectedColumns[i]];
-//                    }                
-//                }
-//                model.addRow(selectedRow);
-//            }
-//        }
     }
     
     //SHIFT ROSTER
-    public void loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd, JLabel weekChooser) throws IOException {
-        
-        ShiftRoster.designShiftTable(table);
-        
+    public void loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd, ShiftRoster shiftRosterObj) throws IOException {
+                
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
         ArrayList<String[]> dataList = FileManager.readFile(filepath);       
         LocalDate latestWeekStart = null;
@@ -131,8 +115,8 @@ public class TableLoader {
         }
 
         //update the week label
-        ShiftRoster shiftRoster = new ShiftRoster(table, weekChooser);
-        shiftRoster.updateWeekDisplay(currentWeekStart);
+        //ShiftRoster shiftRoster = new ShiftRoster(table, weekChooser);
+        shiftRosterObj.updateWeekDisplay(currentWeekStart);
 
         //load data into table
         DefaultTableModel model = (DefaultTableModel) table.getModel();

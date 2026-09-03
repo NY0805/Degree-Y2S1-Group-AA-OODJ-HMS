@@ -2,127 +2,175 @@ User ID: PA369
 Role: Patient
 Name: JYP
 IC Number: 711213-10-1233
+Gender: MALE
+Date of Birth: 1971-12-13
 Email: jyp@gmail.com
 Phone Number: +60123456789
 Password: P@ssw0rd
+Status: Active
 --------------------------------------------------
 User ID: AD123
 Role: Admin
 Name: aaaaaaa
 IC Number: 900101-01-1234
+Gender: MALE
+Date of Birth: 1990-01-01
 Email: aaaaaaa@gmail.com
 Phone Number: +60123456789
 Password: bbbbbb
+Status: Active
 --------------------------------------------------
 User ID: PA366
 Role: Patient
 Name: LEE SOO MAN
 IC Number: 520618-10-1111
+Gender: MALE
+Date of Birth: 1952-06-18
 Email: smlee@gmail.com
 Phone Number: +60122223344
 Password: S00M@n123
+Status: Active
 --------------------------------------------------
 User ID: PA427
 Role: Patient
 Name: SPONGEBOB
 IC Number: 990630-14-6543
+Gender: MALE
+Date of Birth: 1999-06-30
 Email: fsfs@gmail.com
 Phone Number: +60123456789
 Password: Qwer123##
+Status: Active
 --------------------------------------------------
 User ID: PA448
 Role: Patient
 Name: SQUAREPANTS
 IC Number: 970803-07-5891
+Gender: MALE
+Date of Birth: 1997-08-03
 Email: squarepants@gmail.com
 Phone Number: +60123456789
 Password: Squarep@nt1234
+Status: Active
 --------------------------------------------------
 User ID: PA998
 Role: Patient
 Name: MINNIE MOUSE
 IC Number: 281128-10-2222
+Gender: MALE
+Date of Birth: 2028-18-28
 Email: minniemouse@gmail.com
 Phone Number: +60112223333
 Password: P@ssw0rd
+Status: Active
 --------------------------------------------------
 User ID: DT031
 Role: Doctor
 Name: STITCH
 IC Number: 011022-07-0183
+Gender: MALE
+Date of Birth: 2001-10-22
 Email: stitch@gmail.com
 Phone Number: +60123456789
 Password: Stitch@1234
+Status: Active
 --------------------------------------------------
 User ID: DT032
 Role: Doctor
 Name: MINION
 IC Number: 011022-07-0183
+Gender: MALE
+Date of Birth: 2001-10-22
 Email: banana@gmail.com
 Phone Number: +60123456789
 Password: Banana@1234
+Status: Active
 --------------------------------------------------
 User ID: DT033
 Role: Doctor
 Name: JERRY
 IC Number: 011022-07-0183
+Gender: MALE
+Date of Birth: 2001-10-22
 Email: jerry@gmail.com
 Phone Number: +60123456789
 Password: Jerry@1234
+Status: Active
 --------------------------------------------------
 User ID: DT034
 Role: Doctor
 Name: WINNIE
 IC Number: 011022-07-0183
+Gender: MALE
+Date of Birth: 2001-10-22
 Email: winnie@gmail.com
 Phone Number: +60123456789
 Password: Winnie@1234
+Status: Active
 --------------------------------------------------
 User ID: DT035
 Role: Doctor
 Name: PANTHER
 IC Number: 011022-07-0183
+Gender: MALE
+Date of Birth: 2001-10-22
 Email: panther@gmail.com
 Phone Number: +60123456789
 Password: Panther@1234
+Status: Active
 --------------------------------------------------
 User ID: DT036
 Role: Doctor
 Name: BEAN
 IC Number: 011022-07-0183
+Gender: MALE
+Date of Birth: 2001-10-22
 Email: bean@gmail.com
 Phone Number: +60123456789
 Password: Bean@1234
+Status: Active
 --------------------------------------------------
 User ID: DT037
 Role: Doctor
 Name: TOM
 IC Number: 011022-07-0183
+Gender: MALE
+Date of Birth: 2001-10-22
 Email: tom@gmail.com
 Phone Number: +60123456789
 Password: Tom@1234
+Status: Active
 --------------------------------------------------
 User ID: MA001
 Role: Medical Manager
 Name: HMH
 IC Number: 970803-07-2113
+Gender: MALE
+Date of Birth: 1997-08-03
 Email: hmh@gmail.com
 Phone Number: 012-3456789
 Password: NeoHmh$0803
+Status: Active
 --------------------------------------------------
 User ID: MA002
 Role: Medical Manager
 Name: OGGY
 IC Number: 970803-07-2113
+Gender: MALE
+Date of Birth: 1997-08-03
 Email: oggy@gmail.com
 Phone Number: 012-3456789
 Password: Oggyy$0803
+Status: Active
 --------------------------------------------------
 User ID: MA003
 Role: Medical Manager
 Name: MONKEY
 IC Number: 970803-07-2113
+Gender: MALE
+Date of Birth: 1997-08-03
 Email: monkey@gmail.com
 Phone Number: 012-3456789
 Password: Monkey$0803
+Status: Active
 --------------------------------------------------

@@ -30,13 +30,13 @@ Room No: -
 --------------------------------------------------
 Doctor ID: DT036
 Name: BEAN
-Specialization: Cardiology
+Specialization: -
 Schedule: -
 Room No: -
 --------------------------------------------------
 Doctor ID: DT037
 Name: TOM
-Specialization: Dermatology
+Specialization: -
 Schedule: -
 Room No: -
 --------------------------------------------------

@@ -81,17 +81,17 @@ public class Department {
         updateDepartmentFile.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
     }
     
-    public void filterDptComboBox(JComboBox cb_department) throws IOException {
+    public void filterDptLocationComboBox(JComboBox cb_select_dpt_location) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(departmentFile);
         TreeSet<String> locations = new TreeSet<>(); //treeset is a java collection that store unique values in sorted order
 
-        cb_department.removeAllItems();
-        cb_department.addItem("All Location"); //default  selection
+        cb_select_dpt_location.removeAllItems();
+        cb_select_dpt_location.addItem("All Location"); //default  selection
         for (String[] row : dataList) {
             locations.add(row[4]);            
         }
         for (String location : locations) {
-            cb_department.addItem(location);
+            cb_select_dpt_location.addItem(location);
         }
     }
         
