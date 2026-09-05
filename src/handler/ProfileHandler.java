@@ -188,4 +188,69 @@ public class ProfileHandler {
             }
         }
     }
+    
+    public static double getProfileCompletion(String patientId) throws IOException{
+        Patient patient = getPatientData(patientId);
+        
+        if(patient == null){
+            return 0.0;
+        }
+        
+        int completedData = 0;
+        int totalData = 10;
+        
+        if(hasValue(patient.getName())){
+            completedData++;
+        }
+        
+        if(hasValue(patient.getPhoneNum())){
+            completedData++;
+        }
+        
+        if(hasValue(patient.getEmergencyNum())){
+            completedData++;
+        }
+        
+        if(patient.getAddress() != null){
+            if(hasValue(patient.getAddress().getStreet())){
+                completedData++;
+            }
+            
+            if(hasValue(patient.getAddress().getPostcode())){
+                completedData++;
+            }
+            
+            if(hasValue(patient.getAddress().getCity())){
+                completedData++;
+            }
+            
+            if(hasValue(patient.getAddress().getState())){
+                completedData++;
+            }
+        }
+        
+        if(hasValue(patient.getBloodType())){
+            completedData++;
+        }
+        
+        if(hasValue(patient.getAllergies())){
+            completedData++;
+        }
+        
+        double percentage = completedData / totalData * 100;
+        return percentage;
+    }
+    
+    private static boolean hasValue(String value){
+        
+        if(value == null){
+            return false;
+        }
+        
+        if(value.trim().isEmpty()){
+            return false;
+        }
+        
+        return true;
+    }
 }
