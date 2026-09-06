@@ -189,11 +189,11 @@ public class ProfileHandler {
         }
     }
     
-    public static double getProfileCompletion(String patientId) throws IOException{
+    public static int getProfileCompletion(String patientId) throws IOException{
         Patient patient = getPatientData(patientId);
         
         if(patient == null){
-            return 0.0;
+            return 0;
         }
         
         int completedData = 0;
@@ -237,7 +237,7 @@ public class ProfileHandler {
             completedData++;
         }
         
-        double percentage = completedData / totalData * 100;
+        int percentage = completedData * 100 / totalData;
         return percentage;
     }
     
