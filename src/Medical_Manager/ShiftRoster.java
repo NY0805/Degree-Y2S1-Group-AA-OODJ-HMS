@@ -166,7 +166,6 @@ public class ShiftRoster {
         
     }
     
-    //combobox settings    
     public void filterAddShiftDoctorComboBox(JComboBox cb_add_shift_doctor_assigned) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());

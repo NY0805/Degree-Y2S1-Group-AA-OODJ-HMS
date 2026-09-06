@@ -162,12 +162,15 @@ public class Checkup {
         cb_status.addItem("Inactive");
     }
     
-    public boolean checkDuplicateCheckupName(String checkupName) throws IOException {
+    public boolean checkDuplicateCheckupName(String checkupId, String checkupName) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.CHECKUP.get());
 
         for (String[] row : dataList) {
+            if (checkupId != null && row[0].equals(checkupId)) {
+                continue;
+            }
             if (row[1].equalsIgnoreCase(checkupName)) {
-                    return true;
+                return true;
             }
         }
 

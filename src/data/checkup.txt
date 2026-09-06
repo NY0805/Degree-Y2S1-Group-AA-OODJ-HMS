@@ -11,15 +11,15 @@ Checkup ID: CH544
 Checkup Name: Chest Pain Checkup
 Description: kdnvokslmdvlsdcv
 Checkup Category: Neurology
-Assessment(s): Routine Health Checkup
-Checkup Fee (RM): 10.00
-Checkup Duration (minutes): 20
+Assessment(s): Routine Health Checkup, www
+Checkup Fee (RM): 50.00
+Checkup Duration (minutes): 70
 Status: Active
 --------------------------------------------------
 Checkup ID: CH978
 Checkup Name: Trauma Checkup
 Description: dxcvsd
-Checkup Category: Cardiology
+Checkup Category: Emergency Department
 Assessment(s): aaaaa, www
 Checkup Fee (RM): 80.00
 Checkup Duration (minutes): 70
@@ -37,7 +37,7 @@ Status: Active
 Checkup ID: CH079
 Checkup Name: Back Pain Checkup
 Description: 
-Checkup Category: Neurology
+Checkup Category: Cardiology
 Assessment(s): www
 Checkup Fee (RM): 40.00
 Checkup Duration (minutes): 50
@@ -46,7 +46,7 @@ Status: Active
 Checkup ID: CH465
 Checkup Name: aa
 Description: 
-Checkup Category: Cardiology
+Checkup Category: Neurology
 Assessment(s): Routine Health Checkup
 Checkup Fee (RM): 10.00
 Checkup Duration (minutes): 20

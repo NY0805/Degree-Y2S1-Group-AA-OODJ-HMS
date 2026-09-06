@@ -91,10 +91,13 @@ public class Assessment {
         cb_assessment.addItem("Inactive");
     }
     
-    public boolean checkDuplicateAssName(String assName) throws IOException {
+    public boolean checkDuplicateAssName(String assId, String assName) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());
 
         for (String[] row : dataList) {
+            if (assId != null && row[0].equals(assId)) {
+                continue;
+            }
             if (row[1].equalsIgnoreCase(assName)) {
                     return true;
             }

@@ -51,6 +51,10 @@ public class Department {
         return dptTableSorter;
     }
     
+    public String getDptName() {
+        return departmentName;
+    }
+    
     public int getTotalDoctor() {
         return totalDoctors;
     }
@@ -63,6 +67,10 @@ public class Department {
     }
     
     //setter
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = departmentName;
+    }
+    
     public void setOriginalData(String[] data) {
         if (data == null) {
             originalData = null;
@@ -94,11 +102,36 @@ public class Department {
             cb_select_dpt_location.addItem(location);
         }
     }
+    
+    public void filterDptDoctorComboBox(JComboBox cb_HOD, String selectedDepartment) throws IOException {
+        ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
+        TreeSet<String> doctors = new TreeSet<>();
+
+        cb_HOD.removeAllItems();
         
-    public boolean checkDuplicateDptName(String departmentName) throws IOException {
+        for (String[] user : userList) {
+            if (user[1].equals("Doctor") && user[9].equals("Active")) {
+                for (String[] doctorRow : doctorList) {
+                    if (user[0].equals(doctorRow[0]) && doctorRow[2].trim().equals(selectedDepartment)) {
+                        doctors.add(doctorRow[1]);
+                    }
+                }
+            }
+        }
+        
+        for (String doctor : doctors) {
+            cb_HOD.addItem(doctor);
+        }
+    }
+        
+    public boolean checkDuplicateDptName(String departmentId, String departmentName) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
 
         for (String[] row : dataList) {
+            if (departmentId != null && row[0].equals(departmentId)) {
+                continue;
+            }            
             if (row[1].equalsIgnoreCase(departmentName)) {
                 return true;
             }
