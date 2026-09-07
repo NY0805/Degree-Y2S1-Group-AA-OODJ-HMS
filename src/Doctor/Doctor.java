@@ -12,12 +12,14 @@ import util.Validator;
  */
 public class Doctor extends User{
     
-    private String department;
+    private String department, biography;
     
-    public Doctor(String userId, String name, String icNum, String password, String email, String phoneNum, String accountStatus,String department){
+    public Doctor(String userId, String name, String icNum, String password, String email, String phoneNum, 
+            String accountStatus,String department, String lastLogin, String lastPwdChange, String accountCreated, String biography){
         
-        super(userId, name, icNum, password, email, phoneNum, accountStatus);
+        super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         
+        this.biography = biography;
         setDepartment(department);
     }
     

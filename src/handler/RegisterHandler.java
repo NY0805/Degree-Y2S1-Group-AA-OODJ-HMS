@@ -12,6 +12,7 @@ import model.FilePath;
 import util.FileManager;
 import util.Validator;
 import util.IdGenerator;
+import util.TextFormatter;
 
 
 public class RegisterHandler {
@@ -40,7 +41,7 @@ public class RegisterHandler {
         if (emergencyNum == null || emergencyNum.trim().isEmpty()) {
             emergencyNum = "-";
         } else {
-            emergencyNum = Validator.finalPhoneNum(emergencyNum);
+            emergencyNum = TextFormatter.finalPhoneNum(emergencyNum);
         }
 
         if(Validator.emailExists(email)){
@@ -60,7 +61,7 @@ public class RegisterHandler {
             userId = IdGenerator.generateId(type);
         } while (Validator.userIdExists(userId));
 
-        String ic = Validator.formatIcNum(icNum);
+        String ic = TextFormatter.formatIcNum(icNum);
         LocalDateTime accountCreated = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a");
 
@@ -71,10 +72,10 @@ public class RegisterHandler {
             role,
             name.trim().toUpperCase(),
             ic,
-            Validator.getGenderFromIc(ic),
-            Validator.getDobFromIc(ic).toString(),
+            TextFormatter.getGenderFromIc(ic),
+            TextFormatter.getDobFromIc(ic).toString(),
             email.trim(),
-            Validator.finalPhoneNum(phoneNum),
+            TextFormatter.finalPhoneNum(phoneNum),
             password,
             "Active",
             "-",
@@ -155,9 +156,9 @@ public class RegisterHandler {
             patientId = IdGenerator.generateId("patient");
         }while(Validator.userIdExists(patientId));   
         
-        String formattedIc = Validator.formatIcNum(icNum);        
-        String gender = Validator.getGenderFromIc(formattedIc);        
-        String dob = Validator.getDobFromIc(formattedIc).toString();
+        String formattedIc = TextFormatter.formatIcNum(icNum);        
+        String gender = TextFormatter.getGenderFromIc(formattedIc);        
+        String dob = TextFormatter.getDobFromIc(formattedIc).toString();
         LocalDateTime accountCreated = LocalDateTime.now();
         
         String[] userData = {
@@ -168,7 +169,7 @@ public class RegisterHandler {
             gender,
             dob,
             email.trim(),
-            Validator.finalPhoneNum(phoneNum),
+            TextFormatter.finalPhoneNum(phoneNum),
             password,
             "Active",
             "-",
@@ -178,7 +179,7 @@ public class RegisterHandler {
         
         String[] patientData= {
             patientId,
-            Validator.finalPhoneNum(emergencyNum),
+            TextFormatter.finalPhoneNum(emergencyNum),
             address.trim(),
             "",
             ""
@@ -191,181 +192,182 @@ public class RegisterHandler {
         return true;
     }
     
-    public static boolean registerDoctor(String name, String icNum, String role, String phoneNum, String email, String password) throws IOException {
-        if (!Validator.validateName(name, "Name") || 
-                !Validator.validateIcNum(icNum) || 
-                !Validator.validateEmail(email) || 
-                !Validator.validatePhoneNum(phoneNum) ||
-                !Validator.validatePassword(password)) {
-            
-            return false;
-        }
-        
-        if(Validator.emailExists(email)){
-            JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        
-        if(Validator.icExists(icNum)){
-            JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        
-        String doctorId;
-        do {
-            doctorId = IdGenerator.generateId("doctor");
-        }while(Validator.userIdExists(doctorId));   
-        
-        String formattedIc = Validator.formatIcNum(icNum);        
-        String gender = Validator.getGenderFromIc(formattedIc);        
-        String dob = Validator.getDobFromIc(formattedIc).toString();
-        LocalDateTime accountCreated = LocalDateTime.now();
-        
-        String[] userData = {
-            doctorId,
-            role,
-            name.trim().toUpperCase(),
-            formattedIc,
-            gender,
-            dob,
-            email.trim(),
-            Validator.finalPhoneNum(phoneNum),
-            password,
-            "Active",
-            "-",
-            "-",
-            String.valueOf(accountCreated)
-        };
-        
-        String[] doctorData= {
-            doctorId,
-            name,
-            "-",
-            "-"
-        };
-                
-        FileManager fileManager = new FileManager();
-        
-        fileManager.updateData(false, doctorId, userHeader, userData, FilePath.USER.get(), null, null);
-        fileManager.updateData(false, doctorId, doctorHeader, doctorData, FilePath.DOCTOR.get(),null, "Account registered successfully!");
-        return true;
-    }
-    
-    public static boolean registerManager(String name, String icNum, String role, String phoneNum, String email, String password) throws IOException {
-        if (!Validator.validateName(name, "Name") || 
-                !Validator.validateIcNum(icNum) || 
-                !Validator.validateEmail(email) || 
-                !Validator.validatePhoneNum(phoneNum) ||
-                !Validator.validatePassword(password)) {
-            
-            return false;
-        }
-        
-        if(Validator.emailExists(email)){
-            JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        
-        if(Validator.icExists(icNum)){
-            JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        
-        String managerId;
-        do {
-            managerId = IdGenerator.generateId("manager");
-        }while(Validator.userIdExists(managerId));   
-        
-        String formattedIc = Validator.formatIcNum(icNum);        
-        String gender = Validator.getGenderFromIc(formattedIc);        
-        String dob = Validator.getDobFromIc(formattedIc).toString();
-        LocalDateTime accountCreated = LocalDateTime.now();
-        
-        String[] userData = {
-            managerId,
-            role,
-            name.trim().toUpperCase(),
-            formattedIc,
-            gender,
-            dob,
-            email.trim(),
-            Validator.finalPhoneNum(phoneNum),
-            password,
-            "Active",
-            "-",
-            "-",
-            String.valueOf(accountCreated)
-        };
-        
-        String[] managerData= {
-            managerId,
-            name,
-            "-"
-        };
-                
-        FileManager fileManager = new FileManager();
-        
-        fileManager.updateData(false, managerId, userHeader, userData, FilePath.USER.get(), null, null);
-        fileManager.updateData(false, managerId, managerHeader, managerData, FilePath.MEDICAL_MANAGER.get(),null, "Account registered successfully!");
-        return true;
-    }
-    
-    public static boolean registerAdmin(String name, String icNum, String role, String phoneNum, String email, String password) throws IOException {
-        if (!Validator.validateName(name, "Name") || 
-                !Validator.validateIcNum(icNum) || 
-                !Validator.validateEmail(email) || 
-                !Validator.validatePhoneNum(phoneNum) ||
-                !Validator.validatePassword(password)) {
-            
-            return false;
-        }
-        
-        if(Validator.emailExists(email)){
-            JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        
-        if(Validator.icExists(icNum)){
-            JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        
-        String adminId;
-        do {
-            adminId = IdGenerator.generateId("admin");
-        }while(Validator.userIdExists(adminId));   
-        
-        String formattedIc = Validator.formatIcNum(icNum);        
-        String gender = Validator.getGenderFromIc(formattedIc);        
-        String dob = Validator.getDobFromIc(formattedIc).toString();
-        LocalDateTime accountCreated = LocalDateTime.now();
-        
-        String[] userData = {
-            adminId,
-            role,
-            name.trim().toUpperCase(),
-            formattedIc,
-            gender,
-            dob,
-            email.trim(),
-            Validator.finalPhoneNum(phoneNum),
-            password,
-            "Active",
-            "-",
-            "-",
-            String.valueOf(accountCreated)
-        };
-        
-        String[] managerData= {
-            adminId,
-            name,
-            "-"
-        };
-                
-        FileManager fileManager = new FileManager();
-        
-        fileManager.updateData(false, adminId, userHeader, userData, FilePath.USER.get(), null, null);
-        fileManager.updateData(false, adminId, adminHeader, managerData, FilePath.ADMIN.get(),null, "Account registered successfully!");
-        return true;
-    }
+//    public static boolean registerDoctor(String name, String icNum, String role, String phoneNum, String email, String password) throws IOException {
+//        if (!Validator.validateName(name, "Name") || 
+//                !Validator.validateIcNum(icNum) || 
+//                !Validator.validateEmail(email) || 
+//                !Validator.validatePhoneNum(phoneNum) ||
+//                !Validator.validatePassword(password)) {
+//            
+//            return false;
+//        }
+//        
+//        if(Validator.emailExists(email)){
+//            JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+//            return false;
+//        }
+//        
+//        if(Validator.icExists(icNum)){
+//            JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+//            return false;
+//        }
+//        
+//        String doctorId;
+//        do {
+//            doctorId = IdGenerator.generateId("doctor");
+//        }while(Validator.userIdExists(doctorId));   
+//        
+//        String formattedIc = Validator.formatIcNum(icNum);        
+//        String gender = Validator.getGenderFromIc(formattedIc);        
+//        String dob = Validator.getDobFromIc(formattedIc).toString();
+//        LocalDateTime accountCreated = LocalDateTime.now();
+//        
+//        String[] userData = {
+//            doctorId,
+//            role,
+//            name.trim().toUpperCase(),
+//            formattedIc,
+//            gender,
+//            dob,
+//            email.trim(),
+//            Validator.finalPhoneNum(phoneNum),
+//            password,
+//            "Active",
+//            "-",
+//            "-",
+//            String.valueOf(accountCreated)
+//        };
+//        
+//        String[] doctorData= {
+//            doctorId,
+//            name,
+//            "-",
+//            "-"
+//        };
+//                
+//        FileManager fileManager = new FileManager();
+//        
+//        fileManager.updateData(false, doctorId, userHeader, userData, FilePath.USER.get(), null, null);
+//        fileManager.updateData(false, doctorId, doctorHeader, doctorData, FilePath.DOCTOR.get(),null, "Account registered successfully!");
+//        return true;
+//    }
+//    
+//    public static boolean registerManager(String name, String icNum, String role, String phoneNum, String email, String password) throws IOException {
+//        if (!Validator.validateName(name, "Name") || 
+//                !Validator.validateIcNum(icNum) || 
+//                !Validator.validateEmail(email) || 
+//                !Validator.validatePhoneNum(phoneNum) ||
+//                !Validator.validatePassword(password)) {
+//            
+//            return false;
+//        }
+//        
+//        if(Validator.emailExists(email)){
+//            JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+//            return false;
+//        }
+//        
+//        if(Validator.icExists(icNum)){
+//            JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+//            return false;
+//        }
+//        
+//        String managerId;
+//        do {
+//            managerId = IdGenerator.generateId("manager");
+//        }while(Validator.userIdExists(managerId));   
+//        
+//        String formattedIc = Validator.formatIcNum(icNum);        
+//        String gender = Validator.getGenderFromIc(formattedIc);        
+//        String dob = Validator.getDobFromIc(formattedIc).toString();
+//        LocalDateTime accountCreated = LocalDateTime.now();
+//        
+//        String[] userData = {
+//            managerId,
+//            role,
+//            name.trim().toUpperCase(),
+//            formattedIc,
+//            gender,
+//            dob,
+//            email.trim(),
+//            Validator.finalPhoneNum(phoneNum),
+//            password,
+//            "Active",
+//            "-",
+//            "-",
+//            String.valueOf(accountCreated)
+//        };
+//        
+//        String[] managerData= {
+//            managerId,
+//            name,
+//            "-"
+//        };
+//                
+//        FileManager fileManager = new FileManager();
+//        
+//        fileManager.updateData(false, managerId, userHeader, userData, FilePath.USER.get(), null, null);
+//        fileManager.updateData(false, managerId, managerHeader, managerData, FilePath.MEDICAL_MANAGER.get(),null, "Account registered successfully!");
+//        return true;
+//    }
+//    
+//    public static boolean registerAdmin(String name, String icNum, String role, String phoneNum, String email, String password) throws IOException {
+//        if (!Validator.validateName(name, "Name") || 
+//                !Validator.validateIcNum(icNum) || 
+//                !Validator.validateEmail(email) || 
+//                !Validator.validatePhoneNum(phoneNum) ||
+//                !Validator.validatePassword(password)) {
+//            
+//            return false;
+//        }
+//        
+//        if(Validator.emailExists(email)){
+//            JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+//            return false;
+//        }
+//        
+//        if(Validator.icExists(icNum)){
+//            JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
+//            return false;
+//        }
+//        
+//        String adminId;
+//        do {
+//            adminId = IdGenerator.generateId("admin");
+//        }while(Validator.userIdExists(adminId));   
+//        
+//        String formattedIc = Validator.formatIcNum(icNum);        
+//        String gender = Validator.getGenderFromIc(formattedIc);        
+//        String dob = Validator.getDobFromIc(formattedIc).toString();
+//        LocalDateTime accountCreated = LocalDateTime.now();
+//        
+//        String[] userData = {
+//            adminId,
+//            role,
+//            name.trim().toUpperCase(),
+//            formattedIc,
+//            gender,
+//            dob,
+//            email.trim(),
+//            Validator.finalPhoneNum(phoneNum),
+//            password,
+//            "Active",
+//            "-",
+//            "-",
+//            String.valueOf(accountCreated)
+//        };
+//        
+//        String[] managerData= {
+//            adminId,
+//            name,
+//            "-"
+//        };
+//                
+//        FileManager fileManager = new FileManager();
+//        
+//        fileManager.updateData(false, adminId, userHeader, userData, FilePath.USER.get(), null, null);
+//        fileManager.updateData(false, adminId, adminHeader, managerData, FilePath.ADMIN.get(),null, "Account registered successfully!");
+//        return true;
+//    }
+//    
 }

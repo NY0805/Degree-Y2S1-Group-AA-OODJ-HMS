@@ -4,6 +4,7 @@
  */
 package Doctor;
 
+import handler.LoginHandler;
 import model.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JComboBox;
@@ -27,10 +28,14 @@ public class DoctorFrame extends javax.swing.JFrame {
     public static final int FRAME_HEIGHT = 620;    
     
 
-
+    private Doctor currentDoctor;
+    private String currentDoctorId;
     
     public DoctorFrame(String id) throws IOException {         
         initComponents();
+        
+        this.currentDoctorId = id;
+        currentDoctor = (Doctor)LoginHandler.getUserData(id);
 
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));

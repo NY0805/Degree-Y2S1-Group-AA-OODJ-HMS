@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import model.Address;
 import model.FilePath;
 import util.FileManager;
+import util.TextFormatter;
 import util.Validator;
 
 
@@ -171,7 +172,7 @@ public class PatientProfile {
                     user[4],
                     user[5],
                     email.trim(),
-                    Validator.finalPhoneNum(phoneNum),
+                    TextFormatter.finalPhoneNum(phoneNum),
                     user[8],
                     user[9]
                 };
@@ -186,7 +187,7 @@ public class PatientProfile {
             if(patient[0].equals(patientId)){
                 String[] patientData = {
                     patientId,
-                    Validator.finalPhoneNum(emergencyNum),
+                    TextFormatter.finalPhoneNum(emergencyNum),
                     fullAddress,
                     bloodType.trim().toUpperCase(),
                     allergies.trim()

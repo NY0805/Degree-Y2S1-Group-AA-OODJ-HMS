@@ -27,9 +27,11 @@ public class PatientFrame extends javax.swing.JFrame {
 
     public PatientFrame(String patientId) {
         initComponents();
+        
         this.currentPatientId = patientId;
         progressProfile.setStringPainted(true);
         loadProfileCompletion();  
+        
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
         setIconImage(icon.getImage());

@@ -19,7 +19,8 @@ public enum FilePath {
     LEAVE_REQUEST("src/data/leave_request.txt"),
     FEEDBACK("src/data/feedback.txt"),
     CLAIM("src/data/claims.txt"),
-    ASSET("src/data/assets.txt"),;
+    ASSET("src/data/assets.txt"),
+    APPOINTMENT("src/data/appointment.txt");
     
     private final String path;
     

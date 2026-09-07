@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import model.Address;
 import model.User;
+import util.TextFormatter;
 import util.Validator;
 
 
@@ -60,7 +61,7 @@ public class Patient extends User{
     
     public boolean setEmergencyNum(String emergencyNum){
         if (emergencyNum != null || !emergencyNum.equals("-")) {
-            this.emergencyNum = Validator.finalPhoneNum(emergencyNum);
+            this.emergencyNum = TextFormatter.finalPhoneNum(emergencyNum);
         } else {
             this.emergencyNum = emergencyNum;
         }

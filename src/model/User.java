@@ -7,6 +7,7 @@ import handler.RegisterHandler;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
+import util.TextFormatter;
 import util.Validator;
 
 public abstract class User {
@@ -18,9 +19,9 @@ public abstract class User {
             String phoneNum, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated){
         
         this.userId = userId;
-        this.icNum = Validator.formatIcNum(icNum);
-        this.dob = Validator.getDobFromIc(this.icNum);
-        this.gender = Validator.getGenderFromIc(this.icNum);
+        this.icNum = TextFormatter.formatIcNum(icNum);
+        this.dob = TextFormatter.getDobFromIc(this.icNum);
+        this.gender = TextFormatter.getGenderFromIc(this.icNum);
         this.accountStatus = accountStatus;
         
         this.lastLogin = lastLogin;
@@ -113,7 +114,7 @@ public abstract class User {
         if(!Validator.validatePhoneNum(phoneNum)){
             return;
         }else{
-            this.phoneNum = Validator.finalPhoneNum(phoneNum);
+            this.phoneNum = TextFormatter.finalPhoneNum(phoneNum);
         }
     }
     

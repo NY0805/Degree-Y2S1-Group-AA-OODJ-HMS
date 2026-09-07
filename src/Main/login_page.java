@@ -535,7 +535,7 @@ public class login_page extends javax.swing.JFrame {
                     
                     if(role.equals("Doctor")){
                         JOptionPane.showMessageDialog(this, "Login successful!");
-                        DoctorFrame doctorFrame = new DoctorFrame();
+                        DoctorFrame doctorFrame = new DoctorFrame(staffId);
                         doctorFrame.setVisible(true);
                         dispose();
     

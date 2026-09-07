@@ -44,22 +44,5 @@ public class MedicalManager extends User {
         return "Medical Manager";
     }
     
-    public void loadProfile(String userId, JLabel id, JTextField name, JLabel gender, 
-            JLabel dob, JTextField phoneNum, JTextField email,
-            JLabel role, JLabel accountStatus, JLabel lastLogin, 
-            JLabel lastPwdchange, JLabel accountCreated, String[] manager) throws IOException {
-       
-        
-        id.setText(getUserId());
-        name.setText(getName());
-        gender.setText(getGender());
-        dob.setText(getDob().toString());
-        phoneNum.setText(getPhoneNum());
-        email.setText(getEmail());
-        role.setText(getRole());
-        accountStatus.setText(getAccountStatus());
-        lastLogin.setText(String.valueOf(getLastLogin()));
-        lastPwdchange.setText(String.valueOf(getAccountCreated()));
-        accountCreated.setText(String.valueOf(getAccountCreated()));
-    }
+    
 }
