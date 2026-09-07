@@ -3,27 +3,34 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
+import handler.RegisterHandler;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import util.Validator;
 
 public abstract class User {
-    private final String userId, icNum; 
-    private String name, password, email, phoneNum, gender, accountStatus;
+    private final String userId, icNum, accountCreated; 
+    private String name, password, email, phoneNum, gender, accountStatus, lastLogin, lastPwdChange;
     private LocalDate dob;
     
-    public User (String userId, String name, String icNum, String password, String email, String phoneNum, String accountStatus){
+    public User (String userId, String name, String icNum, String password, String email, 
+            String phoneNum, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated){
         
         this.userId = userId;
         this.icNum = Validator.formatIcNum(icNum);
         this.dob = Validator.getDobFromIc(this.icNum);
         this.gender = Validator.getGenderFromIc(this.icNum);
+        this.accountStatus = accountStatus;
+        
+        this.lastLogin = lastLogin;
+        this.lastPwdChange = lastPwdChange;
+        this.accountCreated = accountCreated;
         
         setName(name);
         setPassword(password);
         setEmail(email);
         setPhoneNum(phoneNum);
-        setAccountStatus(accountStatus);
     }
     
     //getter
@@ -65,6 +72,18 @@ public abstract class User {
     
     public abstract String getRole();
     
+    public String getLastLogin() {
+        return lastLogin;
+    }
+    
+    public String getLastPwdChange() {
+        return lastPwdChange;
+    }
+    
+    public String getAccountCreated() {
+        return accountCreated;
+    }
+    
     //setter
     public void setEmail(String email){
         if(!Validator.validateEmail(email)){
@@ -89,11 +108,7 @@ public abstract class User {
             this.password = password;
         }
     }
-    
-    private void setAccountStatus(String status) {
-        this.accountStatus = status;
-    }
-     
+         
     public void setPhoneNum(String phoneNum){
         if(!Validator.validatePhoneNum(phoneNum)){
             return;
@@ -102,6 +117,7 @@ public abstract class User {
         }
     }
     
+            
     public void changePassword(String oldPassword, String newPassword){
         if(!verifyPassword(oldPassword)){
             JOptionPane.showMessageDialog(null, "Current password is incorrect.", "Failed", JOptionPane.ERROR_MESSAGE);

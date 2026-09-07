@@ -6,26 +6,18 @@ import util.FileManager;
 import util.IdGenerator;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class AdminHandler {
 
-    private static final String[] USER_HEADER = {
-        "User ID", "Role", "Name", "IC Number", "Email", "Phone Number", "Password", "Status"
-    };
-    private static final String[] PATIENT_HEADER = {   
-        "Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"
-    };
-    private static final String[] DOCTOR_HEADER = {
-        "Doctor ID", "Name", "Specialization", "Schedule", "Room No", "Status"  
-    };
-    private static final String[] ADMIN_HEADER = {
-        "Admin ID", "Department", "Access Level"
-    };
-    private static final String[] MANAGER_HEADER = {
-        "Manager ID", "Name", "Department", "Qualification"            
-    };
+    private static final String[] USER_HEADER = {"User ID","Role","Name","IC Number","Gender","Date of Birth","Email","Phone Number","Password","Status","Last Login","Last Password Change","Account Created At"};
+    private static final String[] PATIENT_HEADER = {"Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"};
+    private static final String[] DOCTOR_HEADER = {"Doctor ID", "Name", "Department","Biography"};
+    private static final String[] ADMIN_HEADER = {"Admin ID", "Name","Access Level"};
+    private static final String[] MANAGER_HEADER = {"Manager ID", "Name", "Biography"};
+    
     private static final String[] CLAIMS_HEADER = {
         "Claim ID", "User ID", "Amount", "Status"
     };
@@ -35,41 +27,22 @@ public class AdminHandler {
 
     private static final String USERS_FILE    = FilePath.USER.get();
     private static final String PATIENTS_FILE = FilePath.PATIENT.get();
-    private static final String DOCTOR_FILE   = "src/data/doctor.txt";
-    private static final String ADMIN_FILE    = "src/data/admin.txt";
-    private static final String MANAGER_FILE  = "src/data/medical_manager.txt";
-    private static final String CLAIMS_FILE   = "src/data/claims.txt";
-    private static final String ASSETS_FILE   = "src/data/assets.txt";
+    private static final String DOCTOR_FILE   = FilePath.DOCTOR.get();
+    private static final String ADMIN_FILE    = FilePath.ADMIN.get();
+    private static final String MANAGER_FILE  = FilePath.MEDICAL_MANAGER.get();
+    private static final String CLAIMS_FILE   = FilePath.CLAIM.get();
+    private static final String ASSETS_FILE   = FilePath.ASSET.get();
 
     private final FileManager fileManager = new FileManager();
 
-    // REGISTRATION
-
-    public boolean registerUser(String userId, String name, String icNum, String password,
-                                String email, String phoneNum, String role,
-                                String extra1, String extra2, String extra3, String status) {
-        if (userExists(userId)) return false;
-
-        String[] userRecord = {
-            nz(userId), nz(role), nz(name), nz(icNum),
-            nz(email), nz(phoneNum), nz(password), nz(status)
-        };
-        try {
-            fileManager.updateData(false, userId, USER_HEADER, userRecord, USERS_FILE, null, null);
-        } catch (IOException e) {
-            System.err.println("registerUser failed: " + e.getMessage());
-            return false;
-        }
-        return appendRoleRecord(userId, name, role, extra1, extra2, extra3, status);
-    }
 
     private boolean appendRoleRecord(String userId, String name, String role,
-                                     String extra1, String extra2, String extra3, String status) {
+                                     String extra1, String extra2, String extra3) {
         try {
             switch (role.toUpperCase()) {
                 case "DOCTOR":
                     fileManager.updateData(false, userId, DOCTOR_HEADER,
-                            new String[]{userId, nz(name), nz(extra1), nz(extra2), nz(extra3), nz(status)},
+                            new String[]{userId, nz(name), nz(extra1)},
                             DOCTOR_FILE, null, null);
                     return true;
                 case "PATIENT":
@@ -97,39 +70,38 @@ public class AdminHandler {
     }
 
     /** Auto-generates a non-colliding ID using the team's IdGenerator prefixes. */
-    public String generateUserId(String role) {
-        String key;
-        switch (role.toUpperCase()) {
-            case "DOCTOR":                        key = "doctor";  break;
-            case "PATIENT":                       key = "patient"; break;
-            case "ADMIN":                         key = "admin";   break;
-            case "MEDICAL MANAGER":
-            case "MEDICAL_MANAGER":               key = "manager"; break;
-            default: return null;
-        }
-        String id;
-        do {
-            id = IdGenerator.generateId(key);
-            if ("Invalid ID".equals(id)) return null;
-        } while (userExists(id));
-        return id;
-    }
+//    public String generateUserId(String role) {
+//        String key;
+//        switch (role.toUpperCase()) {
+//            case "DOCTOR":                        key = "doctor";  break;
+//            case "PATIENT":                       key = "patient"; break;
+//            case "ADMIN":                         key = "admin";   break;
+//            case "MEDICAL_MANAGER":               key = "manager"; break;
+//            default: return null;
+//        }
+//        String id;
+//        do {
+//            id = IdGenerator.generateId(key);
+//            if ("Invalid ID".equals(id)) return null;
+//        } while (userExists(id));
+//        return id;
+//    }
 
-    public boolean userExists(String userId) {
-        try {
-            for (String[] rec : FileManager.readFile(USERS_FILE)) {
-                if (rec.length > 0 && rec[0].equalsIgnoreCase(userId)) return true;
-            }
-        } catch (IOException e) {
-            System.err.println("userExists failed: " + e.getMessage());
-        }
-        return false;
-    }
+//    public boolean userExists(String userId) {
+//        try {
+//            for (String[] rec : FileManager.readFile(USERS_FILE)) {
+//                if (rec.length > 0 && rec[0].equalsIgnoreCase(userId)) return true;
+//            }
+//        } catch (IOException e) {
+//            System.err.println("userExists failed: " + e.getMessage());
+//        }
+//        return false;
+//    }
 
     // UPDATING
 
-    public boolean updateUser(String userId, String name, String icNum, String password,
-                              String email, String phone, String role, String status) {
+    public boolean updateUser(String userId, String name, String icNum, String gender, String dob, String password,
+                              String email, String phone, String role, String status, String lastLogin, String lastPwdChange, String accountCreated) {
         try {
             String[] target = null;
             String oldRole = null;
@@ -146,12 +118,13 @@ public class AdminHandler {
             String keptIc = (icNum == null || icNum.trim().isEmpty() || icNum.equals("-")) ? target[3] : icNum;
             String keptPw = (password == null || password.trim().isEmpty()) ? target[6] : password;
 
-            String[] updated = { userId, nz(role), nz(name), nz(keptIc), nz(email), nz(phone), nz(keptPw), nz(status) };
+            String[] updated = { userId, nz(role), nz(name), nz(keptIc), gender, dob, nz(email), nz(phone), nz(keptPw), nz(status),
+                                 lastLogin, lastPwdChange, accountCreated};
             fileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
 
             if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
                 removeFromRoleFile(oldRole, userId);
-                appendRoleRecord(userId, name, role, "-", "-", "-", status);
+                appendRoleRecord(userId, name, role, "-", "-", "-");
             }
             return true;
         } catch (IOException e) {
@@ -188,7 +161,7 @@ public class AdminHandler {
         List<String[]> users = new ArrayList<>();
         try {
             for (String[] rec : FileManager.readFile(USERS_FILE)) {
-                if (rec.length >= 7) users.add(rec);
+                if (rec.length >= 13) users.add(rec);
             }
         } catch (IOException e) {
             System.err.println("getAllUsers failed: " + e.getMessage());
@@ -268,11 +241,11 @@ public class AdminHandler {
 
     // ADMIN MODEL
 
-    public boolean createAdmin(Admin admin) {
-        return registerUser(admin.getUserId(), admin.getName(), admin.getIcNum(),
-                admin.getPassword(), admin.getEmail(), admin.getPhoneNum(),
-                "Admin", admin.getDepartment(), admin.getAccessLevel(), "-", "Active");
-    }
+//    public boolean createAdmin(Admin admin) {
+//        return registerUser(admin.getUserId(), admin.getName(), admin.getIcNum(),
+//                admin.getPassword(), admin.getEmail(), admin.getPhoneNum(),
+//                "Admin", admin.getDepartment(), admin.getAccessLevel(), "-", "Active");
+//    }
 
     /**
      * Rebuilds Admin objects with the REAL IC from users.txt. Never construct Admin
@@ -292,7 +265,7 @@ public class AdminHandler {
                             break;
                         }
                     }
-                    admins.add(new Admin(user[0], user[2], user[3], user[6], user[4], user[5], dept, access, user[9]));
+                    //admins.add(new Admin(user[0], user[2], user[3], user[6], user[4], user[5], dept, access, user[9], user[10], user[11], user[12]));
                 }
             }
         } catch (IOException e) {

@@ -4,10 +4,13 @@
  */
 package util;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import model.FilePath;
 
 public class Validator {
 
@@ -147,6 +150,67 @@ public class Validator {
         }
     }
     
+    // Check whether email already exists before registration
+    public static boolean emailExists(String email) throws IOException{
+    
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        
+        for (String[] user : users){
+            
+            String storedEmail = user[6];
+            
+            if(storedEmail.equals(email.trim())){
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    // Check existence
+    public static boolean icExists(String icNum) throws IOException{
+        
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        
+        String formattedIc = Validator.formatIcNum(icNum);
+        
+        for (String[] user : users){
+            
+            String storedIc = user[3];
+            
+            if(storedIc.equals(formattedIc)){
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+//    public static String generateUserId(String role) throws IOException{
+//        
+//        String userId;
+//    
+//        do{
+//            userId = IdGenerator.generateId(role);
+//        }while(userIdExists(userId));
+//        
+//        return userId;
+//    }
+    
+    public static boolean userIdExists(String userId)throws IOException{
+        
+        ArrayList<String[]> users =  FileManager.readFile(FilePath.USER.get());
+        
+        for (String[] user : users){
+            
+            if (user.length > 0 && user[0].equals(userId)){
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
     public static boolean validateStartEndTime(String startTime, String endTime) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
         if (startTime != null && startTime != null) {
@@ -160,6 +224,7 @@ public class Validator {
         return true;
     }
     
+    //later change to textformatter class
     public static String formatPhoneNum(String phoneNum){
         String formatted = phoneNum.trim().replaceAll("[^0-9]","");
         if(formatted.startsWith("60")){

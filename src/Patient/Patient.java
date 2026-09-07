@@ -4,6 +4,8 @@
  */
 package Patient;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import model.Address;
 import model.User;
@@ -15,9 +17,10 @@ public class Patient extends User{
     private String emergencyNum, bloodType, allergies;
     private Address address;
     
-    public Patient(String userId, String name, String icNum, String password, String email, String phoneNum, Address address, String emergencyNum, String bloodType, String allergies, String accountStatus){
+    public Patient(String userId, String name, String icNum, String password, String email, String phoneNum, Address address, 
+            String emergencyNum, String bloodType, String allergies, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated){
         
-        super(userId, name, icNum, password, email, phoneNum, accountStatus);
+        super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         
         setAddress(address);
         setEmergencyNum(emergencyNum);        
@@ -56,15 +59,20 @@ public class Patient extends User{
     }
     
     public boolean setEmergencyNum(String emergencyNum){
-        if (!Validator.validatePhoneNum(emergencyNum)) {
-            return false;
-        }else{
+        if (emergencyNum != null || !emergencyNum.equals("-")) {
             this.emergencyNum = Validator.finalPhoneNum(emergencyNum);
-            return true;
+        } else {
+            this.emergencyNum = emergencyNum;
         }
+        return true;
     }
     
     public boolean setBloodType(String bloodType){
+        if (bloodType == null || bloodType.equals("-")) {
+            this.bloodType = "-";
+            return true;
+        }
+        
         if(!Validator.validateBloodType(bloodType)){
             return false;
         }else{
@@ -78,7 +86,7 @@ public class Patient extends User{
             this.allergies = allergies.trim();
             return true;
         }else{
-            this.allergies = "";
+            this.allergies = "-";
             return true;
         }
     }

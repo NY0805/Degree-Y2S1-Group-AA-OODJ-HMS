@@ -4,6 +4,7 @@
  */
 package model;
 
+// !!!!!!!!!!! unused file !!!!!!!!!!!
 public enum Role {
     PATIENT("P"),
     DOCTOR("D"),

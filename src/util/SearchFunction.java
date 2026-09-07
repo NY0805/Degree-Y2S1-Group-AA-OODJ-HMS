@@ -89,7 +89,7 @@ public class SearchFunction {
         ArrayList<String[]> dataList = readFile(filepath);
 
         for (String[] row : dataList) {
-            if (row[0].equals(id)) {
+            if (row.length > 0 && row[0].equals(id)) {
                 return row;
             }
         }

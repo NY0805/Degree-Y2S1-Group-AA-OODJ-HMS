@@ -5,6 +5,8 @@
 
 package model;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import util.Validator;
 
 public class Admin extends User {
@@ -12,8 +14,9 @@ public class Admin extends User {
     private String department;
     private String accessLevel; // e.g., "Super Admin", "System Admin"
 
-    public Admin(String userId, String name, String icNum, String password, String email, String phoneNum, String department, String accessLevel, String accountStatus) {
-        super(userId, name, icNum, password, email, phoneNum, accountStatus);
+    public Admin(String userId, String name, String icNum, String password, String email, 
+            String phoneNum, String department, String accessLevel, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated) {
+        super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         
         String departmentError = setDepartment(department);
         if (departmentError != null) {

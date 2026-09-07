@@ -4,11 +4,12 @@
  */
 package Patient;
 
-import handler.ProfileHandler;
+import handler.LoginHandler;
 import java.awt.CardLayout;
 import java.io.IOException;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import model.User;
 
 /**
  *
@@ -42,7 +43,8 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadProfile(){
         try{
-            currentPatient = ProfileHandler.getPatientData(currentPatientId);
+            //currentPatient = PatientProfile.getPatientData(currentPatientId);
+            currentPatient = (Patient)LoginHandler.getUserData(currentPatientId);
 
             if(currentPatient == null){
                 System.out.println("Patient not found.");
@@ -109,7 +111,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadProfileCompletion(){
         try{
-            int percentage = ProfileHandler.getProfileCompletion(currentPatientId);
+            int percentage = PatientProfile.getProfileCompletion(currentPatientId);
             progressProfile.setValue(percentage);
             progressProfile.setStringPainted(true);
             progressProfile.setString(percentage + "% Complete");
@@ -1823,7 +1825,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String allergies = txtAllergies.getText();
         
         try{
-            ProfileHandler.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
+            PatientProfile.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
             
             JOptionPane.showMessageDialog(this, "Profile updated successfully.");
             loadProfile();
@@ -1870,7 +1872,7 @@ public class PatientFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
+        //java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

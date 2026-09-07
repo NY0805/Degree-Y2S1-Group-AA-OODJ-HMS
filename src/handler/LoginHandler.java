@@ -4,10 +4,15 @@
  */
 package handler;
 
+import Medical_Manager.MedicalManager;
+import Patient.Patient;
+import static Patient.PatientProfile.prefillAddress;
 import java.io.IOException;
 import java.util.ArrayList;
+import model.Address;
 import util.FileManager;
 import model.FilePath;
+import model.User;
 
 
 public class LoginHandler {
@@ -77,6 +82,79 @@ public class LoginHandler {
             }
         }
 
+        return null;
+    }
+    
+    public static User getUserData(String userId) throws IOException {
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+
+        for (String[] user : users) {
+
+            if (user.length > 0 && user[0].equals(userId)) {
+                String role = user[1];
+                String name = user[2];
+                String icNum = user[3];
+                String email = user[6];
+                String phoneNum = user[7];
+                String password = user[8];
+                String status = user[9];
+
+                String lastLogin = user[10].equals("-") ? "-" : user[10];
+                String lastPwdChange = user[11].equals("-") ? "-" : user[11];
+                String accountCreated = user[12];
+
+                switch (role.toUpperCase()) {
+                    case "PATIENT":
+                        ArrayList<String[]> patients = FileManager.readFile(FilePath.PATIENT.get());
+
+                        for (String[] patient : patients) {
+                            if (patient[0].equals(userId)) {
+
+                                String emergencyNum = patient[2];
+                                String[] addressParts = prefillAddress(patient[3]);
+
+                                Address address = new Address(
+                                        addressParts[0],
+                                        addressParts[1],
+                                        addressParts[2],
+                                        addressParts[3]
+                                );
+
+                                String bloodType = patient[4];
+                                String allergies = patient[5];
+
+                                return new Patient(userId, name, icNum, password, email, phoneNum, address,
+                                        emergencyNum, bloodType, allergies, status, lastLogin, lastPwdChange, accountCreated
+                                );
+                            }
+                        }
+                        break;
+                    
+                    case "MEDICAL MANAGER":
+                        ArrayList<String[]> managers = FileManager.readFile(FilePath.MEDICAL_MANAGER.get());
+
+                        for (String[] manager : managers) {
+                            if (manager[0].equals(userId)) {
+
+                                String biography = manager[2];
+
+                                return new MedicalManager(userId, name, icNum, password, email, phoneNum,
+                                         status, lastLogin, lastPwdChange, accountCreated, biography
+                                );
+                            }
+                        }
+                        break;
+                        
+                    case "DOCTOR":
+                        break;
+                        
+                    case "ADMIN":
+                        break;
+                        
+                    default: return null;
+                }
+            }            
+        }
         return null;
     }
 }

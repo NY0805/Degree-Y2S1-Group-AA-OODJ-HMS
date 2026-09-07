@@ -2,10 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package handler;
+package Patient;
 
-import Patient.Patient;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import model.Address;
 import model.FilePath;
@@ -13,7 +14,7 @@ import util.FileManager;
 import util.Validator;
 
 
-public class ProfileHandler {
+public class PatientProfile {
     
     private static final String[] userHeader = {
         "User ID",
@@ -25,7 +26,10 @@ public class ProfileHandler {
         "Email",
         "Phone Number",
         "Password",
-        "Status"
+        "Status",
+        "Last Login",
+        "Last Password Change",
+        "Account Created At"
     };
     
     private static final String[] patientHeader = {
@@ -117,7 +121,7 @@ public class ProfileHandler {
             }
         }
         
-        if (userData == null || userData.length < 10 || patientData == null || patientData.length < 5){
+        if (userData == null || userData.length < 13 || patientData == null || patientData.length < 6){
             return null;
         }
         
@@ -127,17 +131,22 @@ public class ProfileHandler {
         String email = userData[6];
         String phoneNum = userData[7];
         String password = userData[8];
-        String emergencyNum = patientData[1];
+        String emergencyNum = patientData[2];
         
-        String fullAddress = patientData[2];
+        String fullAddress = patientData[3];
         String[] addressParts = prefillAddress(fullAddress);
         Address address = new Address(addressParts[0], addressParts[1], addressParts[2], addressParts[3]);
         
-        String bloodType = patientData[3];
-        String allergies = patientData[4];
-        String accountStatus = patientData[9];
+        String bloodType = patientData[4];
+        String allergies = patientData[5];
+        String accountStatus = userData[9];
         
-        return new Patient(userId, name, icNum, password, email, phoneNum, address, emergencyNum, bloodType, allergies, accountStatus);
+        String lastLogin = userData[10].equals("-") ? "-" : userData[10];
+        String lastPwdChange = userData[11].equals("-") ? "-" : userData[11];
+        String accountCreated = userData[12];
+        
+        return new Patient(userId, name, icNum, password, email, phoneNum, address, 
+                emergencyNum, bloodType, allergies, accountStatus, lastLogin, lastPwdChange, accountCreated);
     }
     
     public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{

@@ -1,12 +1,12 @@
 Manager ID: MA001
 Name: HMH
-Qualification: -
+Biography: -
 --------------------------------------------------
 Manager ID: MA002
 Name: OGGY
-Qualification: -
+Biography: -
 --------------------------------------------------
 Manager ID: MA003
 Name: MONKEY
-Qualification: -
+Biography: Hello, this is Monkey!
 --------------------------------------------------

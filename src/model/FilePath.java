@@ -7,6 +7,7 @@ package model;
 public enum FilePath {
     
     USER("src/data/users.txt"),
+    ADMIN("src/data/admin.txt"),
     PATIENT("src/data/patients.txt"),
     DOCTOR("src/data/doctor.txt"),
     MEDICAL_MANAGER("src/data/madical_manager.txt"),
@@ -16,7 +17,9 @@ public enum FilePath {
     CHECKUP("src/data/checkup.txt"),
     ASSESSMENT("src/data/assessment.txt"),
     LEAVE_REQUEST("src/data/leave_request.txt"),
-    FEEDBACK("src/data/feedback.txt");
+    FEEDBACK("src/data/feedback.txt"),
+    CLAIM("src/data/claims.txt"),
+    ASSET("src/data/assets.txt"),;
     
     private final String path;
     

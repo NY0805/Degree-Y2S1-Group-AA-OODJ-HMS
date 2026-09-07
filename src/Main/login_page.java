@@ -541,7 +541,7 @@ public class login_page extends javax.swing.JFrame {
     
                     }else if(role.equals("Admin")){
                         JOptionPane.showMessageDialog(this, "Login successful!");                        
-                        AdminFrame adminFrame = new AdminFrame();
+                        AdminFrame adminFrame = new AdminFrame(staffId);
                         adminFrame.setVisible(true);
                         dispose();
                         
@@ -583,7 +583,7 @@ public class login_page extends javax.swing.JFrame {
         String password = new String(tf_r_pwd.getPassword());
         
         try{
-            boolean successRegisterPatient = RegisterHandler.registerPatient(name, icNum, email, phoneNum, emergencyNum, address, password);
+            boolean successRegisterPatient = RegisterHandler.registerUser(name, icNum, "Patient", phoneNum, email, password, emergencyNum, address);
             
             if (!successRegisterPatient) {
                 return;
