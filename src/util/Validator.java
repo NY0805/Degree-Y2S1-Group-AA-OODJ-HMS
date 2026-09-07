@@ -272,4 +272,13 @@ public class Validator {
         return LocalDate.of(century + bornYear, bornMonth, bornDay);
     }
     
+    public static boolean validateDepartment(String department){
+        if(department == null || department.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Department cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
+        }
+    }
+    
 }
