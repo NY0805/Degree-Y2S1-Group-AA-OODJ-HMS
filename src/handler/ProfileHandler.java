@@ -135,8 +135,9 @@ public class ProfileHandler {
         
         String bloodType = patientData[3];
         String allergies = patientData[4];
+        String accountStatus = patientData[9];
         
-        return new Patient(userId, name, icNum, password, email, phoneNum, address, emergencyNum, bloodType, allergies);
+        return new Patient(userId, name, icNum, password, email, phoneNum, address, emergencyNum, bloodType, allergies, accountStatus);
     }
     
     public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{

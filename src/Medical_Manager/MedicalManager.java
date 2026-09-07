@@ -17,9 +17,15 @@ import model.User;
  */
 public class MedicalManager extends User {
     
-    public MedicalManager(String userId, String name, String icNum, String password, String email, String phoneNum){
+    private String lastLogin, lastPwdChange, accountCreated;
+    
+    public MedicalManager(String userId, String name, String icNum, 
+            String password, String email, String phoneNum, String accountStatus){
         
-        super(userId, name, icNum, password, email, phoneNum);
+        super(userId, name, icNum, password, email, phoneNum, accountStatus);
+        this.lastLogin = lastLogin;
+        this.lastPwdChange = lastPwdChange;
+        this.accountCreated = accountCreated;
         
     }
     
@@ -27,16 +33,26 @@ public class MedicalManager extends User {
     public String getRole(){
         return "Medical Manager";
     }
-    
-    public static void loadProfile(String userId, JLabel id, JTextField name, JTextField phoneNum, JTextField email) throws IOException {
         
-        String[] manager = LoginHandler.getUserProfile(userId);
-
-        if (manager != null) {
-            id.setText(manager[0]);
-            name.setText(manager[2]);
-            phoneNum.setText(manager[5]);
-            email.setText(manager[4]);
-        }
+    public void loadProfile(String userId, JLabel id, JTextField name, JLabel gender, 
+            JLabel dob, JTextField phoneNum, JTextField email,
+            JLabel role, JLabel accountStatus, JLabel lastLogin, 
+            JLabel lastPwdchange, JLabel accountCreated, String[] manager) throws IOException {
+       
+        
+        id.setText(getUserId());
+        name.setText(getName());
+        gender.setText(getGender());
+        dob.setText(getDob().toString());
+        phoneNum.setText(getPhoneNum());
+        email.setText(getEmail());
+        role.setText(getRole());
+        accountStatus.setText(getAccountStatus());
+        
+        
+        
+        lastLogin.setText(manager[4]);
+        lastPwdchange.setText(manager[4]);
+        accountCreated.setText(manager[4]);
     }
 }

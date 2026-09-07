@@ -12,8 +12,8 @@ public class Admin extends User {
     private String department;
     private String accessLevel; // e.g., "Super Admin", "System Admin"
 
-    public Admin(String userId, String name, String icNum, String password, String email, String phoneNum, String department, String accessLevel) {
-        super(userId, name, icNum, password, email, phoneNum);
+    public Admin(String userId, String name, String icNum, String password, String email, String phoneNum, String department, String accessLevel, String accountStatus) {
+        super(userId, name, icNum, password, email, phoneNum, accountStatus);
         
         String departmentError = setDepartment(department);
         if (departmentError != null) {

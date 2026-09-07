@@ -9,10 +9,10 @@ import util.Validator;
 
 public abstract class User {
     private final String userId, icNum; 
-    private String name, password, email, phoneNum, gender;
+    private String name, password, email, phoneNum, gender, accountStatus;
     private LocalDate dob;
     
-    public User (String userId, String name, String icNum, String password, String email, String phoneNum){
+    public User (String userId, String name, String icNum, String password, String email, String phoneNum, String accountStatus){
         
         this.userId = userId;
         this.icNum = Validator.formatIcNum(icNum);
@@ -23,8 +23,10 @@ public abstract class User {
         setPassword(password);
         setEmail(email);
         setPhoneNum(phoneNum);
+        setAccountStatus(accountStatus);
     }
     
+    //getter
     public String getName(){
         return name;
     }
@@ -57,6 +59,13 @@ public abstract class User {
         return password;
     }
     
+    public String getAccountStatus() {
+        return accountStatus;
+    }
+    
+    public abstract String getRole();
+    
+    //setter
     public void setEmail(String email){
         if(!Validator.validateEmail(email)){
             return;
@@ -81,6 +90,18 @@ public abstract class User {
         }
     }
     
+    private void setAccountStatus(String status) {
+        this.accountStatus = status;
+    }
+     
+    public void setPhoneNum(String phoneNum){
+        if(!Validator.validatePhoneNum(phoneNum)){
+            return;
+        }else{
+            this.phoneNum = Validator.finalPhoneNum(phoneNum);
+        }
+    }
+    
     public void changePassword(String oldPassword, String newPassword){
         if(!verifyPassword(oldPassword)){
             JOptionPane.showMessageDialog(null, "Current password is incorrect.", "Failed", JOptionPane.ERROR_MESSAGE);
@@ -97,13 +118,4 @@ public abstract class User {
         return (attempt != null && this.password != null && attempt.equals(this.password));
     }
     
-    public void setPhoneNum(String phoneNum){
-        if(!Validator.validatePhoneNum(phoneNum)){
-            return;
-        }else{
-            this.phoneNum = Validator.finalPhoneNum(phoneNum);
-        }
-    }
-    
-    public abstract String getRole();
 }

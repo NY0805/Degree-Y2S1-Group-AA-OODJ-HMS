@@ -15,9 +15,9 @@ public class Patient extends User{
     private String emergencyNum, bloodType, allergies;
     private Address address;
     
-    public Patient(String userId, String name, String icNum, String password, String email, String phoneNum, Address address, String emergencyNum, String bloodType, String allergies){
+    public Patient(String userId, String name, String icNum, String password, String email, String phoneNum, Address address, String emergencyNum, String bloodType, String allergies, String accountStatus){
         
-        super(userId, name, icNum, password, email, phoneNum);
+        super(userId, name, icNum, password, email, phoneNum, accountStatus);
         
         setAddress(address);
         setEmergencyNum(emergencyNum);        

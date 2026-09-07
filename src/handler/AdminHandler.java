@@ -292,7 +292,7 @@ public class AdminHandler {
                             break;
                         }
                     }
-                    admins.add(new Admin(user[0], user[2], user[3], user[6], user[4], user[5], dept, access));
+                    admins.add(new Admin(user[0], user[2], user[3], user[6], user[4], user[5], dept, access, user[9]));
                 }
             }
         } catch (IOException e) {

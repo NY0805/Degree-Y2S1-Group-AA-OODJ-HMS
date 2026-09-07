@@ -4,19 +4,21 @@
  */
 package Medical_Manager;
 
+import java.awt.Color;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.RowSorter;
 import javax.swing.SortOrder;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
+import static util.CreateChart.*;
 
 /**
  *
@@ -99,5 +101,73 @@ public class LeaveRequest {
         cb_leave_status.addItem("Approved");
         cb_leave_status.addItem("Rejected");
         cb_leave_status.addItem("Pending");
+    }
+    
+    public static void leaveRequestStatusPieChart(JPanel pn_request_status_chart) {
+        try {
+            ArrayList<String[]> data = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
+
+            int approve = 0;
+            int reject = 0;
+            int pending = 0;
+
+            for (String[] row : data) {
+                if (row[6].equals("Approved")) {
+                    approve ++;
+                } else if (row[6].equals("Rejected")) {
+                    reject ++;
+                } else if (row[6].equals("Pending")) {
+                    pending ++;
+                }
+            }
+
+            createPieChart(
+                    pn_request_status_chart, 
+                    new String[]{"Approved", "Rejected", "Pending"},
+                    new int[]{approve, reject, pending},
+                    new Color[]{new Color(0x47b39c), new Color(0xec6b56), new Color(0xffc154)}
+            );
+            
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+    
+    public static void leaveRequestTypeBarChart(JPanel pn_request_type_chart) {
+        try {
+            ArrayList<String[]> data = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
+            
+            int annual = 0;
+            int medical = 0;
+            int maternity = 0;
+            int unpaid = 0;
+            
+            for(String[] row : data) {
+                if (row[2].equals("Annual")) {
+                    annual ++;
+
+                } else if (row[2].equals("Medical")) {
+                    medical ++;
+
+                } else if (row[2].equals("Maternity")) {
+                    maternity ++;
+
+                } else if (row[2].equals("Unpaid")) {
+                    unpaid ++;
+                }
+            }
+            
+            createBarChart(
+                    pn_request_type_chart,
+                    null,
+                    "Request Type",
+                    "Number of Reqeusts",
+                    new String[]{"Annual", "Medical", "Maternity", "Unpaid"},
+                    new int[]{annual, medical, maternity, unpaid},
+                    new Color[]{new Color(0x4844f2), new Color(0x2cc6be), new Color(0xff9800), new Color(0xd50355)}
+            );
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
     }
 }

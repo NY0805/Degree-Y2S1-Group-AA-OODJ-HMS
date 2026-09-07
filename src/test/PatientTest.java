@@ -12,9 +12,9 @@ public class PatientTest extends User {
     public static final String ROLE_PREFIX = "P";
     
     public PatientTest(String userId, String name, String icNum, String password, String email,
-            String phoneNum, String emergencyNum, Address address){
+            String phoneNum, String emergencyNum, Address address, String accountStatus){
         
-        super(userId, name, icNum, password, email,phoneNum);
+        super(userId, name, icNum, password, email,phoneNum, accountStatus);
     }
     
     @Override
