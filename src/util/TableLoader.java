@@ -82,37 +82,64 @@ public class TableLoader {
     }
     
     //SHIFT ROSTER
-    public void loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd, ShiftRoster shiftRosterObj) throws IOException {
+    public LocalDate[] loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd, ShiftRoster shiftRosterObj, boolean initialLoad) throws IOException {
                 
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
         ArrayList<String[]> dataList = FileManager.readFile(filepath);       
         LocalDate latestWeekStart = null;
         
-        for (String[] row : dataList) {
-            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
-            LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+//        for (String[] row : dataList) {
+//            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+//            LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+//
+//            if (latestWeekStart == null || weekStart.isAfter(latestWeekStart)) {
+//                latestWeekStart = weekStart;
+//            }
+//        }
+        
+        if (initialLoad) {
+            boolean currentWeekHasData = false;
+            latestWeekStart = null;
 
-            if (latestWeekStart == null || weekStart.isAfter(latestWeekStart)) {
-                latestWeekStart = weekStart;
+            for (String[] row : dataList) {
+
+                LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+                LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+
+                // Find latest week with data
+                if (latestWeekStart == null || weekStart.isAfter(latestWeekStart)) {
+                    latestWeekStart = weekStart;
+                }
+
+                // Check whether current week has data
+                if (!scheduleDate.isBefore(currentWeekStart) && !scheduleDate.isAfter(currentWeekEnd)) {
+                    currentWeekHasData = true;
+                }
             }
+
+            // Current week has no data
+            if (!currentWeekHasData && latestWeekStart != null) {
+                currentWeekStart = latestWeekStart;
+                currentWeekEnd = latestWeekStart.plusDays(6);
+            }        
         }
 
         //if current week has no data, use the latest week with data
-        boolean currentWeekHasData = false;
-        for (String[] row : dataList) {
-
-            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
-
-            if (!scheduleDate.isBefore(currentWeekStart) && !scheduleDate.isAfter(currentWeekEnd)) {
-                currentWeekHasData = true;
-                break;
-            }
-        }
-
-        if (!currentWeekHasData && latestWeekStart != null) {
-            currentWeekStart = latestWeekStart;
-            currentWeekEnd = currentWeekStart.plusDays(6);
-        }
+//        boolean currentWeekHasData = false;
+//        for (String[] row : dataList) {
+//
+//            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+//
+//            if (!scheduleDate.isBefore(currentWeekStart) && !scheduleDate.isAfter(currentWeekEnd)) {
+//                currentWeekHasData = true;
+//                break;
+//            }
+//        }
+//
+//        if (!currentWeekHasData && latestWeekStart != null) {
+//            currentWeekStart = latestWeekStart;
+//            currentWeekEnd = currentWeekStart.plusDays(6);
+//        }
 
         //update the week label
         //ShiftRoster shiftRoster = new ShiftRoster(table, weekChooser);
@@ -169,6 +196,7 @@ public class TableLoader {
                 model.setValueAt(hours, r, getDay);
             }
         }
+        return new LocalDate[] {currentWeekStart, currentWeekEnd};
     }
     
 }

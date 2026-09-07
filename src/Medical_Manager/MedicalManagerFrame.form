@@ -70,14 +70,14 @@
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
-                      <Component id="jPanel38" pref="335" max="32767" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Component id="jPanel38" min="-2" pref="257" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="btn_save_add_shift" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btn_back_add_shift" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -150,21 +150,14 @@
                               <Group type="102" alignment="1" attributes="0">
                                   <Group type="103" groupAlignment="1" attributes="0">
                                       <Component id="jLabel145" alignment="0" max="32767" attributes="0"/>
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <Component id="jLabel149" min="-2" pref="100" max="-2" attributes="0"/>
-                                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                                      </Group>
-                                      <Component id="jLabel148" alignment="0" max="32767" attributes="0"/>
                                       <Component id="jLabel151" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="jLabel149" alignment="0" max="32767" attributes="0"/>
                                   </Group>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                          <Component id="spinner_shift_schedule_date" max="32767" attributes="0"/>
-                                          <Component id="spinner_shift_end_hour" max="32767" attributes="0"/>
-                                          <Component id="spinner_shift_start_hour" alignment="1" min="-2" pref="205" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Component id="lb_add_shift_department" alignment="0" min="-2" pref="204" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                      <Component id="lb_add_shift_department" alignment="0" pref="204" max="32767" attributes="0"/>
+                                      <Component id="lb_working_hour" pref="204" max="32767" attributes="0"/>
+                                      <Component id="spinner_shift_schedule_date" alignment="0" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -191,21 +184,16 @@
                               <Component id="jLabel145" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabel149" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="spinner_shift_start_hour" alignment="3" min="-2" max="-2" attributes="0"/>
-                          </Group>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="jLabel148" alignment="3" min="-2" max="-2" attributes="0"/>
-                              <Component id="spinner_shift_end_hour" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="0" attributes="0">
+                              <Component id="jLabel149" min="-2" max="-2" attributes="0"/>
+                              <Component id="lb_working_hour" min="-2" pref="20" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="jLabel151" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="spinner_shift_schedule_date" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="56" max="32767" attributes="0"/>
+                          <EmptySpace pref="13" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -244,17 +232,6 @@
                     <Property name="text" type="java.lang.String" value="Doctor:"/>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel148">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Segoe UI" size="14" style="1"/>
-                    </Property>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="79" green="4e" red="1f" type="rgb"/>
-                    </Property>
-                    <Property name="text" type="java.lang.String" value="End Time:"/>
-                  </Properties>
-                </Component>
                 <Component class="javax.swing.JLabel" name="jLabel149">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -263,7 +240,7 @@
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="79" green="4e" red="1f" type="rgb"/>
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Start Time:"/>
+                    <Property name="text" type="java.lang.String" value="Working Hour:"/>
                   </Properties>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabel151">
@@ -283,10 +260,11 @@
                       <Font name="Segoe UI" size="14" style="0"/>
                     </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="3">
+                      <StringArray count="4">
                         <StringItem index="0" value="Morning"/>
-                        <StringItem index="1" value="Night"/>
-                        <StringItem index="2" value="Leave"/>
+                        <StringItem index="1" value="Afternoon"/>
+                        <StringItem index="2" value="Night"/>
+                        <StringItem index="3" value="Leave"/>
                       </StringArray>
                     </Property>
                   </Properties>
@@ -324,27 +302,17 @@
                     <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                   </AuxValues>
                 </Component>
-                <Component class="javax.swing.JSpinner" name="spinner_shift_start_hour">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Segoe UI" size="14" style="0"/>
-                    </Property>
-                    <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
-                      <SpinnerModel initial="now" stepSize="10" type="date"/>
-                    </Property>
-                  </Properties>
-                </Component>
-                <Component class="javax.swing.JSpinner" name="spinner_shift_end_hour">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Segoe UI" size="14" style="0"/>
-                    </Property>
-                    <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
-                      <SpinnerModel initial="now" stepSize="10" type="date"/>
-                    </Property>
-                  </Properties>
-                </Component>
                 <Component class="javax.swing.JLabel" name="lb_add_shift_department">
+                  <Properties>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="0" green="0" red="0" type="rgb"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lb_working_hour">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                       <Font name="Segoe UI" size="14" style="0"/>
@@ -3295,27 +3263,28 @@
                       <Layout>
                         <DimensionLayout dim="0">
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                              <Group type="102" alignment="0" attributes="0">
+                                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" attributes="0">
+                                          <Component id="shift_search" min="-2" max="-2" attributes="0"/>
+                                          <EmptySpace max="32767" attributes="0"/>
+                                          <Component id="btn_add_shift" min="-2" max="-2" attributes="0"/>
+                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                          <Component id="btn_export_shift" min="-2" max="-2" attributes="0"/>
+                                      </Group>
+                                      <Group type="102" alignment="0" attributes="0">
                                           <Component id="lb_left_arrow" min="-2" pref="26" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="lb_shift_week" min="-2" pref="168" max="-2" attributes="0"/>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Component id="lb_right_arrow" min="-2" pref="18" max="-2" attributes="0"/>
+                                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                       </Group>
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Component id="shift_search" max="32767" attributes="0"/>
-                                          <EmptySpace min="-2" pref="276" max="-2" attributes="0"/>
-                                          <Component id="btn_add_shift" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                          <Component id="btn_export_shift" min="-2" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Component id="modify_shift_pane" alignment="0" min="-2" max="-2" attributes="0"/>
                                       <Component id="jScrollPane1" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="modify_shift_pane" alignment="0" pref="741" max="32767" attributes="0"/>
                                   </Group>
-                                  <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -3323,12 +3292,10 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                      <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                                          <Component id="btn_add_shift" alignment="3" pref="0" max="32767" attributes="0"/>
-                                          <Component id="shift_search" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Component id="btn_export_shift" min="-2" pref="31" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="3" attributes="0">
+                                      <Component id="shift_search" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="btn_export_shift" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
+                                      <Component id="btn_add_shift" alignment="3" min="-2" pref="31" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="3" attributes="0">
@@ -3339,7 +3306,7 @@
                                   <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
                                   <Component id="jScrollPane1" min="-2" pref="211" max="-2" attributes="0"/>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="modify_shift_pane" min="-2" pref="242" max="-2" attributes="0"/>
+                                  <Component id="modify_shift_pane" min="-2" pref="218" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                               </Group>
                           </Group>
@@ -3579,24 +3546,22 @@
                                               <Component id="cb_modify_shift_doctor_assigned" min="-2" pref="189" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
-                                      <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
+                                      <EmptySpace pref="48" max="32767" attributes="0"/>
                                       <Group type="103" groupAlignment="1" attributes="0">
-                                          <Group type="102" attributes="0">
-                                              <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Component id="jLabel162" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
-                                                  <Component id="jLabel160" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                                                  <Component id="jLabel161" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                                          <Group type="102" alignment="1" attributes="0">
+                                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                  <Component id="jLabel162" alignment="0" max="32767" attributes="0"/>
+                                                  <Component id="jLabel161" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
                                               </Group>
                                               <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
-                                              <Group type="103" groupAlignment="0" attributes="0">
-                                                  <Component id="spinner_shift_end_hour1" alignment="0" min="-2" pref="190" max="-2" attributes="0"/>
-                                                  <Component id="spinner_shift_start_hour1" min="-2" pref="190" max="-2" attributes="0"/>
-                                                  <Component id="spinner_shift_schedule_date1" min="-2" pref="190" max="-2" attributes="0"/>
+                                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                  <Component id="spinner_shift_schedule_date1" max="32767" attributes="0"/>
+                                                  <Component id="lb_working_hour1" min="-2" pref="190" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
                                           <Component id="btn_save_modify_shift" min="-2" max="-2" attributes="0"/>
                                       </Group>
-                                      <EmptySpace pref="21" max="32767" attributes="0"/>
+                                      <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -3604,31 +3569,40 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="3" attributes="0">
-                                          <Component id="jLabel158" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="cb_shift_type1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="spinner_shift_start_hour1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jLabel161" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="3" attributes="0">
-                                          <Component id="jLabel160" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="spinner_shift_end_hour1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="cb_modify_shift_doctor_assigned" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="jLabel159" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="spinner_shift_schedule_date1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel162" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Group type="102" attributes="0">
+                                              <Group type="103" groupAlignment="0" attributes="0">
+                                                  <Group type="102" alignment="0" attributes="0">
+                                                      <Component id="jLabel161" min="-2" max="-2" attributes="0"/>
+                                                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                      <Group type="103" groupAlignment="3" attributes="0">
+                                                          <Component id="spinner_shift_schedule_date1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                          <Component id="jLabel162" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                      </Group>
+                                                  </Group>
+                                                  <Component id="lb_working_hour1" min="-2" pref="26" max="-2" attributes="0"/>
+                                              </Group>
+                                              <EmptySpace min="65" pref="65" max="-2" attributes="0"/>
+                                              <Component id="btn_save_modify_shift" min="-2" max="-2" attributes="0"/>
                                           </Group>
-                                          <Component id="jLabel157" alignment="0" min="-2" max="-2" attributes="0"/>
-                                          <Component id="lb_modify_shift_department" min="-2" pref="26" max="-2" attributes="0"/>
+                                          <Group type="102" attributes="0">
+                                              <Group type="103" groupAlignment="3" attributes="0">
+                                                  <Component id="jLabel158" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="cb_shift_type1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              </Group>
+                                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                                              <Group type="103" groupAlignment="3" attributes="0">
+                                                  <Component id="cb_modify_shift_doctor_assigned" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="jLabel159" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              </Group>
+                                              <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                                              <Group type="103" groupAlignment="0" attributes="0">
+                                                  <Component id="jLabel157" alignment="0" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="lb_modify_shift_department" min="-2" pref="26" max="-2" attributes="0"/>
+                                              </Group>
+                                          </Group>
                                       </Group>
-                                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                                      <Component id="btn_save_modify_shift" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="41" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                             </DimensionLayout>
@@ -3667,17 +3641,6 @@
                                 <Property name="text" type="java.lang.String" value="Doctor Assigned:"/>
                               </Properties>
                             </Component>
-                            <Component class="javax.swing.JLabel" name="jLabel160">
-                              <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Segoe UI" size="14" style="1"/>
-                                </Property>
-                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                  <Color blue="79" green="4e" red="1f" type="rgb"/>
-                                </Property>
-                                <Property name="text" type="java.lang.String" value="End Time:"/>
-                              </Properties>
-                            </Component>
                             <Component class="javax.swing.JLabel" name="jLabel161">
                               <Properties>
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -3686,7 +3649,7 @@
                                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                   <Color blue="79" green="4e" red="1f" type="rgb"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="Start Time:"/>
+                                <Property name="text" type="java.lang.String" value="Working Hour:"/>
                               </Properties>
                             </Component>
                             <Component class="javax.swing.JLabel" name="jLabel162">
@@ -3706,10 +3669,11 @@
                                   <Font name="Segoe UI" size="14" style="0"/>
                                 </Property>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                                  <StringArray count="3">
+                                  <StringArray count="4">
                                     <StringItem index="0" value="Morning"/>
-                                    <StringItem index="1" value="Night"/>
-                                    <StringItem index="2" value="Leave"/>
+                                    <StringItem index="1" value="Afternoon"/>
+                                    <StringItem index="2" value="Night"/>
+                                    <StringItem index="3" value="Leave"/>
                                   </StringArray>
                                 </Property>
                               </Properties>
@@ -3747,26 +3711,6 @@
                                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                               </AuxValues>
                             </Component>
-                            <Component class="javax.swing.JSpinner" name="spinner_shift_start_hour1">
-                              <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Segoe UI" size="14" style="0"/>
-                                </Property>
-                                <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
-                                  <SpinnerModel initial="now" stepSize="10" type="date"/>
-                                </Property>
-                              </Properties>
-                            </Component>
-                            <Component class="javax.swing.JSpinner" name="spinner_shift_end_hour1">
-                              <Properties>
-                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Segoe UI" size="14" style="0"/>
-                                </Property>
-                                <Property name="model" type="javax.swing.SpinnerModel" editor="org.netbeans.modules.form.editors2.SpinnerModelEditor">
-                                  <SpinnerModel initial="now" stepSize="10" type="date"/>
-                                </Property>
-                              </Properties>
-                            </Component>
                             <Component class="javax.swing.JButton" name="btn_save_modify_shift">
                               <Properties>
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -3779,6 +3723,16 @@
                               </Events>
                             </Component>
                             <Component class="javax.swing.JLabel" name="lb_modify_shift_department">
+                              <Properties>
+                                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                  <Font name="Segoe UI" size="14" style="0"/>
+                                </Property>
+                                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                  <Color blue="0" green="0" red="0" type="rgb"/>
+                                </Property>
+                              </Properties>
+                            </Component>
+                            <Component class="javax.swing.JLabel" name="lb_working_hour1">
                               <Properties>
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Segoe UI" size="14" style="0"/>
@@ -5061,7 +5015,7 @@
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="jPanel25" min="-2" max="-2" attributes="0"/>
+                                              <Component id="pn_request_status_chart" min="-2" max="-2" attributes="0"/>
                                               <Component id="jLabel29" min="-2" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -5083,7 +5037,7 @@
                                       <Group type="102" attributes="0">
                                           <Component id="jLabel29" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
-                                          <Component id="jPanel25" min="-2" max="-2" attributes="0"/>
+                                          <Component id="pn_request_status_chart" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <Group type="102" attributes="0">
                                           <Component id="jLabel31" min="-2" max="-2" attributes="0"/>
@@ -5118,7 +5072,7 @@
                             <Property name="text" type="java.lang.String" value="Request Status"/>
                           </Properties>
                         </Component>
-                        <Container class="javax.swing.JPanel" name="jPanel25">
+                        <Container class="javax.swing.JPanel" name="pn_request_status_chart">
                           <Properties>
                             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="ff" green="ff" red="ff" type="rgb"/>

@@ -149,12 +149,14 @@ public class Validator {
     
     public static boolean validateStartEndTime(String startTime, String endTime) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
-        LocalTime start = LocalTime.parse(startTime, formatter);
-        LocalTime end = LocalTime.parse(endTime, formatter);
-        if (!start.isBefore(end)) {
-            JOptionPane.showMessageDialog(null, "Start time should be earlier than end time.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
+        if (startTime != null && startTime != null) {
+            LocalTime start = LocalTime.parse(startTime, formatter);
+            LocalTime end = LocalTime.parse(endTime, formatter);
+            if (!start.isBefore(end)) {
+                JOptionPane.showMessageDialog(null, "Start time should be earlier than end time.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+        }        
         return true;
     }
     

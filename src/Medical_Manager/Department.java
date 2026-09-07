@@ -109,7 +109,7 @@ public class Department {
         TreeSet<String> doctors = new TreeSet<>();
 
         cb_HOD.removeAllItems();
-        
+        cb_HOD.addItem("Select Doctor");
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {

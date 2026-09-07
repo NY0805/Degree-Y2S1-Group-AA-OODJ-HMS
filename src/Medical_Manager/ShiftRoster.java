@@ -9,14 +9,19 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.io.IOException;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Locale;
 import java.util.TreeSet;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JSpinner;
 import javax.swing.JTable;
+import javax.swing.SpinnerDateModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -77,7 +82,7 @@ public class ShiftRoster {
         }
         return originalData.clone();
     }
-    
+        
     //setter
     public void setOriginalData(String[] data) {
         if (data == null) {
@@ -97,23 +102,15 @@ public class ShiftRoster {
         updateShiftFile.updateData(true, id, headers, shiftData, shiftRosterFile, "Shift updated successfully!", null);    
     }
     
-    public void goToPreviousWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table) {
-        TableLoader prevShiftTable = new TableLoader(shiftRosterFile, table);
+    public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table) {
+        TableLoader loadWeekTable = new TableLoader(shiftRosterFile, table);
         try {
-            prevShiftTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this);
+            loadWeekTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this, false);
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
         }
     }
     
-    public void goToNextWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table) {
-        TableLoader nextShiftTable = new TableLoader(shiftRosterFile, table);
-        try {
-            nextShiftTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this);
-        } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
-        }
-    }
     
     public void updateWeekDisplay(LocalDate weekStart) {
         LocalDate weekEnd = weekStart.plusDays(6);
@@ -166,12 +163,14 @@ public class ShiftRoster {
         
     }
     
+    //combobox settings
     public void filterAddShiftDoctorComboBox(JComboBox cb_add_shift_doctor_assigned) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         TreeSet<String> doctors = new TreeSet<>();
 
         cb_add_shift_doctor_assigned.removeAllItems();
+        cb_add_shift_doctor_assigned.addItem("Select Doctor");
         
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {

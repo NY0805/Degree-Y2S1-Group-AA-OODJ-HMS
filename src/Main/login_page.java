@@ -122,6 +122,7 @@ public class login_page extends javax.swing.JFrame {
         tp_login_register.setBackground(new java.awt.Color(0, 102, 102));
         tp_login_register.setForeground(new java.awt.Color(255, 255, 255));
         tp_login_register.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        tp_login_register.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         pn_login.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 

@@ -4,16 +4,12 @@
  */
 package util;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.regex.Pattern;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JMenuItem;
-import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.RowFilter;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
@@ -23,7 +19,8 @@ import javax.swing.table.TableRowSorter;
  */
 public class FilterFunction {
     private RowFilter<DefaultTableModel, Object> searchFilter;
-    private RowFilter<DefaultTableModel, Object> comboFilter;
+    private RowFilter<DefaultTableModel, Object> comboFilter1;
+    private RowFilter<DefaultTableModel, Object> comboFilter2;
 
     //search bar function
     public void setSearchFilter(JTextField searchTextField, TableRowSorter<DefaultTableModel> tableSorter) {
@@ -37,15 +34,30 @@ public class FilterFunction {
     }
 
     //dropdown filter (combobox)
-    public void setComboFilter(JComboBox comboboxFilter, 
-            TableRowSorter<DefaultTableModel> tableSorter, String defaultSelection, int tableColumnToFilter) {
+    public void setComboFilter(JComboBox comboboxFilter, TableRowSorter<DefaultTableModel> tableSorter, 
+            String defaultSelection, int tableColumnToFilter) {
         
         String selected = String.valueOf(comboboxFilter.getSelectedItem());
+        
         if (selected.equals(defaultSelection)) {
-            comboFilter = null;
+            comboFilter1 = null;
         } else {
             //check row that exact match columnn index with the selection, ^ is start of text, $ is end of text
-            comboFilter = RowFilter.regexFilter("^" + Pattern.quote(selected) + "$", tableColumnToFilter);
+            comboFilter1 = RowFilter.regexFilter("^" + Pattern.quote(selected) + "$", tableColumnToFilter);
+        }
+
+        updateFilter(tableSorter);
+    }
+    
+    public void setComboFilter2(JComboBox comboboxFilter, TableRowSorter<DefaultTableModel> tableSorter, 
+            String defaultSelection, int tableColumnToFilter) {
+        
+        String selected = String.valueOf(comboboxFilter.getSelectedItem());
+        
+        if (selected.equals(defaultSelection)) {
+            comboFilter2 = null;
+        } else {
+            comboFilter2 = RowFilter.regexFilter("^" + Pattern.quote(selected) + "$", tableColumnToFilter);
         }
 
         updateFilter(tableSorter);
@@ -55,20 +67,41 @@ public class FilterFunction {
     //no need call this function
     public void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
 
-        if (searchFilter != null && comboFilter != null) {
-            tableSorter.setRowFilter(RowFilter.andFilter(Arrays.asList(comboFilter, searchFilter)));
+        ArrayList<RowFilter<DefaultTableModel, Object>> filters =
+                new ArrayList<>();
 
-        } else if (searchFilter != null) {
-            tableSorter.setRowFilter(searchFilter);
-
-        } else if (comboFilter != null) {
-            tableSorter.setRowFilter(comboFilter);
-
-        } else {
-            tableSorter.setRowFilter(null);
+        if (searchFilter != null) {
+            filters.add(searchFilter);
+        }
+        if (comboFilter1 != null) {
+            filters.add(comboFilter1);
+        }
+        if (comboFilter2 != null) {
+            filters.add(comboFilter2);
         }
         
+
+        if (filters.isEmpty()) {
+            tableSorter.setRowFilter(null);
+        } else if (filters.size() == 1) {
+            tableSorter.setRowFilter(filters.get(0));
+        } else {
+            tableSorter.setRowFilter(RowFilter.andFilter(filters));
+        }
+        
+        
+//        if (searchFilter != null && comboFilter != null) {
+//            tableSorter.setRowFilter(RowFilter.andFilter(Arrays.asList(comboFilter, searchFilter)));
+//
+//        } else if (searchFilter != null) {
+//            tableSorter.setRowFilter(searchFilter);
+//
+//        } else if (comboFilter != null) {
+//            tableSorter.setRowFilter(comboFilter);
+//
+//        } else {
+//            tableSorter.setRowFilter(null);
+//        }
+        
     }
-    
-    
 }
