@@ -16,16 +16,7 @@ import util.Validator;
 
 
 public class PatientProfile {
-        
-//    private static final String[] patientHeader = {
-//        "Patient ID",
-//        "Name",
-//        "Emergency Number",
-//        "Address",
-//        "Blood Type",
-//        "Allergies"
-//    };
-    
+            
     // Try to split the full address
     public static String[] prefillAddress(String fullAddress){
         
@@ -151,39 +142,25 @@ public class PatientProfile {
         
         for(String[] user : users){
             if (user.length >= 13 && user[0].equals(patientId)){
-                String[] userData = {
-                    patientId, 
-                    user[1],
-                    name.trim().toUpperCase(),
-                    user[3],
-                    user[4],
-                    user[5],
-                    email.trim(),
-                    TextFormatter.finalPhoneNum(phoneNum),
-                    user[8],
-                    user[9],
-                    user[10],
-                    user[11],
-                    user[12]
-                };
                 
-                fileManager.updateData(true, patientId, Patient.getUserHeader(), userData, FilePath.USER.get(), null, null);                
+                user[2] = name.trim().toUpperCase();
+                user[6] = email.trim();
+                user[7] = TextFormatter.finalPhoneNum(phoneNum);
+                
+                fileManager.updateData(true, patientId, Patient.getUserHeader(), user, FilePath.USER.get(), null, null);                
                 break;
             }
         }
         
         for(String[] patient : patients){
             if(patient[0].equals(patientId)){
-                String[] patientData = {
-                    patientId,
-                    name.trim().toUpperCase(),
-                    TextFormatter.finalPhoneNum(emergencyNum),
-                    fullAddress,
-                    bloodType.trim().toUpperCase(),
-                    allergies.trim()
-                };
+                patient[1] = name.trim().toUpperCase();
+                patient[2] = TextFormatter.finalPhoneNum(emergencyNum);
+                patient[3] = fullAddress;
+                patient[4] = bloodType.trim().toUpperCase();
+                patient[5] = allergies.trim();
                 
-                fileManager.updateData(true, patientId, Patient.getPatientHeader(), patientData, FilePath.PATIENT.get(),"Profile updated successfully!", null);
+                fileManager.updateData(true, patientId, Patient.getPatientHeader(), patient, FilePath.PATIENT.get(),"Profile updated successfully!", null);
                 
                 break;
             }

@@ -123,11 +123,12 @@ public abstract class User {
         }
     }
     
-    private void setPassword(String password){
+    private boolean setPassword(String password){
         if(!Validator.validatePassword(password)){
-            return;
+            return false;
         }else{
             this.password = password;
+            return true;
         }
     }
          
@@ -144,17 +145,25 @@ public abstract class User {
         String formattedLastLogin = lastLogin.format(formatter);
         this.lastLogin = formattedLastLogin;
     }
+    
+    public void setLastPwdChange(LocalDateTime lastPwdChange) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a");
+        String formattedLastPwdChange = lastPwdChange.format(formatter);
+        this.lastPwdChange = formattedLastPwdChange;
+    }
             
-    public void changePassword(String oldPassword, String newPassword){
+    public boolean changePassword(String oldPassword, String newPassword){
         if(!verifyPassword(oldPassword)){
             JOptionPane.showMessageDialog(null, "Current password is incorrect.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }else if(newPassword != null && newPassword.equals(oldPassword)){
+            return false;
+        }else if(newPassword.equals(oldPassword)){
             JOptionPane.showMessageDialog(null, "New password should be different from old password.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }else{
-            setPassword(newPassword);
+            return false;
+        }else if (!setPassword(newPassword)) {
+            return false;
         }
+        setLastPwdChange(LocalDateTime.now());
+        return true;
     }
     
     public boolean verifyPassword(String attempt){

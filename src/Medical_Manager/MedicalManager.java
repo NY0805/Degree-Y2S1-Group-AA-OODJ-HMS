@@ -105,16 +105,10 @@ public class MedicalManager extends User {
         
         for(String[] manager : managers){
             if(manager[0].equals(id)){
-                String[] managerData = {
-                    id,
-                    name.trim().toUpperCase(),
-                    biography.trim(),
-                    manager[3],
-                    manager[4],
-                    manager[5]
-                };
+                manager[1] = name.trim().toUpperCase();
+                manager[2] = biography.trim();
                 
-                fileManager.updateData(true, id, ManagerHeader, managerData, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
+                fileManager.updateData(true, id, ManagerHeader, manager, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
                 break;
             }
         }

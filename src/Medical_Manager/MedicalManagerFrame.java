@@ -26,6 +26,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.border.TitledBorder;
@@ -68,6 +69,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     
     private MedicalManager currentManager;
     private String currentManagerId;
+    
+    private ImageIcon showPwdIcon = new ImageIcon("src/images/show_pwd.png");
+    private ImageIcon hidePwdIcon = new ImageIcon("src/images/hide_pwd.png");
+    private boolean showPassword = false;
         
     public MedicalManagerFrame(String id) throws IOException {        
         initComponents();       
@@ -538,6 +543,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
     }
+    
+    private void pwdIconVisibility(JPasswordField passwordField, JLabel iconLabel) {
+        if (showPassword) {
+            passwordField.setEchoChar('•');
+            iconLabel.setIcon(hidePwdIcon);
+            showPassword = false;
+        } else {
+            passwordField.setEchoChar((char) 0);
+            iconLabel.setIcon(showPwdIcon);
+            showPassword = true;
+        }
+    }
  
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -667,6 +684,17 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_status = new javax.swing.JLabel();
         radio_leave_approve = new javax.swing.JRadioButton();
         radio_leave_reject = new javax.swing.JRadioButton();
+        change_password_dialog = new javax.swing.JDialog();
+        jPanel25 = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel32 = new javax.swing.JLabel();
+        tf_old_pwd = new javax.swing.JPasswordField();
+        tf_new_pwd = new javax.swing.JPasswordField();
+        btn_save_change_pwd = new javax.swing.JButton();
+        btn_cancel_change_pwd = new javax.swing.JButton();
+        lb_old_pwd_icon = new javax.swing.JLabel();
+        lb_new_pwd_icon = new javax.swing.JLabel();
         main_bg = new javax.swing.JPanel();
         side_nav = new javax.swing.JPanel();
         logout_icon = new javax.swing.JLabel();
@@ -2040,6 +2068,143 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE))
         );
 
+        change_password_dialog.setModalityType(java.awt.Dialog.ModalityType.APPLICATION_MODAL);
+        change_password_dialog.setUndecorated(true);
+
+        jPanel25.setBackground(new java.awt.Color(255, 255, 255));
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Change Password", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(31, 78, 121));
+        jLabel1.setText("Old Password:");
+
+        jLabel32.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel32.setForeground(new java.awt.Color(31, 78, 121));
+        jLabel32.setText("New Password:");
+
+        tf_old_pwd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tf_old_pwd.setForeground(new java.awt.Color(0, 0, 0));
+
+        tf_new_pwd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tf_new_pwd.setForeground(new java.awt.Color(0, 0, 0));
+
+        btn_save_change_pwd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_save_change_pwd.setText("Save");
+        btn_save_change_pwd.addActionListener(this::btn_save_change_pwdActionPerformed);
+
+        btn_cancel_change_pwd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_cancel_change_pwd.setText("Cancel");
+        btn_cancel_change_pwd.addActionListener(this::btn_cancel_change_pwdActionPerformed);
+
+        lb_old_pwd_icon.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_old_pwd_icon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lb_old_pwd_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide_pwd.png"))); // NOI18N
+        lb_old_pwd_icon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lb_old_pwd_icon.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lb_old_pwd_iconMouseClicked(evt);
+            }
+        });
+
+        lb_new_pwd_icon.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_new_pwd_icon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lb_new_pwd_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide_pwd.png"))); // NOI18N
+        lb_new_pwd_icon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lb_new_pwd_icon.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lb_new_pwd_iconMouseClicked(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(24, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel32, javax.swing.GroupLayout.DEFAULT_SIZE, 110, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(tf_old_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lb_old_pwd_icon))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(tf_new_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lb_new_pwd_icon))))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btn_save_change_pwd)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btn_cancel_change_pwd)))
+                .addGap(29, 29, 29))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(38, 38, 38)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel1)
+                        .addComponent(tf_old_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lb_old_pwd_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(15, 15, 15)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel32)
+                        .addComponent(tf_new_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lb_new_pwd_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_save_change_pwd)
+                    .addComponent(btn_cancel_change_pwd))
+                .addGap(20, 20, 20))
+        );
+
+        javax.swing.GroupLayout jPanel25Layout = new javax.swing.GroupLayout(jPanel25);
+        jPanel25.setLayout(jPanel25Layout);
+        jPanel25Layout.setHorizontalGroup(
+            jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 377, Short.MAX_VALUE)
+            .addGroup(jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel25Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addContainerGap()))
+        );
+        jPanel25Layout.setVerticalGroup(
+            jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 259, Short.MAX_VALUE)
+            .addGroup(jPanel25Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel25Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addContainerGap()))
+        );
+
+        javax.swing.GroupLayout change_password_dialogLayout = new javax.swing.GroupLayout(change_password_dialog.getContentPane());
+        change_password_dialog.getContentPane().setLayout(change_password_dialogLayout);
+        change_password_dialogLayout.setHorizontalGroup(
+            change_password_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(change_password_dialogLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jPanel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        change_password_dialogLayout.setVerticalGroup(
+            change_password_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(change_password_dialogLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jPanel25, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1028, 640));
         setResizable(false);
@@ -2140,16 +2305,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addComponent(logout_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lb_logout)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(55, Short.MAX_VALUE))
             .addComponent(lb_department, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lb_shift_roster, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lb_assessment, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lb_report, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(lb_leave_request, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(side_navLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lb_profile, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(lb_profile, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         side_navLayout.setVerticalGroup(
             side_navLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -4196,7 +4358,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addComponent(lb_profile_role, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lb_profile_last_login, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lb_profile_acc_created, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(0, 13, Short.MAX_VALUE))
+                .addGap(0, 18, Short.MAX_VALUE))
         );
         jPanel20Layout.setVerticalGroup(
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -4248,7 +4410,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         jScrollPane9.setBorder(null);
 
-        ta_biography.setBackground(new java.awt.Color(255, 255, 255));
+        ta_biography.setBackground(new java.awt.Color(228, 238, 245));
         ta_biography.setColumns(20);
         ta_biography.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         ta_biography.setLineWrap(true);
@@ -4286,7 +4448,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                 .addComponent(jLabel83)
                                 .addGap(19, 19, 19)
                                 .addComponent(lb_num_doctor_managed, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addGap(0, 13, Short.MAX_VALUE))
                     .addGroup(jPanel28Layout.createSequentialGroup()
                         .addComponent(jLabel80, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
@@ -4319,6 +4481,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_edit_profile.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_edit_profile.setForeground(new java.awt.Color(0, 102, 153));
         btn_edit_profile.setText("Edit Profile");
+        btn_edit_profile.setBorder(null);
         btn_edit_profile.setBorderPainted(false);
         btn_edit_profile.setPreferredSize(new java.awt.Dimension(130, 31));
         btn_edit_profile.addActionListener(this::btn_edit_profileActionPerformed);
@@ -4327,6 +4490,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_save_profile.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_save_profile.setForeground(new java.awt.Color(0, 102, 153));
         btn_save_profile.setText("Save Changes");
+        btn_save_profile.setBorder(null);
         btn_save_profile.setBorderPainted(false);
         btn_save_profile.setPreferredSize(new java.awt.Dimension(130, 31));
         btn_save_profile.addActionListener(this::btn_save_profileActionPerformed);
@@ -4335,6 +4499,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_cancel_profile_cahnge.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_cancel_profile_cahnge.setForeground(new java.awt.Color(0, 102, 153));
         btn_cancel_profile_cahnge.setText("Cancel Changes");
+        btn_cancel_profile_cahnge.setBorder(null);
         btn_cancel_profile_cahnge.setBorderPainted(false);
         btn_cancel_profile_cahnge.setPreferredSize(new java.awt.Dimension(130, 31));
         btn_cancel_profile_cahnge.addActionListener(this::btn_cancel_profile_cahngeActionPerformed);
@@ -4343,6 +4508,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_change_password.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_change_password.setForeground(new java.awt.Color(0, 102, 153));
         btn_change_password.setText("Change Password");
+        btn_change_password.setBorder(null);
         btn_change_password.setBorderPainted(false);
         btn_change_password.setPreferredSize(new java.awt.Dimension(130, 31));
         btn_change_password.addActionListener(this::btn_change_passwordActionPerformed);
@@ -4379,7 +4545,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_profile_emp_id.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_profile_emp_id.setForeground(new java.awt.Color(0, 0, 0));
 
-        tf_profile_name.setBackground(new java.awt.Color(255, 255, 255));
+        tf_profile_name.setBackground(new java.awt.Color(228, 238, 245));
         tf_profile_name.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tf_profile_name.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
 
@@ -4389,11 +4555,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_profile_dob.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_profile_dob.setForeground(new java.awt.Color(0, 0, 0));
 
-        tf_profile_phone.setBackground(new java.awt.Color(255, 255, 255));
+        tf_profile_phone.setBackground(new java.awt.Color(228, 238, 245));
         tf_profile_phone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tf_profile_phone.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
 
-        tf_profile_email.setBackground(new java.awt.Color(255, 255, 255));
+        tf_profile_email.setBackground(new java.awt.Color(228, 238, 245));
         tf_profile_email.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tf_profile_email.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
 
@@ -4465,14 +4631,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             .addGroup(profileLayout.createSequentialGroup()
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(profileLayout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(profileLayout.createSequentialGroup()
-                                .addComponent(jPanel24, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(36, 36, 36)
-                                .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(profileLayout.createSequentialGroup()
                         .addGap(50, 50, 50)
                         .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(60, 60, 60)
@@ -4480,7 +4638,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         .addGap(50, 50, 50)
                         .addComponent(btn_cancel_profile_cahnge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(53, 53, 53)
-                        .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(profileLayout.createSequentialGroup()
+                        .addGap(22, 22, 22)
+                        .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(profileLayout.createSequentialGroup()
+                                .addComponent(jPanel24, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(31, 31, 31)
+                                .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, 358, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addContainerGap(36, Short.MAX_VALUE))
         );
         profileLayout.setVerticalGroup(
@@ -5272,7 +5438,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_cancel_profile_cahngeActionPerformed
 
     private void btn_change_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_change_passwordActionPerformed
-        // TODO add your handling code here:
+        change_password_dialog.pack();
+        change_password_dialog.setLocationRelativeTo(profile);        
+        change_password_dialog.setVisible(true);
     }//GEN-LAST:event_btn_change_passwordActionPerformed
 
     private void lb_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logoutMouseClicked
@@ -5285,6 +5453,49 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
     }//GEN-LAST:event_lb_logoutMouseClicked
+
+    private void lb_old_pwd_iconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_old_pwd_iconMouseClicked
+        pwdIconVisibility(tf_old_pwd, lb_old_pwd_icon);
+    }//GEN-LAST:event_lb_old_pwd_iconMouseClicked
+
+    private void lb_new_pwd_iconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_new_pwd_iconMouseClicked
+        pwdIconVisibility(tf_new_pwd, lb_new_pwd_icon);
+    }//GEN-LAST:event_lb_new_pwd_iconMouseClicked
+
+    private void btn_cancel_change_pwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_change_pwdActionPerformed
+        change_password_dialog.dispose();
+        tf_old_pwd.setText("");
+        tf_new_pwd.setText("");
+    }//GEN-LAST:event_btn_cancel_change_pwdActionPerformed
+
+    private void btn_save_change_pwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_change_pwdActionPerformed
+        FileManager fileManager = new FileManager();
+        String oldPassword = new String(tf_old_pwd.getPassword());
+        String newPassword = new String(tf_new_pwd.getPassword());
+        boolean changePassword = currentManager.changePassword(oldPassword, newPassword);
+        if (!changePassword) {
+            return;
+        }
+        try {
+            ArrayList<String[]> managers = readFile(FilePath.USER.get());
+            for (String[] manager : managers) {
+                if (manager[0].equals(currentManagerId)) {
+                        manager[8] = currentManager.getPassword();
+                        manager[11] = currentManager.getLastPwdChange();
+                    fileManager.updateData(true, currentManagerId, MedicalManager.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
+                    break;
+                }
+            }
+            change_password_dialog.dispose();
+            displayProfile();
+            
+            tf_old_pwd.setText("");
+            tf_new_pwd.setText("");
+        } catch (IOException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
+        
+    }//GEN-LAST:event_btn_save_change_pwdActionPerformed
 
     /**
      * @param args the command line arguments
@@ -5338,6 +5549,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_back_add_shift;
     private javax.swing.JButton btn_back_leave_approval;
     private javax.swing.JButton btn_back_modify_dpt;
+    private javax.swing.JButton btn_cancel_change_pwd;
     private javax.swing.JButton btn_cancel_profile_cahnge;
     private javax.swing.JButton btn_change_password;
     private javax.swing.JButton btn_create_assessment;
@@ -5349,6 +5561,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_save_add_checkup2;
     private javax.swing.JButton btn_save_add_dpt;
     private javax.swing.JButton btn_save_add_shift;
+    private javax.swing.JButton btn_save_change_pwd;
     private javax.swing.JButton btn_save_leave_approval;
     private javax.swing.JButton btn_save_modify_assessment;
     private javax.swing.JButton btn_save_modify_checkup;
@@ -5374,6 +5587,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cb_select_dpt_location;
     private javax.swing.JComboBox<String> cb_shift_type;
     private javax.swing.JComboBox<String> cb_shift_type1;
+    private javax.swing.JDialog change_password_dialog;
     private javax.swing.JScrollPane checkup_add_pane;
     private javax.swing.JPanel checkup_details;
     private javax.swing.JPanel checkup_details_pane;
@@ -5389,6 +5603,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel dpt_name_title;
     private javax.swing.JTextField dpt_search;
     private javax.swing.JScrollPane hospital_metrics;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel106;
     private javax.swing.JLabel jLabel107;
@@ -5450,6 +5665,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -5476,6 +5692,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel91;
     private javax.swing.JLabel jLabel93;
     private javax.swing.JLabel jLabel95;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
@@ -5492,6 +5709,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel22;
     private javax.swing.JPanel jPanel23;
     private javax.swing.JPanel jPanel24;
+    private javax.swing.JPanel jPanel25;
     private javax.swing.JPanel jPanel28;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel30;
@@ -5557,7 +5775,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lb_logout;
     private javax.swing.JLabel lb_modify_shift_department;
     private javax.swing.JLabel lb_name3;
+    private javax.swing.JLabel lb_new_pwd_icon;
     private javax.swing.JLabel lb_num_doctor_managed;
+    private javax.swing.JLabel lb_old_pwd_icon;
     private javax.swing.JLabel lb_operating_hours;
     private javax.swing.JLabel lb_operating_hours1;
     private javax.swing.JLabel lb_operating_hours2;
@@ -5650,6 +5870,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JTextField tf_checkup_name1;
     private javax.swing.JTextField tf_dpt_name;
     private javax.swing.JTextField tf_dpt_name1;
+    private javax.swing.JPasswordField tf_new_pwd;
+    private javax.swing.JPasswordField tf_old_pwd;
     private javax.swing.JTextField tf_profile_email;
     private javax.swing.JTextField tf_profile_name;
     private javax.swing.JTextField tf_profile_phone;
