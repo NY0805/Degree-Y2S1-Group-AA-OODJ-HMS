@@ -2,38 +2,47 @@ Doctor ID: DT031
 Name: STITCH
 Department: Cardiology
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Doctor ID: DT032
-Name: MINION
+Name: MINIONnam
 Department: Neurology
+Biography: -
+Qualifications: -
 --------------------------------------------------
 Doctor ID: DT033
 Name: JERRY
 Department: Dermatology
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
 Department: Dermatology
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Doctor ID: DT035
 Name: PANTHER
 Department: Neurology
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Doctor ID: DT036
 Name: BEAN
 Department: -
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Doctor ID: DT037
 Name: TOM
 Department: -
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Doctor ID: DT855
 Name: ABC
 Department: -
 Biography: -
+Qualifications: -
 --------------------------------------------------

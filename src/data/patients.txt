@@ -20,7 +20,7 @@ Blood Type:
 Allergies: 
 --------------------------------------------------
 Patient ID: PA512
-Name: Patient
+Name: CHOCOLATEEEE
 Emergency Number: -
 Address: 
 Blood Type: 

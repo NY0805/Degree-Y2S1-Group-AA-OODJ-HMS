@@ -12,7 +12,7 @@ import model.User;
  */
 public class MedicalManager extends User {
         
-    private String biography;
+    private String biography, qualifications, departmentManaged;
     
     public MedicalManager(
             String userId, 
@@ -25,10 +25,14 @@ public class MedicalManager extends User {
             String lastLogin,
             String lastPwdChange, 
             String accountCreated, 
-            String biography
+            String biography,
+            String qualifications,
+            String departmentManaged
     ){
         super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         this.biography = biography;
+        this.qualifications = qualifications;
+        this.departmentManaged = departmentManaged;
     }
     
     //getter  
@@ -37,5 +41,15 @@ public class MedicalManager extends User {
         return "Medical Manager";
     }
     
+    public String getBiography() {
+        return biography;
+    }
     
+    public String getQualifications() {
+        return qualifications;
+    }
+    
+    public String getDepartmnetManaged() {
+        return departmentManaged;
+    }
 }

@@ -1,16 +1,24 @@
 Manager ID: MA001
 Name: HMH
 Biography: -
+Qualifications: -
+Departments Managed: -
 --------------------------------------------------
 Manager ID: MA002
 Name: OGGY
 Biography: -
+Qualifications: -
+Departments Managed: -
 --------------------------------------------------
 Manager ID: MA003
 Name: MONKEY
 Biography: Hello, this is Monkey!
+Qualifications: -
+Departments Managed: -
 --------------------------------------------------
 Manager ID: MA781
 Name: SHINCHAN
 Biography: -
+Qualifications: -
+Departments Managed: -
 --------------------------------------------------
