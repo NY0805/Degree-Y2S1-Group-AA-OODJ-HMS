@@ -28,28 +28,6 @@ public class login_page extends javax.swing.JFrame {
     private ImageIcon showPwdIcon = new ImageIcon("src/images/show_pwd.png");
     private ImageIcon hidePwdIcon = new ImageIcon("src/images/hide_pwd.png");
     
-    private void updateVisibility() {
-        if (btn_role_patient.isSelected()) {
-            lb_l_empid.setVisible(false);
-            tf_l_empid.setVisible(false);
-            
-            lb_l_email.setVisible(true);
-            tf_l_email.setVisible(true);
-            lb_no_acc_statement.setVisible(true);
-            lb_register_link.setVisible(true);
-                        
-        } else if (btn_role_staff.isSelected()) {
-            lb_l_empid.setVisible(true);
-            tf_l_empid.setVisible(true);
-            
-            lb_l_email.setVisible(false);
-            tf_l_email.setVisible(false);
-            lb_no_acc_statement.setVisible(false);
-            lb_register_link.setVisible(false);
-            
-        }
-    }
-    
     public login_page() {
         initComponents();
         
@@ -72,8 +50,48 @@ public class login_page extends javax.swing.JFrame {
             btn_register.doClick();
         });
         
+        //clear textfield when switch tab
+        tp_login_register.addChangeListener(e -> {
+            clearTextField();
+        });
+        
     }
 
+    private void updateVisibility() {
+        if (btn_role_patient.isSelected()) {
+            lb_l_empid.setVisible(false);
+            tf_l_empid.setVisible(false);
+            
+            lb_l_email.setVisible(true);
+            tf_l_email.setVisible(true);
+            lb_no_acc_statement.setVisible(true);
+            lb_register_link.setVisible(true);
+                        
+        } else if (btn_role_staff.isSelected()) {
+            lb_l_empid.setVisible(true);
+            tf_l_empid.setVisible(true);
+            
+            lb_l_email.setVisible(false);
+            tf_l_email.setVisible(false);
+            lb_no_acc_statement.setVisible(false);
+            lb_register_link.setVisible(false);
+            
+        }
+    }
+    
+    private void clearTextField() {
+        tf_l_empid.setText("");
+        tf_l_email.setText("");
+        tf_l_pwd.setText("");
+        
+        tf_name.setText("");
+        tf_ic.setText("");
+        tf_r_email.setText("");
+        tf_phone.setText("");
+        tf_emer_phone.setText("");
+        tf_address.setText("");
+        tf_r_pwd.setText("");
+    }
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -95,7 +113,7 @@ public class login_page extends javax.swing.JFrame {
         lb_welcome = new javax.swing.JLabel();
         lb_no_acc_statement = new javax.swing.JLabel();
         lb_register_link = new javax.swing.JLabel();
-        lb_password_icon = new javax.swing.JLabel();
+        lb_login_pwd_icon = new javax.swing.JLabel();
         pn_register = new javax.swing.JScrollPane();
         jPanel1 = new javax.swing.JPanel();
         lb_name = new javax.swing.JLabel();
@@ -113,7 +131,7 @@ public class login_page extends javax.swing.JFrame {
         tf_emer_phone = new javax.swing.JTextField();
         tf_address = new javax.swing.JTextField();
         tf_r_pwd = new javax.swing.JPasswordField();
-        mes_name = new javax.swing.JLabel();
+        lb_register_pwd_icon = new javax.swing.JLabel();
         btn_role_patient = new javax.swing.JRadioButton();
         btn_role_staff = new javax.swing.JRadioButton();
 
@@ -182,13 +200,13 @@ public class login_page extends javax.swing.JFrame {
             }
         });
 
-        lb_password_icon.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lb_password_icon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lb_password_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide_pwd.png"))); // NOI18N
-        lb_password_icon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        lb_password_icon.addMouseListener(new java.awt.event.MouseAdapter() {
+        lb_login_pwd_icon.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_login_pwd_icon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lb_login_pwd_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide_pwd.png"))); // NOI18N
+        lb_login_pwd_icon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lb_login_pwd_icon.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                lb_password_iconMouseClicked(evt);
+                lb_login_pwd_iconMouseClicked(evt);
             }
         });
 
@@ -227,7 +245,7 @@ public class login_page extends javax.swing.JFrame {
                             .addComponent(tf_l_email, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(tf_l_pwd, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lb_password_icon)))
+                        .addComponent(lb_login_pwd_icon)))
                 .addContainerGap(59, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -250,7 +268,7 @@ public class login_page extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(lb_l_pwd)
                         .addComponent(tf_l_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(lb_password_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lb_login_pwd_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addComponent(btn_login)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -301,6 +319,7 @@ public class login_page extends javax.swing.JFrame {
         btn_register.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btn_register.setForeground(new java.awt.Color(255, 255, 255));
         btn_register.setText("Register");
+        btn_register.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btn_register.addActionListener(this::btn_registerActionPerformed);
 
         tf_name.setBackground(new java.awt.Color(255, 255, 255));
@@ -324,9 +343,15 @@ public class login_page extends javax.swing.JFrame {
         tf_r_pwd.setBackground(new java.awt.Color(255, 255, 255));
         tf_r_pwd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        mes_name.setFont(new java.awt.Font("Segoe UI", 0, 9)); // NOI18N
-        mes_name.setForeground(new java.awt.Color(255, 0, 51));
-        mes_name.setText("* The name cannot be  changed upon registered.");
+        lb_register_pwd_icon.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_register_pwd_icon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lb_register_pwd_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/hide_pwd.png"))); // NOI18N
+        lb_register_pwd_icon.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lb_register_pwd_icon.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lb_register_pwd_iconMouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -334,58 +359,49 @@ public class login_page extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lb_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lb_emer_phone))
+                            .addComponent(lb_name, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lb_ic, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(24, 24, 24)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(tf_phone, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)
-                            .addComponent(tf_emer_phone)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(tf_ic, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 211, Short.MAX_VALUE)
+                            .addComponent(tf_name, javax.swing.GroupLayout.Alignment.LEADING)))
                     .addComponent(lb_r_email, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(138, 138, 138)
-                        .addComponent(tf_r_email, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(lb_r_pwd)
                         .addGap(77, 77, 77)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(btn_register)
-                            .addComponent(tf_r_pwd)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(tf_r_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lb_register_pwd_icon))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(lb_address, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(52, 52, 52)
-                        .addComponent(tf_address, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lb_name, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lb_ic, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(24, 24, 24)
-                                .addComponent(tf_ic, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(mes_name)
-                                    .addComponent(tf_name, javax.swing.GroupLayout.PREFERRED_SIZE, 229, javax.swing.GroupLayout.PREFERRED_SIZE))))))
-                .addContainerGap(45, Short.MAX_VALUE))
+                        .addComponent(tf_address, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(tf_r_email, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(lb_phone, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(lb_emer_phone))
+                            .addGap(24, 24, 24)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(tf_emer_phone, javax.swing.GroupLayout.DEFAULT_SIZE, 211, Short.MAX_VALUE)
+                                .addComponent(tf_phone)))))
+                .addContainerGap(43, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addComponent(lb_name)
-                        .addGap(20, 20, 20))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(tf_name, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, 0)
-                        .addComponent(mes_name)
-                        .addGap(3, 3, 3)))
+                .addGap(25, 25, 25)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lb_name)
+                    .addComponent(tf_name, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(17, 17, 17)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lb_ic)
                     .addComponent(tf_ic, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -409,10 +425,12 @@ public class login_page extends javax.swing.JFrame {
                         .addGap(19, 19, 19)
                         .addComponent(tf_address, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(19, 19, 19)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(tf_r_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lb_r_pwd))
-                .addGap(40, 40, 40)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(tf_r_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lb_r_pwd))
+                    .addComponent(lb_register_pwd_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(32, 32, 32)
                 .addComponent(btn_register)
                 .addContainerGap(33, Short.MAX_VALUE))
         );
@@ -625,19 +643,29 @@ public class login_page extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btn_registerActionPerformed
 
-    private void lb_password_iconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_password_iconMouseClicked
+    private void lb_login_pwd_iconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_login_pwd_iconMouseClicked
         if (showPassword) {
             tf_l_pwd.setEchoChar('•');
-            //lb_password_icon.setIcon(new ImageIcon(getClass().getResource("/images/hide_pwd.png")));
-            lb_password_icon.setIcon(hidePwdIcon);
+            lb_login_pwd_icon.setIcon(hidePwdIcon);
             showPassword = false;
         } else {
             tf_l_pwd.setEchoChar((char) 0);
-            //lb_password_icon.setIcon(new ImageIcon(getClass().getResource("/icons/show_pwd.png")));
-            lb_password_icon.setIcon(showPwdIcon);
+            lb_login_pwd_icon.setIcon(showPwdIcon);
             showPassword = true;
         }
-    }//GEN-LAST:event_lb_password_iconMouseClicked
+    }//GEN-LAST:event_lb_login_pwd_iconMouseClicked
+
+    private void lb_register_pwd_iconMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_register_pwd_iconMouseClicked
+        if (showPassword) {
+            tf_r_pwd.setEchoChar('•');
+            lb_register_pwd_icon.setIcon(hidePwdIcon);
+            showPassword = false;
+        } else {
+            tf_r_pwd.setEchoChar((char) 0);
+            lb_register_pwd_icon.setIcon(showPwdIcon);
+            showPassword = true;
+        }
+    }//GEN-LAST:event_lb_register_pwd_iconMouseClicked
                                                   
     
     
@@ -681,17 +709,17 @@ public class login_page extends javax.swing.JFrame {
     private javax.swing.JLabel lb_l_email;
     private javax.swing.JLabel lb_l_empid;
     private javax.swing.JLabel lb_l_pwd;
+    private javax.swing.JLabel lb_login_pwd_icon;
     private javax.swing.JLabel lb_name;
     private javax.swing.JLabel lb_no_acc_statement;
-    private javax.swing.JLabel lb_password_icon;
     private javax.swing.JLabel lb_phone;
     private javax.swing.JLabel lb_r_email;
     private javax.swing.JLabel lb_r_pwd;
     private javax.swing.JLabel lb_register_link;
+    private javax.swing.JLabel lb_register_pwd_icon;
     private javax.swing.JLabel lb_title_hms;
     private javax.swing.JLabel lb_welcome;
     private Main.loginBackgroundPanel loginBackgroundPanel;
-    private javax.swing.JLabel mes_name;
     private javax.swing.JScrollPane pn_login;
     private javax.swing.JScrollPane pn_register;
     private javax.swing.ButtonGroup role_selection;
