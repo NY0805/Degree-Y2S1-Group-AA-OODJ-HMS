@@ -2605,7 +2605,13 @@
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
                 <Property name="text" type="java.lang.String" value="Log Out"/>
+                <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
+                  <Color id="Hand Cursor"/>
+                </Property>
               </Properties>
+              <Events>
+                <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lb_logoutMouseClicked"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="lb_department">
               <Properties>
@@ -6558,7 +6564,7 @@
                               <Component id="btn_cancel_profile_cahnge" alignment="3" min="-2" max="-2" attributes="0"/>
                               <Component id="btn_change_password" alignment="3" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace pref="42" max="32767" attributes="0"/>
+                          <EmptySpace pref="39" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>

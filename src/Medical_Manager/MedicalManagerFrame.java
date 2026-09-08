@@ -4,6 +4,7 @@
  */
 package Medical_Manager;
 
+import Main.login_page;
 import handler.LoginHandler;
 import handler.NavigationHandler;
 import java.awt.CardLayout;
@@ -79,7 +80,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         selectTableRowToDisplay();
         searchBarAutoSearch();
         updatePanelInfo();
-        initialTableLoad();
         
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
@@ -123,6 +123,27 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true);
         assessmentObj.filterAssComboBox(cb_ass_status);
         leaveRequestObj.filterLeaveComboBox(cb_leave_type, cb_leave_request_status);
+        
+        //initial table load
+        //department
+        TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
+        departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6);
+        //shift rosters
+        TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
+        LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true);
+        currentWeekStart = currentWeek[0];
+        currentWeekEnd = currentWeek[1];
+        table_shift_roster.setFocusable(false);
+        //assessment
+        TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
+        assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
+        //checkup
+        TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
+        checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
+        //leave request
+        TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
+        leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);
+        leaveRequestObj.sortLeaveRequestTable(table_leave_request_list);
         
         //display chart
         LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
@@ -517,29 +538,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
     }
-    
-    private void initialTableLoad() throws IOException {
-        //department
-        TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-        departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6);
-        //shift rosters
-        TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
-        LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true);
-        currentWeekStart = currentWeek[0];
-        currentWeekEnd = currentWeek[1];
-        table_shift_roster.setFocusable(false);
-        //assessment
-        TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
-        assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
-        //checkup
-        TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
-        checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
-        //leave request
-        TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
-        leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);
-        leaveRequestObj.sortLeaveRequestTable(table_leave_request_list);
-    }
-    
+ 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -2058,6 +2057,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_logout.setForeground(new java.awt.Color(255, 255, 255));
         lb_logout.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lb_logout.setText("Log Out");
+        lb_logout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lb_logout.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lb_logoutMouseClicked(evt);
+            }
+        });
 
         lb_department.setBackground(new java.awt.Color(60, 109, 156));
         lb_department.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -4493,7 +4498,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_cancel_profile_cahnge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addContainerGap(39, Short.MAX_VALUE))
         );
 
         card_layout_container.add(profile, "profile");
@@ -5269,6 +5274,17 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_change_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_change_passwordActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btn_change_passwordActionPerformed
+
+    private void lb_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logoutMouseClicked
+        int logout = JOptionPane.showConfirmDialog(null, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION);
+        if (logout == JOptionPane.YES_OPTION) {
+            this.dispose();
+            login_page login = new login_page();
+            login.setVisible(true);
+        } else {
+            return;
+        }
+    }//GEN-LAST:event_lb_logoutMouseClicked
 
     /**
      * @param args the command line arguments
