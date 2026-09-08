@@ -10,3 +10,7 @@ Manager ID: MA003
 Name: MONKEY
 Biography: Hello, this is Monkey!
 --------------------------------------------------
+Manager ID: MA781
+Name: SHINCHAN
+Biography: -
+--------------------------------------------------

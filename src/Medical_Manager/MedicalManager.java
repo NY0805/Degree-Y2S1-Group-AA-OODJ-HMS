@@ -4,13 +4,6 @@
  */
 package Medical_Manager;
 
-import handler.LoginHandler;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import javax.swing.JLabel;
-import javax.swing.JTextField;
-import model.Address;
 import model.User;
 
 /**

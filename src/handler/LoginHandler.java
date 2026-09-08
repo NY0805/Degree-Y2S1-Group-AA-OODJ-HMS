@@ -8,6 +8,8 @@ import Medical_Manager.MedicalManager;
 import Patient.Patient;
 import static Patient.PatientProfile.prefillAddress;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import model.Address;
 import util.FileManager;
@@ -71,20 +73,7 @@ public class LoginHandler {
         
         return null;
     }
-    
-    public static String[] getUserProfile(String userId) throws IOException {
-        
-        ArrayList<String[]> dataList = FileManager.readFile(FilePath.USER.get());
-
-        for (String[] row : dataList) {
-            if (row[0].equals(userId)) {
-                return row;
-            }
-        }
-
-        return null;
-    }
-    
+       
     public static User getUserData(String userId) throws IOException {
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
 
@@ -156,5 +145,22 @@ public class LoginHandler {
             }            
         }
         return null;
+    }
+    
+    public static void updateLastLogin(String userId) throws IOException {
+        
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.USER.get());
+        
+        for (String[] row : dataList) {
+            if (row[0].equals(userId)) {
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a");
+                String formattedAccountCreated = LocalDateTime.now().format(formatter);
+                row[10] = formattedAccountCreated;
+                
+                FileManager fileManager = new FileManager();
+                fileManager.updateData(true, userId, RegisterHandler.getUserHeader(), row, FilePath.USER.get(), null, null);
+                break;
+            }
+        }
     }
 }

@@ -12,9 +12,10 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import model.FilePath;
 
 public class FileManager {
-    
+
     // Read all data
     public static ArrayList<String[]> readFile(String filePath) throws IOException {
         ArrayList<String[]> dataList = new ArrayList();

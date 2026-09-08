@@ -11,8 +11,10 @@ import Patient.PatientFrame;
 import handler.LoginHandler;
 import handler.RegisterHandler;
 import java.io.IOException;
+import java.time.LocalDateTime;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import model.User;
 import util.Validator;
 
 /**
@@ -492,7 +494,7 @@ public class login_page extends javax.swing.JFrame {
     private void btn_loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_loginActionPerformed
         String email = tf_l_email.getText();
         String password = new String(tf_l_pwd.getPassword());
-        String empId = tf_l_empid.getText();
+        String empId = tf_l_empid.getText();        
         
         if (!Validator.validatePassword(password)) {
             return;
@@ -507,6 +509,7 @@ public class login_page extends javax.swing.JFrame {
                 String patientId = LoginHandler.loginPatient(email, password);
                 
                 if(patientId != null){
+                    LoginHandler.updateLastLogin(patientId);
                     JOptionPane.showMessageDialog(this, "Login successful!");
                     
                     PatientFrame patientFrame = new PatientFrame(patientId);
@@ -532,20 +535,25 @@ public class login_page extends javax.swing.JFrame {
                 if(staffId != null){
                     
                     String role = LoginHandler.getUserRole(staffId);
+                    User staff = LoginHandler.getUserData(staffId);
+                    staff.setLastLogin(LocalDateTime.now());
                     
                     if(role.equals("Doctor")){
+                        LoginHandler.updateLastLogin(staffId);
                         JOptionPane.showMessageDialog(this, "Login successful!");
                         DoctorFrame doctorFrame = new DoctorFrame(staffId);
                         doctorFrame.setVisible(true);
                         dispose();
     
                     }else if(role.equals("Admin")){
+                        LoginHandler.updateLastLogin(staffId);
                         JOptionPane.showMessageDialog(this, "Login successful!");                        
                         AdminFrame adminFrame = new AdminFrame(staffId);
                         adminFrame.setVisible(true);
                         dispose();
                         
                     }else if(role.equals("Medical Manager")){
+                        LoginHandler.updateLastLogin(staffId);
                         JOptionPane.showMessageDialog(this, "Login successful!");                        
                         MedicalManagerFrame medicalManagerFrame = new MedicalManagerFrame(staffId);
                         medicalManagerFrame.setVisible(true);

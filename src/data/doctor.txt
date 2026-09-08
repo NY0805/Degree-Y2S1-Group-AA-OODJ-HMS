@@ -1,6 +1,7 @@
 Doctor ID: DT031
 Name: STITCH
 Department: Cardiology
+Biography: -
 --------------------------------------------------
 Doctor ID: DT032
 Name: MINION
@@ -9,20 +10,30 @@ Department: Neurology
 Doctor ID: DT033
 Name: JERRY
 Department: Dermatology
+Biography: -
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
 Department: Dermatology
+Biography: -
 --------------------------------------------------
 Doctor ID: DT035
 Name: PANTHER
 Department: Neurology
+Biography: -
 --------------------------------------------------
 Doctor ID: DT036
 Name: BEAN
 Department: -
+Biography: -
 --------------------------------------------------
 Doctor ID: DT037
 Name: TOM
 Department: -
+Biography: -
+--------------------------------------------------
+Doctor ID: DT855
+Name: ABC
+Department: -
+Biography: -
 --------------------------------------------------

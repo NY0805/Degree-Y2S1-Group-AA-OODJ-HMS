@@ -93,8 +93,7 @@ public class AdminFrame extends javax.swing.JFrame {
         model.setRowCount(0);
 
         for (String[] user : adminHandler.getAllUsers()) {
-            if (user.length >= 7) {
-                //String status = user.length >= 8 ? user[7] : "Active";
+            if (user.length >= 8) {
                 model.addRow(new Object[]{user[0], user[2], user[1], user[7], user[6], user[9]});
             }
         }
@@ -1801,7 +1800,6 @@ public class AdminFrame extends javax.swing.JFrame {
         String phone = txtContact.getText().trim();
         String email = txtEmail.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
-        //String status = cmbStatus.getSelectedItem().toString();
         
         boolean registerUser;
         try {
@@ -1935,7 +1933,13 @@ public class AdminFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        //java.awt.EventQueue.invokeLater(() -> new AdminFrame().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+            try {
+                new AdminFrame("AD123").setVisible(true);
+            } catch (IOException ex) {
+                System.getLogger(AdminFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

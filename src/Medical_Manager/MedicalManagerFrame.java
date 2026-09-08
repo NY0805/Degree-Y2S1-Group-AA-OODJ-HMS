@@ -72,9 +72,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         this.currentManagerId = id;
         
-        currentManager = (MedicalManager)LoginHandler.getUserData(id);
-               
-        
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
         setIconImage(icon.getImage());        
@@ -503,8 +500,31 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
     }
     
-    private void displayProfile() {
+    private void displayProfile() throws IOException {
+        currentManager = (MedicalManager)LoginHandler.getUserData(currentManagerId);
         
+        if(currentManager == null){
+            System.out.println("Manager not found.");
+            return;
+        }
+        
+        //personal info
+        lb_profile_emp_id.setText(currentManager.getUserId());
+        tf_profile_name.setText(currentManager.getName());
+        lb_profile_gender.setText(currentManager.getGender());
+        lb_profile_dob.setText(String.valueOf(currentManager.getDob()));
+        tf_profile_phone.setText(currentManager.getPhoneNum());
+        tf_profile_email.setText(currentManager.getEmail());
+        
+        //account info
+        lb_profile_role.setText(currentManager.getRole());
+        lb_profile_acc_status.setText(currentManager.getAccountStatus());
+        lb_profile_last_login.setText(currentManager.getLastLogin());
+        lb_profile_last_pwd_change.setText(currentManager.getLastPwdChange());
+        lb_profile_acc_created.setText(currentManager.getAccountCreated());
+        
+        //professional info
+        // TBC
     }
     
     
@@ -5187,7 +5207,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        //java.awt.EventQueue.invokeLater(() -> new MedicalManagerFrame(medicalManagerId).setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+            try {
+                new MedicalManagerFrame("MA003").setVisible(true);
+            } catch (IOException ex) {
+                System.getLogger(MedicalManagerFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

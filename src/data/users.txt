@@ -14,11 +14,11 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: AD123
 Role: Admin
-Name: aaaaaaa
+Name: BOBO
 IC Number: 900101-01-1234
 Gender: FEMALE
 Date of Birth: 1990-01-01
-Email: aaaaaaa@gmail.com
+Email: bobo@gmail.com
 Phone Number: +60123456789
 Password: Qwert@123
 Status: Active
@@ -238,15 +238,57 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: PA512
 Role: Patient
-Name: CHOCOLATEeee
+Name: CHOCOLATEEEE
 IC Number: 020607-79-2794
 Gender: FEMALE
 Date of Birth: 2002-06-07
 Email: chocolate@gmail.com
 Phone Number: +60123456789
-Password: chocolate@gmail.com
+Password: Chocolate@123
+Status: Active
+Last Login: 08/09/2026, 10:31:09 am
+Last Password Change: -
+Account Created At: 07/09/2026, 10:26:11 pm
+--------------------------------------------------
+User ID: DT855
+Role: Doctor
+Name: ABC
+IC Number: 051223-80-2845
+Gender: MALE
+Date of Birth: 2005-12-23
+Email: abc@gmail.com
+Phone Number: +60123456789
+Password: Abcqwer@123
 Status: Active
 Last Login: -
 Last Password Change: -
-Account Created At: 07/09/2026, 10:26:11 pm
+Account Created At: 08/09/2026, 12:36:59 am
+--------------------------------------------------
+User ID: MA781
+Role: Medical Manager
+Name: SHINCHAN
+IC Number: 050713-07-0574
+Gender: FEMALE
+Date of Birth: 2005-07-13
+Email: shinchan@gmail.com
+Phone Number: +60123456789
+Password: Shinchan@123
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 08/09/2026, 01:00:30 am
+--------------------------------------------------
+User ID: AD667
+Role: Admin
+Name: ADMINNN
+IC Number: 801212-08-9032
+Gender: FEMALE
+Date of Birth: 1980-12-12
+Email: admin@gmail.com
+Phone Number: +601234567899
+Password: Adminabc@123
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 08/09/2026, 01:01:58 am
 --------------------------------------------------

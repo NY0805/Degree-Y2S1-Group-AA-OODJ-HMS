@@ -10,7 +10,7 @@ public enum FilePath {
     ADMIN("src/data/admin.txt"),
     PATIENT("src/data/patients.txt"),
     DOCTOR("src/data/doctor.txt"),
-    MEDICAL_MANAGER("src/data/madical_manager.txt"),
+    MEDICAL_MANAGER("src/data/medical_manager.txt"),
     MEDICAL_HISTORY("src/data/medical_history.txt"),
     DEPARTMENT("src/data/department.txt"),
     SHIFT_ROSTER("src/data/shift_roster.txt"),

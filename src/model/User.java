@@ -6,6 +6,7 @@ package model;
 import handler.RegisterHandler;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
 import util.TextFormatter;
 import util.Validator;
@@ -118,6 +119,11 @@ public abstract class User {
         }
     }
     
+    public void setLastLogin(LocalDateTime lastLogin) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a");
+        String formattedLastLogin = lastLogin.format(formatter);
+        this.lastLogin = formattedLastLogin;
+    }
             
     public void changePassword(String oldPassword, String newPassword){
         if(!verifyPassword(oldPassword)){

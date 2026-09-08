@@ -17,7 +17,7 @@ public class IdGenerator {
             case "admin": {
                 return String.format("AD%03d", randomID);
             }
-            case "manager": {
+            case "medical_manager": {
                 return String.format("MA%03d", randomID);
             }
             case "doctor": {

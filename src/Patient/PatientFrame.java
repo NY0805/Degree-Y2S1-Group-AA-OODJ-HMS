@@ -45,7 +45,6 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadProfile(){
         try{
-            //currentPatient = PatientProfile.getPatientData(currentPatientId);
             currentPatient = (Patient)LoginHandler.getUserData(currentPatientId);
 
             if(currentPatient == null){
