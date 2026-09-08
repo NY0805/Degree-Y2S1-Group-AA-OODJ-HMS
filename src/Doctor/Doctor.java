@@ -26,7 +26,7 @@ public class Doctor extends User{
     }
     
     //getter
-    public static String[] getHeader() {
+    public static String[] getDoctorHeader() {
         return doctorHeader;
     }
     

@@ -17,14 +17,14 @@ import util.Validator;
 
 public class PatientProfile {
         
-    private static final String[] patientHeader = {
-        "Patient ID",
-        "Name",
-        "Emergency Number",
-        "Address",
-        "Blood Type",
-        "Allergies"
-    };
+//    private static final String[] patientHeader = {
+//        "Patient ID",
+//        "Name",
+//        "Emergency Number",
+//        "Address",
+//        "Blood Type",
+//        "Allergies"
+//    };
     
     // Try to split the full address
     public static String[] prefillAddress(String fullAddress){
@@ -183,7 +183,7 @@ public class PatientProfile {
                     allergies.trim()
                 };
                 
-                fileManager.updateData(true, patientId, patientHeader, patientData, FilePath.PATIENT.get(),"Profile updated successfully!", null);
+                fileManager.updateData(true, patientId, Patient.getPatientHeader(), patientData, FilePath.PATIENT.get(),"Profile updated successfully!", null);
                 
                 break;
             }

@@ -24,13 +24,13 @@ public class RegisterHandler {
         
     public static String[] getHeader(String role) {
         if (role.equals("patient")) {
-            return Patient.getHeader();
+            return Patient.getPatientHeader();
         } else if (role.equals("doctor")) {
-            return Doctor.getHeader();
+            return Doctor.getDoctorHeader();
         } else if (role.equals("manager")) {
-            return MedicalManager.getHeader();
+            return MedicalManager.getManagerHeader();
         } else if (role.equals("admin")) {
-            return Admin.getHeader();
+            return Admin.getAdminHeader();
         }
         return null;
     }

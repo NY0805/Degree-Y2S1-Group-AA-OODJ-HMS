@@ -50,7 +50,7 @@ public class MedicalManager extends User {
     }
     
     //getter
-    public static String[] getHeader() {
+    public static String[] getManagerHeader() {
         return ManagerHeader;
     }
     

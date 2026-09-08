@@ -30,7 +30,7 @@ public class Admin extends User {
         }
     }
 
-    public static String[] getHeader() {
+    public static String[] getAdminHeader() {
         return adminHeader;
     }
     

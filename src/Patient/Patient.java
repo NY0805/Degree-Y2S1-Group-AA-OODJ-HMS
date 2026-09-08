@@ -31,7 +31,7 @@ public class Patient extends User{
         setAllergies(allergies);
     }
     
-    public static String[] getHeader() {
+    public static String[] getPatientHeader() {
         return patientHeader;
     }
     
