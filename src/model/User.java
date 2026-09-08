@@ -12,9 +12,25 @@ import util.TextFormatter;
 import util.Validator;
 
 public abstract class User {
+    private static final String[] userHeader = {
+        "User ID",
+        "Role",
+        "Name",
+        "IC Number",
+        "Gender",
+        "Date of Birth",
+        "Email",
+        "Phone Number",
+        "Password",
+        "Status",
+        "Last Login",
+        "Last Password Change",
+        "Account Created At"
+    };
     private final String userId, icNum, accountCreated; 
     private String name, password, email, phoneNum, gender, accountStatus, lastLogin, lastPwdChange;
     private LocalDate dob;
+    
     
     public User (String userId, String name, String icNum, String password, String email, 
             String phoneNum, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated){
@@ -36,6 +52,10 @@ public abstract class User {
     }
     
     //getter
+    public static String[] getUserHeader() {
+        return userHeader;
+    }
+    
     public String getName(){
         return name;
     }

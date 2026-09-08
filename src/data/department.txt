@@ -31,7 +31,7 @@ Operating Hours: 21:18 - 22:18
 No. of Doctors: 0
 --------------------------------------------------
 Department ID: DP784
-Department Name: Qqq
+Department Name: Oncology
 Description: 
 H.O.D: -
 Location: Block A, Level 3

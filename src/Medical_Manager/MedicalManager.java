@@ -4,7 +4,12 @@
  */
 package Medical_Manager;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import model.FilePath;
 import model.User;
+import util.FileManager;
+import util.TextFormatter;
 
 /**
  *
@@ -13,6 +18,14 @@ import model.User;
 public class MedicalManager extends User {
         
     private String biography, qualifications, departmentManaged;
+    
+    private static final String[] patientHeader = {
+        "Manager ID",
+        "Emergency Number",
+        "Address",
+        "Blood Type",
+        "Allergies"
+    };
     
     public MedicalManager(
             String userId, 
@@ -51,5 +64,50 @@ public class MedicalManager extends User {
     
     public String getDepartmnetManaged() {
         return departmentManaged;
+    }
+    
+    public static void updateProfile(String id, String name, String email, String phoneNum, String biography) throws IOException {
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        ArrayList<String[]> managers = FileManager.readFile(FilePath.MEDICAL_MANAGER.get());
+        FileManager fileManager = new FileManager();
+        
+        for(String[] user : users){
+            if (user.length >= 13 && user[0].equals(id)){
+                String[] userData = {
+                    id, 
+                    user[1],
+                    name.trim().toUpperCase(),
+                    user[3],
+                    user[4],
+                    user[5],
+                    email.trim(),
+                    TextFormatter.finalPhoneNum(phoneNum),
+                    user[8],
+                    user[9],
+                    user[10],
+                    user[11],
+                    user[12]
+                };
+                
+                fileManager.updateData(true, id, getUserHeader(), userData, FilePath.USER.get(), null, null);                
+                break;
+            }
+        }
+        
+        for(String[] manager : managers){
+            if(manager[0].equals(id)){
+                String[] managerData = {
+                    id,
+                    name.trim().toUpperCase(),
+                    biography,
+                    manager[3],
+                    manager[4],
+                    manager[5]
+                };
+                
+                fileManager.updateData(true, id, patientHeader, managerData, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
+                break;
+            }
+        }
     }
 }

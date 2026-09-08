@@ -121,7 +121,6 @@ public class RegisterHandler {
         FileManager fileManager = new FileManager();
 
         fileManager.updateData(false, userId, userHeader, userData, FilePath.USER.get(), null, null);
-
         fileManager.updateData(false, userId, header, roleData, file, null, "Account registered successfully!");
 
         return true;

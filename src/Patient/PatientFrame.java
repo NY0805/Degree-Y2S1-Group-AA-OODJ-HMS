@@ -1827,8 +1827,6 @@ public class PatientFrame extends javax.swing.JFrame {
         
         try{
             PatientProfile.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
-            
-            JOptionPane.showMessageDialog(this, "Profile updated successfully.");
             loadProfile();
             setEditMode(false);
             

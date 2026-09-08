@@ -12,9 +12,9 @@ Departments Managed: -
 --------------------------------------------------
 Manager ID: MA003
 Name: MONKEY
-Biography: Hello, this is Monkey!
-Qualifications: -
-Departments Managed: -
+Biography: Hello, this is Monkey to bring you to heaven!
+Qualifications: MBBS, MSc Healthcare Management 
+Departments Managed: Cardiology, Neurology
 --------------------------------------------------
 Manager ID: MA781
 Name: SHINCHAN

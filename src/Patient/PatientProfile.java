@@ -16,25 +16,10 @@ import util.Validator;
 
 
 public class PatientProfile {
-    
-    private static final String[] userHeader = {
-        "User ID",
-        "Role",
-        "Name",
-        "IC Number",
-        "Gender",
-        "Date of Birth",
-        "Email",
-        "Phone Number",
-        "Password",
-        "Status",
-        "Last Login",
-        "Last Password Change",
-        "Account Created At"
-    };
-    
+        
     private static final String[] patientHeader = {
         "Patient ID",
+        "Name",
         "Emergency Number",
         "Address",
         "Blood Type",
@@ -150,10 +135,12 @@ public class PatientProfile {
                 emergencyNum, bloodType, allergies, accountStatus, lastLogin, lastPwdChange, accountCreated);
     }
     
-    public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
+    public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, 
+            String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
         
-        if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || !Validator.validatePhoneNum(emergencyNum) ||
-                !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || !Validator.validateCity(city) || !Validator.validateState(state)|| !Validator.validateBloodType(bloodType)) {
+        if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || 
+                !Validator.validatePhoneNum(emergencyNum) || !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || 
+                !Validator.validateCity(city) || !Validator.validateState(state)|| !Validator.validateBloodType(bloodType)) {
             return;
         }
               
@@ -163,7 +150,7 @@ public class PatientProfile {
         FileManager fileManager = new FileManager();
         
         for(String[] user : users){
-            if (user.length >= 10 && user[0].equals(patientId)){
+            if (user.length >= 13 && user[0].equals(patientId)){
                 String[] userData = {
                     patientId, 
                     user[1],
@@ -174,11 +161,13 @@ public class PatientProfile {
                     email.trim(),
                     TextFormatter.finalPhoneNum(phoneNum),
                     user[8],
-                    user[9]
+                    user[9],
+                    user[10],
+                    user[11],
+                    user[12]
                 };
                 
-                fileManager.updateData(true, patientId, userHeader, userData, FilePath.USER.get(), null, null);
-                
+                fileManager.updateData(true, patientId, Patient.getUserHeader(), userData, FilePath.USER.get(), null, null);                
                 break;
             }
         }
@@ -187,6 +176,7 @@ public class PatientProfile {
             if(patient[0].equals(patientId)){
                 String[] patientData = {
                     patientId,
+                    name.trim().toUpperCase(),
                     TextFormatter.finalPhoneNum(emergencyNum),
                     fullAddress,
                     bloodType.trim().toUpperCase(),

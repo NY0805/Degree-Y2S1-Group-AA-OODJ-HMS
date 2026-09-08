@@ -3,17 +3,17 @@ Name: JYP
 Emergency Number: +60198765432
 Address: 123, Jalan SKZ, Taman JYPE, 41200 Klang, Selangor
 Blood Type: A+
-Allergies: 
+Allergies: -
 --------------------------------------------------
 Patient ID: PA366
-Name: LEE SOO MAN
+Name:LEE SOO MAN
 Emergency Number: +60112223456
 Address: 123, Jalan ABC, Taman 456, 41200 Klang, Selangor.
 Blood Type: 
 Allergies: 
 --------------------------------------------------
 Patient ID: PA998
-Name: MINNIE MOUSE
+Name:MINNIE MOUSE
 Emergency Number: +601233445566
 Address: 123, Jalan Mickey, Taman Disney, 41200 Klang, Selasngor.
 Blood Type: 
@@ -22,7 +22,7 @@ Allergies:
 Patient ID: PA512
 Name: CHOCOLATEEEE
 Emergency Number: -
-Address: 
+Address: -
 Blood Type: 
 Allergies: 
 --------------------------------------------------

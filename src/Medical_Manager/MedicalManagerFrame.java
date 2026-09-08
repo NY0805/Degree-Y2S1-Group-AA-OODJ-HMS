@@ -26,6 +26,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSpinner;
+import javax.swing.JTable;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -71,16 +72,20 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         initComponents();       
 
         this.currentManagerId = id;
-        displayProfile();
+        //activate navigation tab
+        this.navigationLabels = new JLabel[]{lb_department, lb_shift_roster, lb_assessment, lb_leave_request, lb_report, lb_profile};        
+        
+        setProfileEditMode(false);
+        selectTableRowToDisplay();
+        searchBarAutoSearch();
+        updatePanelInfo();
+        initialTableLoad();
         
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
         setIconImage(icon.getImage());        
         setLocationRelativeTo(null); // set the window to center        
-        setSize(FRAME_WIDTH, FRAME_HEIGHT);
-        
-        //activate navigation tab
-        this.navigationLabels = new JLabel[]{lb_department, lb_shift_roster, lb_assessment, lb_leave_request, lb_report, lb_profile};
+        setSize(FRAME_WIDTH, FRAME_HEIGHT);       
         
         //initialize each object
         departmentObj = new Department(table_department_list);
@@ -94,31 +99,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         assessmentFilter = new FilterFunction();
         leaveRequestFilter = new FilterFunction();
 
-        // update value simultaneously
-        tf_dpt_name.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-
-            private void updateLabel() {
-                dpt_name_title.setText(tf_dpt_name.getText());
-            }
-            @Override
-            public void insertUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();                
-            }
-            @Override
-            public void removeUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();
-            }
-            @Override
-            public void changedUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();
-            }
-        });
-        
-        //load shift roster into table initially based on current week
-        shiftRosterObj.updateWeekDisplay(currentWeekStart);
-        //design shift roster
-        shiftRosterObj.designShiftTable(table_shift_roster);
-        
         // time spinner settings        
         spinner_start_hour.setEditor(new JSpinner.DateEditor(spinner_start_hour, "HH:mm"));
         spinner_end_hour.setEditor(new JSpinner.DateEditor(spinner_end_hour, "HH:mm"));  
@@ -126,69 +106,286 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         spinner_end_hour1.setEditor(new JSpinner.DateEditor(spinner_end_hour1, "HH:mm"));        
         spinner_shift_schedule_date.setEditor(new JSpinner.DateEditor(spinner_shift_schedule_date, "dd/MM/yyyy, EEEE"));
         spinner_shift_schedule_date1.setEditor(new JSpinner.DateEditor(spinner_shift_schedule_date1, "dd/MM/yyyy, EEEE"));
-        
-        // load data to table
-        //department
-        TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-        departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6);
-        //shift rosters
-        TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
-        LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true);
-        currentWeekStart = currentWeek[0];
-        currentWeekEnd = currentWeek[1];
-        table_shift_roster.setFocusable(false);
-        //assessment
-        TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
-        assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
-        //checkup
-        TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
-        checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
-        //leave request
-        TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
-        leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);
-        leaveRequestObj.sortLeaveRequestTable(table_leave_request_list);
-        
-        //update total department panel
-        lb_total_department.setText(String.valueOf(readFile(FilePath.DEPARTMENT.get()).size()));
 
-        //update total doctor panel
-        int totalDoctors = 0;
-        for (String[] doctor: readFile(FilePath.DEPARTMENT.get())) {
-            totalDoctors += Integer.parseInt(doctor[6]);
+        //hide shift roster / checkup / assessment details initially unless specific row is selected
+        modify_shift_pane.setVisible(false);
+        checkup_details_pane.setVisible(false);
+        btn_save_modify_checkup.setVisible(false);
+        assessment_details_pane.setVisible(false);
+        btn_save_modify_assessment.setVisible(false);
+               
+        //load selection into combobox
+        departmentObj.filterDptLocationComboBox(cb_select_dpt_location);
+        shiftRosterObj.filterAddShiftDoctorComboBox(cb_HOD);        
+        shiftRosterObj.filterAddShiftDoctorComboBox(cb_add_shift_doctor_assigned);
+        shiftRosterObj.filterAddShiftDoctorComboBox(cb_modify_shift_doctor_assigned);
+        checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false);
+        checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true);
+        assessmentObj.filterAssComboBox(cb_ass_status);
+        leaveRequestObj.filterLeaveComboBox(cb_leave_type, cb_leave_request_status);
+        
+        //display chart
+        LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
+        LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
+        
+        
+    }
+    
+    private void displayProfile() throws IOException {
+        currentManager = (MedicalManager)LoginHandler.getUserData(currentManagerId);
+        
+        if(currentManager == null){
+            System.out.println("Manager not found.");
+            return;
         }
-        lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));    
         
-        //update doctor's department based on doctor selection - Add Shift Dialog
-        cb_add_shift_doctor_assigned.addActionListener(e -> {
-            try {
-                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
-                for (String[] doctor : doctorList) {
-                    if (cb_add_shift_doctor_assigned.getSelectedItem() != null && doctor[1].equals(cb_add_shift_doctor_assigned.getSelectedItem().toString())) {
-                        lb_add_shift_department.setText(doctor[2]);
-                        break;
+        //personal info
+        lb_profile_emp_id.setText(currentManager.getUserId());
+        tf_profile_name.setText(currentManager.getName());
+        lb_profile_gender.setText(currentManager.getGender());
+        lb_profile_dob.setText(String.valueOf(currentManager.getDob()));
+        tf_profile_phone.setText(currentManager.getPhoneNum());
+        tf_profile_email.setText(currentManager.getEmail());
+        
+        //account info
+        lb_profile_role.setText(currentManager.getRole());
+        lb_profile_acc_status.setText(currentManager.getAccountStatus());
+        lb_profile_last_login.setText(currentManager.getLastLogin());
+        lb_profile_last_pwd_change.setText(currentManager.getLastPwdChange());
+        lb_profile_acc_created.setText(currentManager.getAccountCreated());
+        
+        //professional info
+        ta_biography.setText(currentManager.getBiography());
+        lb_qualifications.setText(currentManager.getQualifications());
+        lb_dpt_managed.setText(currentManager.getDepartmnetManaged());
+        lb_num_doctor_managed.setText("");       
+       
+    }
+    
+    private void setProfileEditMode(boolean editable) {
+        tf_profile_name.setEditable(editable);
+        tf_profile_phone.setEditable(editable);
+        tf_profile_email.setEditable(editable);
+        ta_biography.setEditable(editable);
+        
+        btnEdit.setEnabled(!editable);
+        btnSave.setEnabled(editable);
+        btnCancelChanges.setEnabled(editable);
+    }
+    
+    private void selectTableRowToDisplay() {        
+        table_department_list.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 1) {
+                    int selectedRow = table_department_list.rowAtPoint(e.getPoint());
+
+                    if (selectedRow != -1) {
+                        try {
+                            SearchFunction selectedDepartment = new SearchFunction(FilePath.DEPARTMENT.get(), table_department_list);
+                            String[] departmentDisplay = selectedDepartment.searchTableDataById();                        
+
+                            if (departmentDisplay != null) {
+                                departmentObj.setOriginalData(departmentDisplay);
+                                departmentObj.setDepartmentName(departmentDisplay[1]);
+                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptName());
+
+                                selectedDepartmentId = departmentDisplay[0];
+                                lb_total_doctor.setText("(" + departmentDisplay[6] + " Doctors)");
+                                dpt_name_title.setText(departmentDisplay[1]);
+                                tf_dpt_name1.setText(departmentDisplay[1]);
+                                ta_dpt_desc1.setText(departmentDisplay[2]);
+                                cb_HOD1.setSelectedItem(departmentDisplay[3]);
+                                String[] location = departmentDisplay[4].split(", ");
+                                cb_location_block1.setSelectedItem(location[0]);
+                                cb_location_level1.setSelectedItem(location[1]);                            
+                                String[] time = departmentDisplay[5].split(" - ");
+                                spinner_start_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[0]));
+                                spinner_end_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[1]));
+
+                                TableLoader dptDoctorTable = new TableLoader("src/data/users.txt", table_dpt_doctor_list);
+                                dptDoctorTable.loadDoctorToTable(departmentDisplay[1], 0, 2, 6, 7);
+
+                                modify_department_dialog.pack();
+                                modify_department_dialog.setVisible(true);
+                            }
+                        } catch (IOException | ParseException ex) {
+                            System.err.println("Error: " + ex.getMessage());
+                        }
                     }
                 }
-            } catch (IOException ex) {
-                System.out.println("Error: " + ex.getMessage());
             }
         });
-        
-        //update doctor's department based on doctor selection - Modify Shift Panel
-        cb_modify_shift_doctor_assigned.addActionListener(e -> {
-            try {
-                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
-                for (String[] doctor : doctorList) {
-                    if (cb_modify_shift_doctor_assigned.getSelectedItem() != null && doctor[1].equals(cb_modify_shift_doctor_assigned.getSelectedItem().toString())) {
-                        lb_modify_shift_department.setText(doctor[2]);
-                        break;
+        table_shift_roster.addMouseListener(new MouseAdapter() {
+            //@Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 1) {
+                    int selectedRow = table_shift_roster.rowAtPoint(e.getPoint());
+                    int selectedColumn = table_shift_roster.columnAtPoint(e.getPoint());
+
+                    if (selectedRow == -1 || selectedColumn == -1  || selectedColumn < 2) {
+                        return;                    
+                    }
+
+                    try {
+                        SearchFunction selectedShift = new SearchFunction(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
+                        String[] shift = selectedShift.searchShiftTableDataById();
+
+                        if (shift != null) {
+                            shiftRosterObj.setOriginalData(shift);
+
+                            selectedShiftId = shift[0];
+                            cb_shift_type1.setSelectedItem(shift[1]);
+                            lb_working_hour1.setText(shift[4]);
+                            SimpleDateFormat scheduleDateFormat = new SimpleDateFormat("dd/MM/yyyy, EEEE");
+                            Date scheduleDate = scheduleDateFormat.parse(shift[5]);                        
+                            spinner_shift_schedule_date1.setValue(scheduleDate);
+                            lb_modify_shift_department.setText(shift[2]);
+                            cb_modify_shift_doctor_assigned.setSelectedItem(shift[3]);        
+
+                            modify_shift_pane.setVisible(true);
+                        }
+                    } catch (IOException | ParseException ex) {
+                        System.err.println("Error: " + ex.getMessage());
                     }
                 }
-            } catch (IOException ex) {
-                System.out.println("Error: " + ex.getMessage());
             }
         });
-        
-        //search bar filter function  
+        table_checkup_list.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 1) {
+                    int selectedRow = table_checkup_list.rowAtPoint(e.getPoint());
+                    if (selectedRow != -1) {
+                        try {
+                            SearchFunction selectedCheckup = new SearchFunction(FilePath.CHECKUP.get(), table_checkup_list);
+                            String[] checkup = selectedCheckup.searchTableDataById();
+
+                            if (checkup != null) {
+                                checkupObj.setOriginalData(checkup);
+
+                                selectedCheckupId = checkup[0];
+                                tf_checkup_name1.setText(checkup[1]);
+                                ta_checkup_desc1.setText(checkup[2]);
+                                cb_checkup_category1.setSelectedItem(checkup[3]);
+
+
+
+                                Checkup checkupToModify = new Checkup(ass_grid1, lb_checkup_fee1, lb_checkup_duration1);
+                                try {
+                                    checkupToModify.retrieveAssessment();
+                                } catch (IOException ex) {
+                                    System.err.println("Error: " + ex.getMessage());
+                                }
+
+                                String[] selectedAssessments = checkup[4].split(", ");
+                                for (Component chkboxContainer : ass_grid1.getComponents()) {
+                                    if (chkboxContainer instanceof JPanel checkboxPanel) {
+                                        for (Component chkbox : checkboxPanel.getComponents()) {
+                                            if (chkbox instanceof JCheckBox checkBox) {
+                                                for (String selected : selectedAssessments) {
+                                                    if (checkBox.getText().equals(selected)) {
+                                                        checkBox.setSelected(true);
+                                                        break; //once the matching name is found, stop searching for that checkbox
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if (checkup[7].equals("Active")) {
+                                    radio_modify_checkup_active.setSelected(true);
+                                } else {
+                                    radio_modify_checkup_inactive.setSelected(true);
+                                }
+
+                                checkup_details_pane.setVisible(true);
+                                btn_save_modify_checkup.setVisible(true);
+                            }
+                        } catch (IOException ex) {
+                            System.err.println("Error: " + ex.getMessage());
+                        }
+                    }
+                }
+            }
+        });
+        table_ass_list.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 1) {
+                    int selectedRow = table_ass_list.getSelectedRow();
+
+                    if (selectedRow != -1) {
+                        try {
+                            SearchFunction selectedAssessment = new SearchFunction(FilePath.ASSESSMENT.get(), table_ass_list);
+                            String[] assessment = selectedAssessment.searchTableDataById();
+
+                            if (assessment != null) {
+                                assessmentObj.setOriginalData(assessment);
+
+                                selectedAssessmentId = assessment[0];
+                                tf_ass_name1.setText(assessment[1]);
+                                ta_ass_desc1.setText(assessment[2]);
+                                spinner_ass_fee1.setValue(Double.parseDouble(assessment[3]));
+                                spinner_ass_duration1.setValue(Integer.parseInt(assessment[4]));
+                                if (assessment[5].equals("Active")) {
+                                    radio_ass_status_active1.setSelected(true);
+                                } else {
+                                    radio_ass_status_inactive1.setSelected(true);
+                                }
+
+                                assessment_details_pane.setVisible(true);
+                                btn_save_modify_assessment.setVisible(true);
+                            }
+                        } catch (IOException ex) {
+                            System.err.println("Error: " + ex.getMessage());
+                        }
+                    }
+                }
+            }
+        });
+        table_leave_request_list.addMouseListener(new MouseAdapter() {
+                //@Override
+                public void mouseClicked(MouseEvent e) {
+                    if (e.getClickCount() == 1) {
+                        int selectedRow = table_leave_request_list.getSelectedRow();
+
+                        if (selectedRow != -1) {
+                            try {
+                                SearchFunction selectedRequest = new SearchFunction(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
+                                String[] request = selectedRequest.searchTableDataById();
+
+                                if (request != null) {
+                                    selectedRequestId = request[0];
+                                    TitledBorder border = (TitledBorder) pn_request_details.getBorder();
+                                    border.setTitle(" " + request[1] + " ");                            
+                                    lb_leave_type.setText(request[2]);
+                                    lb_request_date.setText(request[3]);
+                                    lb_leave_desc.setText(request[4]);
+                                    lb_days.setText(request[5]);
+
+                                    if (request[6].equals("Approved")) {
+                                        radio_leave_approve.setSelected(true);
+                                    } else if (request[6].equals("Rejected")) {
+                                        radio_leave_reject.setSelected(true);
+                                    } else {
+                                        leave_approval_status.clearSelection();
+                                    }
+
+                                    leave_approval_dialog.pack();
+                                    leave_approval_dialog.setLocationRelativeTo(leave_request);                            
+                                    leave_approval_dialog.setVisible(true);
+                                }
+                            } catch (IOException ex) {
+                                System.err.println("Error: " + ex.getMessage());
+                            }
+                        }
+                    }
+                }
+            });        
+    }
+    
+    private void searchBarAutoSearch() {
         dpt_search.getDocument().addDocumentListener(new DocumentListener() {
             private void search() {
                 departmentFilter.setSearchFilter(dpt_search, departmentObj.getDptTableSorter());
@@ -257,282 +454,91 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 search();
             }
         });
-        
-        //hide shift roster / checkup / assessment details initially unless specific row is selected
-        modify_shift_pane.setVisible(false);
-        checkup_details_pane.setVisible(false);
-        btn_save_modify_checkup.setVisible(false);
-        assessment_details_pane.setVisible(false);
-        btn_save_modify_assessment.setVisible(false);
-        
-        // select department from table and display
-        table_department_list.addMouseListener(new MouseAdapter() {
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 1) {
-                    int selectedRow = table_department_list.rowAtPoint(e.getPoint());
-
-                    if (selectedRow != -1) {
-                        try {
-                            SearchFunction selectedDepartment = new SearchFunction(FilePath.DEPARTMENT.get(), table_department_list);
-                            String[] departmentDisplay = selectedDepartment.searchTableDataById();                        
-
-                            if (departmentDisplay != null) {
-                                departmentObj.setOriginalData(departmentDisplay);
-                                departmentObj.setDepartmentName(departmentDisplay[1]);
-                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptName());
-
-                                selectedDepartmentId = departmentDisplay[0];
-                                lb_total_doctor.setText("(" + departmentDisplay[6] + " Doctors)");
-                                dpt_name_title.setText(departmentDisplay[1]);
-                                tf_dpt_name1.setText(departmentDisplay[1]);
-                                ta_dpt_desc1.setText(departmentDisplay[2]);
-                                cb_HOD1.setSelectedItem(departmentDisplay[3]);
-                                String[] location = departmentDisplay[4].split(", ");
-                                cb_location_block1.setSelectedItem(location[0]);
-                                cb_location_level1.setSelectedItem(location[1]);                            
-                                String[] time = departmentDisplay[5].split(" - ");
-                                spinner_start_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[0]));
-                                spinner_end_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[1]));
-
-                                TableLoader dptDoctorTable = new TableLoader("src/data/users.txt", table_dpt_doctor_list);
-                                dptDoctorTable.loadDoctorToTable(departmentDisplay[1], 0, 2, 6, 7);
-
-                                modify_department_dialog.pack();
-                                modify_department_dialog.setVisible(true);
-                            }
-                        } catch (IOException | ParseException ex) {
-                            System.err.println("Error: " + ex.getMessage());
-                        }
-                    }
-                }
-            }
-        });
-        
-        // select shift from table and display
-        table_shift_roster.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 1) {
-                    int selectedRow = table_shift_roster.rowAtPoint(e.getPoint());
-                    int selectedColumn = table_shift_roster.columnAtPoint(e.getPoint());
-
-                    if (selectedRow == -1 || selectedColumn == -1  || selectedColumn < 2) {
-                        return;                    
-                    }
-
-                    try {
-                        SearchFunction selectedShift = new SearchFunction(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
-                        String[] shift = selectedShift.searchShiftTableDataById();
-
-                        if (shift != null) {
-                            shiftRosterObj.setOriginalData(shift);
-
-                            selectedShiftId = shift[0];
-                            cb_shift_type1.setSelectedItem(shift[1]);
-                            lb_working_hour1.setText(shift[4]);
-                            SimpleDateFormat scheduleDateFormat = new SimpleDateFormat("dd/MM/yyyy, EEEE");
-                            Date scheduleDate = scheduleDateFormat.parse(shift[5]);                        
-                            spinner_shift_schedule_date1.setValue(scheduleDate);
-                            lb_modify_shift_department.setText(shift[2]);
-                            cb_modify_shift_doctor_assigned.setSelectedItem(shift[3]);        
-
-                            modify_shift_pane.setVisible(true);
-                        }
-                    } catch (IOException | ParseException ex) {
-                        System.err.println("Error: " + ex.getMessage());
-                    }
-                }
-            }
-        });
-        
-        // select checkup from table and display
-        table_checkup_list.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 1) {
-                    int selectedRow = table_checkup_list.rowAtPoint(e.getPoint());
-                    if (selectedRow != -1) {
-                        try {
-                            SearchFunction selectedCheckup = new SearchFunction(FilePath.CHECKUP.get(), table_checkup_list);
-                            String[] checkup = selectedCheckup.searchTableDataById();
-
-                            if (checkup != null) {
-                                checkupObj.setOriginalData(checkup);
-
-                                selectedCheckupId = checkup[0];
-                                tf_checkup_name1.setText(checkup[1]);
-                                ta_checkup_desc1.setText(checkup[2]);
-                                cb_checkup_category1.setSelectedItem(checkup[3]);
-
-
-
-                                Checkup checkupToModify = new Checkup(ass_grid1, lb_checkup_fee1, lb_checkup_duration1);
-                                try {
-                                    checkupToModify.retrieveAssessment();
-                                } catch (IOException ex) {
-                                    System.err.println("Error: " + ex.getMessage());
-                                }
-
-                                String[] selectedAssessments = checkup[4].split(", ");
-                                for (Component chkboxContainer : ass_grid1.getComponents()) {
-                                    if (chkboxContainer instanceof JPanel checkboxPanel) {
-                                        for (Component chkbox : checkboxPanel.getComponents()) {
-                                            if (chkbox instanceof JCheckBox checkBox) {
-                                                for (String selected : selectedAssessments) {
-                                                    if (checkBox.getText().equals(selected)) {
-                                                        checkBox.setSelected(true);
-                                                        break; //once the matching name is found, stop searching for that checkbox
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-
-                                if (checkup[7].equals("Active")) {
-                                    radio_modify_checkup_active.setSelected(true);
-                                } else {
-                                    radio_modify_checkup_inactive.setSelected(true);
-                                }
-
-                                checkup_details_pane.setVisible(true);
-                                btn_save_modify_checkup.setVisible(true);
-                            }
-                        } catch (IOException ex) {
-                            System.err.println("Error: " + ex.getMessage());
-                        }
-                    }
-                }
-            }
-        });
-        
-        // select assessment from table and display
-        table_ass_list.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 1) {
-                    int selectedRow = table_ass_list.getSelectedRow();
-
-                    if (selectedRow != -1) {
-                        try {
-                            SearchFunction selectedAssessment = new SearchFunction(FilePath.ASSESSMENT.get(), table_ass_list);
-                            String[] assessment = selectedAssessment.searchTableDataById();
-
-                            if (assessment != null) {
-                                assessmentObj.setOriginalData(assessment);
-
-                                selectedAssessmentId = assessment[0];
-                                tf_ass_name1.setText(assessment[1]);
-                                ta_ass_desc1.setText(assessment[2]);
-                                spinner_ass_fee1.setValue(Double.parseDouble(assessment[3]));
-                                spinner_ass_duration1.setValue(Integer.parseInt(assessment[4]));
-                                if (assessment[5].equals("Active")) {
-                                    radio_ass_status_active1.setSelected(true);
-                                } else {
-                                    radio_ass_status_inactive1.setSelected(true);
-                                }
-
-                                assessment_details_pane.setVisible(true);
-                                btn_save_modify_assessment.setVisible(true);
-                            }
-                        } catch (IOException ex) {
-                            System.err.println("Error: " + ex.getMessage());
-                        }
-                    }
-                }
-            }
-        });
-        
-        // select leave request from table and display
-        table_leave_request_list.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 1) {
-                    int selectedRow = table_leave_request_list.getSelectedRow();
-
-                    if (selectedRow != -1) {
-                        try {
-                            SearchFunction selectedRequest = new SearchFunction(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
-                            String[] request = selectedRequest.searchTableDataById();
-
-                            if (request != null) {
-                                selectedRequestId = request[0];
-                                TitledBorder border = (TitledBorder) pn_request_details.getBorder();
-                                border.setTitle(" " + request[1] + " ");                            
-                                lb_leave_type.setText(request[2]);
-                                lb_request_date.setText(request[3]);
-                                lb_leave_desc.setText(request[4]);
-                                lb_days.setText(request[5]);
-
-                                if (request[6].equals("Approved")) {
-                                    radio_leave_approve.setSelected(true);
-                                } else if (request[6].equals("Rejected")) {
-                                    radio_leave_reject.setSelected(true);
-                                } else {
-                                    leave_approval_status.clearSelection();
-                                }
-
-                                leave_approval_dialog.pack();
-                                leave_approval_dialog.setLocationRelativeTo(leave_request);                            
-                                leave_approval_dialog.setVisible(true);
-                            }
-                        } catch (IOException ex) {
-                            System.err.println("Error: " + ex.getMessage());
-                        }
-                    }
-                }
-            }
-        });
-        
-        //load selection into combobox
-        departmentObj.filterDptLocationComboBox(cb_select_dpt_location);
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_HOD);        
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_add_shift_doctor_assigned);
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_modify_shift_doctor_assigned);
-        checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false);
-        checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true);
-        assessmentObj.filterAssComboBox(cb_ass_status);
-        leaveRequestObj.filterLeaveComboBox(cb_leave_type, cb_leave_request_status);
-        
-        //display chart
-        LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
-        LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
-        
-        
     }
     
-    private void displayProfile() throws IOException {
-        currentManager = (MedicalManager)LoginHandler.getUserData(currentManagerId);
+    private void updatePanelInfo() throws IOException {
+        // update value simultaneously
+        tf_dpt_name.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+
+            private void updateLabel() {
+                dpt_name_title.setText(tf_dpt_name.getText());
+            }
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                updateLabel();                
+            }
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                updateLabel();
+            }
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                updateLabel();
+            }
+        });
         
-        if(currentManager == null){
-            System.out.println("Manager not found.");
-            return;
+        //update total department panel
+        lb_total_department.setText(String.valueOf(readFile(FilePath.DEPARTMENT.get()).size()));
+
+        //update total doctor panel
+        int totalDoctors = 0;
+        for (String[] doctor: readFile(FilePath.DEPARTMENT.get())) {
+            totalDoctors += Integer.parseInt(doctor[6]);
         }
+        lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));    
         
-        //personal info
-        lb_profile_emp_id.setText(currentManager.getUserId());
-        tf_profile_name.setText(currentManager.getName());
-        lb_profile_gender.setText(currentManager.getGender());
-        lb_profile_dob.setText(String.valueOf(currentManager.getDob()));
-        tf_profile_phone.setText(currentManager.getPhoneNum());
-        tf_profile_email.setText(currentManager.getEmail());
+        //update doctor's department based on doctor selection - Add Shift Dialog
+        cb_add_shift_doctor_assigned.addActionListener(e -> {
+            try {
+                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+                for (String[] doctor : doctorList) {
+                    if (cb_add_shift_doctor_assigned.getSelectedItem() != null && doctor[1].equals(cb_add_shift_doctor_assigned.getSelectedItem().toString())) {
+                        lb_add_shift_department.setText(doctor[2]);
+                        break;
+                    }
+                }
+            } catch (IOException ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        });
         
-        //account info
-        lb_profile_role.setText(currentManager.getRole());
-        lb_profile_acc_status.setText(currentManager.getAccountStatus());
-        lb_profile_last_login.setText(currentManager.getLastLogin());
-        lb_profile_last_pwd_change.setText(currentManager.getLastPwdChange());
-        lb_profile_acc_created.setText(currentManager.getAccountCreated());
-        
-        //professional info
-        ta_biography.setText(currentManager.getBiography());
-        lb_qualifications.setText(currentManager.getBiography());
-        lb_dpt_managed.setText(currentManager.getQualifications());
-        lb_num_doctor_managed.setText(currentManager.getDepartmnetManaged());       
-       
+        //update doctor's department based on doctor selection - Modify Shift Panel
+        cb_modify_shift_doctor_assigned.addActionListener(e -> {
+            try {
+                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+                for (String[] doctor : doctorList) {
+                    if (cb_modify_shift_doctor_assigned.getSelectedItem() != null && doctor[1].equals(cb_modify_shift_doctor_assigned.getSelectedItem().toString())) {
+                        lb_modify_shift_department.setText(doctor[2]);
+                        break;
+                    }
+                }
+            } catch (IOException ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        });
     }
     
-    
+    private void initialTableLoad() throws IOException {
+        //department
+        TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
+        departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6);
+        //shift rosters
+        TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
+        LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true);
+        currentWeekStart = currentWeek[0];
+        currentWeekEnd = currentWeek[1];
+        table_shift_roster.setFocusable(false);
+        //assessment
+        TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
+        assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
+        //checkup
+        TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
+        checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
+        //leave request
+        TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
+        leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);
+        leaveRequestObj.sortLeaveRequestTable(table_leave_request_list);
+    }
     
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -4241,8 +4247,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         ta_biography.setColumns(20);
         ta_biography.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         ta_biography.setLineWrap(true);
-        ta_biography.setRows(2);
+        ta_biography.setRows(1);
         ta_biography.setWrapStyleWord(true);
+        ta_biography.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 5, 3, 5));
         ta_biography.setMargin(new java.awt.Insets(0, 0, 0, 0));
         jScrollPane9.setViewportView(ta_biography);
 
@@ -4309,6 +4316,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btnEdit.setText("Edit Profile");
         btnEdit.setBorderPainted(false);
         btnEdit.setPreferredSize(new java.awt.Dimension(130, 31));
+        btnEdit.addActionListener(this::btnEditActionPerformed);
 
         btnSave.setBackground(new java.awt.Color(255, 255, 255));
         btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -4316,6 +4324,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btnSave.setText("Save Changes");
         btnSave.setBorderPainted(false);
         btnSave.setPreferredSize(new java.awt.Dimension(130, 31));
+        btnSave.addActionListener(this::btnSaveActionPerformed);
 
         btnCancelChanges.setBackground(new java.awt.Color(255, 255, 255));
         btnCancelChanges.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -4323,6 +4332,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btnCancelChanges.setText("Cancel Changes");
         btnCancelChanges.setBorderPainted(false);
         btnCancelChanges.setPreferredSize(new java.awt.Dimension(130, 31));
+        btnCancelChanges.addActionListener(this::btnCancelChangesActionPerformed);
 
         btnChangePw.setBackground(new java.awt.Color(255, 255, 255));
         btnChangePw.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -4330,6 +4340,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btnChangePw.setText("Change Password");
         btnChangePw.setBorderPainted(false);
         btnChangePw.setPreferredSize(new java.awt.Dimension(130, 31));
+        btnChangePw.addActionListener(this::btnChangePwActionPerformed);
 
         jPanel24.setBackground(new java.awt.Color(202, 219, 231));
         jPanel24.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Personal Information ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
@@ -4540,6 +4551,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         shiftRosterCard.show(card_layout_container, "shift_roster");
         
         NavigationHandler.activeLabel(lb_shift_roster, navigationLabels);
+        //load shift roster into table initially based on current week
+        shiftRosterObj.updateWeekDisplay(currentWeekStart);
+        //design shift roster
+        shiftRosterObj.designShiftTable(table_shift_roster);
     }//GEN-LAST:event_lb_shift_rosterMouseClicked
 
     private void btn_back_add_dpt_departmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_add_dpt_departmentActionPerformed
@@ -4565,7 +4580,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         CardLayout profileCard = (CardLayout) card_layout_container.getLayout();
         profileCard.show(card_layout_container, "profile");
         
-        NavigationHandler.activeLabel(lb_profile, navigationLabels);        
+        NavigationHandler.activeLabel(lb_profile, navigationLabels);
+        try {
+            displayProfile();
+        } catch (IOException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
     }//GEN-LAST:event_lb_profileMouseClicked
 
     private void lb_assessmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_assessmentMouseClicked
@@ -5218,6 +5238,34 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void cb_leave_request_statusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cb_leave_request_statusActionPerformed
         leaveRequestFilter.setComboFilter2(cb_leave_request_status, leaveRequestObj.getLeaveRequestTableSorter(), "All Status", 5);
     }//GEN-LAST:event_cb_leave_request_statusActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        setProfileEditMode(true);
+    }//GEN-LAST:event_btnEditActionPerformed
+
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        String name = tf_profile_name.getText();
+        String email = tf_profile_email.getText();
+        String phoneNum = tf_profile_phone.getText();
+        String biography = ta_biography.getText();
+        
+        try{
+            MedicalManager.updateProfile(currentManagerId, name, email, phoneNum, biography);            
+            displayProfile();
+            
+        }catch(IOException e){
+            System.out.println("Error: " + e.getMessage());
+        }       
+        setProfileEditMode(false);
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+    private void btnCancelChangesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelChangesActionPerformed
+        setProfileEditMode(false);
+    }//GEN-LAST:event_btnCancelChangesActionPerformed
+
+    private void btnChangePwActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChangePwActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnChangePwActionPerformed
 
     /**
      * @param args the command line arguments
