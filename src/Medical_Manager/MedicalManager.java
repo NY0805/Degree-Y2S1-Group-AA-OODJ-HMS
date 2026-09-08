@@ -10,6 +10,7 @@ import model.FilePath;
 import model.User;
 import util.FileManager;
 import util.TextFormatter;
+import util.Validator;
 
 /**
  *
@@ -19,12 +20,12 @@ public class MedicalManager extends User {
         
     private String biography, qualifications, departmentManaged;
     
-    private static final String[] patientHeader = {
+    private static final String[] ManagerHeader = {
         "Manager ID",
-        "Emergency Number",
-        "Address",
-        "Blood Type",
-        "Allergies"
+        "Name",
+        "Biography",
+        "Qualifications",
+        "Departments Managed"
     };
     
     public MedicalManager(
@@ -48,7 +49,11 @@ public class MedicalManager extends User {
         this.departmentManaged = departmentManaged;
     }
     
-    //getter  
+    //getter
+    public static String[] getHeader() {
+        return ManagerHeader;
+    }
+    
     @Override
     public String getRole(){
         return "Medical Manager";
@@ -70,6 +75,10 @@ public class MedicalManager extends User {
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         ArrayList<String[]> managers = FileManager.readFile(FilePath.MEDICAL_MANAGER.get());
         FileManager fileManager = new FileManager();
+        
+        if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum)) {
+            return;
+        }
         
         for(String[] user : users){
             if (user.length >= 13 && user[0].equals(id)){
@@ -99,13 +108,13 @@ public class MedicalManager extends User {
                 String[] managerData = {
                     id,
                     name.trim().toUpperCase(),
-                    biography,
+                    biography.trim(),
                     manager[3],
                     manager[4],
                     manager[5]
                 };
                 
-                fileManager.updateData(true, id, patientHeader, managerData, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
+                fileManager.updateData(true, id, ManagerHeader, managerData, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
                 break;
             }
         }

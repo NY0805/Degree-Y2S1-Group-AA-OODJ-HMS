@@ -18,6 +18,8 @@ public class Patient extends User{
     private String emergencyNum, bloodType, allergies;
     private Address address;
     
+    private static final String[] patientHeader = {"Patient ID", "Name", "Emergency Number", "Address", "Blood Type", "Allergies"};
+    
     public Patient(String userId, String name, String icNum, String password, String email, String phoneNum, Address address, 
             String emergencyNum, String bloodType, String allergies, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated){
         
@@ -27,6 +29,10 @@ public class Patient extends User{
         setEmergencyNum(emergencyNum);        
         setBloodType(bloodType);       
         setAllergies(allergies);
+    }
+    
+    public static String[] getHeader() {
+        return patientHeader;
     }
     
     @Override

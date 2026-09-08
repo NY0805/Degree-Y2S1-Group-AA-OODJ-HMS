@@ -168,9 +168,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         tf_profile_email.setEditable(editable);
         ta_biography.setEditable(editable);
         
-        btnEdit.setEnabled(!editable);
-        btnSave.setEnabled(editable);
-        btnCancelChanges.setEnabled(editable);
+        btn_edit_profile.setEnabled(!editable);
+        btn_save_profile.setEnabled(editable);
+        btn_cancel_profile_cahnge.setEnabled(editable);
     }
     
     private void selectTableRowToDisplay() {        
@@ -867,10 +867,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         ta_biography = new javax.swing.JTextArea();
         jLabel81 = new javax.swing.JLabel();
         lb_dpt_managed = new javax.swing.JLabel();
-        btnEdit = new javax.swing.JButton();
-        btnSave = new javax.swing.JButton();
-        btnCancelChanges = new javax.swing.JButton();
-        btnChangePw = new javax.swing.JButton();
+        btn_edit_profile = new javax.swing.JButton();
+        btn_save_profile = new javax.swing.JButton();
+        btn_cancel_profile_cahnge = new javax.swing.JButton();
+        btn_change_password = new javax.swing.JButton();
         jPanel24 = new javax.swing.JPanel();
         jLabel76 = new javax.swing.JLabel();
         jLabel77 = new javax.swing.JLabel();
@@ -4310,37 +4310,37 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(20, 20, 20))
         );
 
-        btnEdit.setBackground(new java.awt.Color(255, 255, 255));
-        btnEdit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnEdit.setForeground(new java.awt.Color(0, 102, 153));
-        btnEdit.setText("Edit Profile");
-        btnEdit.setBorderPainted(false);
-        btnEdit.setPreferredSize(new java.awt.Dimension(130, 31));
-        btnEdit.addActionListener(this::btnEditActionPerformed);
+        btn_edit_profile.setBackground(new java.awt.Color(255, 255, 255));
+        btn_edit_profile.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_edit_profile.setForeground(new java.awt.Color(0, 102, 153));
+        btn_edit_profile.setText("Edit Profile");
+        btn_edit_profile.setBorderPainted(false);
+        btn_edit_profile.setPreferredSize(new java.awt.Dimension(130, 31));
+        btn_edit_profile.addActionListener(this::btn_edit_profileActionPerformed);
 
-        btnSave.setBackground(new java.awt.Color(255, 255, 255));
-        btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnSave.setForeground(new java.awt.Color(0, 102, 153));
-        btnSave.setText("Save Changes");
-        btnSave.setBorderPainted(false);
-        btnSave.setPreferredSize(new java.awt.Dimension(130, 31));
-        btnSave.addActionListener(this::btnSaveActionPerformed);
+        btn_save_profile.setBackground(new java.awt.Color(255, 255, 255));
+        btn_save_profile.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_save_profile.setForeground(new java.awt.Color(0, 102, 153));
+        btn_save_profile.setText("Save Changes");
+        btn_save_profile.setBorderPainted(false);
+        btn_save_profile.setPreferredSize(new java.awt.Dimension(130, 31));
+        btn_save_profile.addActionListener(this::btn_save_profileActionPerformed);
 
-        btnCancelChanges.setBackground(new java.awt.Color(255, 255, 255));
-        btnCancelChanges.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnCancelChanges.setForeground(new java.awt.Color(0, 102, 153));
-        btnCancelChanges.setText("Cancel Changes");
-        btnCancelChanges.setBorderPainted(false);
-        btnCancelChanges.setPreferredSize(new java.awt.Dimension(130, 31));
-        btnCancelChanges.addActionListener(this::btnCancelChangesActionPerformed);
+        btn_cancel_profile_cahnge.setBackground(new java.awt.Color(255, 255, 255));
+        btn_cancel_profile_cahnge.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_cancel_profile_cahnge.setForeground(new java.awt.Color(0, 102, 153));
+        btn_cancel_profile_cahnge.setText("Cancel Changes");
+        btn_cancel_profile_cahnge.setBorderPainted(false);
+        btn_cancel_profile_cahnge.setPreferredSize(new java.awt.Dimension(130, 31));
+        btn_cancel_profile_cahnge.addActionListener(this::btn_cancel_profile_cahngeActionPerformed);
 
-        btnChangePw.setBackground(new java.awt.Color(255, 255, 255));
-        btnChangePw.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnChangePw.setForeground(new java.awt.Color(0, 102, 153));
-        btnChangePw.setText("Change Password");
-        btnChangePw.setBorderPainted(false);
-        btnChangePw.setPreferredSize(new java.awt.Dimension(130, 31));
-        btnChangePw.addActionListener(this::btnChangePwActionPerformed);
+        btn_change_password.setBackground(new java.awt.Color(255, 255, 255));
+        btn_change_password.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_change_password.setForeground(new java.awt.Color(0, 102, 153));
+        btn_change_password.setText("Change Password");
+        btn_change_password.setBorderPainted(false);
+        btn_change_password.setPreferredSize(new java.awt.Dimension(130, 31));
+        btn_change_password.addActionListener(this::btn_change_passwordActionPerformed);
 
         jPanel24.setBackground(new java.awt.Color(202, 219, 231));
         jPanel24.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Personal Information ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
@@ -4469,13 +4469,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(profileLayout.createSequentialGroup()
                         .addGap(50, 50, 50)
-                        .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(60, 60, 60)
-                        .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(50, 50, 50)
-                        .addComponent(btnCancelChanges, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_cancel_profile_cahnge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(53, 53, 53)
-                        .addComponent(btnChangePw, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(36, Short.MAX_VALUE))
         );
         profileLayout.setVerticalGroup(
@@ -4489,10 +4489,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(37, 37, 37)
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEdit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCancelChanges, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnChangePw, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_cancel_profile_cahnge, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(42, Short.MAX_VALUE))
         );
 
@@ -4633,6 +4633,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         if (!Validator.validateName(departmentName, "Department name")) {
             return;
+        }
+        if(departmentDesc == null || departmentDesc.trim().isEmpty()) {
+            departmentDesc= "-";
         }
         if(!Validator.validateStartEndTime(hourStart, hourEnd)) {
             return;
@@ -5239,11 +5242,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         leaveRequestFilter.setComboFilter2(cb_leave_request_status, leaveRequestObj.getLeaveRequestTableSorter(), "All Status", 5);
     }//GEN-LAST:event_cb_leave_request_statusActionPerformed
 
-    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+    private void btn_edit_profileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_edit_profileActionPerformed
         setProfileEditMode(true);
-    }//GEN-LAST:event_btnEditActionPerformed
+    }//GEN-LAST:event_btn_edit_profileActionPerformed
 
-    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+    private void btn_save_profileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_profileActionPerformed
         String name = tf_profile_name.getText();
         String email = tf_profile_email.getText();
         String phoneNum = tf_profile_phone.getText();
@@ -5257,15 +5260,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             System.out.println("Error: " + e.getMessage());
         }       
         setProfileEditMode(false);
-    }//GEN-LAST:event_btnSaveActionPerformed
+    }//GEN-LAST:event_btn_save_profileActionPerformed
 
-    private void btnCancelChangesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelChangesActionPerformed
+    private void btn_cancel_profile_cahngeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_profile_cahngeActionPerformed
         setProfileEditMode(false);
-    }//GEN-LAST:event_btnCancelChangesActionPerformed
+    }//GEN-LAST:event_btn_cancel_profile_cahngeActionPerformed
 
-    private void btnChangePwActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChangePwActionPerformed
+    private void btn_change_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_change_passwordActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnChangePwActionPerformed
+    }//GEN-LAST:event_btn_change_passwordActionPerformed
 
     /**
      * @param args the command line arguments
@@ -5312,10 +5315,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JPanel assessment_details_pane;
     private javax.swing.JTextField assessment_search;
     private javax.swing.ButtonGroup assessment_status;
-    private javax.swing.JButton btnCancelChanges;
-    private javax.swing.JButton btnChangePw;
-    private javax.swing.JButton btnEdit;
-    private javax.swing.JButton btnSave;
     private javax.swing.JButton btn_add_shift;
     private javax.swing.JButton btn_back_add_assessment;
     private javax.swing.JButton btn_back_add_checkup2;
@@ -5323,9 +5322,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_back_add_shift;
     private javax.swing.JButton btn_back_leave_approval;
     private javax.swing.JButton btn_back_modify_dpt;
+    private javax.swing.JButton btn_cancel_profile_cahnge;
+    private javax.swing.JButton btn_change_password;
     private javax.swing.JButton btn_create_assessment;
     private javax.swing.JButton btn_create_checkup;
     private javax.swing.JButton btn_create_dpt;
+    private javax.swing.JButton btn_edit_profile;
     private javax.swing.JButton btn_export_shift;
     private javax.swing.JButton btn_save_add_assessment;
     private javax.swing.JButton btn_save_add_checkup2;
@@ -5336,6 +5338,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_save_modify_checkup;
     private javax.swing.JButton btn_save_modify_dpt;
     private javax.swing.JButton btn_save_modify_shift;
+    private javax.swing.JButton btn_save_profile;
     private javax.swing.JPanel card_layout_container;
     private javax.swing.JComboBox<String> cb_HOD;
     private javax.swing.JComboBox<String> cb_HOD1;

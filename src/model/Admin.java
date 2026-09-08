@@ -13,6 +13,7 @@ public class Admin extends User {
     
     //private String department;
     private String accessLevel; // e.g., "Super Admin", "System Admin"
+    private static final String[] adminHeader = {"Admin ID", "Name","Access Level"};
 
     public Admin(String userId, String name, String icNum, String password, String email, 
             String phoneNum, String accessLevel, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated) {
@@ -29,6 +30,10 @@ public class Admin extends User {
         }
     }
 
+    public static String[] getHeader() {
+        return adminHeader;
+    }
+    
     @Override
     public String getRole() {
         return "Admin";

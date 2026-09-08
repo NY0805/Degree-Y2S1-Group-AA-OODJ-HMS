@@ -13,6 +13,7 @@ import util.Validator;
 public class Doctor extends User{
     
     private String department, biography, qualifications;
+    private static final String[] doctorHeader = {"Doctor ID", "Name", "Department","Biography", "Qualifications"};
     
     public Doctor(String userId, String name, String icNum, String password, String email, String phoneNum, 
             String accountStatus,String department, String lastLogin, String lastPwdChange, String accountCreated, String biography, String qualifications){
@@ -25,6 +26,10 @@ public class Doctor extends User{
     }
     
     //getter
+    public static String[] getHeader() {
+        return doctorHeader;
+    }
+    
     @Override
     public String getRole(){
         return "Doctor";
