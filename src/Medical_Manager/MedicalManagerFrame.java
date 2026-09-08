@@ -87,7 +87,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         updatePanelInfo();
         
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+        ImageIcon icon = new ImageIcon("src/images/logo.png");
         setIconImage(icon.getImage());        
         setLocationRelativeTo(null); // set the window to center        
         setSize(FRAME_WIDTH, FRAME_HEIGHT);       
@@ -193,6 +193,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         tf_profile_phone.setEditable(editable);
         tf_profile_email.setEditable(editable);
         ta_biography.setEditable(editable);
+        
+        tf_profile_name.setFocusable(editable);
+        tf_profile_phone.setFocusable(editable);
+        tf_profile_email.setFocusable(editable);
+        ta_biography.setFocusable(editable);
         
         btn_edit_profile.setEnabled(!editable);
         btn_save_profile.setEnabled(editable);
