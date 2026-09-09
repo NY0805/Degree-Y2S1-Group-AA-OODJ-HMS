@@ -113,7 +113,7 @@ public class RegisterHandler {
             case "MEDICAL MANAGER":
                 header = getHeader("manager");
                 file = FilePath.MEDICAL_MANAGER.get();
-                roleData = new String[]{userId, name.trim().toUpperCase(), "-", "-", "-"};
+                roleData = new String[]{userId, name.trim().toUpperCase(), "-", "-"};
                 break;
 
             case "ADMIN":
@@ -126,10 +126,8 @@ public class RegisterHandler {
                 return false;
         }
 
-        FileManager fileManager = new FileManager();
-
-        fileManager.updateData(false, userId, User.getUserHeader(), userData, FilePath.USER.get(), null, null);
-        fileManager.updateData(false, userId, header, roleData, file, null, "Account registered successfully!");
+        FileManager.updateData(false, userId, User.getUserHeader(), userData, FilePath.USER.get(), null, null);
+        FileManager.updateData(false, userId, header, roleData, file, null, "Account registered successfully!");
 
         return true;
     }

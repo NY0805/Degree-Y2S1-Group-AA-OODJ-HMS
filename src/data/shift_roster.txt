@@ -47,18 +47,11 @@ Doctor Assigned: MINION
 Working Hours: -
 Schedule Date: 25/08/2026, Tuesday
 --------------------------------------------------
-Shift ID: SR811
-Shift Type: Afternoon
-Department: Dermatology
-Doctor Assigned: WINNIE
-Working Hours: 14:00 – 22:00
-Schedule Date: 26/08/2026, Wednesday
---------------------------------------------------
 Shift ID: SR238
-Shift Type: Morning
+Shift Type: Afternoon
 Department: Neurology
 Doctor Assigned: MINION
-Working Hours: 06:00 – 14:00
+Working Hours: 14:00 – 22:00
 Schedule Date: 07/09/2026, Monday
 --------------------------------------------------
 Shift ID: SR894

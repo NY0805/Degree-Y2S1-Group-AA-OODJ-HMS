@@ -117,16 +117,22 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         //hide shift roster / checkup / assessment details initially unless specific row is selected
         modify_shift_pane.setVisible(false);
+        
         checkup_details_pane.setVisible(false);
         btn_save_modify_checkup.setVisible(false);
+        btn_delete_checkup.setVisible(false);
+        btn_cancel_modify_checkup.setVisible(false);
+        
         assessment_details_pane.setVisible(false);
         btn_save_modify_assessment.setVisible(false);
+        btn_delete_assessment.setVisible(false);
+        btn_cancel_modify_assessment.setVisible(false);
                
         //load selection into combobox
         departmentObj.filterDptLocationComboBox(cb_select_dpt_location);
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_HOD);        
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_add_shift_doctor_assigned);
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_modify_shift_doctor_assigned);
+        departmentObj.filterDptDoctorComboBox(cb_HOD);
+        shiftRosterObj.filterAddShiftDoctorComboBox(cb_add_shift_doctor_assigned, currentManagerId);
+        shiftRosterObj.filterAddShiftDoctorComboBox(cb_modify_shift_doctor_assigned, currentManagerId);
         checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false);
         checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true);
         assessmentObj.filterAssComboBox(cb_ass_status);
@@ -134,17 +140,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         //initial table load
         //department
-        ArrayList<String[]> managers = readFile(FilePath.MEDICAL_MANAGER.get());
         TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-        for (String[] manager : managers) {
-            if (manager[0].equals(currentManagerId)) {
-                departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-            }
-        }
-        
+        departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
         //shift rosters
         TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
-        LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true);
+        LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true, currentManagerId);
         currentWeekStart = currentWeek[0];
         currentWeekEnd = currentWeek[1];
         table_shift_roster.setFocusable(false);
@@ -232,7 +232,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             if (departmentDisplay != null) {
                                 departmentObj.setOriginalData(departmentDisplay);
                                 departmentObj.setDepartmentName(departmentDisplay[1]);
-                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptName());
+                                departmentObj.filterDptDoctorComboBox(cb_HOD1);
 
                                 selectedDepartmentId = departmentDisplay[0];
                                 lb_total_doctor.setText(departmentDisplay[6] + " Doctor(s)");
@@ -351,6 +351,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                                 checkup_details_pane.setVisible(true);
                                 btn_save_modify_checkup.setVisible(true);
+                                btn_delete_checkup.setVisible(true);
+                                btn_cancel_modify_checkup.setVisible(true);
                             }
                         } catch (IOException ex) {
                             System.err.println("Error: " + ex.getMessage());
@@ -386,6 +388,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                                 assessment_details_pane.setVisible(true);
                                 btn_save_modify_assessment.setVisible(true);
+                                btn_delete_assessment.setVisible(true);
+                                btn_cancel_modify_assessment.setVisible(true);
                             }
                         } catch (IOException ex) {
                             System.err.println("Error: " + ex.getMessage());
@@ -585,6 +589,49 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void scrollTotop(JScrollPane scrollpane) {
         scrollpane.getVerticalScrollBar().setValue(0);
     }
+    
+    private void resetToDefaultSettings(String target) {
+        switch (target) {
+            case "department" -> {
+                tf_dpt_name.setText("");
+                ta_dpt_desc.setText("");
+                cb_HOD.setSelectedIndex(0);
+                cb_location_block.setSelectedIndex(0);
+                cb_location_level.setSelectedIndex(0);
+                spinner_start_hour.setValue(new Date());
+                spinner_end_hour.setValue(new Date());
+                radio_dpt_active.setSelected(true);
+            }
+            case "shift" -> {
+                cb_shift_type.setSelectedIndex(0);
+                lb_add_shift_department.setText("-");
+                lb_working_hour.setText("-");
+                cb_add_shift_doctor_assigned.setSelectedIndex(0);
+                spinner_shift_schedule_date.setValue(new Date());
+            }
+            case "checkup" -> {
+                tf_checkup_name.setText("");
+                ta_checkup_desc.setText("");
+                cb_checkup_category.setSelectedIndex(0);
+                for (Component chkboxContainer : ass_grid.getComponents()) {
+                    if (chkboxContainer instanceof JPanel checkboxPanel) {
+                        for (Component chkbox : checkboxPanel.getComponents()) {
+                            if (chkbox instanceof JCheckBox checkBox) {
+                                checkBox.setSelected(false);                        }
+                        }                
+                    }
+                }
+                radio_ass_status_active.setSelected(true);
+            }
+            case "assessment" -> {
+                tf_ass_name.setText("");
+                ta_ass_desc.setText("");
+                spinner_ass_fee.setValue(0.00);
+                spinner_ass_duration.setValue(0);
+                radio_ass_status_active.setSelected(true);
+            }
+        }
+    }
  
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -659,7 +706,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_location3 = new javax.swing.JLabel();
         radio_dpt_inactive1 = new javax.swing.JRadioButton();
         lb_total_doctor = new javax.swing.JLabel();
-        btn_delete_modify_dpt = new javax.swing.JButton();
+        btn_delete_dpt = new javax.swing.JButton();
         add_checkup_dialog = new javax.swing.JDialog();
         checkup_add_pane = new javax.swing.JScrollPane();
         checkup_details = new javax.swing.JPanel();
@@ -789,8 +836,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_save_modify_shift = new javax.swing.JButton();
         lb_modify_shift_department = new javax.swing.JLabel();
         lb_working_hour1 = new javax.swing.JLabel();
-        btn_cancel_modify_shift = new javax.swing.JButton();
-        btn_delete_modify_shift = new javax.swing.JButton();
+        btn_cancel_shift = new javax.swing.JButton();
+        btn_delete_shift = new javax.swing.JButton();
         jLabel35 = new javax.swing.JLabel();
         jLabel36 = new javax.swing.JLabel();
         assessment = new javax.swing.JTabbedPane();
@@ -827,10 +874,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         cb_checkup_category1 = new javax.swing.JComboBox<>();
         btn_save_modify_checkup = new javax.swing.JButton();
         cb_checkup_status = new javax.swing.JComboBox<>();
-        btn_delete_modify_checkup = new javax.swing.JButton();
+        btn_delete_checkup = new javax.swing.JButton();
         btn_cancel_modify_checkup = new javax.swing.JButton();
         jLabel37 = new javax.swing.JLabel();
-        jLabel40 = new javax.swing.JLabel();
         tab_assessment = new javax.swing.JPanel();
         assessment_scrollpane = new javax.swing.JScrollPane();
         jPanel30 = new javax.swing.JPanel();
@@ -853,10 +899,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         spinner_ass_duration1 = new javax.swing.JSpinner();
         btn_save_modify_assessment = new javax.swing.JButton();
         cb_ass_status = new javax.swing.JComboBox<>();
-        btn_save_modify_assessment1 = new javax.swing.JButton();
-        btn_save_modify_assessment2 = new javax.swing.JButton();
+        btn_delete_assessment = new javax.swing.JButton();
+        btn_cancel_modify_assessment = new javax.swing.JButton();
         jLabel38 = new javax.swing.JLabel();
-        jLabel39 = new javax.swing.JLabel();
         leave_request = new javax.swing.JPanel();
         leave_request_scrollpane = new javax.swing.JScrollPane();
         leave_request_pane = new javax.swing.JPanel();
@@ -1077,7 +1122,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGroup(jPanel38Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel151)
                     .addComponent(spinner_shift_schedule_date, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(13, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout add_shiftLayout = new javax.swing.GroupLayout(add_shift);
@@ -1536,9 +1581,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_total_doctor.setForeground(new java.awt.Color(31, 78, 121));
         lb_total_doctor.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
-        btn_delete_modify_dpt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_delete_modify_dpt.setText("Delete");
-        btn_delete_modify_dpt.addActionListener(this::btn_delete_modify_dptActionPerformed);
+        btn_delete_dpt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_delete_dpt.setText("Delete");
+        btn_delete_dpt.addActionListener(this::btn_delete_dptActionPerformed);
 
         javax.swing.GroupLayout department_details1Layout = new javax.swing.GroupLayout(department_details1);
         department_details1.setLayout(department_details1Layout);
@@ -1550,7 +1595,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, department_details1Layout.createSequentialGroup()
                         .addComponent(btn_save_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btn_delete_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_delete_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btn_back_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(shift_table_container1, javax.swing.GroupLayout.DEFAULT_SIZE, 721, Short.MAX_VALUE)
@@ -1578,7 +1623,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGroup(department_details1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_back_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_save_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_delete_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btn_delete_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addComponent(lb_name3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1600,6 +1645,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         );
 
         add_checkup_dialog.setBounds(new java.awt.Rectangle(482, 110, 0, 0));
+        add_checkup_dialog.setModalityType(java.awt.Dialog.ModalityType.APPLICATION_MODAL);
         add_checkup_dialog.setUndecorated(true);
 
         checkup_add_pane.setBorder(null);
@@ -1811,7 +1857,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addComponent(jLabel114)
                     .addComponent(radio_add_checkup_active)
                     .addComponent(radio_add_checkup_inactive))
-                .addContainerGap(31, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         btn_save_add_checkup2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -1827,25 +1873,23 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         checkup_detailsLayout.setHorizontalGroup(
             checkup_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(checkup_detailsLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
+                .addGap(14, 14, 14)
                 .addGroup(checkup_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(checkup_detailsLayout.createSequentialGroup()
-                        .addComponent(btn_save_add_checkup2)
-                        .addGap(18, 18, 18)
-                        .addComponent(btn_back_add_checkup2))
-                    .addComponent(jPanel33, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(38, Short.MAX_VALUE))
+                    .addComponent(btn_save_add_checkup2)
+                    .addComponent(jPanel33, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_back_add_checkup2))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         checkup_detailsLayout.setVerticalGroup(
             checkup_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(checkup_detailsLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, checkup_detailsLayout.createSequentialGroup()
+                .addContainerGap(20, Short.MAX_VALUE)
+                .addComponent(btn_back_add_checkup2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel33, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27)
-                .addGroup(checkup_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_back_add_checkup2)
-                    .addComponent(btn_save_add_checkup2))
-                .addContainerGap(64, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(btn_save_add_checkup2)
+                .addGap(27, 27, 27))
         );
 
         checkup_add_pane.setViewportView(checkup_details);
@@ -2034,7 +2078,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         leave_request_details.setBackground(new java.awt.Color(255, 255, 255));
         leave_request_details.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(13, 59, 102), null));
-        leave_request_details.setMinimumSize(new java.awt.Dimension(655, 405));
+        leave_request_details.setMinimumSize(new java.awt.Dimension(592, 361));
+        leave_request_details.setPreferredSize(new java.awt.Dimension(592, 361));
 
         btn_back_leave_approval.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btn_back_leave_approval.setText("Back");
@@ -2096,24 +2141,24 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pn_request_detailsLayout.createSequentialGroup()
                 .addGap(23, 23, 23)
-                .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(lb_status, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lb_operating_hours2, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lb_dpt_name3, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lb_dpt_name4, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lb_dpt_name5, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lb_operating_hours2, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(38, 38, 38)
+                    .addComponent(lb_dpt_name5, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(lb_request_date, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lb_leave_type, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lb_days, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lb_leave_desc, javax.swing.GroupLayout.PREFERRED_SIZE, 378, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pn_request_detailsLayout.createSequentialGroup()
                         .addComponent(radio_leave_approve)
                         .addGap(61, 61, 61)
-                        .addComponent(radio_leave_reject)))
-                .addContainerGap(25, Short.MAX_VALUE))
+                        .addComponent(radio_leave_reject))
+                    .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(lb_days, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 328, Short.MAX_VALUE)
+                        .addComponent(lb_leave_type, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lb_request_date, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lb_leave_desc, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(23, Short.MAX_VALUE))
         );
         pn_request_detailsLayout.setVerticalGroup(
             pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2121,25 +2166,25 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(14, 14, 14)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lb_dpt_name3)
-                    .addComponent(lb_leave_type, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lb_leave_type, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lb_dpt_name5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lb_request_date, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lb_request_date, javax.swing.GroupLayout.DEFAULT_SIZE, 24, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lb_dpt_name4)
-                    .addComponent(lb_leave_desc, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addComponent(lb_leave_desc, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lb_operating_hours2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(lb_days, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lb_days, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lb_status)
                     .addComponent(radio_leave_approve)
                     .addComponent(radio_leave_reject))
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout leave_request_detailsLayout = new javax.swing.GroupLayout(leave_request_details);
@@ -2147,25 +2192,25 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         leave_request_detailsLayout.setHorizontalGroup(
             leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(leave_request_detailsLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(18, 18, 18)
                 .addGroup(leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(leave_request_detailsLayout.createSequentialGroup()
                         .addComponent(btn_save_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btn_back_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pn_request_details, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
         leave_request_detailsLayout.setVerticalGroup(
             leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(leave_request_detailsLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(pn_request_details, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
+                .addGap(18, 18, 18)
                 .addGroup(leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_back_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_save_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout leave_approval_dialogLayout = new javax.swing.GroupLayout(leave_approval_dialog.getContentPane());
@@ -2882,15 +2927,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_working_hour1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_working_hour1.setForeground(new java.awt.Color(0, 0, 0));
 
-        btn_cancel_modify_shift.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_cancel_modify_shift.setText("Cancel");
-        btn_cancel_modify_shift.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_cancel_modify_shift.addActionListener(this::btn_cancel_modify_shiftActionPerformed);
+        btn_cancel_shift.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_cancel_shift.setText("Cancel");
+        btn_cancel_shift.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_cancel_shift.addActionListener(this::btn_cancel_shiftActionPerformed);
 
-        btn_delete_modify_shift.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_delete_modify_shift.setText("Delete");
-        btn_delete_modify_shift.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_delete_modify_shift.addActionListener(this::btn_delete_modify_shiftActionPerformed);
+        btn_delete_shift.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_delete_shift.setText("Delete");
+        btn_delete_shift.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_delete_shift.addActionListener(this::btn_delete_shiftActionPerformed);
 
         javax.swing.GroupLayout modify_shift_paneLayout = new javax.swing.GroupLayout(modify_shift_pane);
         modify_shift_pane.setLayout(modify_shift_paneLayout);
@@ -2929,9 +2974,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addComponent(btn_save_modify_shift)
                         .addGap(18, 18, 18)
-                        .addComponent(btn_delete_modify_shift)
+                        .addComponent(btn_delete_shift)
                         .addGap(18, 18, 18)
-                        .addComponent(btn_cancel_modify_shift)))
+                        .addComponent(btn_cancel_shift)))
                 .addGap(22, 22, 22))
         );
         modify_shift_paneLayout.setVerticalGroup(
@@ -2960,8 +3005,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             .addComponent(lb_modify_shift_department, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(modify_shift_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_cancel_modify_shift)
-                    .addComponent(btn_delete_modify_shift)
+                    .addComponent(btn_cancel_shift)
+                    .addComponent(btn_delete_shift)
                     .addComponent(btn_save_modify_shift))
                 .addGap(26, 26, 26))
         );
@@ -3048,6 +3093,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         card_layout_container.add(shift_roster, "shift_roster");
 
+        assessment.setBackground(new java.awt.Color(202, 219, 231));
+        assessment.setForeground(new java.awt.Color(0, 0, 0));
         assessment.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         assessment.setMinimumSize(new java.awt.Dimension(800, 620));
         assessment.setPreferredSize(new java.awt.Dimension(800, 620));
@@ -3339,10 +3386,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         cb_checkup_status.setRequestFocusEnabled(false);
         cb_checkup_status.addActionListener(this::cb_checkup_statusActionPerformed);
 
-        btn_delete_modify_checkup.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_delete_modify_checkup.setText("Delete");
-        btn_delete_modify_checkup.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_delete_modify_checkup.addActionListener(this::btn_delete_modify_checkupActionPerformed);
+        btn_delete_checkup.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_delete_checkup.setText("Delete");
+        btn_delete_checkup.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_delete_checkup.addActionListener(this::btn_delete_checkupActionPerformed);
 
         btn_cancel_modify_checkup.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btn_cancel_modify_checkup.setText("Cancel");
@@ -3353,61 +3400,55 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel37.setForeground(new java.awt.Color(217, 113, 10));
         jLabel37.setText("* Select a row to view or modify checkup.");
 
-        jLabel40.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
-        jLabel40.setForeground(new java.awt.Color(31, 78, 121));
-        jLabel40.setText("Checkup");
-
         javax.swing.GroupLayout checkup_paneLayout = new javax.swing.GroupLayout(checkup_pane);
         checkup_pane.setLayout(checkup_paneLayout);
         checkup_paneLayout.setHorizontalGroup(
             checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(checkup_paneLayout.createSequentialGroup()
-                .addGap(20, 20, 20)
+                .addGap(22, 22, 22)
                 .addGroup(checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel40)
                     .addComponent(jLabel37, javax.swing.GroupLayout.PREFERRED_SIZE, 388, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(checkup_details_pane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, checkup_paneLayout.createSequentialGroup()
+                    .addGroup(checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(checkup_paneLayout.createSequentialGroup()
                             .addComponent(btn_save_modify_checkup)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(btn_delete_modify_checkup)
+                            .addComponent(btn_delete_checkup)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                             .addComponent(btn_cancel_modify_checkup))
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, checkup_paneLayout.createSequentialGroup()
+                        .addComponent(checkup_details_pane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(checkup_paneLayout.createSequentialGroup()
                             .addComponent(checkup_search, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(cb_checkup_dpt_category, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addGap(18, 18, 18)
                             .addComponent(cb_checkup_status, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGap(55, 55, 55)
                             .addComponent(btn_create_checkup))
                         .addComponent(table_checkup_scrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 731, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
         checkup_paneLayout.setVerticalGroup(
             checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, checkup_paneLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel40)
-                .addGap(18, 18, 18)
+            .addGroup(checkup_paneLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
                 .addGroup(checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(checkup_search, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cb_checkup_dpt_category, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cb_checkup_status, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_create_checkup, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(15, 15, 15)
+                    .addComponent(btn_create_checkup, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cb_checkup_dpt_category, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(16, 16, 16)
                 .addComponent(jLabel37)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(table_checkup_scrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(checkup_details_pane, javax.swing.GroupLayout.PREFERRED_SIZE, 568, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(37, 37, 37)
+                .addGap(18, 18, 18)
                 .addGroup(checkup_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_save_modify_checkup)
-                    .addComponent(btn_delete_modify_checkup)
+                    .addComponent(btn_delete_checkup)
                     .addComponent(btn_cancel_modify_checkup))
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
         checkup_scrollpane.setViewportView(checkup_pane);
@@ -3605,39 +3646,35 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         cb_ass_status.setRequestFocusEnabled(false);
         cb_ass_status.addActionListener(this::cb_ass_statusActionPerformed);
 
-        btn_save_modify_assessment1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_save_modify_assessment1.setText("Delete");
-        btn_save_modify_assessment1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_save_modify_assessment1.addActionListener(this::btn_save_modify_assessment1ActionPerformed);
+        btn_delete_assessment.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_delete_assessment.setText("Delete");
+        btn_delete_assessment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_delete_assessment.addActionListener(this::btn_delete_assessmentActionPerformed);
 
-        btn_save_modify_assessment2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_save_modify_assessment2.setText("Cancel");
-        btn_save_modify_assessment2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_save_modify_assessment2.addActionListener(this::btn_save_modify_assessment2ActionPerformed);
+        btn_cancel_modify_assessment.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_cancel_modify_assessment.setText("Cancel");
+        btn_cancel_modify_assessment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_cancel_modify_assessment.addActionListener(this::btn_cancel_modify_assessmentActionPerformed);
 
         jLabel38.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
         jLabel38.setForeground(new java.awt.Color(217, 113, 10));
         jLabel38.setText("* Select a row to view or modify assessment.");
-
-        jLabel39.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
-        jLabel39.setForeground(new java.awt.Color(31, 78, 121));
-        jLabel39.setText("Assessment");
 
         javax.swing.GroupLayout jPanel30Layout = new javax.swing.GroupLayout(jPanel30);
         jPanel30.setLayout(jPanel30Layout);
         jPanel30Layout.setHorizontalGroup(
             jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel30Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel30Layout.createSequentialGroup()
-                        .addComponent(btn_save_modify_assessment)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btn_save_modify_assessment1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btn_save_modify_assessment2))
-                    .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel38)
+                .addGap(20, 20, 20)
+                .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel38)
+                    .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(jPanel30Layout.createSequentialGroup()
+                            .addComponent(btn_save_modify_assessment)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(btn_delete_assessment)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(btn_cancel_modify_assessment))
                         .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(jPanel30Layout.createSequentialGroup()
                                 .addComponent(assessment_search, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -3646,16 +3683,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(btn_create_assessment))
                             .addComponent(assessment_details_pane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(table_ass_scrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 733, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addComponent(jLabel39)))
-                .addContainerGap(48, Short.MAX_VALUE))
+                            .addComponent(table_ass_scrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 733, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
         jPanel30Layout.setVerticalGroup(
             jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel30Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel39)
-                .addGap(18, 18, 18)
+            .addGroup(jPanel30Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
                 .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btn_create_assessment, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -3664,15 +3698,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(jLabel38)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(table_ass_scrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addComponent(table_ass_scrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(assessment_details_pane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(61, 61, 61)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_save_modify_assessment1)
-                    .addComponent(btn_save_modify_assessment2)
+                    .addComponent(btn_delete_assessment)
+                    .addComponent(btn_cancel_modify_assessment)
                     .addComponent(btn_save_modify_assessment))
-                .addGap(38, 38, 38))
+                .addContainerGap(38, Short.MAX_VALUE))
         );
 
         assessment_scrollpane.setViewportView(jPanel30);
@@ -3805,27 +3839,26 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(leave_request_paneLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addGroup(leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel42, javax.swing.GroupLayout.PREFERRED_SIZE, 274, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel41, javax.swing.GroupLayout.PREFERRED_SIZE, 388, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(table_leave_scrollpane, javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addGroup(leave_request_paneLayout.createSequentialGroup()
-                            .addComponent(jLabel30)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(lb_total_request, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 293, Short.MAX_VALUE)
-                            .addComponent(cb_leave_type, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(cb_leave_request_status, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(leave_request_paneLayout.createSequentialGroup()
-                            .addGroup(leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(pn_request_status_chart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel29, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGap(18, 18, 18)
-                            .addGroup(leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(pn_request_type_chart, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
-                                .addComponent(jLabel31, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                    .addGroup(leave_request_paneLayout.createSequentialGroup()
+                        .addComponent(jLabel30, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lb_total_request, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(293, 293, 293)
+                        .addComponent(cb_leave_type, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(cb_leave_request_status, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(leave_request_paneLayout.createSequentialGroup()
+                        .addGroup(leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(pn_request_status_chart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel29, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addGroup(leave_request_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(pn_request_type_chart, javax.swing.GroupLayout.DEFAULT_SIZE, 355, Short.MAX_VALUE)
+                            .addComponent(jLabel31, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(table_leave_scrollpane, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addContainerGap(38, Short.MAX_VALUE))
         );
         leave_request_paneLayout.setVerticalGroup(
@@ -5032,6 +5065,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_back_add_dpt_departmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_add_dpt_departmentActionPerformed
         add_department_dialog.dispose();
+        resetToDefaultSettings("department");
     }//GEN-LAST:event_btn_back_add_dpt_departmentActionPerformed
 
     private void lb_leave_requestMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_leave_requestMouseClicked
@@ -5096,6 +5130,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_back_add_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_add_shiftActionPerformed
         add_shift_dialog.dispose();
+        resetToDefaultSettings("shift");
     }//GEN-LAST:event_btn_back_add_shiftActionPerformed
 
     private void btn_create_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_create_dptActionPerformed
@@ -5149,26 +5184,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             add_department_dialog.dispose();
             
             //clear all input
-            tf_dpt_name.setText("");
-            ta_dpt_desc.setText("");
-            cb_HOD.setSelectedIndex(0);
-            cb_location_block.setSelectedIndex(0);
-            cb_location_level.setSelectedIndex(0);
-            spinner_start_hour.setValue(new Date());
-            spinner_end_hour.setValue(new Date());
+            resetToDefaultSettings("department");
             
             //update total department panel
             lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
             lb_total_dpt.setText(String.valueOf(readFile(FilePath.DEPARTMENT.get()).size()));
             
             //reload table
-            ArrayList<String[]> managers = readFile(FilePath.MEDICAL_MANAGER.get());
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentManagerId)) {
-                    departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-                }
-            }
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -5187,7 +5211,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String hourStart = new SimpleDateFormat("HH:mm").format(spinner_start_hour1.getValue());
         String hourEnd = new SimpleDateFormat("HH:mm").format(spinner_end_hour1.getValue());    
         String operatingHours = hourStart + " - " + hourEnd;
-        String departmentStatus = radio_dpt_active.isSelected() ? radio_dpt_active.getText() : radio_dpt_inactive.getText();
+        String departmentStatus = radio_dpt_active1.isSelected() ? radio_dpt_active1.getText() : radio_dpt_inactive1.getText();
+        
+        try {
+            if (!Validator.validateHOD(headOfDepartment)) {
+                return;
+            }
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }   
         
         if (headOfDepartment.equals("Select Doctor")) {
             headOfDepartment = "-";
@@ -5203,22 +5235,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         if (!Validator.validateName(departmentName, "Department name")) {
             return;
         }
-        try {
-            if (!Validator.validateHOD(headOfDepartment)) {
-                return;
-            }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }        
+            
         if(!Validator.validateStartEndTime(hourStart, hourEnd)) {
             return;
         }
         
         if(departmentDesc == null || departmentDesc.trim().isEmpty()) {
             departmentDesc= "-";
-        }
-        if (headOfDepartment.equals("Select Doctor")) {
-            headOfDepartment = "-";
         }
         
         try {
@@ -5231,13 +5254,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             modify_department_dialog.dispose();
             
             //reload table
-            ArrayList<String[]> managers = readFile(FilePath.MEDICAL_MANAGER.get());
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentManagerId)) {
-                    departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-                }
-            }
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -5269,18 +5287,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             add_shift_dialog.dispose();
             
             //clear all input
-            cb_shift_type.setSelectedIndex(0);
-            lb_add_shift_department.setText("-");
-            lb_working_hour.setText("-");
-            cb_add_shift_doctor_assigned.setSelectedIndex(0);
-            spinner_shift_schedule_date.setValue(new Date());
+            resetToDefaultSettings("shift");
                         
             //reload table
             LocalDate addedDate = LocalDate.parse(shiftScheduleDate, DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
 
             currentWeekStart = addedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
             currentWeekEnd = currentWeekStart.plusDays(6);
-            shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster);
+            shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -5317,6 +5331,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_back_add_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_add_assessmentActionPerformed
         add_assessment_dialog.dispose();
+        resetToDefaultSettings("assessment");
     }//GEN-LAST:event_btn_back_add_assessmentActionPerformed
 
     private void btn_save_add_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_add_assessmentActionPerformed
@@ -5357,11 +5372,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             add_assessment_dialog.dispose();
             
             //clear all input
-            tf_ass_name.setText("");
-            ta_ass_desc.setText("");
-            spinner_ass_fee.setValue(0.00);
-            spinner_ass_duration.setValue(0);
-            radio_ass_status_active.setSelected(true);
+            resetToDefaultSettings("assessment");
                         
             //reload table
             TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
@@ -5416,6 +5427,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             assessmentObj.updateAssessment(selectedAssessmentId, assessmentData);
             assessment_details_pane.setVisible(false);
             btn_save_modify_assessment.setVisible(false);
+            btn_delete_assessment.setVisible(false);
+            btn_cancel_modify_assessment.setVisible(false);
             
             //reload table
             TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
@@ -5474,18 +5487,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             add_checkup_dialog.dispose();
             
             //clear all input
-            tf_checkup_name.setText("");
-            ta_checkup_desc.setText("");
-            cb_checkup_category.setSelectedIndex(0);
-            for (Component chkboxContainer : ass_grid.getComponents()) {
-                if (chkboxContainer instanceof JPanel checkboxPanel) {
-                    for (Component chkbox : checkboxPanel.getComponents()) {
-                        if (chkbox instanceof JCheckBox checkBox) {
-                            checkBox.setSelected(false);                        }
-                    }                
-                }
-            }
-            radio_ass_status_active.setSelected(true);
+            resetToDefaultSettings("checkup");
                         
             //reload table
             TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
@@ -5499,6 +5501,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_back_add_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_add_checkupActionPerformed
         add_checkup_dialog.dispose();
         scrollTotop(checkup_add_pane);
+        resetToDefaultSettings("checkup");
     }//GEN-LAST:event_btn_back_add_checkupActionPerformed
 
     private void btn_save_modify_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_checkupActionPerformed
@@ -5551,6 +5554,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             checkupObj.updateCheckup(selectedCheckupId, checkupData);
             checkup_details_pane.setVisible(false);
             btn_save_modify_checkup.setVisible(false);
+            btn_delete_checkup.setVisible(false);
+            btn_cancel_modify_checkup.setVisible(false);
             
             //reload table
             TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
@@ -5632,7 +5637,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     if (!scheduleDate.isBefore(previousWeekStart) && !scheduleDate.isAfter(previousWeekEnd)) {
                         currentWeekStart = previousWeekStart;
                         currentWeekEnd = previousWeekEnd;
-                        shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster);
+                        shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
                         return;                        
                     }
                 }
@@ -5674,7 +5679,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     if (!scheduleDate.isBefore(nextWeekStart) && !scheduleDate.isAfter(nextWeekEnd)) {
                         currentWeekStart = nextWeekStart;
                         currentWeekEnd = nextWeekEnd;
-                        shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster);
+                        shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
                         return;
                     }
                 }
@@ -5716,7 +5721,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
             //reload table
             TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
-            shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, false);
+            shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, false, currentManagerId);
 
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -5816,7 +5821,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_cancel_change_pwdActionPerformed
 
     private void btn_save_change_pwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_change_pwdActionPerformed
-        FileManager fileManager = new FileManager();
         String oldPassword = new String(tf_old_pwd.getPassword());
         String newPassword = new String(tf_new_pwd.getPassword());
         boolean changePassword = currentManager.changePassword(oldPassword, newPassword);
@@ -5824,12 +5828,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
         try {
-            ArrayList<String[]> managers = readFile(FilePath.USER.get());
+            ArrayList<String[]> managers = FileManager.readFile(FilePath.USER.get());
             for (String[] manager : managers) {
                 if (manager[0].equals(currentManagerId)) {
                         manager[8] = currentManager.getPassword();
                         manager[11] = currentManager.getLastPwdChange();
-                    fileManager.updateData(true, currentManagerId, MedicalManager.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
+                    FileManager.updateData(true, currentManagerId, MedicalManager.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
                     break;
                 }
             }
@@ -5848,33 +5852,75 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_dpt_searchFocusGained
 
-    private void btn_cancel_modify_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_modify_shiftActionPerformed
+    private void btn_cancel_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_shiftActionPerformed
         modify_shift_pane.setVisible(false);
-    }//GEN-LAST:event_btn_cancel_modify_shiftActionPerformed
+    }//GEN-LAST:event_btn_cancel_shiftActionPerformed
 
-    private void btn_delete_modify_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_shiftActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btn_delete_modify_shiftActionPerformed
+    private void btn_delete_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_shiftActionPerformed
+        try {
+            ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+            for (String[] shift : shifts) {
+                if (shift[0].equals(selectedShiftId)) {
+                    int deleteShift = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete this shift?", "Delete Shift", JOptionPane.YES_NO_OPTION);
+                    if (deleteShift == JOptionPane.YES_OPTION) {
+                        modify_shift_pane.setVisible(false);
+                        FileManager.deleteData(FilePath.SHIFT_ROSTER.get(), shiftRosterObj.getShiftHeader(), selectedShiftId, "Shift deleted successfully!");
+                    } else {
+                        return;
+                    }
+                    break;
+                }
+            }
+            TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
+            shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, false, currentManagerId);
+            
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btn_delete_shiftActionPerformed
 
-    private void btn_delete_modify_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_dptActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btn_delete_modify_dptActionPerformed
+    private void btn_delete_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_dptActionPerformed
+        try {
+            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+            for (String[] department : departments) {
+                if (department[0].equals(selectedDepartmentId)) {
+                    int deleteDepartment = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + department[1] + "?", "Delete Department", JOptionPane.YES_NO_OPTION);
+                    if (deleteDepartment == JOptionPane.YES_OPTION) {
+                        modify_department_dialog.dispose();
+                        FileManager.deleteData(FilePath.DEPARTMENT.get(), departmentObj.getDepartmentHeader(), selectedDepartmentId, "Department deleted successfully!");
+                    } else {
+                        return;
+                    }
+                    break;
+                }
+            }
+            TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
+            
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        
+    }//GEN-LAST:event_btn_delete_dptActionPerformed
 
-    private void btn_delete_modify_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_checkupActionPerformed
+    private void btn_delete_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_checkupActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btn_delete_modify_checkupActionPerformed
+    }//GEN-LAST:event_btn_delete_checkupActionPerformed
 
     private void btn_cancel_modify_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_modify_checkupActionPerformed
-        // TODO add your handling code here:
+        checkup_details_pane.setVisible(false);
+        btn_save_modify_checkup.setVisible(false);
+        btn_delete_checkup.setVisible(false);
+        btn_cancel_modify_checkup.setVisible(false);
     }//GEN-LAST:event_btn_cancel_modify_checkupActionPerformed
 
-    private void btn_save_modify_assessment1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_assessment1ActionPerformed
+    private void btn_delete_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_assessmentActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btn_save_modify_assessment1ActionPerformed
+    }//GEN-LAST:event_btn_delete_assessmentActionPerformed
 
-    private void btn_save_modify_assessment2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_assessment2ActionPerformed
+    private void btn_cancel_modify_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_modify_assessmentActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btn_save_modify_assessment2ActionPerformed
+    }//GEN-LAST:event_btn_cancel_modify_assessmentActionPerformed
 
     /**
      * @param args the command line arguments
@@ -5930,16 +5976,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_back_leave_approval;
     private javax.swing.JButton btn_back_modify_dpt;
     private javax.swing.JButton btn_cancel_change_pwd;
+    private javax.swing.JButton btn_cancel_modify_assessment;
     private javax.swing.JButton btn_cancel_modify_checkup;
-    private javax.swing.JButton btn_cancel_modify_shift;
     private javax.swing.JButton btn_cancel_profile_cahnge;
+    private javax.swing.JButton btn_cancel_shift;
     private javax.swing.JButton btn_change_password;
     private javax.swing.JButton btn_create_assessment;
     private javax.swing.JButton btn_create_checkup;
     private javax.swing.JButton btn_create_dpt;
-    private javax.swing.JButton btn_delete_modify_checkup;
-    private javax.swing.JButton btn_delete_modify_dpt;
-    private javax.swing.JButton btn_delete_modify_shift;
+    private javax.swing.JButton btn_delete_assessment;
+    private javax.swing.JButton btn_delete_checkup;
+    private javax.swing.JButton btn_delete_dpt;
+    private javax.swing.JButton btn_delete_shift;
     private javax.swing.JButton btn_edit_profile;
     private javax.swing.JButton btn_export_shift;
     private javax.swing.JButton btn_save_add_assessment;
@@ -5949,8 +5997,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_save_change_pwd;
     private javax.swing.JButton btn_save_leave_approval;
     private javax.swing.JButton btn_save_modify_assessment;
-    private javax.swing.JButton btn_save_modify_assessment1;
-    private javax.swing.JButton btn_save_modify_assessment2;
     private javax.swing.JButton btn_save_modify_checkup;
     private javax.swing.JButton btn_save_modify_dpt;
     private javax.swing.JButton btn_save_modify_shift;
@@ -6061,9 +6107,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel36;
     private javax.swing.JLabel jLabel37;
     private javax.swing.JLabel jLabel38;
-    private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel40;
     private javax.swing.JLabel jLabel41;
     private javax.swing.JLabel jLabel42;
     private javax.swing.JLabel jLabel43;

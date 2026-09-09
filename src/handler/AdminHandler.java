@@ -29,30 +29,28 @@ public class AdminHandler {
     private static final String CLAIMS_FILE   = FilePath.CLAIM.get();
     private static final String ASSETS_FILE   = FilePath.ASSET.get();
 
-    private final FileManager fileManager = new FileManager();
-
 
     private boolean appendRoleRecord(String userId, String name, String role,
                                      String extra1, String extra2, String extra3) {
         try {
             switch (role.toUpperCase()) {
                 case "DOCTOR":
-                    fileManager.updateData(false, userId, DOCTOR_HEADER,
+                    FileManager.updateData(false, userId, DOCTOR_HEADER,
                             new String[]{userId, nz(name), nz(extra1)},
                             DOCTOR_FILE, null, null);
                     return true;
                 case "PATIENT":
-                    fileManager.updateData(false, userId, PATIENT_HEADER,
+                    FileManager.updateData(false, userId, PATIENT_HEADER,
                             new String[]{userId, nz(extra1), nz(extra2), nz(extra3), "-"},
                             PATIENTS_FILE, null, null);
                     return true;
                 case "ADMIN":
-                    fileManager.updateData(false, userId, ADMIN_HEADER,
+                    FileManager.updateData(false, userId, ADMIN_HEADER,
                             new String[]{userId, nz(extra1), nz(extra2)},
                             ADMIN_FILE, null, null);
                     return true;
                 case "MEDICAL_MANAGER":
-                    fileManager.updateData(false, userId, MANAGER_HEADER,
+                    FileManager.updateData(false, userId, MANAGER_HEADER,
                             new String[]{userId, nz(name), nz(extra1), nz(extra2)},
                             MANAGER_FILE, null, null);
                     return true;
@@ -116,7 +114,7 @@ public class AdminHandler {
 
             String[] updated = { userId, nz(role), nz(name), nz(keptIc), gender, dob, nz(email), nz(phone), nz(keptPw), nz(status),
                                  lastLogin, lastPwdChange, accountCreated};
-            fileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
+            FileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
 
             if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
                 removeFromRoleFile(oldRole, userId);
@@ -140,7 +138,7 @@ public class AdminHandler {
                     } else {
                         updated = new String[]{ rec[0], rec[1], rec[2], rec[3], rec[4], rec[5], rec[6], status };
                     }
-                    fileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
+                    FileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
                     return true;
                 }
             }
@@ -316,7 +314,7 @@ public class AdminHandler {
         try {
             new FileWriter(filePath, false).close(); // truncate
             for (String[] rec : records) {
-                fileManager.writeFile(filePath, headers, rec);
+                FileManager.writeFile(filePath, headers, rec);
             }
             return true;
         } catch (IOException e) {

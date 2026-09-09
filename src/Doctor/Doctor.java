@@ -12,16 +12,18 @@ import util.Validator;
  */
 public class Doctor extends User{
     
-    private String department, biography, qualifications;
-    private static final String[] doctorHeader = {"Doctor ID", "Name", "Department","Biography", "Qualifications"};
+    private String department, biography, qualifications, managerId;
+    private static final String[] doctorHeader = {"Doctor ID", "Name", "Department","Biography", "Qualifications", "Manager ID"};
     
     public Doctor(String userId, String name, String icNum, String password, String email, String phoneNum, 
-            String accountStatus,String department, String lastLogin, String lastPwdChange, String accountCreated, String biography, String qualifications){
+            String accountStatus,String department, String lastLogin, String lastPwdChange, String accountCreated, 
+            String biography, String qualifications, String managerId){
         
         super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         
         this.biography = biography;
         this.qualifications = qualifications;
+        this.managerId = managerId;
         setDepartment(department);
     }
     

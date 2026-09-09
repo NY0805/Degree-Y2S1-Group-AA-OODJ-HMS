@@ -129,10 +129,9 @@ public class LoginHandler {
 
                                 String biography = manager[2];
                                 String qualifications = manager[3];
-                                String departmentManaged = manager[4];
 
                                 return new MedicalManager(userId, name, icNum, password, email, phoneNum,
-                                         status, lastLogin, lastPwdChange, accountCreated, biography, qualifications, departmentManaged
+                                         status, lastLogin, lastPwdChange, accountCreated, biography, qualifications
                                 );
                             }
                         }
@@ -146,10 +145,11 @@ public class LoginHandler {
 
                                 String department = doctor[2];
                                 String biography = doctor[3];
-                                String qualifications = doctor[4];                                
+                                String qualifications = doctor[4];
+                                String managerId = doctor[5];
 
                                 return new Doctor(userId, name, icNum, password, email, phoneNum,
-                                         status, lastLogin, lastPwdChange, accountCreated, department, biography, qualifications
+                                         status, lastLogin, lastPwdChange, accountCreated, department, biography, qualifications, managerId
                                 );
                             }
                         }
@@ -187,8 +187,7 @@ public class LoginHandler {
                 String formattedAccountCreated = LocalDateTime.now().format(formatter);
                 row[10] = formattedAccountCreated;
                 
-                FileManager fileManager = new FileManager();
-                fileManager.updateData(true, userId, User.getUserHeader(), row, FilePath.USER.get(), null, null);
+                FileManager.updateData(true, userId, User.getUserHeader(), row, FilePath.USER.get(), null, null);
                 break;
             }
         }

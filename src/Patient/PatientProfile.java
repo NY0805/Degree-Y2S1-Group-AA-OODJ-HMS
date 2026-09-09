@@ -138,7 +138,6 @@ public class PatientProfile {
         String fullAddress = street.trim() + ", " + postcode.trim() + " " + city.trim() + ", " + state.trim();
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         ArrayList<String[]> patients = FileManager.readFile(FilePath.PATIENT.get());
-        FileManager fileManager = new FileManager();
         
         for(String[] user : users){
             if (user.length >= 13 && user[0].equals(patientId)){
@@ -147,7 +146,7 @@ public class PatientProfile {
                 user[6] = email.trim();
                 user[7] = TextFormatter.finalPhoneNum(phoneNum);
                 
-                fileManager.updateData(true, patientId, Patient.getUserHeader(), user, FilePath.USER.get(), null, null);                
+                FileManager.updateData(true, patientId, Patient.getUserHeader(), user, FilePath.USER.get(), null, null);                
                 break;
             }
         }
@@ -160,7 +159,7 @@ public class PatientProfile {
                 patient[4] = bloodType.trim().toUpperCase();
                 patient[5] = allergies.trim();
                 
-                fileManager.updateData(true, patientId, Patient.getPatientHeader(), patient, FilePath.PATIENT.get(),"Profile updated successfully!", null);
+                FileManager.updateData(true, patientId, Patient.getPatientHeader(), patient, FilePath.PATIENT.get(),"Profile updated successfully!", null);
                 
                 break;
             }
@@ -178,6 +177,10 @@ public class PatientProfile {
         int totalData = 10;
         
         if(hasValue(patient.getName())){
+            completedData++;
+        }
+        
+        if(hasValue(patient.getEmail())){
             completedData++;
         }
         

@@ -34,12 +34,12 @@ Operating Hours: 21:18 - 22:18
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------
-Department ID: DP469
-Department Name: Oncology
+Department ID: DP072
+Department Name: Aaa
 Description: -
-H.O.D: -
+H.O.D: PANTHER
 Location: Block A, Level 3
-Operating Hours: 09:36 - 10:36
+Operating Hours: 19:36 - 20:36
 No. of Doctors: 0
-Status: Active
+Status: Inactive
 --------------------------------------------------
