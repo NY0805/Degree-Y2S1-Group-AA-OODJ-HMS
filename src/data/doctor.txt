@@ -5,7 +5,7 @@ Biography: -
 Qualifications: -
 --------------------------------------------------
 Doctor ID: DT032
-Name: MINIONnam
+Name: MINION
 Department: Neurology
 Biography: -
 Qualifications: -

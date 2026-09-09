@@ -186,17 +186,6 @@ public class Validator {
         return false;
     }
     
-//    public static String generateUserId(String role) throws IOException{
-//        
-//        String userId;
-//    
-//        do{
-//            userId = IdGenerator.generateId(role);
-//        }while(userIdExists(userId));
-//        
-//        return userId;
-//    }
-    
     public static boolean userIdExists(String userId)throws IOException{
         
         ArrayList<String[]> users =  FileManager.readFile(FilePath.USER.get());
@@ -231,6 +220,17 @@ public class Validator {
         }else{
             return true;
         }
+    }
+    
+    public static boolean validateHOD(String HOD) throws IOException {
+        ArrayList<String[]> departments =  FileManager.readFile(FilePath.DEPARTMENT.get());
+        for (String[] department : departments) {
+            if (!HOD.equals("Select Doctor") && department[3].equals(HOD)){
+                JOptionPane.showMessageDialog(null, "Selected doctor has been assigned for other department.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+        }
+        return true;
     }
     
 }

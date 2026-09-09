@@ -14,9 +14,9 @@ import model.FilePath;
 import util.FileManager;
 
 public class Department {
-    private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours;
+    private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus;
     private int totalDoctors;
-    private String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors"};
+    private String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors", "Status"};
     private String departmentFile = FilePath.DEPARTMENT.get();
     private JTable departmentTable;    
     private DefaultTableModel model;
@@ -32,6 +32,7 @@ public class Department {
         this.location = null;
         this.operatingHours = null;
         this.totalDoctors = 0;
+        this.departmentStatus = null;
     }
     
     public Department(JTable departmentTable) {
