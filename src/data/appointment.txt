@@ -1,0 +1,20 @@
+Slot ID: SL002
+Patient ID: PT002
+Patient Name: Jane Smith
+Date: 2025-06-10
+Time: 10:00 AM
+Status: Pending
+--------------------------------------------------
+Slot ID: SL003
+Patient ID: PT003
+Patient Name: Michael Lee
+Date: 2025-06-10
+Time: 11:00 AM
+Status: Cancelled
+--------------------------------------------------
+Slot ID: SL005
+Patient ID: PT005
+Patient Name: David Kim
+Date: 2025-06-11
+Time: 02:30 PM
+Status: Completed
