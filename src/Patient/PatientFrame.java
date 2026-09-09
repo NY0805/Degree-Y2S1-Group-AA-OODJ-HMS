@@ -4,6 +4,7 @@
  */
 package Patient;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import handler.LoginHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -1893,7 +1894,7 @@ public class PatientFrame extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-
+        FlatLightLaf.setup();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
     }

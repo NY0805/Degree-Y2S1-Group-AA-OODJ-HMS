@@ -4,6 +4,7 @@
  */
 package Doctor;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import handler.LoginHandler;
 import model.*;
 import javax.swing.table.DefaultTableModel;
@@ -787,7 +788,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-
+        FlatLightLaf.setup();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
             try {

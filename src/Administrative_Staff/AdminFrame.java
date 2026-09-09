@@ -4,6 +4,7 @@
  */
 package Administrative_Staff;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import handler.AdminHandler;
 import handler.LoginHandler;
 import handler.RegisterHandler;
@@ -1931,7 +1932,7 @@ public class AdminFrame extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
-
+        FlatLightLaf.setup();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
             try {
