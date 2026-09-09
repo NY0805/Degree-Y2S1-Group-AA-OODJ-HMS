@@ -589,6 +589,25 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void scrollTotop(JScrollPane scrollpane) {
         scrollpane.getVerticalScrollBar().setValue(0);
     }
+    
+    private void resetToDefaultSettings(String target) {
+        switch (target) {
+            case "department" -> {
+                tf_dpt_name.setText("");
+                ta_dpt_desc.setText("");
+                cb_HOD.setSelectedIndex(0);
+                cb_location_block.setSelectedIndex(0);
+                cb_location_level.setSelectedIndex(0);
+                spinner_start_hour.setValue(new Date());
+                spinner_end_hour.setValue(new Date());
+                radio_dpt_active.setSelected(true);
+            }
+
+            case "shift" -> {
+                
+            }
+        }
+    }
  
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -663,7 +682,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_location3 = new javax.swing.JLabel();
         radio_dpt_inactive1 = new javax.swing.JRadioButton();
         lb_total_doctor = new javax.swing.JLabel();
-        btn_delete_modify_dpt = new javax.swing.JButton();
+        btn_delete_dpt = new javax.swing.JButton();
         add_checkup_dialog = new javax.swing.JDialog();
         checkup_add_pane = new javax.swing.JScrollPane();
         checkup_details = new javax.swing.JPanel();
@@ -1540,9 +1559,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_total_doctor.setForeground(new java.awt.Color(31, 78, 121));
         lb_total_doctor.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
-        btn_delete_modify_dpt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_delete_modify_dpt.setText("Delete");
-        btn_delete_modify_dpt.addActionListener(this::btn_delete_modify_dptActionPerformed);
+        btn_delete_dpt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_delete_dpt.setText("Delete");
+        btn_delete_dpt.addActionListener(this::btn_delete_dptActionPerformed);
 
         javax.swing.GroupLayout department_details1Layout = new javax.swing.GroupLayout(department_details1);
         department_details1.setLayout(department_details1Layout);
@@ -1554,7 +1573,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, department_details1Layout.createSequentialGroup()
                         .addComponent(btn_save_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btn_delete_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_delete_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btn_back_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(shift_table_container1, javax.swing.GroupLayout.DEFAULT_SIZE, 721, Short.MAX_VALUE)
@@ -1582,7 +1601,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGroup(department_details1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_back_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_save_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_delete_modify_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btn_delete_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
                 .addComponent(lb_name3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -5153,13 +5172,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             add_department_dialog.dispose();
             
             //clear all input
-            tf_dpt_name.setText("");
-            ta_dpt_desc.setText("");
-            cb_HOD.setSelectedIndex(0);
-            cb_location_block.setSelectedIndex(0);
-            cb_location_level.setSelectedIndex(0);
-            spinner_start_hour.setValue(new Date());
-            spinner_end_hour.setValue(new Date());
+            resetToDefaultSettings("department");
             
             //update total department panel
             lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
@@ -5186,7 +5199,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String hourStart = new SimpleDateFormat("HH:mm").format(spinner_start_hour1.getValue());
         String hourEnd = new SimpleDateFormat("HH:mm").format(spinner_end_hour1.getValue());    
         String operatingHours = hourStart + " - " + hourEnd;
-        String departmentStatus = radio_dpt_active.isSelected() ? radio_dpt_active.getText() : radio_dpt_inactive.getText();
+        String departmentStatus = radio_dpt_active1.isSelected() ? radio_dpt_active1.getText() : radio_dpt_inactive1.getText();
+        
+        try {
+            if (!Validator.validateHOD(headOfDepartment)) {
+                return;
+            }
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }   
         
         if (headOfDepartment.equals("Select Doctor")) {
             headOfDepartment = "-";
@@ -5202,22 +5223,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         if (!Validator.validateName(departmentName, "Department name")) {
             return;
         }
-        try {
-            if (!Validator.validateHOD(headOfDepartment)) {
-                return;
-            }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }        
+            
         if(!Validator.validateStartEndTime(hourStart, hourEnd)) {
             return;
         }
         
         if(departmentDesc == null || departmentDesc.trim().isEmpty()) {
             departmentDesc= "-";
-        }
-        if (headOfDepartment.equals("Select Doctor")) {
-            headOfDepartment = "-";
         }
         
         try {
@@ -5849,12 +5861,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btn_delete_modify_shiftActionPerformed
 
-    private void btn_delete_modify_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_dptActionPerformed
+    private void btn_delete_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_dptActionPerformed
         try {
             ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
             for (String[] department : departments) {
                 if (department[0].equals(selectedDepartmentId)) {
-                    int deleteDepartment = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + department[1] + "?", null, JOptionPane.YES_NO_OPTION);
+                    int deleteDepartment = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + department[1] + "?", "Delete Department", JOptionPane.YES_NO_OPTION);
                     if (deleteDepartment == JOptionPane.YES_OPTION) {
                         modify_department_dialog.dispose();
                         FileManager.deleteData(FilePath.DEPARTMENT.get(), departmentObj.getDepartmentHeader(), selectedDepartmentId, "Department deleted successfully!");
@@ -5871,7 +5883,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             System.out.println("Error: " + e.getMessage());
         }
         
-    }//GEN-LAST:event_btn_delete_modify_dptActionPerformed
+    }//GEN-LAST:event_btn_delete_dptActionPerformed
 
     private void btn_delete_modify_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_checkupActionPerformed
         // TODO add your handling code here:
@@ -5951,9 +5963,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_create_assessment;
     private javax.swing.JButton btn_create_checkup;
     private javax.swing.JButton btn_create_dpt;
+    private javax.swing.JButton btn_delete_dpt;
     private javax.swing.JButton btn_delete_modify_assessment;
     private javax.swing.JButton btn_delete_modify_checkup;
-    private javax.swing.JButton btn_delete_modify_dpt;
     private javax.swing.JButton btn_delete_modify_shift;
     private javax.swing.JButton btn_edit_profile;
     private javax.swing.JButton btn_export_shift;

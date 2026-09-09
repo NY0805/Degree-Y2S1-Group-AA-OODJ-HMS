@@ -25,7 +25,6 @@ public class MedicalManager extends User {
         "Name",
         "Biography",
         "Qualifications",
-        "Departments Managed"
     };
     
     public MedicalManager(
@@ -40,13 +39,11 @@ public class MedicalManager extends User {
             String lastPwdChange, 
             String accountCreated, 
             String biography,
-            String qualifications,
-            String departmentManaged
+            String qualifications
     ){
         super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         this.biography = biography;
         this.qualifications = qualifications;
-        this.departmentManaged = departmentManaged;
     }
     
     //getter
@@ -65,10 +62,6 @@ public class MedicalManager extends User {
     
     public String getQualifications() {
         return qualifications;
-    }
-    
-    public String getDepartmnetManaged() {
-        return departmentManaged;
     }
     
     public static void updateProfile(String id, String name, String email, String phoneNum, String biography) throws IOException {

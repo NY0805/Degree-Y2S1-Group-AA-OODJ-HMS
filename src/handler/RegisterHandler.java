@@ -113,7 +113,7 @@ public class RegisterHandler {
             case "MEDICAL MANAGER":
                 header = getHeader("manager");
                 file = FilePath.MEDICAL_MANAGER.get();
-                roleData = new String[]{userId, name.trim().toUpperCase(), "-", "-", "-"};
+                roleData = new String[]{userId, name.trim().toUpperCase(), "-", "-"};
                 break;
 
             case "ADMIN":

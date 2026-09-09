@@ -167,6 +167,43 @@ public class Validator {
         return false;
     }
     
+    public static boolean validateStartEndTime(String startTime, String endTime) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+        if (startTime != null && startTime != null) {
+            LocalTime start = LocalTime.parse(startTime, formatter);
+            LocalTime end = LocalTime.parse(endTime, formatter);
+            if (!start.isBefore(end)) {
+                JOptionPane.showMessageDialog(null, "Start time should be earlier than end time.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+        }        
+        return true;
+    }
+    
+    public static boolean validateDepartment(String department){
+        if(department == null || department.trim().isEmpty()){
+            JOptionPane.showMessageDialog(null, "Department cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }else{
+            return true;
+        }
+    }
+    
+    public static boolean validateHOD(String HOD) throws IOException {
+        ArrayList<String[]> departments =  FileManager.readFile(FilePath.DEPARTMENT.get());
+        if (HOD == null || HOD.equals("Select Doctor")) {
+            return true;
+        }
+        
+        for (String[] department : departments) {
+            if (department[3].equals(HOD)){
+                JOptionPane.showMessageDialog(null, "Selected doctor has been assigned for other department.", "Failed", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+        }
+        return true;
+    }
+    
     // Check existence
     public static boolean icExists(String icNum) throws IOException{
         
@@ -200,37 +237,6 @@ public class Validator {
         return false;
     }
     
-    public static boolean validateStartEndTime(String startTime, String endTime) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
-        if (startTime != null && startTime != null) {
-            LocalTime start = LocalTime.parse(startTime, formatter);
-            LocalTime end = LocalTime.parse(endTime, formatter);
-            if (!start.isBefore(end)) {
-                JOptionPane.showMessageDialog(null, "Start time should be earlier than end time.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-        }        
-        return true;
-    }
     
-    public static boolean validateDepartment(String department){
-        if(department == null || department.trim().isEmpty()){
-            JOptionPane.showMessageDialog(null, "Department cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }else{
-            return true;
-        }
-    }
-    
-    public static boolean validateHOD(String HOD) throws IOException {
-        ArrayList<String[]> departments =  FileManager.readFile(FilePath.DEPARTMENT.get());
-        for (String[] department : departments) {
-            if (!HOD.equals("Select Doctor") && department[3].equals(HOD)){
-                JOptionPane.showMessageDialog(null, "Selected doctor has been assigned for other department.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-        }
-        return true;
-    }
     
 }
