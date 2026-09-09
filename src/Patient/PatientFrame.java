@@ -6,9 +6,12 @@ package Patient;
 
 import handler.LoginHandler;
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.io.IOException;
+import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import javax.swing.plaf.basic.BasicProgressBarUI;
 import model.User;
 
 /**
@@ -29,7 +32,27 @@ public class PatientFrame extends javax.swing.JFrame {
         initComponents();
         
         this.currentPatientId = patientId;
+        
+        GroupLayout layout = (GroupLayout) pnlProfileCompletion.getLayout();
+        layout.setHonorsVisibility(btnCompleteProfile, false);
+        
+        progressProfile.setUI(
+            new BasicProgressBarUI(){
+                
+                protected Color getSelectionForeground(){
+                    return Color.WHITE;
+                }
+                
+                protected Color getSelectionBackground(){
+                    return Color.DARK_GRAY;
+                }
+            }
+        );
+        
+        progressProfile.setBackground(new Color(220,230,238));
         progressProfile.setStringPainted(true);
+        progressProfile.setBorderPainted(false);
+        
         loadProfileCompletion();  
         
         // set window icon
@@ -114,7 +137,6 @@ public class PatientFrame extends javax.swing.JFrame {
         try{
             int percentage = PatientProfile.getProfileCompletion(currentPatientId);
             progressProfile.setValue(percentage);
-            progressProfile.setStringPainted(true);
             progressProfile.setString(percentage + "% Complete");
             
             if(percentage < 50){
@@ -126,6 +148,8 @@ public class PatientFrame extends javax.swing.JFrame {
             }
             
             btnCompleteProfile.setVisible(percentage < 100);
+            
+            progressProfile.repaint();
             
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load profile completion.", "Loading Error", JOptionPane.ERROR_MESSAGE);
@@ -612,9 +636,9 @@ public class PatientFrame extends javax.swing.JFrame {
         pnlProfileCompletionLayout.setVerticalGroup(
             pnlProfileCompletionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlProfileCompletionLayout.createSequentialGroup()
-                .addContainerGap(35, Short.MAX_VALUE)
+                .addContainerGap(50, Short.MAX_VALUE)
                 .addComponent(progressProfile, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
+                .addGap(18, 18, 18)
                 .addComponent(btnCompleteProfile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
