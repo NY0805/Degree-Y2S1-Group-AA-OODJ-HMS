@@ -11,17 +11,18 @@ import util.Validator;
 
 public class Admin extends User {
     
-    private String department;
+    //private String department;
     private String accessLevel; // e.g., "Super Admin", "System Admin"
+    private static final String[] adminHeader = {"Admin ID", "Name","Access Level"};
 
     public Admin(String userId, String name, String icNum, String password, String email, 
-            String phoneNum, String department, String accessLevel, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated) {
+            String phoneNum, String accessLevel, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated) {
         super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         
-        String departmentError = setDepartment(department);
-        if (departmentError != null) {
-            System.out.println(departmentError);
-        }
+//        String departmentError = setDepartment(department);
+//        if (departmentError != null) {
+//            System.out.println(departmentError);
+//        }
         
         String accessLevelError = setAccessLevel(accessLevel);
         if (accessLevelError != null) {
@@ -29,26 +30,30 @@ public class Admin extends User {
         }
     }
 
+    public static String[] getAdminHeader() {
+        return adminHeader;
+    }
+    
     @Override
     public String getRole() {
         return "Admin";
     }
 
-    public String getDepartment() {
-        return department;
-    }
+//    public String getDepartment() {
+//        return department;
+//    }
 
     public String getAccessLevel() {
         return accessLevel;
     }
 
-    public String setDepartment(String department) {
-        if (department == null || department.trim().isEmpty()) {
-            return "Department cannot be empty";
-        }
-        this.department = department.trim();
-        return null;
-    }
+//    public String setDepartment(String department) {
+//        if (department == null || department.trim().isEmpty()) {
+//            return "Department cannot be empty";
+//        }
+//        this.department = department.trim();
+//        return null;
+//    }
 
     public String setAccessLevel(String accessLevel) {
         if (accessLevel == null || accessLevel.trim().isEmpty()) {

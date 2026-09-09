@@ -12,15 +12,22 @@ import util.Validator;
  */
 public class Doctor extends User{
     
-    private String department, biography;
+    private String department, biography, qualifications;
+    private static final String[] doctorHeader = {"Doctor ID", "Name", "Department","Biography", "Qualifications"};
     
     public Doctor(String userId, String name, String icNum, String password, String email, String phoneNum, 
-            String accountStatus,String department, String lastLogin, String lastPwdChange, String accountCreated, String biography){
+            String accountStatus,String department, String lastLogin, String lastPwdChange, String accountCreated, String biography, String qualifications){
         
         super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         
         this.biography = biography;
+        this.qualifications = qualifications;
         setDepartment(department);
+    }
+    
+    //getter
+    public static String[] getDoctorHeader() {
+        return doctorHeader;
     }
     
     @Override
@@ -32,6 +39,11 @@ public class Doctor extends User{
         return department;
     }
     
+    public String getQualifications(){
+        return qualifications;
+    }
+    
+    //setter
     public void setDepartment(String department) {
         if (!Validator.validateDepartment(department)) {
             throw new IllegalArgumentException("Invalid department");

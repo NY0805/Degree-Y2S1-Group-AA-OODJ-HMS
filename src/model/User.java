@@ -12,9 +12,25 @@ import util.TextFormatter;
 import util.Validator;
 
 public abstract class User {
+    private static final String[] userHeader = {
+        "User ID",
+        "Role",
+        "Name",
+        "IC Number",
+        "Gender",
+        "Date of Birth",
+        "Email",
+        "Phone Number",
+        "Password",
+        "Status",
+        "Last Login",
+        "Last Password Change",
+        "Account Created At"
+    };
     private final String userId, icNum, accountCreated; 
     private String name, password, email, phoneNum, gender, accountStatus, lastLogin, lastPwdChange;
     private LocalDate dob;
+    
     
     public User (String userId, String name, String icNum, String password, String email, 
             String phoneNum, String accountStatus, String lastLogin, String lastPwdChange, String accountCreated){
@@ -36,6 +52,10 @@ public abstract class User {
     }
     
     //getter
+    public static String[] getUserHeader() {
+        return userHeader;
+    }
+    
     public String getName(){
         return name;
     }
@@ -103,11 +123,12 @@ public abstract class User {
         }
     }
     
-    private void setPassword(String password){
+    private boolean setPassword(String password){
         if(!Validator.validatePassword(password)){
-            return;
+            return false;
         }else{
             this.password = password;
+            return true;
         }
     }
          
@@ -124,17 +145,25 @@ public abstract class User {
         String formattedLastLogin = lastLogin.format(formatter);
         this.lastLogin = formattedLastLogin;
     }
+    
+    public void setLastPwdChange(LocalDateTime lastPwdChange) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a");
+        String formattedLastPwdChange = lastPwdChange.format(formatter);
+        this.lastPwdChange = formattedLastPwdChange;
+    }
             
-    public void changePassword(String oldPassword, String newPassword){
+    public boolean changePassword(String oldPassword, String newPassword){
         if(!verifyPassword(oldPassword)){
             JOptionPane.showMessageDialog(null, "Current password is incorrect.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }else if(newPassword != null && newPassword.equals(oldPassword)){
+            return false;
+        }else if(newPassword.equals(oldPassword)){
             JOptionPane.showMessageDialog(null, "New password should be different from old password.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }else{
-            setPassword(newPassword);
+            return false;
+        }else if (!setPassword(newPassword)) {
+            return false;
         }
+        setLastPwdChange(LocalDateTime.now());
+        return true;
     }
     
     public boolean verifyPassword(String attempt){

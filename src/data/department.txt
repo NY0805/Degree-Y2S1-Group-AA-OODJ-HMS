@@ -4,7 +4,8 @@ Description: Heyhye
 H.O.D: STITCH
 Location: Block A, Level 4
 Operating Hours: 21:27 - 22:27
-No. of Doctors: 7
+No. of Doctors: 1
+Status: Active
 --------------------------------------------------
 Department ID: DP933
 Department Name: Neurology
@@ -12,7 +13,8 @@ Description: hmh
 H.O.D: MINION
 Location: Block B, Level 5
 Operating Hours: 21:33 - 21:37
-No. of Doctors: 10
+No. of Doctors: 2
+Status: Active
 --------------------------------------------------
 Department ID: DP528
 Department Name: Dermatology
@@ -20,7 +22,8 @@ Description: xyz
 H.O.D: JERRY
 Location: Block A, Level 6
 Operating Hours: 03:44 - 21:44
-No. of Doctors: 3
+No. of Doctors: 2
+Status: Inactive
 --------------------------------------------------
 Department ID: DP440
 Department Name: Emergency Department
@@ -29,12 +32,14 @@ H.O.D: -
 Location: Block A, Level 3
 Operating Hours: 21:18 - 22:18
 No. of Doctors: 0
+Status: Active
 --------------------------------------------------
-Department ID: DP784
-Department Name: Qqq
-Description: 
+Department ID: DP469
+Department Name: Oncology
+Description: -
 H.O.D: -
 Location: Block A, Level 3
-Operating Hours: 06:25 - 07:25
+Operating Hours: 09:36 - 10:36
 No. of Doctors: 0
+Status: Active
 --------------------------------------------------

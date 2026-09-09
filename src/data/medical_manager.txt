@@ -1,16 +1,21 @@
 Manager ID: MA001
 Name: HMH
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Manager ID: MA002
 Name: OGGY
 Biography: -
+Qualifications: -
 --------------------------------------------------
 Manager ID: MA003
 Name: MONKEY
-Biography: Hello, this is Monkey!
+Biography: Hello, this is Monkey to bring you to heaven!
+Qualifications: MBBS, MSc Healthcare Management 
+Departments Managed: Cardiology, Neurology
 --------------------------------------------------
 Manager ID: MA781
 Name: SHINCHAN
 Biography: -
+Qualifications: -
 --------------------------------------------------

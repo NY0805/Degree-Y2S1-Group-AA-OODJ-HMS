@@ -4,6 +4,7 @@
  */
 package handler;
 
+import Doctor.Doctor;
 import Medical_Manager.MedicalManager;
 import Patient.Patient;
 import static Patient.PatientProfile.prefillAddress;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import model.Address;
+import model.Admin;
 import util.FileManager;
 import model.FilePath;
 import model.User;
@@ -126,18 +128,46 @@ public class LoginHandler {
                             if (manager[0].equals(userId)) {
 
                                 String biography = manager[2];
+                                String qualifications = manager[3];
+                                String departmentManaged = manager[4];
 
                                 return new MedicalManager(userId, name, icNum, password, email, phoneNum,
-                                         status, lastLogin, lastPwdChange, accountCreated, biography
+                                         status, lastLogin, lastPwdChange, accountCreated, biography, qualifications, departmentManaged
                                 );
                             }
                         }
                         break;
                         
                     case "DOCTOR":
+                        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+
+                        for (String[] doctor : doctors) {
+                            if (doctor[0].equals(userId)) {
+
+                                String department = doctor[2];
+                                String biography = doctor[3];
+                                String qualifications = doctor[4];                                
+
+                                return new Doctor(userId, name, icNum, password, email, phoneNum,
+                                         status, lastLogin, lastPwdChange, accountCreated, department, biography, qualifications
+                                );
+                            }
+                        }
                         break;
                         
                     case "ADMIN":
+                        ArrayList<String[]> admins = FileManager.readFile(FilePath.ADMIN.get());
+
+                        for (String[] admin : admins) {
+                            if (admin[0].equals(userId)) {
+
+                                String accessLevel = admin[2];                               
+
+                                return new Admin(userId, name, icNum, password, email, phoneNum,
+                                         status, lastLogin, lastPwdChange, accountCreated, accessLevel
+                                );
+                            }
+                        }
                         break;
                         
                     default: return null;
@@ -158,7 +188,7 @@ public class LoginHandler {
                 row[10] = formattedAccountCreated;
                 
                 FileManager fileManager = new FileManager();
-                fileManager.updateData(true, userId, RegisterHandler.getUserHeader(), row, FilePath.USER.get(), null, null);
+                fileManager.updateData(true, userId, User.getUserHeader(), row, FilePath.USER.get(), null, null);
                 break;
             }
         }

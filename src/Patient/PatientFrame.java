@@ -1827,8 +1827,6 @@ public class PatientFrame extends javax.swing.JFrame {
         
         try{
             PatientProfile.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
-            
-            JOptionPane.showMessageDialog(this, "Profile updated successfully.");
             loadProfile();
             setEditMode(false);
             
@@ -1873,7 +1871,7 @@ public class PatientFrame extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        //java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

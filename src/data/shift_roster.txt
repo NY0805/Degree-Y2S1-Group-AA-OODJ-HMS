@@ -48,10 +48,10 @@ Working Hours: -
 Schedule Date: 25/08/2026, Tuesday
 --------------------------------------------------
 Shift ID: SR811
-Shift Type: Morning
+Shift Type: Afternoon
 Department: Dermatology
 Doctor Assigned: WINNIE
-Working Hours: 15:24 - 16:24
+Working Hours: 14:00 – 22:00
 Schedule Date: 26/08/2026, Wednesday
 --------------------------------------------------
 Shift ID: SR238
@@ -60,4 +60,11 @@ Department: Neurology
 Doctor Assigned: MINION
 Working Hours: 06:00 – 14:00
 Schedule Date: 07/09/2026, Monday
+--------------------------------------------------
+Shift ID: SR894
+Shift Type: Leave
+Department: Dermatology
+Doctor Assigned: JERRY
+Working Hours: -
+Schedule Date: 09/09/2026, Wednesday
 --------------------------------------------------

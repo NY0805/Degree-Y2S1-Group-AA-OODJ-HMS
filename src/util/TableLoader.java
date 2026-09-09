@@ -12,6 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.function.Predicate;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
@@ -56,6 +57,35 @@ public class TableLoader {
         }
     }
     
+//    public void loadDataToTable(String userRole, Predicate<String[]> condition, int... selectedColumns) throws IOException {  //userRole can be null
+//        ArrayList<String[]> dataList = readFile(filepath);
+//        DefaultTableModel model = (DefaultTableModel) table.getModel();
+//        model.setRowCount(0); // remove all existing row
+//
+//        for (String[] row : dataList) {
+//            
+//            if (userRole != null && !row[1].equalsIgnoreCase(userRole)) {
+//                continue;
+//            }
+//            
+//            if (condition != null && !condition.test(row)) {
+//                continue;
+//            }
+//                        
+//            String[] selectedRow = new String[selectedColumns.length];
+//
+//            for (int i = 0; i < selectedColumns.length; i++) {
+//                if (selectedColumns[i] < row.length) {
+//                    selectedRow[i] = row[selectedColumns[i]];
+//                }                
+//            }
+//            model.addRow(selectedRow);
+//        }
+//    }
+    
+    
+    
+    
     //DEPARTMENT modify_dialog doctor list
     public void loadDoctorToTable(String department, int... selectedColumns) throws IOException {  //userRole can be null
         ArrayList<String[]> dataList = readFile(filepath);
@@ -88,15 +118,6 @@ public class TableLoader {
         ArrayList<String[]> dataList = FileManager.readFile(filepath);       
         LocalDate latestWeekStart = null;
         
-//        for (String[] row : dataList) {
-//            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
-//            LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
-//
-//            if (latestWeekStart == null || weekStart.isAfter(latestWeekStart)) {
-//                latestWeekStart = weekStart;
-//            }
-//        }
-        
         if (initialLoad) {
             boolean currentWeekHasData = false;
             latestWeekStart = null;
@@ -124,25 +145,7 @@ public class TableLoader {
             }        
         }
 
-        //if current week has no data, use the latest week with data
-//        boolean currentWeekHasData = false;
-//        for (String[] row : dataList) {
-//
-//            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
-//
-//            if (!scheduleDate.isBefore(currentWeekStart) && !scheduleDate.isAfter(currentWeekEnd)) {
-//                currentWeekHasData = true;
-//                break;
-//            }
-//        }
-//
-//        if (!currentWeekHasData && latestWeekStart != null) {
-//            currentWeekStart = latestWeekStart;
-//            currentWeekEnd = currentWeekStart.plusDays(6);
-//        }
-
         //update the week label
-        //ShiftRoster shiftRoster = new ShiftRoster(table, weekChooser);
         shiftRosterObj.updateWeekDisplay(currentWeekStart);
 
         //load data into table
@@ -157,6 +160,7 @@ public class TableLoader {
                 continue;
             }
             
+            String id = row[0];
             String employee = row[3];
             String department = row[2];
             String hours;
@@ -177,7 +181,7 @@ public class TableLoader {
             }
 
             if (r == -1) {
-                model.addRow(new String[]{employee, department, "", "", "", "", "", "", ""});
+                model.addRow(new String[]{employee, department, "", "", "", "", "", "", "", id});
                 r = model.getRowCount() - 1;
             }
             

@@ -16,31 +16,7 @@ import util.Validator;
 
 
 public class PatientProfile {
-    
-    private static final String[] userHeader = {
-        "User ID",
-        "Role",
-        "Name",
-        "IC Number",
-        "Gender",
-        "Date of Birth",
-        "Email",
-        "Phone Number",
-        "Password",
-        "Status",
-        "Last Login",
-        "Last Password Change",
-        "Account Created At"
-    };
-    
-    private static final String[] patientHeader = {
-        "Patient ID",
-        "Emergency Number",
-        "Address",
-        "Blood Type",
-        "Allergies"
-    };
-    
+            
     // Try to split the full address
     public static String[] prefillAddress(String fullAddress){
         
@@ -150,10 +126,12 @@ public class PatientProfile {
                 emergencyNum, bloodType, allergies, accountStatus, lastLogin, lastPwdChange, accountCreated);
     }
     
-    public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
+    public static void updateProfile(String patientId, String name, String email, String phoneNum, String emergencyNum, 
+            String street, String postcode, String city, String state, String bloodType, String allergies) throws IOException{
         
-        if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || !Validator.validatePhoneNum(emergencyNum) ||
-                !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || !Validator.validateCity(city) || !Validator.validateState(state)|| !Validator.validateBloodType(bloodType)) {
+        if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum) || 
+                !Validator.validatePhoneNum(emergencyNum) || !Validator.validateStreet(street) || !Validator.validatePostcode(postcode) || 
+                !Validator.validateCity(city) || !Validator.validateState(state)|| !Validator.validateBloodType(bloodType)) {
             return;
         }
               
@@ -163,37 +141,26 @@ public class PatientProfile {
         FileManager fileManager = new FileManager();
         
         for(String[] user : users){
-            if (user.length >= 10 && user[0].equals(patientId)){
-                String[] userData = {
-                    patientId, 
-                    user[1],
-                    name.trim().toUpperCase(),
-                    user[3],
-                    user[4],
-                    user[5],
-                    email.trim(),
-                    TextFormatter.finalPhoneNum(phoneNum),
-                    user[8],
-                    user[9]
-                };
+            if (user.length >= 13 && user[0].equals(patientId)){
                 
-                fileManager.updateData(true, patientId, userHeader, userData, FilePath.USER.get(), null, null);
+                user[2] = name.trim().toUpperCase();
+                user[6] = email.trim();
+                user[7] = TextFormatter.finalPhoneNum(phoneNum);
                 
+                fileManager.updateData(true, patientId, Patient.getUserHeader(), user, FilePath.USER.get(), null, null);                
                 break;
             }
         }
         
         for(String[] patient : patients){
             if(patient[0].equals(patientId)){
-                String[] patientData = {
-                    patientId,
-                    TextFormatter.finalPhoneNum(emergencyNum),
-                    fullAddress,
-                    bloodType.trim().toUpperCase(),
-                    allergies.trim()
-                };
+                patient[1] = name.trim().toUpperCase();
+                patient[2] = TextFormatter.finalPhoneNum(emergencyNum);
+                patient[3] = fullAddress;
+                patient[4] = bloodType.trim().toUpperCase();
+                patient[5] = allergies.trim();
                 
-                fileManager.updateData(true, patientId, patientHeader, patientData, FilePath.PATIENT.get(),"Profile updated successfully!", null);
+                fileManager.updateData(true, patientId, Patient.getPatientHeader(), patient, FilePath.PATIENT.get(),"Profile updated successfully!", null);
                 
                 break;
             }

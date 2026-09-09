@@ -52,6 +52,7 @@ public class SearchFunction {
         }
 
         // Get employee and department from the table
+        String shiftId = tableName.getValueAt(selectedRow, 9).toString();
         String employee = tableName.getValueAt(selectedRow, 0).toString();
         String department = tableName.getValueAt(selectedRow, 1).toString();
 
@@ -71,11 +72,12 @@ public class SearchFunction {
 
         for (String[] row : dataList) {
 
+            String rowShiftId = row[0];
             String rowDepartment = row[2];
             String rowEmployee = row[3];
             String rowDay = row[5].split(", ")[1].trim();
 
-            if (rowEmployee.equals(employee) && rowDepartment.equals(department) && rowDay.equals(day)) {
+            if (rowShiftId.equals(shiftId) && rowEmployee.equals(employee) && rowDepartment.equals(department) && rowDay.equals(day)) {
 
                 id = row[0];
                 return searchDataById();

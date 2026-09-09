@@ -14,16 +14,12 @@ public class AdminHandler {
 
     private static final String[] USER_HEADER = {"User ID","Role","Name","IC Number","Gender","Date of Birth","Email","Phone Number","Password","Status","Last Login","Last Password Change","Account Created At"};
     private static final String[] PATIENT_HEADER = {"Patient ID", "Emergency Number", "Address", "Blood Type", "Allergies"};
-    private static final String[] DOCTOR_HEADER = {"Doctor ID", "Name", "Department","Biography"};
+    private static final String[] DOCTOR_HEADER = {"Doctor ID", "Name", "Department","Biography", "Qualifications"};
     private static final String[] ADMIN_HEADER = {"Admin ID", "Name","Access Level"};
-    private static final String[] MANAGER_HEADER = {"Manager ID", "Name", "Biography"};
+    private static final String[] MANAGER_HEADER = {"Manager ID", "Name", "Biography", "Qualifications", "Departments managed"};
     
-    private static final String[] CLAIMS_HEADER = {
-        "Claim ID", "User ID", "Amount", "Status"
-    };
-    private static final String[] ASSETS_HEADER = {
-        "Asset ID", "Asset Name", "Status"
-    };
+    private static final String[] CLAIMS_HEADER = {"Claim ID", "User ID", "Amount", "Status"};
+    private static final String[] ASSETS_HEADER = {"Asset ID", "Asset Name", "Status"};
 
     private static final String USERS_FILE    = FilePath.USER.get();
     private static final String PATIENTS_FILE = FilePath.PATIENT.get();
