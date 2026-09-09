@@ -77,7 +77,6 @@ public class LeaveRequest {
     
     public void sortLeaveRequestTable(JTable table) {
 
-        // simplify the override function of Comparator
         leaveRequestTableSorter.setComparator(5, (status1, status2) ->
             Integer.compare(statusOrder(status1.toString()), statusOrder(status2.toString()))
         );
@@ -160,7 +159,7 @@ public class LeaveRequest {
                     pn_request_type_chart,
                     null,
                     "Request Type",
-                    "Number of Reqeusts",
+                    "Number of Requests",
                     new String[]{"Annual", "Medical", "Maternity", "Unpaid"},
                     new int[]{annual, medical, maternity, unpaid},
                     new Color[]{new Color(0x4844f2), new Color(0x2cc6be), new Color(0xff9800), new Color(0xd50355)}

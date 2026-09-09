@@ -8,14 +8,12 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Paint;
-import java.io.IOException;
-import java.util.ArrayList;
 import javax.swing.JPanel;
-import model.FilePath;
 
 import org.jfree.chart.*;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
+import org.jfree.chart.axis.NumberAxis;
 import org.jfree.chart.labels.StandardPieSectionLabelGenerator;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.plot.PiePlot;
@@ -72,7 +70,7 @@ public class CreateChart {
         
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         for (int i = 0; i < categories.length; i++) {
-            dataset.addValue(valuesForEachCategory[i], "Requests", categories[i]); //"Requests" is the legend
+            dataset.addValue(valuesForEachCategory[i], "", categories[i]); //"" is the legend
         }
 
         JFreeChart chart = ChartFactory.createBarChart(
@@ -86,6 +84,11 @@ public class CreateChart {
         barplot.getDomainAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
         barplot.getRangeAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
         
+        //set y-axis into integer only
+        if (xAxisLabel.equals("Appointment Status") || xAxisLabel.equals("Request Type")) {
+            NumberAxis yAxis = (NumberAxis) barplot.getRangeAxis();
+            yAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
+        }
 
         //customize bars
         BarRenderer renderer = new BarRenderer() {
@@ -102,6 +105,12 @@ public class CreateChart {
 
         //display chart
         ChartPanel chartPanel = new ChartPanel(chart);
+//        chartPanel.setMinimumDrawWidth(0);
+//        chartPanel.setMinimumDrawHeight(0);
+//        chartPanel.setMaximumDrawWidth(Integer.MAX_VALUE);
+//        chartPanel.setMaximumDrawHeight(Integer.MAX_VALUE);
+//        chartPanel.setPreferredSize(new Dimension(0, 0));
+//        chartPanel.setMinimumSize(new Dimension(0, 0));
         panel.removeAll();
         panel.setLayout(new BorderLayout());
         panel.add(chartPanel, BorderLayout.CENTER);
