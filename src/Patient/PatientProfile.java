@@ -180,6 +180,10 @@ public class PatientProfile {
             completedData++;
         }
         
+        if(hasValue(patient.getEmail())){
+            completedData++;
+        }
+        
         if(hasValue(patient.getPhoneNum())){
             completedData++;
         }
