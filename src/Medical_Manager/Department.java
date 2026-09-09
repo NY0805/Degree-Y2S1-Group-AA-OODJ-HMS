@@ -16,7 +16,7 @@ import util.FileManager;
 public class Department {
     private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus;
     private int totalDoctors;
-    private String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors", "Status"};
+    private static final String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors", "Status"};
     private String departmentFile = FilePath.DEPARTMENT.get();
     private JTable departmentTable;    
     private DefaultTableModel model;
@@ -44,6 +44,10 @@ public class Department {
     }
     
      //getter
+    public String[] getDepartmentHeader() {
+        return headers;
+    }
+    
     public JTable getDepartmentTable() {
         return departmentTable;
     }
@@ -81,13 +85,11 @@ public class Department {
     }
     
     public void createDepartment(String id, String[] departmentData) throws IOException {                
-        FileManager writeDepartmentFile = new FileManager();
-        writeDepartmentFile.updateData(false, id, headers, departmentData, departmentFile, null, "Department created successfully!");        
+        FileManager.updateData(false, id, headers, departmentData, departmentFile, null, "Department created successfully!");        
     }
     
     public void updateDepartment(String id, String[] departmentData) throws IOException {
-        FileManager updateDepartmentFile = new FileManager();
-        updateDepartmentFile.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
+        FileManager.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
     }
     
     public void filterDptLocationComboBox(JComboBox cb_select_dpt_location) throws IOException {

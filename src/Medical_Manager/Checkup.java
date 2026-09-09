@@ -87,19 +87,16 @@ public class Checkup {
     }
     
     public void createCheckup(String id, String[] checkupData) throws IOException {   
-        FileManager writeCheckupFile = new FileManager();
-        writeCheckupFile.updateData(false, id, headers, checkupData, checkupFile, null, "Checkup created successfully!");        
+        FileManager.updateData(false, id, headers, checkupData, checkupFile, null, "Checkup created successfully!");        
     }
     
     public void updateCheckup(String id, String[] checkupData) throws IOException {
-        FileManager updateCheckupFile = new FileManager();
-        updateCheckupFile.updateData(true, id, headers, checkupData, checkupFile, "Checkup updated successfully!", null);    
+        FileManager.updateData(true, id, headers, checkupData, checkupFile, "Checkup updated successfully!", null);    
     }
     
     public void retrieveAssessment() throws IOException {
         panel.removeAll();
-        FileManager readAssessmentFile = new FileManager();
-        ArrayList<String[]> dataList = readAssessmentFile.readFile(FilePath.ASSESSMENT.get());
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());
 
         for (String[] assessment : dataList) {
             if ("Active".equals(assessment[5])) {

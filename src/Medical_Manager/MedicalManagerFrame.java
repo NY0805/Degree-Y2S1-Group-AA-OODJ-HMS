@@ -117,10 +117,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         //hide shift roster / checkup / assessment details initially unless specific row is selected
         modify_shift_pane.setVisible(false);
+        
         checkup_details_pane.setVisible(false);
         btn_save_modify_checkup.setVisible(false);
+        btn_delete_modify_checkup.setVisible(false);
+        btn_cancel_modify_checkup.setVisible(false);
+        
         assessment_details_pane.setVisible(false);
         btn_save_modify_assessment.setVisible(false);
+        btn_delete_modify_assessment.setVisible(false);
+        btn_cancel_modify_assessment.setVisible(false);
                
         //load selection into combobox
         departmentObj.filterDptLocationComboBox(cb_select_dpt_location);
@@ -134,14 +140,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         //initial table load
         //department
-        ArrayList<String[]> managers = readFile(FilePath.MEDICAL_MANAGER.get());
         TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-        for (String[] manager : managers) {
-            if (manager[0].equals(currentManagerId)) {
-                departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-            }
-        }
-        
+        departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
         //shift rosters
         TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
         LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true);
@@ -351,6 +351,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                                 checkup_details_pane.setVisible(true);
                                 btn_save_modify_checkup.setVisible(true);
+                                btn_delete_modify_checkup.setVisible(true);
+                                btn_cancel_modify_checkup.setVisible(true);
                             }
                         } catch (IOException ex) {
                             System.err.println("Error: " + ex.getMessage());
@@ -386,6 +388,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                                 assessment_details_pane.setVisible(true);
                                 btn_save_modify_assessment.setVisible(true);
+                                btn_delete_modify_assessment.setVisible(true);
+                                btn_cancel_modify_assessment.setVisible(true);
                             }
                         } catch (IOException ex) {
                             System.err.println("Error: " + ex.getMessage());
@@ -853,8 +857,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         spinner_ass_duration1 = new javax.swing.JSpinner();
         btn_save_modify_assessment = new javax.swing.JButton();
         cb_ass_status = new javax.swing.JComboBox<>();
-        btn_save_modify_assessment1 = new javax.swing.JButton();
-        btn_save_modify_assessment2 = new javax.swing.JButton();
+        btn_delete_modify_assessment = new javax.swing.JButton();
+        btn_cancel_modify_assessment = new javax.swing.JButton();
         jLabel38 = new javax.swing.JLabel();
         jLabel39 = new javax.swing.JLabel();
         leave_request = new javax.swing.JPanel();
@@ -3605,15 +3609,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         cb_ass_status.setRequestFocusEnabled(false);
         cb_ass_status.addActionListener(this::cb_ass_statusActionPerformed);
 
-        btn_save_modify_assessment1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_save_modify_assessment1.setText("Delete");
-        btn_save_modify_assessment1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_save_modify_assessment1.addActionListener(this::btn_save_modify_assessment1ActionPerformed);
+        btn_delete_modify_assessment.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_delete_modify_assessment.setText("Delete");
+        btn_delete_modify_assessment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_delete_modify_assessment.addActionListener(this::btn_delete_modify_assessmentActionPerformed);
 
-        btn_save_modify_assessment2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btn_save_modify_assessment2.setText("Cancel");
-        btn_save_modify_assessment2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_save_modify_assessment2.addActionListener(this::btn_save_modify_assessment2ActionPerformed);
+        btn_cancel_modify_assessment.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_cancel_modify_assessment.setText("Cancel");
+        btn_cancel_modify_assessment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_cancel_modify_assessment.addActionListener(this::btn_cancel_modify_assessmentActionPerformed);
 
         jLabel38.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
         jLabel38.setForeground(new java.awt.Color(217, 113, 10));
@@ -3633,9 +3637,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addGroup(jPanel30Layout.createSequentialGroup()
                         .addComponent(btn_save_modify_assessment)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btn_save_modify_assessment1)
+                        .addComponent(btn_delete_modify_assessment)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btn_save_modify_assessment2))
+                        .addComponent(btn_cancel_modify_assessment))
                     .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addComponent(jLabel38)
                         .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -3669,8 +3673,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addComponent(assessment_details_pane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(61, 61, 61)
                 .addGroup(jPanel30Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_save_modify_assessment1)
-                    .addComponent(btn_save_modify_assessment2)
+                    .addComponent(btn_delete_modify_assessment)
+                    .addComponent(btn_cancel_modify_assessment)
                     .addComponent(btn_save_modify_assessment))
                 .addGap(38, 38, 38))
         );
@@ -5162,13 +5166,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             lb_total_dpt.setText(String.valueOf(readFile(FilePath.DEPARTMENT.get()).size()));
             
             //reload table
-            ArrayList<String[]> managers = readFile(FilePath.MEDICAL_MANAGER.get());
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentManagerId)) {
-                    departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-                }
-            }
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -5231,13 +5230,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             modify_department_dialog.dispose();
             
             //reload table
-            ArrayList<String[]> managers = readFile(FilePath.MEDICAL_MANAGER.get());
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentManagerId)) {
-                    departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-                }
-            }
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -5816,7 +5810,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_cancel_change_pwdActionPerformed
 
     private void btn_save_change_pwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_change_pwdActionPerformed
-        FileManager fileManager = new FileManager();
         String oldPassword = new String(tf_old_pwd.getPassword());
         String newPassword = new String(tf_new_pwd.getPassword());
         boolean changePassword = currentManager.changePassword(oldPassword, newPassword);
@@ -5824,12 +5817,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
         try {
-            ArrayList<String[]> managers = readFile(FilePath.USER.get());
+            ArrayList<String[]> managers = FileManager.readFile(FilePath.USER.get());
             for (String[] manager : managers) {
                 if (manager[0].equals(currentManagerId)) {
                         manager[8] = currentManager.getPassword();
                         manager[11] = currentManager.getLastPwdChange();
-                    fileManager.updateData(true, currentManagerId, MedicalManager.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
+                    FileManager.updateData(true, currentManagerId, MedicalManager.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
                     break;
                 }
             }
@@ -5857,7 +5850,27 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_delete_modify_shiftActionPerformed
 
     private void btn_delete_modify_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_dptActionPerformed
-        // TODO add your handling code here:
+        try {
+            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+            for (String[] department : departments) {
+                if (department[0].equals(selectedDepartmentId)) {
+                    int deleteDepartment = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + department[1] + "?", null, JOptionPane.YES_NO_OPTION);
+                    if (deleteDepartment == JOptionPane.YES_OPTION) {
+                        modify_department_dialog.dispose();
+                        FileManager.deleteData(FilePath.DEPARTMENT.get(), departmentObj.getDepartmentHeader(), selectedDepartmentId, "Department deleted successfully!");
+                    } else {
+                        return;
+                    }
+                    break;
+                }
+            }
+            TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
+            
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        
     }//GEN-LAST:event_btn_delete_modify_dptActionPerformed
 
     private void btn_delete_modify_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_checkupActionPerformed
@@ -5868,13 +5881,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btn_cancel_modify_checkupActionPerformed
 
-    private void btn_save_modify_assessment1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_assessment1ActionPerformed
+    private void btn_delete_modify_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_modify_assessmentActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btn_save_modify_assessment1ActionPerformed
+    }//GEN-LAST:event_btn_delete_modify_assessmentActionPerformed
 
-    private void btn_save_modify_assessment2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_assessment2ActionPerformed
+    private void btn_cancel_modify_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_modify_assessmentActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btn_save_modify_assessment2ActionPerformed
+    }//GEN-LAST:event_btn_cancel_modify_assessmentActionPerformed
 
     /**
      * @param args the command line arguments
@@ -5930,6 +5943,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_back_leave_approval;
     private javax.swing.JButton btn_back_modify_dpt;
     private javax.swing.JButton btn_cancel_change_pwd;
+    private javax.swing.JButton btn_cancel_modify_assessment;
     private javax.swing.JButton btn_cancel_modify_checkup;
     private javax.swing.JButton btn_cancel_modify_shift;
     private javax.swing.JButton btn_cancel_profile_cahnge;
@@ -5937,6 +5951,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_create_assessment;
     private javax.swing.JButton btn_create_checkup;
     private javax.swing.JButton btn_create_dpt;
+    private javax.swing.JButton btn_delete_modify_assessment;
     private javax.swing.JButton btn_delete_modify_checkup;
     private javax.swing.JButton btn_delete_modify_dpt;
     private javax.swing.JButton btn_delete_modify_shift;
@@ -5949,8 +5964,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_save_change_pwd;
     private javax.swing.JButton btn_save_leave_approval;
     private javax.swing.JButton btn_save_modify_assessment;
-    private javax.swing.JButton btn_save_modify_assessment1;
-    private javax.swing.JButton btn_save_modify_assessment2;
     private javax.swing.JButton btn_save_modify_checkup;
     private javax.swing.JButton btn_save_modify_dpt;
     private javax.swing.JButton btn_save_modify_shift;

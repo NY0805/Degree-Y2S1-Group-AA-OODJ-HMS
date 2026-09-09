@@ -93,13 +93,11 @@ public class ShiftRoster {
     }
     
     public void addShift(String id, String[] shiftData) throws IOException {
-        FileManager writeShiftFile = new FileManager();
-        writeShiftFile.updateData(false, id, headers, shiftData, shiftRosterFile, null, "Shift added successfully!"); 
+        FileManager.updateData(false, id, headers, shiftData, shiftRosterFile, null, "Shift added successfully!"); 
     }
     
     public void updateShift(String id, String[] shiftData) throws IOException {
-        FileManager updateShiftFile = new FileManager();
-        updateShiftFile.updateData(true, id, headers, shiftData, shiftRosterFile, "Shift updated successfully!", null);    
+        FileManager.updateData(true, id, headers, shiftData, shiftRosterFile, "Shift updated successfully!", null);    
     }
     
     public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table) {

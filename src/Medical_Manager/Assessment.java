@@ -73,13 +73,11 @@ public class Assessment {
     }
     
     public void createAssessment(String id, String[] assessmentData) throws IOException {        
-        FileManager writeAssessmentFile = new FileManager();
-        writeAssessmentFile.updateData(false, id, headers, assessmentData, assessmentFile, null, "Assessment created successfully!");        
+        FileManager.updateData(false, id, headers, assessmentData, assessmentFile, null, "Assessment created successfully!");        
     }
     
     public void updateAssessment(String id, String[] assessmentData) throws IOException {
-        FileManager updateAssessmentFile = new FileManager();
-        updateAssessmentFile.updateData(true, id, headers, assessmentData, assessmentFile, "Assessment updated successfully!", null);    
+        FileManager.updateData(true, id, headers, assessmentData, assessmentFile, "Assessment updated successfully!", null);    
     }
     
     public void filterAssComboBox(JComboBox cb_assessment) throws IOException {

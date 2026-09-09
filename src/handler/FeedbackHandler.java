@@ -38,9 +38,8 @@ public class FeedbackHandler {
             feedback.getSubmitTime().toString()
         };
         
-        FileManager fileManager = new FileManager();
         
-        fileManager.updateData(
+        FileManager.updateData(
             false,
             feedbackId,
             feedbackHeader,

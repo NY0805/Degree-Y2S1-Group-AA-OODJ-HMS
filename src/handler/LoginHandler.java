@@ -187,8 +187,7 @@ public class LoginHandler {
                 String formattedAccountCreated = LocalDateTime.now().format(formatter);
                 row[10] = formattedAccountCreated;
                 
-                FileManager fileManager = new FileManager();
-                fileManager.updateData(true, userId, User.getUserHeader(), row, FilePath.USER.get(), null, null);
+                FileManager.updateData(true, userId, User.getUserHeader(), row, FilePath.USER.get(), null, null);
                 break;
             }
         }

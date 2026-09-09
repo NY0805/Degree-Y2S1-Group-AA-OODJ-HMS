@@ -74,7 +74,6 @@ public class MedicalManager extends User {
     public static void updateProfile(String id, String name, String email, String phoneNum, String biography) throws IOException {
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         ArrayList<String[]> managers = FileManager.readFile(FilePath.MEDICAL_MANAGER.get());
-        FileManager fileManager = new FileManager();
         
         if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum)) {
             return;
@@ -98,7 +97,7 @@ public class MedicalManager extends User {
                     user[12]
                 };
                 
-                fileManager.updateData(true, id, getUserHeader(), userData, FilePath.USER.get(), null, null);                
+                FileManager.updateData(true, id, getUserHeader(), userData, FilePath.USER.get(), null, null);                
                 break;
             }
         }
@@ -108,7 +107,7 @@ public class MedicalManager extends User {
                 manager[1] = name.trim().toUpperCase();
                 manager[2] = biography.trim();
                 
-                fileManager.updateData(true, id, ManagerHeader, manager, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
+                FileManager.updateData(true, id, ManagerHeader, manager, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
                 break;
             }
         }

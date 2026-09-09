@@ -53,7 +53,7 @@ public class FileManager {
     
     // Write all data
     // don't use this function, it already be used in the updateData() below
-    public void writeFile(String filePath, String[] headers, String[] data) throws IOException {
+    public static void writeFile(String filePath, String[] headers, String[] data) throws IOException {
         if (data.length == 0) {
             System.out.println("No data to write!");
             return;
@@ -77,7 +77,7 @@ public class FileManager {
     // Add or update record
     // isEdit = false   ->   add data
     // isEdit = true    ->   modify data
-    public void updateData(boolean isEdit, String currentId, String[] headers, String[] dataToUpdate, String filepath, String updateMessage, String addMessage) throws IOException {
+    public static void updateData(boolean isEdit, String currentId, String[] headers, String[] dataToUpdate, String filepath, String updateMessage, String addMessage) throws IOException {
         ArrayList<String[]> objectData = readFile(filepath);
         String[] dataHeaders = headers;
         String[] data = dataToUpdate;
@@ -102,6 +102,27 @@ public class FileManager {
         if (updateMessage != null || addMessage != null) {
             JOptionPane.showMessageDialog(null, isEdit ? updateMessage : addMessage);
         }
+    }
+    
+    public static void deleteData(String filePath, String[] headers, String currentId, String deleteMessage) throws IOException {
+        ArrayList<String[]> dataList = readFile(filePath);
+
+        for (int i = 0; i < dataList.size(); i++) {
+            if (dataList.get(i)[0].equals(currentId)) {
+                dataList.remove(i);
+                JOptionPane.showMessageDialog(null, deleteMessage);
+                break;
+            }
+        }
         
+        //this is needed because writeFile() is append mode. This line is used to clear existing content in file ready for rewrite later.
+        //Without this, content will be duplicated
+        BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
+        writer.close();
+
+        // Rewrite remaining records
+        for (String[] data : dataList) {
+            writeFile(filePath, headers, data);
+        }
     }
 }

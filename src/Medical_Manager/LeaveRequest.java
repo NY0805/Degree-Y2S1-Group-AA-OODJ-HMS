@@ -59,8 +59,7 @@ public class LeaveRequest {
     }
     
     public void updateRequest(String id, String[] requestData, JLabel totalRequest) throws IOException {
-        FileManager updateRequestFile = new FileManager();
-        updateRequestFile.updateData(true, id, headers, requestData, requestFile, "Request updated successfully!", null);  
+        FileManager.updateData(true, id, headers, requestData, requestFile, "Request updated successfully!", null);  
     }
     
     private int statusOrder(String status) {        

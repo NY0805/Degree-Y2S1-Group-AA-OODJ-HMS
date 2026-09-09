@@ -126,10 +126,8 @@ public class RegisterHandler {
                 return false;
         }
 
-        FileManager fileManager = new FileManager();
-
-        fileManager.updateData(false, userId, User.getUserHeader(), userData, FilePath.USER.get(), null, null);
-        fileManager.updateData(false, userId, header, roleData, file, null, "Account registered successfully!");
+        FileManager.updateData(false, userId, User.getUserHeader(), userData, FilePath.USER.get(), null, null);
+        FileManager.updateData(false, userId, header, roleData, file, null, "Account registered successfully!");
 
         return true;
     }
