@@ -106,17 +106,18 @@ public class Department {
         }
     }
     
-    public void filterDptDoctorComboBox(JComboBox cb_HOD, String selectedDepartment) throws IOException {
+    public void filterDptDoctorComboBox(JComboBox cb_HOD) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         TreeSet<String> doctors = new TreeSet<>();
 
         cb_HOD.removeAllItems();
         cb_HOD.addItem("Select Doctor");
+        
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
-                    if (user[0].equals(doctorRow[0]) && doctorRow[2].trim().equals(selectedDepartment)) {
+                    if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-")) {
                         doctors.add(doctorRow[1]);
                     }
                 }

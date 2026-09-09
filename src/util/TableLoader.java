@@ -112,19 +112,35 @@ public class TableLoader {
     }
     
     //SHIFT ROSTER
-    public LocalDate[] loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd, ShiftRoster shiftRosterObj, boolean initialLoad) throws IOException {
+    public LocalDate[] loadShiftToTable(LocalDate currentWeekStart, LocalDate currentWeekEnd, 
+            ShiftRoster shiftRosterObj, boolean initialLoad, String currentManagerId) throws IOException {
                 
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
-        ArrayList<String[]> dataList = FileManager.readFile(filepath);       
+        ArrayList<String[]> shiftRosterList = FileManager.readFile(filepath);
+        ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String> doctorAssigned = new ArrayList<>();
+        
+        for (String[] doctor : doctorList) {
+            if (doctor[5].equals(currentManagerId)) {
+                doctorAssigned.add(doctor[1]);
+            }
+        }
+        
         LocalDate latestWeekStart = null;
         
         if (initialLoad) {
             boolean currentWeekHasData = false;
             latestWeekStart = null;
 
-            for (String[] row : dataList) {
+            for (String[] shift : shiftRosterList) {
+                
+                String employee = shift[3];
+                if (!doctorAssigned.contains(employee)) {
+                    continue;
+                }
+                
 
-                LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+                LocalDate scheduleDate = LocalDate.parse(shift[5], dateFormatter);
                 LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
 
                 // Find latest week with data
@@ -152,24 +168,30 @@ public class TableLoader {
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
 
-        for (String[] row : dataList) {
-            LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+        for (String[] shift : shiftRosterList) {
+            
+            String employee = shift[3];
+
+            if (!doctorAssigned.contains(employee)) {
+                continue;
+            }
+        
+            LocalDate scheduleDate = LocalDate.parse(shift[5], dateFormatter);
             
             //skip records outside the selected week
             if (scheduleDate.isBefore(currentWeekStart) || scheduleDate.isAfter(currentWeekEnd)) {
                 continue;
             }
             
-            String id = row[0];
-            String employee = row[3];
-            String department = row[2];
+            String id = shift[0];
+            String department = shift[2];
             String hours;
-            if (row[4].equals("-")) {
+            if (shift[4].equals("-")) {
                 hours = "LEAVE";
             } else {
-                hours = row[4];
+                hours = shift[4];
             }
-            String day = row[5].split(", ")[1].trim();
+            String day = shift[5].split(", ")[1].trim();
 
             int r = -1;
             for (int i = 0; i < model.getRowCount(); i++) {

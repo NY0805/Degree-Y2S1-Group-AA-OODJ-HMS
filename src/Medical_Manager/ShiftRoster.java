@@ -64,6 +64,10 @@ public class ShiftRoster {
     }
     
     //getter
+    public String[] getShiftHeader() {
+        return headers;
+    }
+    
     public JTable getShiftRosterTable() {
         return shiftRosterTable;
     }
@@ -100,10 +104,10 @@ public class ShiftRoster {
         FileManager.updateData(true, id, headers, shiftData, shiftRosterFile, "Shift updated successfully!", null);    
     }
     
-    public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table) {
+    public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table, String currentManagerId) {
         TableLoader loadWeekTable = new TableLoader(shiftRosterFile, table);
         try {
-            loadWeekTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this, false);
+            loadWeekTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this, false, currentManagerId);
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
         }
@@ -162,7 +166,7 @@ public class ShiftRoster {
     }
     
     //combobox settings
-    public void filterAddShiftDoctorComboBox(JComboBox cb_add_shift_doctor_assigned) throws IOException {
+    public void filterAddShiftDoctorComboBox(JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         TreeSet<String> doctors = new TreeSet<>();
@@ -173,7 +177,7 @@ public class ShiftRoster {
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
-                    if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-")) {
+                    if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-") && doctorRow[5].equals(currentManagerId)) {
                         doctors.add(doctorRow[1]);
                     }
                 }

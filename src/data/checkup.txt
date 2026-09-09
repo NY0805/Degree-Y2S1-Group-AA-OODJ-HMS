@@ -23,7 +23,7 @@ Checkup Category: Emergency Department
 Assessment(s): aaaaa, www
 Checkup Fee (RM): 80.00
 Checkup Duration (minutes): 70
-Status: Active
+Status: Inactive
 --------------------------------------------------
 Checkup ID: CH399
 Checkup Name: Routine Gynecological Checkup
