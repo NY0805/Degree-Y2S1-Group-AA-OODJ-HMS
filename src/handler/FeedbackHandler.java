@@ -80,10 +80,13 @@ public class FeedbackHandler {
         
         for(String[] appointment : appointments){
             if (appointment.length >= 7){
+                String appointmentId = appointment[0];
                 String storedPatientId = appointment[1];
                 String status = appointment[5];
                 
-                if(storedPatientId.equals(patientId) && status.equals("Completed")){
+                boolean alreadySubmitted = feedbackAlreadySubmitted("Doctor", patientId, appointmentId);
+                
+                if(storedPatientId.equals(patientId) && status.equals("Completed") &&!alreadySubmitted){
                     completedAppointments.add(appointment);
                 }
             }
@@ -131,6 +134,28 @@ public class FeedbackHandler {
             return false;
         }
         
+        if(feedbackAlreadySubmitted("Doctor", patientId, appointmentId)){
+            return false;
+        }
+        
         return submitFeedback("Doctor", patientId, appointmentId, doctorId, rating, comment);
+    }
+    
+    private static boolean feedbackAlreadySubmitted(String feedbackType, String patientId, String appointmentId) throws IOException{
+        ArrayList<String[]> feedbacks = FileManager.readFile(FilePath.FEEDBACK.get());
+        
+        for(String[] feedback : feedbacks){
+            if(feedback.length >= 4){
+                String storedType = feedback[1];
+                String storedPatientId = feedback[2];
+                String storedAppointmentId = feedback[3];
+                
+                if(storedType.equals(feedbackType) && storedPatientId.equals(patientId) && storedAppointmentId.equals(appointmentId)){
+                    return true;
+                } 
+            }
+        }
+        
+        return false;
     }
 }
