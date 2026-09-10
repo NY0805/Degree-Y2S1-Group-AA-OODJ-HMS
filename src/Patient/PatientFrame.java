@@ -1959,6 +1959,7 @@ public class PatientFrame extends javax.swing.JFrame {
             boolean submitted = FeedbackHandler.submitDoctorFeedback(currentPatientId, appointmentId, rating, comment);
             if(submitted){
                 clearDoctorFeedbackForm();
+                loadFeedbackAppointments();
             }else{
                 JOptionPane.showMessageDialog(this, "Unable to submit feedback.");
             }
