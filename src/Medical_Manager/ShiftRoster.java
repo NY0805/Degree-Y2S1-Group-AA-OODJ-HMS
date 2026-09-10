@@ -166,13 +166,18 @@ public class ShiftRoster {
     }
     
     //combobox settings
-    public void filterAddShiftDoctorComboBox(JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
+    public void filterShiftDoctorComboBox(boolean isExport, JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         TreeSet<String> doctors = new TreeSet<>();
 
         cb_add_shift_doctor_assigned.removeAllItems();
-        cb_add_shift_doctor_assigned.addItem("Select Doctor");
+        if (isExport) {
+            cb_add_shift_doctor_assigned.addItem("All Doctor");
+        } else {
+            cb_add_shift_doctor_assigned.addItem("Select Doctor");
+        }
+        
         
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {

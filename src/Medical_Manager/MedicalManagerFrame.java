@@ -6,6 +6,13 @@ package Medical_Manager;
 
 import Main.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
+import com.itextpdf.kernel.colors.ColorConstants;
+import com.itextpdf.kernel.colors.DeviceRgb;
+import com.itextpdf.layout.element.Cell;
+import com.itextpdf.layout.element.Paragraph;
+import com.itextpdf.layout.element.Table;
+import com.itextpdf.layout.properties.TextAlignment;
+import com.itextpdf.layout.properties.UnitValue;
 import handler.LoginHandler;
 import handler.NavigationHandler;
 import java.awt.CardLayout;
@@ -114,6 +121,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         spinner_end_hour1.setEditor(new JSpinner.DateEditor(spinner_end_hour1, "HH:mm"));        
         spinner_shift_schedule_date.setEditor(new JSpinner.DateEditor(spinner_shift_schedule_date, "dd/MM/yyyy, EEEE"));
         spinner_shift_schedule_date1.setEditor(new JSpinner.DateEditor(spinner_shift_schedule_date1, "dd/MM/yyyy, EEEE"));
+        spinner_export_shift_startdate.setEditor(new JSpinner.DateEditor(spinner_export_shift_startdate, "dd/MM/yyyy, EEEE"));
+        spinner_export_shift_enddate.setEditor(new JSpinner.DateEditor(spinner_export_shift_enddate, "dd/MM/yyyy, EEEE"));
 
         //hide shift roster / checkup / assessment details initially unless specific row is selected
         modify_shift_pane.setVisible(false);
@@ -129,10 +138,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_cancel_modify_assessment.setVisible(false);
                
         //load selection into combobox
-        departmentObj.filterDptLocationComboBox(cb_select_dpt_location);
-        departmentObj.filterDptDoctorComboBox(cb_HOD);
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_add_shift_doctor_assigned, currentManagerId);
-        shiftRosterObj.filterAddShiftDoctorComboBox(cb_modify_shift_doctor_assigned, currentManagerId);
+        departmentObj.filterDptComboBox(cb_select_dpt_location, "location");  //department overview        
+        departmentObj.filterDptDoctorComboBox(cb_HOD); //add department dialog
+        departmentObj.filterDptComboBox(cb_export_shift_dpt, "department");  //export shift dialog
+        shiftRosterObj.filterShiftDoctorComboBox(true, cb_export_shift_doctor, currentManagerId); //export shift dialog
+        shiftRosterObj.filterShiftDoctorComboBox(false, cb_add_shift_doctor_assigned, currentManagerId); //add shift dialog
+        shiftRosterObj.filterShiftDoctorComboBox(false, cb_modify_shift_doctor_assigned, currentManagerId); //modify shift dialog
         checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false);
         checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true);
         assessmentObj.filterAssComboBox(cb_ass_status);
@@ -836,11 +847,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel44 = new javax.swing.JLabel();
         cb_export_shift_type = new javax.swing.JComboBox<>();
         jLabel46 = new javax.swing.JLabel();
-        cb_export_shift_startdate = new javax.swing.JComboBox<>();
         jLabel47 = new javax.swing.JLabel();
-        cb_export_shift_enddate = new javax.swing.JComboBox<>();
         btn_confirm_shift_cancel = new javax.swing.JButton();
         btn_confirm_shift_export = new javax.swing.JButton();
+        spinner_export_shift_startdate = new javax.swing.JSpinner();
+        spinner_export_shift_enddate = new javax.swing.JSpinner();
         main_bg = new javax.swing.JPanel();
         side_nav = new javax.swing.JPanel();
         logout_icon = new javax.swing.JLabel();
@@ -2439,35 +2450,27 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel14.setText("Department:");
 
         cb_export_shift_dpt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cb_export_shift_dpt.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel40.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel40.setForeground(new java.awt.Color(31, 78, 121));
         jLabel40.setText("Doctor:");
 
         cb_export_shift_doctor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cb_export_shift_doctor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel44.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel44.setForeground(new java.awt.Color(31, 78, 121));
         jLabel44.setText("Shift Type:");
 
         cb_export_shift_type.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cb_export_shift_type.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cb_export_shift_type.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Shift Type", "Morning", "Afternoon", "Night", "Leave" }));
 
         jLabel46.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel46.setForeground(new java.awt.Color(31, 78, 121));
         jLabel46.setText("Start Date:");
 
-        cb_export_shift_startdate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cb_export_shift_startdate.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
         jLabel47.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel47.setForeground(new java.awt.Color(31, 78, 121));
         jLabel47.setText("End Date:");
-
-        cb_export_shift_enddate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cb_export_shift_enddate.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         btn_confirm_shift_cancel.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btn_confirm_shift_cancel.setText("Cancel");
@@ -2477,35 +2480,38 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_confirm_shift_export.setText("Export");
         btn_confirm_shift_export.addActionListener(this::btn_confirm_shift_exportActionPerformed);
 
+        spinner_export_shift_startdate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        spinner_export_shift_startdate.setModel(new javax.swing.SpinnerDateModel(new java.util.Date(), null, null, java.util.Calendar.DAY_OF_WEEK));
+
+        spinner_export_shift_enddate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        spinner_export_shift_enddate.setModel(new javax.swing.SpinnerDateModel(new java.util.Date(), null, null, java.util.Calendar.DAY_OF_WEEK));
+
         javax.swing.GroupLayout jPanel18Layout = new javax.swing.GroupLayout(jPanel18);
         jPanel18.setLayout(jPanel18Layout);
         jPanel18Layout.setHorizontalGroup(
             jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel18Layout.createSequentialGroup()
+            .addGroup(jPanel18Layout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel47, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel40, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel46, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                 .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel18Layout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btn_confirm_shift_export)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(40, 40, 40)
                         .addComponent(btn_confirm_shift_cancel))
-                    .addGroup(jPanel18Layout.createSequentialGroup()
-                        .addGap(51, 51, 51)
-                        .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel47, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel40, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel46, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
-                        .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cb_export_shift_enddate, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(cb_export_shift_dpt, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(cb_export_shift_doctor, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(cb_export_shift_type, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(cb_export_shift_startdate, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addGap(51, 51, 51))
+                    .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(cb_export_shift_dpt, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(cb_export_shift_doctor, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(cb_export_shift_type, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(spinner_export_shift_startdate, javax.swing.GroupLayout.DEFAULT_SIZE, 184, Short.MAX_VALUE)
+                        .addComponent(spinner_export_shift_enddate)))
+                .addGap(27, 27, 27))
         );
         jPanel18Layout.setVerticalGroup(
             jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2525,11 +2531,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel46)
-                    .addComponent(cb_export_shift_startdate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(spinner_export_shift_startdate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel47)
-                    .addComponent(cb_export_shift_enddate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(spinner_export_shift_enddate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(33, 33, 33)
                 .addGroup(jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_confirm_shift_cancel)
@@ -5410,11 +5416,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            Department addDepartment = new Department();
-            String[] departmentData = {departmentId, departmentName, departmentDesc, headOfDepartment, 
-                location, operatingHours, String.valueOf(addDepartment.getTotalDoctor()), departmentStatus};
-            
-            addDepartment.createDepartment(departmentId, departmentData);
+            Department department = new Department(departmentId, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus);         
+            FileManager.updateData(false, department.getDptId(), department.getDepartmentHeader(), department.dptArrayList(), FilePath.DEPARTMENT.get(), null, "Department created successfully!");
             add_department_dialog.dispose();
             
             //clear all input
@@ -5484,7 +5487,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
             }
             
-            departmentObj.updateDepartment(selectedDepartmentId, departmentData);
+            FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), departmentData, FilePath.DEPARTMENT.get(), "Department updated successfully!", null);
             modify_department_dialog.dispose();
             
             //reload table
@@ -6166,8 +6169,70 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_export_shiftActionPerformed
 
     private void btn_confirm_shift_exportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_confirm_shift_exportActionPerformed
+        String department = String.valueOf(cb_export_shift_dpt.getSelectedItem());
+        String doctor = String.valueOf(cb_export_shift_doctor.getSelectedItem());
+        String shiftType = String.valueOf(cb_export_shift_type.getSelectedItem());
+        LocalDate startDate = LocalDate.parse(new SimpleDateFormat("dd/MM/yyyy").format(spinner_export_shift_startdate.getValue()), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        LocalDate endDate = LocalDate.parse(new SimpleDateFormat("dd/MM/yyyy").format(spinner_export_shift_enddate.getValue()), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+
         try {
-            ExportFunction.createTestPDF(this);
+            ExportFunction.createTestPDF(this, "Shift Roster", document -> {
+                Paragraph title = new Paragraph("Shift Roster").setBold().setFontSize(18).setTextAlignment(TextAlignment.CENTER);
+                document.add(title);
+
+                Table table = new Table(6);
+                table.setWidth(UnitValue.createPercentValue(100));  //ensure table width expand to fit page margin
+
+                String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor", "Date", "Working Hours"};
+                DeviceRgb headerColor = new DeviceRgb(70, 179, 156);
+                for (String header : headers) {
+                    table.addHeaderCell(
+                        new Cell()
+                            .add(new Paragraph(header).setBold())
+                            .setBackgroundColor(headerColor)
+                            .setFontColor(ColorConstants.WHITE)
+                            .setTextAlignment(TextAlignment.CENTER)
+                    );
+                }
+
+                ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+                ArrayList<String[]> filteredShift = new ArrayList<>();
+                for (String[] shift : shifts) {
+                    LocalDate shiftDate = LocalDate.parse(shift[5], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
+                    if (shiftDate.isBefore(startDate) || shiftDate.isAfter(endDate)) {
+                        continue;
+                    }
+                    if (!department.equals("All Department") && !shift[2].equals(department)) {
+                        continue;
+                    }
+                    if (!doctor.equals("All Doctor") && !shift[3].equals(doctor)) {
+                        continue;
+                    }
+                    if (!shiftType.equals("Select Shift Type") && !shift[1].equals(shiftType)) {
+                        continue;
+                    }
+                    filteredShift.add(shift);
+                }
+                
+                // Add filtered shift data
+                for (int i = 0; i < filteredShift.size(); i++) {
+                    String[] row = filteredShift.get(i);
+                    //i % 2 == 0 is to check current row is odd or even
+                    DeviceRgb rowColor = i % 2 == 0 ? new DeviceRgb(245, 248, 247) : new DeviceRgb(230, 240, 236);
+
+                    //create temporary list for values that want to show
+                    for (String value : new String[]{row[0], row[3], row[2], row[1], row[5], row[4]}) {
+                        table.addCell(new Cell()           //create new cell
+                            .add(new Paragraph(value))     //put text inside the cell
+                            .setBackgroundColor(rowColor)  //set row color according to odd or even
+                            .setPadding(5)
+                        );
+                    }
+                }
+                document.add(table);
+            });
+            export_shift_dialog.dispose();
+            
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Failed to export PDF: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -6272,8 +6337,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cb_checkup_status;
     private javax.swing.JComboBox<String> cb_export_shift_doctor;
     private javax.swing.JComboBox<String> cb_export_shift_dpt;
-    private javax.swing.JComboBox<String> cb_export_shift_enddate;
-    private javax.swing.JComboBox<String> cb_export_shift_startdate;
     private javax.swing.JComboBox<String> cb_export_shift_type;
     private javax.swing.JComboBox<String> cb_leave_request_status;
     private javax.swing.JComboBox<String> cb_leave_type;
@@ -6562,6 +6625,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JSpinner spinner_ass_fee1;
     private javax.swing.JSpinner spinner_end_hour;
     private javax.swing.JSpinner spinner_end_hour1;
+    private javax.swing.JSpinner spinner_export_shift_enddate;
+    private javax.swing.JSpinner spinner_export_shift_startdate;
     private javax.swing.JSpinner spinner_shift_schedule_date;
     private javax.swing.JSpinner spinner_shift_schedule_date1;
     private javax.swing.JSpinner spinner_start_hour;

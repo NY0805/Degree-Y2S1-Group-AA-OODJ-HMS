@@ -8,8 +8,10 @@ import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.Document;
+import com.itextpdf.layout.properties.UnitValue;
 import java.awt.Component;
 import java.io.File;
+import java.util.ArrayList;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
@@ -20,35 +22,25 @@ import javax.swing.JOptionPane;
  * @author user
  */
 public class ExportFunction {
-    public static void createTestPDF(Component parent) throws Exception {
+    public static void createTestPDF(Component parent, String filename, PdfContent content) throws Exception {
         
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Save PDF");
         fileChooser.setSelectedFile(new File("HMS_Report.pdf"));
 
-        int result = fileChooser.showSaveDialog(parent);
-
-        if (result != JFileChooser.APPROVE_OPTION) {
+        if (fileChooser.showSaveDialog(parent) != JFileChooser.APPROVE_OPTION) {
             return;
         }
 
-        File file = fileChooser.getSelectedFile();
+        PdfWriter writer = new PdfWriter(fileChooser.getSelectedFile().getAbsolutePath());
 
-        PdfWriter writer = new PdfWriter(file.getAbsolutePath());
         PdfDocument pdf = new PdfDocument(writer);
         Document document = new Document(pdf);
+        document.setMargins(40, 40, 40, 40);
 
-        document.add(new Paragraph("Hospital Management System"));
-        document.add(new Paragraph("Test PDF Report"));
-        
-        
-        
-
+        content.create(document);
         document.close();
-
-        JOptionPane.showMessageDialog(
-                parent,
-                "PDF exported successfully."
-        );
+        JOptionPane.showMessageDialog(parent, "PDF exported successfully!");
+        
     }
 }

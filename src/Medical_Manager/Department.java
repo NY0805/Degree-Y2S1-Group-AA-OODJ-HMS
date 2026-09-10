@@ -17,22 +17,22 @@ public class Department {
     private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus;
     private int totalDoctors;
     private static final String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors", "Status"};
-    private String departmentFile = FilePath.DEPARTMENT.get();
+    //private String departmentFile = FilePath.DEPARTMENT.get();
     private JTable departmentTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> dptTableSorter;
     private String[] originalData;
     
     //constructor
-    public Department() {
-        this.id = "DP000";
-        this.departmentName = null;
-        this.departmentDesc = null;
-        this.headOfDepartment = null;
-        this.location = null;
-        this.operatingHours = null;
+    public Department(String id, String dptName, String dptDesc, String HOD, String location, String operatingHours, String dptStatus) {
+        this.id = id;
+        this.departmentName = dptName;
+        this.departmentDesc = dptDesc;
+        this.headOfDepartment = HOD;
+        this.location = location;
+        this.operatingHours = operatingHours;
         this.totalDoctors = 0;
-        this.departmentStatus = null;
+        this.departmentStatus = dptStatus;
     }
     
     public Department(JTable departmentTable) {
@@ -56,8 +56,32 @@ public class Department {
         return dptTableSorter;
     }
     
+    public String getDptId() {
+        return id;
+    }
+    
     public String getDptName() {
         return departmentName;
+    }
+    
+    public String getDptDesc() {
+        return departmentDesc;
+    }
+    
+    public String getHOD() {
+        return headOfDepartment;
+    }
+    
+    public String getLocation() {
+        return location;
+    }
+    
+    public String getOperatingHours() {
+        return operatingHours;
+    }
+    
+    public String getdptStatus() {
+        return departmentStatus;
     }
     
     public int getTotalDoctor() {
@@ -84,26 +108,56 @@ public class Department {
         }
     }
     
-    public void createDepartment(String id, String[] departmentData) throws IOException {                
-        FileManager.updateData(false, id, headers, departmentData, departmentFile, null, "Department created successfully!");        
+    public String[] dptArrayList() {
+        return new String[] {
+            id,
+            departmentName,
+            departmentDesc,
+            headOfDepartment,
+            location,
+            operatingHours,
+            String.valueOf(totalDoctors),
+            departmentStatus
+        };
     }
     
-    public void updateDepartment(String id, String[] departmentData) throws IOException {
-        FileManager.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
-    }
+//    public void createDepartment(String id, String[] departmentData) throws IOException {                
+//        FileManager.updateData(false, id, headers, departmentData, departmentFile, null, "Department created successfully!");        
+//    }
     
-    public void filterDptLocationComboBox(JComboBox cb_select_dpt_location) throws IOException {
-        ArrayList<String[]> dataList = FileManager.readFile(departmentFile);
-        TreeSet<String> locations = new TreeSet<>(); //treeset is a java collection that store unique values in sorted order
+//    public void updateDepartment(String id, String[] departmentData) throws IOException {
+//        FileManager.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
+//    }
+    
+    public void filterDptComboBox(JComboBox combobox, String obj) throws IOException {
+        ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        
+        TreeSet<String> itemList = new TreeSet<>(); //treeset is a java collection that store unique values in sorted order
 
-        cb_select_dpt_location.removeAllItems();
-        cb_select_dpt_location.addItem("All Location"); //default  selection
-        for (String[] row : dataList) {
-            locations.add(row[4]);            
+        combobox.removeAllItems();
+        if (obj == null || obj.trim().isEmpty()) {
+            return;
         }
-        for (String location : locations) {
-            cb_select_dpt_location.addItem(location);
+        if (obj.equals("location")) {
+            combobox.addItem("All Location");
+            for (String[] row : departments) {
+                itemList.add(row[4]);            
+            }
+            for (String item : itemList) {
+                combobox.addItem(item);
+            }
+        } else if (obj.equals("department")) {
+            combobox.addItem("All Department");
+            for (String[] row : departments) {
+                itemList.add(row[1]);            
+            }
+            for (String item : itemList) {
+                combobox.addItem(item);
+            }
         }
+        
+        
     }
     
     public void filterDptDoctorComboBox(JComboBox cb_HOD) throws IOException {
