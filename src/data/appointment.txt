@@ -4,6 +4,7 @@ Patient Name: Jane Smith
 Date: 2026-09-10
 Time: 10:00 AM
 Status: Pending
+DoctorID: DT031
 --------------------------------------------------
 Slot ID: SL003
 Patient ID: PT003
@@ -11,6 +12,7 @@ Patient Name: Michael Lee
 Date: 2026-09-10
 Time: 11:00 AM
 Status: Pending
+Doctor ID: DT031
 --------------------------------------------------
 Slot ID: SL005
 Patient ID: PT005
@@ -18,3 +20,13 @@ Patient Name: David Kim
 Date: 2025-06-11
 Time: 02:30 PM
 Status: Pending
+Doctor ID: DT031
+--------------------------------------------------
+Slot ID: SL006
+Patient ID: PA369
+Patient Name: JYP
+Date: 2026-09-08
+Time: 10:00 AM
+Status: Completed
+Doctor ID: DT031
+--------------------------------------------------

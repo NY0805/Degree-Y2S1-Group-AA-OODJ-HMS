@@ -5,10 +5,12 @@
 package Patient;
 
 import com.formdev.flatlaf.FlatLightLaf;
+import handler.FeedbackHandler;
 import handler.LoginHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.io.IOException;
+import java.util.ArrayList;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
@@ -55,6 +57,7 @@ public class PatientFrame extends javax.swing.JFrame {
         progressProfile.setBorderPainted(false);
         
         loadProfileCompletion();  
+        loadPendingFeedback();
         
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
@@ -157,6 +160,40 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }
     
+    private void loadFeedbackAppointments(){
+        try{
+            ArrayList<String[]> appointments = FeedbackHandler.getCompletedAppointments(currentPatientId);
+            cmbAppointment.removeAllItems();
+            cmbAppointment.addItem("Select Appointment");
+            
+            for(String[] appointment : appointments){
+                cmbAppointment.addItem(appointment[0]);
+            }
+            
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load completed appointments", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void loadPendingFeedback(){
+        try{
+            int pendingCount = FeedbackHandler.getPendingFeedbackCount(currentPatientId);
+            
+            if(pendingCount == 0){
+                lblPendingFeedback.setText("You have no appointment waiting for feedback.");
+                lblPendingFeedback.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                btnGiveFeedback.setVisible(false);
+            }else{
+                lblPendingFeedback.setText("You have " + pendingCount + "appointment(s) waiting for feedback.");
+                btnGiveFeedback.setVisible(true);
+                btnGiveFeedback.setEnabled(true);
+            }
+        }catch(IOException e){
+            lblPendingFeedback.setText("Unable to load pending feedback.");
+            btnGiveFeedback.setVisible(false);
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -214,18 +251,19 @@ public class PatientFrame extends javax.swing.JFrame {
         btnGiveFeedback = new javax.swing.JButton();
         feedback = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
-        tabbedFeedback6 = new javax.swing.JTabbedPane();
+        tabbedFeedback = new javax.swing.JTabbedPane();
         pnlDoctorFeedback6 = new javax.swing.JPanel();
         jLabel41 = new javax.swing.JLabel();
         cmbAppointment = new javax.swing.JComboBox<>();
         jLabel42 = new javax.swing.JLabel();
-        lblDoctor6 = new javax.swing.JLabel();
+        lblDoctorFeedback = new javax.swing.JLabel();
         jLabel43 = new javax.swing.JLabel();
         cmbDoctorRating = new javax.swing.JComboBox<>();
         jLabel44 = new javax.swing.JLabel();
-        txtDoctorComment = new javax.swing.JTextField();
         btnSubmitDocFeedback = new javax.swing.JButton();
         btnClearDocFeedback = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtDoctorComment = new javax.swing.JTextArea();
         pnlClinicFeedback = new javax.swing.JPanel();
         jLabel45 = new javax.swing.JLabel();
         cmbClinicVisit = new javax.swing.JComboBox<>();
@@ -234,9 +272,10 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel47 = new javax.swing.JLabel();
         cmbClinicRating = new javax.swing.JComboBox<>();
         jLabel48 = new javax.swing.JLabel();
-        txtClinicComment = new javax.swing.JTextField();
         btnSubmitClinicFeedback = new javax.swing.JButton();
         btnClearClinicFeedback = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txtClinicComment = new javax.swing.JTextArea();
         appointment = new javax.swing.JPanel();
         tabbedAppointment = new javax.swing.JTabbedPane();
         pnlBookAppointment = new javax.swing.JPanel();
@@ -690,11 +729,14 @@ public class PatientFrame extends javax.swing.JFrame {
 
         pnlRecentActivity.setBackground(new java.awt.Color(255, 255, 255));
 
+        lblPendingFeedback.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+
         btnGiveFeedback.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnGiveFeedback.setForeground(new java.awt.Color(0, 102, 153));
         btnGiveFeedback.setText("Give Feedback");
         btnGiveFeedback.setBorder(null);
         btnGiveFeedback.setPreferredSize(new java.awt.Dimension(125, 28));
+        btnGiveFeedback.addActionListener(this::btnGiveFeedbackActionPerformed);
 
         javax.swing.GroupLayout pnlRecentActivityLayout = new javax.swing.GroupLayout(pnlRecentActivity);
         pnlRecentActivity.setLayout(pnlRecentActivityLayout);
@@ -729,9 +771,9 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel28.setForeground(new java.awt.Color(13, 59, 102));
         jLabel28.setText("Feedback");
 
-        tabbedFeedback6.setBackground(new java.awt.Color(255, 255, 255));
-        tabbedFeedback6.setForeground(new java.awt.Color(0, 102, 153));
-        tabbedFeedback6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        tabbedFeedback.setBackground(new java.awt.Color(255, 255, 255));
+        tabbedFeedback.setForeground(new java.awt.Color(0, 102, 153));
+        tabbedFeedback.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         pnlDoctorFeedback6.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -739,28 +781,37 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel41.setForeground(new java.awt.Color(0, 102, 153));
         jLabel41.setText("Select Appointment:");
 
-        cmbAppointment.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbAppointment.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Appointment" }));
+        cmbAppointment.addActionListener(this::cmbAppointmentActionPerformed);
 
         jLabel42.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel42.setForeground(new java.awt.Color(0, 102, 153));
         jLabel42.setText("Doctor:");
 
-        lblDoctor6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblDoctor6.setText("-");
+        lblDoctorFeedback.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblDoctorFeedback.setText("-");
 
         jLabel43.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel43.setForeground(new java.awt.Color(0, 102, 153));
         jLabel43.setText("Rating:");
 
-        cmbDoctorRating.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbDoctorRating.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Rating", "1", "2", "3", "4", "5" }));
 
         jLabel44.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel44.setForeground(new java.awt.Color(0, 102, 153));
         jLabel44.setText("Comment:");
 
         btnSubmitDocFeedback.setText("Submit");
+        btnSubmitDocFeedback.addActionListener(this::btnSubmitDocFeedbackActionPerformed);
 
         btnClearDocFeedback.setText("Clear");
+        btnClearDocFeedback.addActionListener(this::btnClearDocFeedbackActionPerformed);
+
+        txtDoctorComment.setColumns(20);
+        txtDoctorComment.setLineWrap(true);
+        txtDoctorComment.setRows(5);
+        txtDoctorComment.setWrapStyleWord(true);
+        jScrollPane2.setViewportView(txtDoctorComment);
 
         javax.swing.GroupLayout pnlDoctorFeedback6Layout = new javax.swing.GroupLayout(pnlDoctorFeedback6);
         pnlDoctorFeedback6.setLayout(pnlDoctorFeedback6Layout);
@@ -775,16 +826,16 @@ public class PatientFrame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDoctorFeedback6Layout.createSequentialGroup()
                 .addGap(0, 19, Short.MAX_VALUE)
                 .addGroup(pnlDoctorFeedback6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 700, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbDoctorRating, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel43, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel42, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel41, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtDoctorComment, javax.swing.GroupLayout.PREFERRED_SIZE, 699, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlDoctorFeedback6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(lblDoctor6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblDoctorFeedback, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(cmbAppointment, javax.swing.GroupLayout.Alignment.LEADING, 0, 326, Short.MAX_VALUE)))
-                .addGap(20, 20, 20))
+                .addGap(19, 19, 19))
         );
         pnlDoctorFeedback6Layout.setVerticalGroup(
             pnlDoctorFeedback6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -796,7 +847,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel42)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblDoctor6)
+                .addComponent(lblDoctorFeedback)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel43)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -804,27 +855,27 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel44)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtDoctorComment, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlDoctorFeedback6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnClearDocFeedback)
                     .addComponent(btnSubmitDocFeedback))
                 .addGap(30, 30, 30))
         );
 
-        tabbedFeedback6.addTab("Doctor Feedback", pnlDoctorFeedback6);
+        tabbedFeedback.addTab("Doctor Feedback", pnlDoctorFeedback6);
 
         pnlClinicFeedback.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel45.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel45.setForeground(new java.awt.Color(0, 102, 153));
-        jLabel45.setText("Select Clinic Visit");
+        jLabel45.setText("Select Completed Visit:");
 
         cmbClinicVisit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel46.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel46.setForeground(new java.awt.Color(0, 102, 153));
-        jLabel46.setText("Clinic:");
+        jLabel46.setText("Visit Details:");
 
         lblClinic.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblClinic.setText("-");
@@ -842,6 +893,13 @@ public class PatientFrame extends javax.swing.JFrame {
         btnSubmitClinicFeedback.setText("Submit");
 
         btnClearClinicFeedback.setText("Clear");
+        btnClearClinicFeedback.addActionListener(this::btnClearClinicFeedbackActionPerformed);
+
+        txtClinicComment.setColumns(20);
+        txtClinicComment.setLineWrap(true);
+        txtClinicComment.setRows(5);
+        txtClinicComment.setWrapStyleWord(true);
+        jScrollPane3.setViewportView(txtClinicComment);
 
         javax.swing.GroupLayout pnlClinicFeedbackLayout = new javax.swing.GroupLayout(pnlClinicFeedback);
         pnlClinicFeedback.setLayout(pnlClinicFeedbackLayout);
@@ -856,16 +914,16 @@ public class PatientFrame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlClinicFeedbackLayout.createSequentialGroup()
                 .addGap(0, 19, Short.MAX_VALUE)
                 .addGroup(pnlClinicFeedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 701, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel48, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbClinicRating, javax.swing.GroupLayout.PREFERRED_SIZE, 326, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel47, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel46, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel45, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtClinicComment, javax.swing.GroupLayout.PREFERRED_SIZE, 699, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlClinicFeedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(lblClinic, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(cmbClinicVisit, javax.swing.GroupLayout.Alignment.LEADING, 0, 326, Short.MAX_VALUE)))
-                .addGap(20, 20, 20))
+                .addGap(18, 18, 18))
         );
         pnlClinicFeedbackLayout.setVerticalGroup(
             pnlClinicFeedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -885,15 +943,15 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel48)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtClinicComment, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlClinicFeedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnClearClinicFeedback)
                     .addComponent(btnSubmitClinicFeedback))
                 .addGap(30, 30, 30))
         );
 
-        tabbedFeedback6.addTab("Clinic Visit Feedback", pnlClinicFeedback);
+        tabbedFeedback.addTab("Clinic Visit Feedback", pnlClinicFeedback);
 
         javax.swing.GroupLayout feedbackLayout = new javax.swing.GroupLayout(feedback);
         feedback.setLayout(feedbackLayout);
@@ -903,7 +961,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addGap(26, 26, 26)
                 .addGroup(feedbackLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 167, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tabbedFeedback6, javax.swing.GroupLayout.PREFERRED_SIZE, 738, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(tabbedFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 738, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(36, Short.MAX_VALUE))
         );
         feedbackLayout.setVerticalGroup(
@@ -912,7 +970,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addGap(24, 24, 24)
                 .addComponent(jLabel28, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(tabbedFeedback6, javax.swing.GroupLayout.PREFERRED_SIZE, 501, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tabbedFeedback, javax.swing.GroupLayout.PREFERRED_SIZE, 501, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(49, Short.MAX_VALUE))
         );
 
@@ -1796,6 +1854,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
     private void lblHomeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblHomeMouseClicked
         loadProfileCompletion();
+        loadPendingFeedback();
         CardLayout homeCard = (CardLayout) card_layout_container.getLayout();
         homeCard.show(card_layout_container, "home");
     }//GEN-LAST:event_lblHomeMouseClicked
@@ -1806,6 +1865,7 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_lblAppointmentMouseClicked
 
     private void lblFeedbackMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFeedbackMouseClicked
+        loadFeedbackAppointments();
         CardLayout feedbackCard = (CardLayout) card_layout_container.getLayout();
         feedbackCard.show(card_layout_container, "feedback");
     }//GEN-LAST:event_lblFeedbackMouseClicked
@@ -1874,6 +1934,88 @@ public class PatientFrame extends javax.swing.JFrame {
         profileCard.show(card_layout_container, "profile");
     }//GEN-LAST:event_btnCompleteProfileActionPerformed
 
+    private void cmbAppointmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbAppointmentActionPerformed
+        String selectedAppointment = (String) cmbAppointment.getSelectedItem();
+        
+        if(selectedAppointment == null || selectedAppointment.equals("Select Appointment")){
+            lblDoctorFeedback.setText("-");
+            return;
+        }
+        
+        try{
+            String[] appointment = FeedbackHandler.getAppointmentById(selectedAppointment);
+            if(appointment == null){
+                lblDoctorFeedback.setText("-");
+                return;
+            }
+            
+            String doctorId = appointment[6];
+            String doctorName = FeedbackHandler.getDoctorNameById(doctorId);
+            
+            if(doctorName == null){
+                lblDoctorFeedback.setText("Unavailable.");
+            }else{
+                lblDoctorFeedback.setText("DR. " + doctorName);
+            }
+            
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this,"Unable to load doctor.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_cmbAppointmentActionPerformed
+
+    private void btnSubmitDocFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitDocFeedbackActionPerformed
+        String appointmentId = (String) cmbAppointment.getSelectedItem();
+        
+        if(appointmentId == null ||appointmentId.equals("Select Appointment")){
+            JOptionPane.showMessageDialog(this, "Please select an appointment.");
+            return;
+        }
+        
+        if(cmbDoctorRating.getSelectedIndex() == 0){
+            JOptionPane.showMessageDialog(this, "Please select a rating.");
+            return;
+        }
+        
+        int rating = Integer.parseInt(cmbDoctorRating.getSelectedItem().toString());
+        String comment = txtDoctorComment.getText();
+        
+        try{
+            boolean submitted = FeedbackHandler.submitDoctorFeedback(currentPatientId, appointmentId, rating, comment);
+            if(submitted){
+                clearDoctorFeedbackForm();
+                loadFeedbackAppointments();
+                loadPendingFeedback();
+            }else{
+                JOptionPane.showMessageDialog(this, "Unable to submit feedback.");
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to save feedback.", "Submission Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSubmitDocFeedbackActionPerformed
+
+    private void btnClearClinicFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearClinicFeedbackActionPerformed
+        
+    }//GEN-LAST:event_btnClearClinicFeedbackActionPerformed
+
+    private void btnClearDocFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearDocFeedbackActionPerformed
+        clearDoctorFeedbackForm();
+    }//GEN-LAST:event_btnClearDocFeedbackActionPerformed
+
+    private void btnGiveFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGiveFeedbackActionPerformed
+        loadFeedbackAppointments();
+        tabbedFeedback.setSelectedIndex(0);
+        
+        CardLayout feedbackCard = (CardLayout) card_layout_container.getLayout();
+        feedbackCard.show(card_layout_container, "feedback");
+    }//GEN-LAST:event_btnGiveFeedbackActionPerformed
+
+    private void clearDoctorFeedbackForm(){
+        cmbAppointment.setSelectedIndex(0);
+        lblDoctorFeedback.setText("-");
+        cmbDoctorRating.setSelectedIndex(0);
+        txtDoctorComment.setText("");
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -1985,6 +2127,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel77;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lb_HMS;
     private javax.swing.JLabel lb_logout;
     private javax.swing.JLabel lblAppointment;
@@ -1994,7 +2138,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblDOB;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblDoctor;
-    private javax.swing.JLabel lblDoctor6;
+    private javax.swing.JLabel lblDoctorFeedback;
     private javax.swing.JLabel lblDoctorName;
     private javax.swing.JLabel lblFeedback;
     private javax.swing.JLabel lblGender;
@@ -2043,16 +2187,16 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrPrescription;
     private javax.swing.JPanel side_nav;
     private javax.swing.JTabbedPane tabbedAppointment;
-    private javax.swing.JTabbedPane tabbedFeedback6;
+    private javax.swing.JTabbedPane tabbedFeedback;
     private javax.swing.JTable tblAppointments;
     private javax.swing.JTable tblAvailableSlots;
     private javax.swing.JTable tblMedicalHistory;
     private javax.swing.JTextField txtAllergies;
     private javax.swing.JTextField txtCity;
-    private javax.swing.JTextField txtClinicComment;
+    private javax.swing.JTextArea txtClinicComment;
     private javax.swing.JTextField txtDate;
     private javax.swing.JTextArea txtDiagnosis;
-    private javax.swing.JTextField txtDoctorComment;
+    private javax.swing.JTextArea txtDoctorComment;
     private javax.swing.JTextArea txtDoctorNotes;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtEmergencyNum;

@@ -18,7 +18,7 @@ public class FeedbackHandler {
 
     private static final String[] feedbackHeader = {"Feedback ID", "Feedback Type", "Patient ID", "Appointment ID", "ID", "Rating", "Comment", "Submit Time"};
     
-    public boolean submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
+    public static boolean submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
         
         if (!Validator.validateRating(rating)){
             return false;
@@ -72,5 +72,94 @@ public class FeedbackHandler {
         }
         
         return false;
+    }
+    
+    public static ArrayList<String[]> getCompletedAppointments(String patientId) throws IOException{
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        ArrayList<String[]> completedAppointments = new ArrayList<>();
+        
+        for(String[] appointment : appointments){
+            if (appointment.length >= 7){
+                String appointmentId = appointment[0];
+                String storedPatientId = appointment[1];
+                String status = appointment[5];
+                
+                boolean alreadySubmitted = feedbackAlreadySubmitted("Doctor", patientId, appointmentId);
+                
+                if(storedPatientId.equals(patientId) && status.equals("Completed") &&!alreadySubmitted){
+                    completedAppointments.add(appointment);
+                }
+            }
+        }
+        
+        return completedAppointments;
+    }
+    
+    public static String[] getAppointmentById(String appointmentId) throws IOException{
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        for(String[] appointment : appointments){
+            if(appointment.length >= 7 && appointment[0].equals(appointmentId)){
+                return appointment;
+            }
+        }
+        
+        return null;
+    }
+    
+    public static String getDoctorNameById(String doctorId) throws IOException{
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        for(String[] doctor : doctors){
+            if(doctor.length >= 5 && doctor[0].equals(doctorId)){
+                return doctor[1];
+            }
+        }
+        
+        return null;
+    }
+    
+    public static boolean submitDoctorFeedback(String patientId, String appointmentId, int rating, String comment) throws IOException{
+        String[] appointment = getAppointmentById(appointmentId);
+        if(appointment == null || appointment.length < 7){
+            return false;
+        }
+        
+        String storedPatientId = appointment[1];
+        String status = appointment[5];
+        String doctorId = appointment[6];
+        if(!storedPatientId.equals(patientId)){
+            return false;
+        }
+        
+        if(!status.equals("Completed")){
+            return false;
+        }
+        
+        if(feedbackAlreadySubmitted("Doctor", patientId, appointmentId)){
+            return false;
+        }
+        
+        return submitFeedback("Doctor", patientId, appointmentId, doctorId, rating, comment);
+    }
+    
+    private static boolean feedbackAlreadySubmitted(String feedbackType, String patientId, String appointmentId) throws IOException{
+        ArrayList<String[]> feedbacks = FileManager.readFile(FilePath.FEEDBACK.get());
+        
+        for(String[] feedback : feedbacks){
+            if(feedback.length >= 4){
+                String storedType = feedback[1];
+                String storedPatientId = feedback[2];
+                String storedAppointmentId = feedback[3];
+                
+                if(storedType.equals(feedbackType) && storedPatientId.equals(patientId) && storedAppointmentId.equals(appointmentId)){
+                    return true;
+                } 
+            }
+        }
+        
+        return false;
+    }
+    
+    public static int getPendingFeedbackCount(String patientId) throws IOException{
+        return getCompletedAppointments(patientId).size();
     }
 }
