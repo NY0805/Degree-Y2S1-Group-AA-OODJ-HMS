@@ -1037,18 +1037,18 @@
                               <Group type="102" alignment="1" attributes="0">
                                   <EmptySpace min="0" pref="19" max="32767" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jScrollPane2" min="-2" pref="700" max="-2" attributes="0"/>
                                       <Component id="jLabel44" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="cmbDoctorRating" alignment="0" min="-2" pref="326" max="-2" attributes="0"/>
                                       <Component id="jLabel43" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="jLabel42" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="jLabel41" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
-                                      <Component id="txtDoctorComment" alignment="0" min="-2" pref="699" max="-2" attributes="0"/>
                                       <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                          <Component id="lblDoctor6" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="lblDoctorFeedback" alignment="0" max="32767" attributes="0"/>
                                           <Component id="cmbAppointment" alignment="0" pref="326" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
-                                  <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -1062,7 +1062,7 @@
                                   <EmptySpace max="32767" attributes="0"/>
                                   <Component id="jLabel42" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="lblDoctor6" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblDoctorFeedback" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabel43" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
@@ -1070,8 +1070,8 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabel44" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="txtDoctorComment" min="-2" pref="194" max="-2" attributes="0"/>
-                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                  <Component id="jScrollPane2" min="-2" pref="206" max="-2" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="btnClearDocFeedback" alignment="0" min="-2" max="-2" attributes="0"/>
                                       <Component id="btnSubmitDocFeedback" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -1096,14 +1096,14 @@
                         <Component class="javax.swing.JComboBox" name="cmbAppointment">
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                              <StringArray count="4">
-                                <StringItem index="0" value="Item 1"/>
-                                <StringItem index="1" value="Item 2"/>
-                                <StringItem index="2" value="Item 3"/>
-                                <StringItem index="3" value="Item 4"/>
+                              <StringArray count="1">
+                                <StringItem index="0" value="Select Appointment"/>
                               </StringArray>
                             </Property>
                           </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbAppointmentActionPerformed"/>
+                          </Events>
                           <AuxValues>
                             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                           </AuxValues>
@@ -1119,7 +1119,7 @@
                             <Property name="text" type="java.lang.String" value="Doctor:"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JLabel" name="lblDoctor6">
+                        <Component class="javax.swing.JLabel" name="lblDoctorFeedback">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                               <Font name="Segoe UI" size="14" style="0"/>
@@ -1141,11 +1141,13 @@
                         <Component class="javax.swing.JComboBox" name="cmbDoctorRating">
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                              <StringArray count="4">
-                                <StringItem index="0" value="Item 1"/>
-                                <StringItem index="1" value="Item 2"/>
-                                <StringItem index="2" value="Item 3"/>
-                                <StringItem index="3" value="Item 4"/>
+                              <StringArray count="6">
+                                <StringItem index="0" value="Select Rating"/>
+                                <StringItem index="1" value="1"/>
+                                <StringItem index="2" value="2"/>
+                                <StringItem index="3" value="3"/>
+                                <StringItem index="4" value="4"/>
+                                <StringItem index="5" value="5"/>
                               </StringArray>
                             </Property>
                           </Properties>
@@ -1164,18 +1166,39 @@
                             <Property name="text" type="java.lang.String" value="Comment:"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JTextField" name="txtDoctorComment">
-                        </Component>
                         <Component class="javax.swing.JButton" name="btnSubmitDocFeedback">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Submit"/>
                           </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSubmitDocFeedbackActionPerformed"/>
+                          </Events>
                         </Component>
                         <Component class="javax.swing.JButton" name="btnClearDocFeedback">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Clear"/>
                           </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnClearDocFeedbackActionPerformed"/>
+                          </Events>
                         </Component>
+                        <Container class="javax.swing.JScrollPane" name="jScrollPane2">
+                          <AuxValues>
+                            <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                          </AuxValues>
+
+                          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                          <SubComponents>
+                            <Component class="javax.swing.JTextArea" name="txtDoctorComment">
+                              <Properties>
+                                <Property name="columns" type="int" value="20"/>
+                                <Property name="lineWrap" type="boolean" value="true"/>
+                                <Property name="rows" type="int" value="5"/>
+                                <Property name="wrapStyleWord" type="boolean" value="true"/>
+                              </Properties>
+                            </Component>
+                          </SubComponents>
+                        </Container>
                       </SubComponents>
                     </Container>
                     <Container class="javax.swing.JPanel" name="pnlClinicFeedback">
@@ -1205,18 +1228,18 @@
                               <Group type="102" alignment="1" attributes="0">
                                   <EmptySpace min="0" pref="19" max="32767" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="jScrollPane3" min="-2" pref="701" max="-2" attributes="0"/>
                                       <Component id="jLabel48" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="cmbClinicRating" alignment="0" min="-2" pref="326" max="-2" attributes="0"/>
                                       <Component id="jLabel47" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="jLabel46" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
                                       <Component id="jLabel45" alignment="0" min="-2" pref="181" max="-2" attributes="0"/>
-                                      <Component id="txtClinicComment" alignment="0" min="-2" pref="699" max="-2" attributes="0"/>
                                       <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
                                           <Component id="lblClinic" alignment="0" max="32767" attributes="0"/>
                                           <Component id="cmbClinicVisit" alignment="0" pref="326" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
-                                  <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                         </DimensionLayout>
@@ -1238,8 +1261,8 @@
                                   <EmptySpace max="-2" attributes="0"/>
                                   <Component id="jLabel48" min="-2" max="-2" attributes="0"/>
                                   <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="txtClinicComment" min="-2" pref="194" max="-2" attributes="0"/>
-                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                  <Component id="jScrollPane3" min="-2" pref="206" max="-2" attributes="0"/>
+                                  <EmptySpace max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Component id="btnClearClinicFeedback" alignment="0" min="-2" max="-2" attributes="0"/>
                                       <Component id="btnSubmitClinicFeedback" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -1332,8 +1355,6 @@
                             <Property name="text" type="java.lang.String" value="Comment:"/>
                           </Properties>
                         </Component>
-                        <Component class="javax.swing.JTextField" name="txtClinicComment">
-                        </Component>
                         <Component class="javax.swing.JButton" name="btnSubmitClinicFeedback">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Submit"/>
@@ -1343,7 +1364,27 @@
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Clear"/>
                           </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnClearClinicFeedbackActionPerformed"/>
+                          </Events>
                         </Component>
+                        <Container class="javax.swing.JScrollPane" name="jScrollPane3">
+                          <AuxValues>
+                            <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                          </AuxValues>
+
+                          <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                          <SubComponents>
+                            <Component class="javax.swing.JTextArea" name="txtClinicComment">
+                              <Properties>
+                                <Property name="columns" type="int" value="20"/>
+                                <Property name="lineWrap" type="boolean" value="true"/>
+                                <Property name="rows" type="int" value="5"/>
+                                <Property name="wrapStyleWord" type="boolean" value="true"/>
+                              </Properties>
+                            </Component>
+                          </SubComponents>
+                        </Container>
                       </SubComponents>
                     </Container>
                   </SubComponents>
