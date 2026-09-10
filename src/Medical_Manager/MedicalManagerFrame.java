@@ -4,6 +4,8 @@
  */
 package Medical_Manager;
 
+import FileExport.Exporter;
+import FileExport.ShiftExporter;
 import Main.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
 import com.itextpdf.kernel.colors.ColorConstants;
@@ -38,14 +40,12 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
-import javax.swing.JTable;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import model.FilePath;
-import model.User;
 import util.*;
-import static util.FileManager.readFile;
+//import static util.FileManager.readFile;
 
 /**
  *
@@ -5425,7 +5425,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             //update total department panel
             lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
-            lb_total_dpt.setText(String.valueOf(readFile(FilePath.DEPARTMENT.get()).size()));
+            lb_total_dpt.setText(String.valueOf(FileManager.readFile(FilePath.DEPARTMENT.get()).size()));
             
             //reload table
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
@@ -6175,67 +6175,22 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         LocalDate startDate = LocalDate.parse(new SimpleDateFormat("dd/MM/yyyy").format(spinner_export_shift_startdate.getValue()), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         LocalDate endDate = LocalDate.parse(new SimpleDateFormat("dd/MM/yyyy").format(spinner_export_shift_enddate.getValue()), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
+        Exporter exporter = new Exporter(this, "Shift Roster.pdf", document -> {
+            ShiftExporter shiftExporter = new ShiftExporter(document);
+            shiftExporter.createShiftPdf(
+                department,
+                doctor,
+                shiftType,
+                startDate,
+                endDate
+            );
+        });
         try {
-            ExportFunction.createTestPDF(this, "Shift Roster", document -> {
-                Paragraph title = new Paragraph("Shift Roster").setBold().setFontSize(18).setTextAlignment(TextAlignment.CENTER);
-                document.add(title);
-
-                Table table = new Table(6);
-                table.setWidth(UnitValue.createPercentValue(100));  //ensure table width expand to fit page margin
-
-                String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor", "Date", "Working Hours"};
-                DeviceRgb headerColor = new DeviceRgb(70, 179, 156);
-                for (String header : headers) {
-                    table.addHeaderCell(
-                        new Cell()
-                            .add(new Paragraph(header).setBold())
-                            .setBackgroundColor(headerColor)
-                            .setFontColor(ColorConstants.WHITE)
-                            .setTextAlignment(TextAlignment.CENTER)
-                    );
-                }
-
-                ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
-                ArrayList<String[]> filteredShift = new ArrayList<>();
-                for (String[] shift : shifts) {
-                    LocalDate shiftDate = LocalDate.parse(shift[5], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
-                    if (shiftDate.isBefore(startDate) || shiftDate.isAfter(endDate)) {
-                        continue;
-                    }
-                    if (!department.equals("All Department") && !shift[2].equals(department)) {
-                        continue;
-                    }
-                    if (!doctor.equals("All Doctor") && !shift[3].equals(doctor)) {
-                        continue;
-                    }
-                    if (!shiftType.equals("Select Shift Type") && !shift[1].equals(shiftType)) {
-                        continue;
-                    }
-                    filteredShift.add(shift);
-                }
-                
-                // Add filtered shift data
-                for (int i = 0; i < filteredShift.size(); i++) {
-                    String[] row = filteredShift.get(i);
-                    //i % 2 == 0 is to check current row is odd or even
-                    DeviceRgb rowColor = i % 2 == 0 ? new DeviceRgb(245, 248, 247) : new DeviceRgb(230, 240, 236);
-
-                    //create temporary list for values that want to show
-                    for (String value : new String[]{row[0], row[3], row[2], row[1], row[5], row[4]}) {
-                        table.addCell(new Cell()           //create new cell
-                            .add(new Paragraph(value))     //put text inside the cell
-                            .setBackgroundColor(rowColor)  //set row color according to odd or even
-                            .setPadding(5)
-                        );
-                    }
-                }
-                document.add(table);
-            });
-            export_shift_dialog.dispose();
-            
+            exporter.createPdf();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Failed to export PDF: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            System.err.println("Error: " + e.getMessage());
         }
+        export_shift_dialog.dispose();
     }//GEN-LAST:event_btn_confirm_shift_exportActionPerformed
 
     private void btn_confirm_shift_cancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_confirm_shift_cancelActionPerformed
