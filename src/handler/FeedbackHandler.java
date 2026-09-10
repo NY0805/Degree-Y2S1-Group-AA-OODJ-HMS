@@ -18,7 +18,7 @@ public class FeedbackHandler {
 
     private static final String[] feedbackHeader = {"Feedback ID", "Feedback Type", "Patient ID", "Appointment ID", "ID", "Rating", "Comment", "Submit Time"};
     
-    public boolean submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
+    public static boolean submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
         
         if (!Validator.validateRating(rating)){
             return false;
@@ -72,5 +72,65 @@ public class FeedbackHandler {
         }
         
         return false;
+    }
+    
+    public static ArrayList<String[]> getCompletedAppointments(String patientId) throws IOException{
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        ArrayList<String[]> completedAppointments = new ArrayList<>();
+        
+        for(String[] appointment : appointments){
+            if (appointment.length >= 7){
+                String storedPatientId = appointment[1];
+                String status = appointment[5];
+                
+                if(storedPatientId.equals(patientId) && status.equals("Completed")){
+                    completedAppointments.add(appointment);
+                }
+            }
+        }
+        
+        return completedAppointments;
+    }
+    
+    public static String[] getAppointmentById(String appointmentId) throws IOException{
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        for(String[] appointment : appointments){
+            if(appointment.length >= 7 && appointment[0].equals(appointmentId)){
+                return appointment;
+            }
+        }
+        
+        return null;
+    }
+    
+    public static String getDoctorNameById(String doctorId) throws IOException{
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        for(String[] doctor : doctors){
+            if(doctor.length >= 5 && doctor[0].equals(doctorId)){
+                return doctor[1];
+            }
+        }
+        
+        return null;
+    }
+    
+    public static boolean submitDoctorFeedback(String patientId, String appointmentId, int rating, String comment) throws IOException{
+        String[] appointment = getAppointmentById(appointmentId);
+        if(appointment == null || appointment.length < 7){
+            return false;
+        }
+        
+        String storedPatientId = appointment[1];
+        String status = appointment[5];
+        String doctorId = appointment[6];
+        if(!storedPatientId.equals(patientId)){
+            return false;
+        }
+        
+        if(!status.equals("Completed")){
+            return false;
+        }
+        
+        return submitFeedback("Doctor", patientId, appointmentId, doctorId, rating, comment);
     }
 }
