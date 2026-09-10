@@ -158,4 +158,8 @@ public class FeedbackHandler {
         
         return false;
     }
+    
+    public static int getPendingFeedbackCount(String patientId) throws IOException{
+        return getCompletedAppointments(patientId).size();
+    }
 }
