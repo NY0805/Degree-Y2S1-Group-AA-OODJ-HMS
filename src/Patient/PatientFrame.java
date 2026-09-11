@@ -11,11 +11,17 @@ import handler.LoginHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
+import javax.swing.table.DefaultTableModel;
 import model.User;
 
 /**
@@ -36,6 +42,8 @@ public class PatientFrame extends javax.swing.JFrame {
         initComponents();
         
         this.currentPatientId = patientId;
+        
+        configureAppointmentDateSpinner();
         
         GroupLayout layout = (GroupLayout) pnlProfileCompletion.getLayout();
         layout.setHonorsVisibility(btnCompleteProfile, false);
@@ -71,6 +79,19 @@ public class PatientFrame extends javax.swing.JFrame {
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
     }
     
+    private void configureAppointmentDateSpinner(){
+        Date today = new Date();
+        
+        SpinnerDateModel dateModel = new SpinnerDateModel(today, null, null, Calendar.DAY_OF_MONTH);
+        
+        spnAppointmentDate.setModel(dateModel);
+        spnAppointmentDate.setEditor(new JSpinner.DateEditor(spnAppointmentDate, "yyyy-MM-dd"));
+        
+        JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spnAppointmentDate, "yyyy-MM-dd");
+        spnAppointmentDate.setEditor(dateEditor);
+        dateEditor.getTextField().setEditable(true);
+        spnAppointmentDate.setEnabled(true);
+    }
     private void loadProfile(){
         try{
             currentPatient = (Patient)LoginHandler.getUserData(currentPatientId);
@@ -241,6 +262,24 @@ public class PatientFrame extends javax.swing.JFrame {
         int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to clear the form?", "Confirm Clear", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         return choice == JOptionPane.YES_OPTION;
     }
+    
+    private void displayAvailableSlots(ArrayList<String[]> slots){
+        DefaultTableModel tableModel = (DefaultTableModel) tblAvailableSlots.getModel();
+        tableModel.setRowCount(0);
+        for(String[] slot : slots){
+            tableModel.addRow(slot);
+        }
+    }
+    
+    private void loadAllAvailableSlots(){
+        try{
+            ArrayList<String[]> slots = AppointmentHandler.getAvailableSlots();
+            displayAvailableSlots(slots);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load available slots", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+        
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -331,11 +370,11 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel51 = new javax.swing.JLabel();
         cmbDoctor = new javax.swing.JComboBox<>();
         cmbSpeciality = new javax.swing.JComboBox<>();
-        txtDate = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
         scrAvailableSlots = new javax.swing.JScrollPane();
         tblAvailableSlots = new javax.swing.JTable();
         btnBook = new javax.swing.JButton();
+        spnAppointmentDate = new javax.swing.JSpinner();
         pnlMyAppointment = new javax.swing.JPanel();
         scrMyAppointment = new javax.swing.JScrollPane();
         tblAppointments = new javax.swing.JTable();
@@ -1052,23 +1091,24 @@ public class PatientFrame extends javax.swing.JFrame {
         cmbSpeciality.addActionListener(this::cmbSpecialityActionPerformed);
 
         btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
         tblAvailableSlots.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Slot ID", "Doctor", "Speciality", "Date", "Time", "Room", "Availability"
+                "Slot ID", "Doctor", "Speciality", "Date", "Time"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -1100,7 +1140,7 @@ public class PatientFrame extends javax.swing.JFrame {
                         .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(cmbDoctor, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(cmbSpeciality, 0, 184, Short.MAX_VALUE)
-                            .addComponent(txtDate))
+                            .addComponent(spnAppointmentDate))
                         .addGap(18, 18, 18)
                         .addComponent(btnSearch)
                         .addContainerGap(350, Short.MAX_VALUE))
@@ -1126,8 +1166,8 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel51)
-                    .addComponent(txtDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSearch))
+                    .addComponent(btnSearch)
+                    .addComponent(spnAppointmentDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(scrAvailableSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 324, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1912,6 +1952,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
     private void lblAppointmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAppointmentMouseClicked
         loadAppointmentSpecialities();
+        loadAllAvailableSlots();
         CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
         appointmentCard.show(card_layout_container, "appointment");
     }//GEN-LAST:event_lblAppointmentMouseClicked
@@ -2141,6 +2182,39 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_cmbSpecialityActionPerformed
 
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        String selectedSpeciality = (String) cmbSpeciality.getSelectedItem();
+        String selectedDoctor = (String) cmbDoctor.getSelectedItem();
+        if(selectedSpeciality == null || selectedSpeciality.equals("Select Speciality")){
+            JOptionPane.showMessageDialog(this, "Please select a speciality.");
+            return;
+        }
+        
+        if(selectedDoctor == null || selectedDoctor.equals("Select Doctor")){
+            JOptionPane.showMessageDialog(this, "Please select a doctor.");
+            return;
+        }
+        
+        Date selectedDate = (Date) spnAppointmentDate.getValue();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        String formattedDate = formatter.format(selectedDate);
+ 
+        //manual input
+        try{
+            spnAppointmentDate.commitEdit();
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(this, "Please enter a valid date.");
+            return;
+        }
+        
+        try{
+            ArrayList<String[]> slots = AppointmentHandler.searchAvailableSlots(selectedSpeciality, selectedDoctor, formattedDate);
+            displayAvailableSlots(slots);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to search available slots.", "Search Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSearchActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2311,6 +2385,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrMyAppointment;
     private javax.swing.JScrollPane scrPrescription;
     private javax.swing.JPanel side_nav;
+    private javax.swing.JSpinner spnAppointmentDate;
     private javax.swing.JTabbedPane tabbedAppointment;
     private javax.swing.JTabbedPane tabbedFeedback;
     private javax.swing.JTable tblAppointments;
@@ -2319,7 +2394,6 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JTextField txtAllergies;
     private javax.swing.JTextField txtCity;
     private javax.swing.JTextArea txtClinicComment;
-    private javax.swing.JTextField txtDate;
     private javax.swing.JTextArea txtDiagnosis;
     private javax.swing.JTextArea txtDoctorComment;
     private javax.swing.JTextArea txtDoctorNotes;
