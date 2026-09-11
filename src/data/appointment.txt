@@ -1,32 +1,32 @@
 Slot ID: SL002
-Patient ID: PT002
-Patient Name: Jane Smith
-Date: 2026-09-10
-Time: 10:00 AM
-Status: Pending
-DoctorID: DT031
+Date: PT002
+Patient ID: Jane Smith
+Patient Name: 2026-09-10
+Start Time: 10:00 AM
+End Time: Pending
+Status: Completed
 --------------------------------------------------
 Slot ID: SL003
-Patient ID: PT003
-Patient Name: Michael Lee
-Date: 2026-09-10
-Time: 11:00 AM
-Status: Pending
-Doctor ID: DT031
+Date: PT003
+Patient ID: Michael Lee
+Patient Name: 2026-09-10
+Start Time: 11:00 AM
+End Time: Pending
+Status: DT031
 --------------------------------------------------
 Slot ID: SL005
-Patient ID: PT005
-Patient Name: David Kim
-Date: 2025-06-11
-Time: 02:30 PM
-Status: Pending
-Doctor ID: DT031
+Date: PT005
+Patient ID: David Kim
+Patient Name: 2025-06-11
+Start Time: 02:30 PM
+End Time: Pending
+Status: DT031
 --------------------------------------------------
 Slot ID: SL006
-Patient ID: PA369
-Patient Name: JYP
-Date: 2026-09-08
-Time: 10:00 AM
-Status: Completed
-Doctor ID: DT031
+Date: PA369
+Patient ID: JYP
+Patient Name: 2026-09-08
+Start Time: 10:00 AM
+End Time: Completed
+Status: DT031
 --------------------------------------------------
