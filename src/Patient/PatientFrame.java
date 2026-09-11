@@ -2048,7 +2048,7 @@ public class PatientFrame extends javax.swing.JFrame {
             String date = appointment[3];
             String time = appointment[4];
             
-            lblClinic.setText("Date: " + date + "| Time: " + time);
+            lblClinic.setText("Date: " + date + " | Time: " + time);
         }catch(IOException e){
             lblClinic.setText("Unable to load visit details.");
         }
