@@ -159,7 +159,70 @@ public class FeedbackHandler {
         return false;
     }
     
+    public static ArrayList<String[]> getCompletedClinicVisits(String patientId) throws IOException{
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        ArrayList<String[]> completedVisits = new ArrayList<>();
+        
+        for(String[] appointment : appointments){
+            if(appointment.length >= 7){
+                String appointmentId = appointment[0];
+                String storedPatientId = appointment[1];
+                String status = appointment[5];
+                
+                boolean alreadySubmitted = feedbackAlreadySubmitted ("Clinic Visit", patientId, appointmentId);
+                if(storedPatientId.equals(patientId) && status.equals("Completed") && !alreadySubmitted){
+                    completedVisits.add(appointment);
+                }
+            }
+        }
+        
+        return completedVisits;
+    }
+    
+    public static boolean submitClinicVisitFeedback(String patientId, String appointmentId, int rating, String comment)throws IOException{
+        String[] appointment = getAppointmentById(patientId);
+        if(appointment.length < 7 || appointment == null){
+            return false;
+        }
+        
+        String storedPatientId = appointment[1];
+        String status = appointment[5];
+        if(!storedPatientId.equals(patientId)){
+            return false;
+        }
+        
+        if(!status.equals("Completed")){
+            return false;
+        }
+        
+        if(feedbackAlreadySubmitted("Clinic Visit", patientId, appointmentId)){
+            return false;
+        }
+        
+        return submitFeedback("Clinic Visit", patientId, appointmentId, "-", rating, comment);
+    }
+    
     public static int getPendingFeedbackCount(String patientId) throws IOException{
-        return getCompletedAppointments(patientId).size();
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        int pendingCount = 0;
+        for(String[] appointment : appointments){
+            if(appointment.length >= 7){
+                String appointmentId = appointment[0];
+                String storedPatientId = appointment[1];
+                String status = appointment[5];
+                
+                if(storedPatientId.equals(patientId) && status.equals("Completed")){
+                    boolean doctorFeedbackSubmitted = feedbackAlreadySubmitted("Doctor", patientId, appointmentId);
+                    boolean clinicVisitFeedbackSubmitted = feedbackAlreadySubmitted("Clinic Visit", patientId, appointmentId);
+                    
+                    if(!doctorFeedbackSubmitted || !clinicVisitFeedbackSubmitted){
+                        pendingCount ++;
+                    }
+                }
+                
+            }
+        }
+        
+        return pendingCount;
     }
 }
