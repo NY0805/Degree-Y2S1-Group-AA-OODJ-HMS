@@ -25,21 +25,33 @@ import static util.CreateChart.*;
  * @author user
  */
 public class LeaveRequest {
-    private String id, applicant, leaveType, requestDate, description, days, status;
-    private String[] headers = {"Request ID", "Applicant", "Leave Type", "Request Date", "Description", "Days", "Status"};
-    private String requestFile = FilePath.LEAVE_REQUEST.get();
+    private String id, applicant, leaveType, requestDate, description, status;
+    private int days;
+    private static final String[] headers = {"Request ID", "Applicant", "Leave Type", "Request Date", "Description", "Days", "Status"};
+    //private String requestFile = FilePath.LEAVE_REQUEST.get();
     private JTable leaveRequestTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> leaveRequestTableSorter; 
     
-    public LeaveRequest() {
-        this.id = "LR000";
-        this.applicant = null;
-        this.leaveType = null;
-        this.requestDate = null;
-        this.description = null;
-        this.days = null;
-        this.status = null;
+    //constructor
+//    public LeaveRequest() {
+//        this.id = "LR000";
+//        this.applicant = null;
+//        this.leaveType = null;
+//        this.requestDate = null;
+//        this.description = null;
+//        this.days = null;
+//        this.status = null;
+//    }
+    
+    public LeaveRequest(String id, String applicant, String leaveType, String requestDate, String description, int days, String status) {
+        this.id = id;
+        this.applicant = applicant;
+        this.leaveType = leaveType;
+        this.requestDate = requestDate;
+        this.description = description;
+        this.days = days;
+        this.status = status;
     }
     
     public LeaveRequest(JTable leaveRequestTable) {
@@ -50,6 +62,11 @@ public class LeaveRequest {
         leaveRequestTable.setRowSorter(leaveRequestTableSorter);
     }
     
+    //getter
+    public String[] getRequestHeader() {
+        return headers;
+    }
+    
     public JTable getleaveRequestTable() {
         return leaveRequestTable;
     }
@@ -58,9 +75,50 @@ public class LeaveRequest {
         return leaveRequestTableSorter;
     }
     
-    public void updateRequest(String id, String[] requestData, JLabel totalRequest) throws IOException {
-        FileManager.updateData(true, id, headers, requestData, requestFile, "Request updated successfully!", null);  
+    public String getLeaveId() {
+        return id;
     }
+    
+    public String getApplicant() {
+        return applicant;
+    }
+    
+    public String getLeaveType() {
+        return leaveType;
+    }
+    
+    public String getRequestDate() {
+        return requestDate;
+    }
+    
+    public String getDescription() {
+        return description;
+    }
+    
+    public int getDays() {
+        return days;
+    }
+    
+    public String getStatus() {
+        return status;
+    }
+    
+    //methods
+    public String[] leaveRequestArrayList() {
+        return new String[] {
+            id,
+            applicant,
+            leaveType,
+            requestDate,
+            description,
+            String.valueOf(days),
+            status
+        };
+    }
+    
+//    public void updateRequest(String id, String[] requestData, JLabel totalRequest) throws IOException {
+//        FileManager.updateData(true, id, headers, requestData, requestFile, "Request updated successfully!", null);  
+//    }
     
     private int statusOrder(String status) {        
         switch (status) {

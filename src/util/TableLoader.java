@@ -57,35 +57,6 @@ public class TableLoader {
         }
     }
     
-//    public void loadDataToTable(String userRole, Predicate<String[]> condition, int... selectedColumns) throws IOException {  //userRole can be null
-//        ArrayList<String[]> dataList = readFile(filepath);
-//        DefaultTableModel model = (DefaultTableModel) table.getModel();
-//        model.setRowCount(0); // remove all existing row
-//
-//        for (String[] row : dataList) {
-//            
-//            if (userRole != null && !row[1].equalsIgnoreCase(userRole)) {
-//                continue;
-//            }
-//            
-//            if (condition != null && !condition.test(row)) {
-//                continue;
-//            }
-//                        
-//            String[] selectedRow = new String[selectedColumns.length];
-//
-//            for (int i = 0; i < selectedColumns.length; i++) {
-//                if (selectedColumns[i] < row.length) {
-//                    selectedRow[i] = row[selectedColumns[i]];
-//                }                
-//            }
-//            model.addRow(selectedRow);
-//        }
-//    }
-    
-    
-    
-    
     //DEPARTMENT modify_dialog doctor list
     public void loadDoctorToTable(String department, int... selectedColumns) throws IOException {  //userRole can be null
         ArrayList<String[]> dataList = readFile(filepath);

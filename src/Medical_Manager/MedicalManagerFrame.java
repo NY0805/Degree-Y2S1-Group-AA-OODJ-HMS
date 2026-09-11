@@ -12,9 +12,11 @@ import handler.LoginHandler;
 import handler.NavigationHandler;
 import handler.ProfileHandler;
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Desktop;
+import java.awt.Font;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -304,6 +306,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         if (editable) {
             tf_profile_name.requestFocusInWindow();
+            tf_profile_name.setCaretPosition(tf_profile_name.getText().length());
         }
         if(!editable) {
             lb_profile_pic.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
@@ -1115,7 +1118,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         pn_rating_overview = new javax.swing.JPanel();
         btn_export_shift2 = new javax.swing.JButton();
         profile = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        profile_scrollpane = new javax.swing.JScrollPane();
         jPanel26 = new javax.swing.JPanel();
         jPanel20 = new javax.swing.JPanel();
         jLabel69 = new javax.swing.JLabel();
@@ -1154,6 +1157,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_profile_gender = new javax.swing.JLabel();
         jLabel87 = new javax.swing.JLabel();
         lb_profile_dob = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
 
         add_shift_dialog.setBounds(new java.awt.Rectangle(0, 0, 0, 0));
         add_shift_dialog.setModalityType(java.awt.Dialog.ModalityType.APPLICATION_MODAL);
@@ -2091,7 +2095,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         radio_ass_status_active.setText("Active");
 
         spinner_ass_fee.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        spinner_ass_fee.setModel(new javax.swing.SpinnerNumberModel(0.0d, null, null, 1.0d));
+        spinner_ass_fee.setModel(new javax.swing.SpinnerNumberModel(0.0d, null, null, 0.01d));
 
         spinner_ass_duration.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         spinner_ass_duration.setModel(new javax.swing.SpinnerNumberModel(0, null, null, 10));
@@ -2194,7 +2198,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         );
         add_assessment_dialogLayout.setVerticalGroup(
             add_assessment_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(assessment_add_pane, javax.swing.GroupLayout.DEFAULT_SIZE, 603, Short.MAX_VALUE)
+            .addComponent(assessment_add_pane)
         );
 
         leave_approval_dialog.setBounds(new java.awt.Rectangle(0, 0, 0, 0));
@@ -2922,23 +2926,47 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        table_department_list.setGridColor(new java.awt.Color(203, 203, 203));
         table_department_list.setRowHeight(25);
+        table_department_list.setSelectionBackground(new java.awt.Color(195, 229, 221));
+        table_department_list.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        table_department_list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         table_department_list.setShowGrid(false);
         table_department_list.getTableHeader().setResizingAllowed(false);
         table_department_list.getTableHeader().setReorderingAllowed(false);
         table_dpt_list_scrollpane.setViewportView(table_department_list);
         if (table_department_list.getColumnModel().getColumnCount() > 0) {
-            table_department_list.getColumnModel().getColumn(1).setPreferredWidth(200);
-            table_department_list.getColumnModel().getColumn(1).setMaxWidth(200);
-            table_department_list.getColumnModel().getColumn(2).setPreferredWidth(200);
-            table_department_list.getColumnModel().getColumn(2).setMaxWidth(200);
-            table_department_list.getColumnModel().getColumn(3).setPreferredWidth(120);
-            table_department_list.getColumnModel().getColumn(3).setMaxWidth(120);
-            table_department_list.getColumnModel().getColumn(4).setPreferredWidth(180);
-            table_department_list.getColumnModel().getColumn(4).setMaxWidth(180);
-            table_department_list.getColumnModel().getColumn(5).setPreferredWidth(150);
-            table_department_list.getColumnModel().getColumn(5).setMaxWidth(150);
+            table_department_list.getColumnModel().getColumn(0).setResizable(false);
+            table_department_list.getColumnModel().getColumn(1).setResizable(false);
+            table_department_list.getColumnModel().getColumn(1).setPreferredWidth(180);
+            table_department_list.getColumnModel().getColumn(2).setResizable(false);
+            table_department_list.getColumnModel().getColumn(2).setPreferredWidth(170);
+            table_department_list.getColumnModel().getColumn(3).setResizable(false);
+            table_department_list.getColumnModel().getColumn(3).setPreferredWidth(130);
+            table_department_list.getColumnModel().getColumn(3).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
+            table_department_list.getColumnModel().getColumn(4).setResizable(false);
+            table_department_list.getColumnModel().getColumn(4).setPreferredWidth(170);
+            table_department_list.getColumnModel().getColumn(4).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
+            table_department_list.getColumnModel().getColumn(5).setResizable(false);
+            table_department_list.getColumnModel().getColumn(5).setPreferredWidth(120);
+            table_department_list.getColumnModel().getColumn(5).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
+            table_department_list.getColumnModel().getColumn(6).setResizable(false);
+            table_department_list.getColumnModel().getColumn(6).setPreferredWidth(100);
+            table_department_list.getColumnModel().getColumn(6).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
         }
+        table_department_list.getTableHeader().setBackground(new Color(31, 78, 121));
+        table_department_list.getTableHeader().setForeground(new Color(187,214,233));
+        table_department_list.getTableHeader().setFont(
+            table_department_list.getTableHeader().getFont().deriveFont(Font.BOLD)
+        );
 
         dpt_search.setBackground(new java.awt.Color(255, 255, 255));
         dpt_search.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -3102,9 +3130,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         table_shift_roster.setSelectionForeground(new java.awt.Color(0, 0, 0));
         table_shift_roster.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         table_shift_roster.setShowGrid(false);
-        table_shift_roster.setShowVerticalLines(true);
+        table_shift_roster.getTableHeader().setReorderingAllowed(false);
         table_shift_roster_scrollpane.setViewportView(table_shift_roster);
         if (table_shift_roster.getColumnModel().getColumnCount() > 0) {
+            table_shift_roster.getColumnModel().getColumn(0).setResizable(false);
+            table_shift_roster.getColumnModel().getColumn(1).setResizable(false);
             table_shift_roster.getColumnModel().getColumn(2).setResizable(false);
             table_shift_roster.getColumnModel().getColumn(3).setResizable(false);
             table_shift_roster.getColumnModel().getColumn(4).setResizable(false);
@@ -3116,6 +3146,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             table_shift_roster.getColumnModel().getColumn(9).setPreferredWidth(0);
             table_shift_roster.getColumnModel().getColumn(9).setMaxWidth(0);
         }
+        table_shift_roster.getTableHeader().setBackground(new Color(31,78,121));
+        table_shift_roster.getTableHeader().setForeground(new Color(187,214,233));
+        table_shift_roster.getTableHeader().setFont(
+            table_shift_roster.getTableHeader().getFont().deriveFont(Font.BOLD)
+        );
 
         lb_right_arrow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/right_arrowhead.png"))); // NOI18N
         lb_right_arrow.setText("jLabel32");
@@ -3418,15 +3453,34 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         table_checkup_list.setRowHeight(25);
+        table_checkup_list.getTableHeader().setReorderingAllowed(false);
         table_checkup_scrollpane.setViewportView(table_checkup_list);
         if (table_checkup_list.getColumnModel().getColumnCount() > 0) {
             table_checkup_list.getColumnModel().getColumn(0).setResizable(false);
             table_checkup_list.getColumnModel().getColumn(1).setResizable(false);
+            table_checkup_list.getColumnModel().getColumn(1).setPreferredWidth(180);
             table_checkup_list.getColumnModel().getColumn(2).setResizable(false);
+            table_checkup_list.getColumnModel().getColumn(2).setPreferredWidth(150);
+            table_checkup_list.getColumnModel().getColumn(2).setCellRenderer(null);
             table_checkup_list.getColumnModel().getColumn(3).setResizable(false);
+            table_checkup_list.getColumnModel().getColumn(3).setPreferredWidth(50);
+            table_checkup_list.getColumnModel().getColumn(3).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_checkup_list.getColumnModel().getColumn(4).setResizable(false);
+            table_checkup_list.getColumnModel().getColumn(4).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_checkup_list.getColumnModel().getColumn(5).setResizable(false);
+            table_checkup_list.getColumnModel().getColumn(5).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
         }
+        table_checkup_list.getTableHeader().setBackground(new Color(31, 78, 121));
+        table_checkup_list.getTableHeader().setForeground(new Color(187,214,233));
+        table_checkup_list.getTableHeader().setFont(
+            table_checkup_list.getTableHeader().getFont().deriveFont(Font.BOLD)
+        );
 
         checkup_details_pane.setBackground(new java.awt.Color(202, 219, 231));
         checkup_details_pane.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Checkup Details ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
@@ -3754,14 +3808,31 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         table_ass_list.setRowHeight(25);
+        table_ass_list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        table_ass_list.getTableHeader().setReorderingAllowed(false);
         table_ass_scrollpane.setViewportView(table_ass_list);
         if (table_ass_list.getColumnModel().getColumnCount() > 0) {
             table_ass_list.getColumnModel().getColumn(0).setResizable(false);
             table_ass_list.getColumnModel().getColumn(1).setResizable(false);
+            table_ass_list.getColumnModel().getColumn(1).setPreferredWidth(180);
             table_ass_list.getColumnModel().getColumn(2).setResizable(false);
+            table_ass_list.getColumnModel().getColumn(2).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_ass_list.getColumnModel().getColumn(3).setResizable(false);
+            table_ass_list.getColumnModel().getColumn(3).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_ass_list.getColumnModel().getColumn(4).setResizable(false);
+            table_ass_list.getColumnModel().getColumn(4).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
         }
+        table_ass_list.getTableHeader().setBackground(new Color(31, 78, 121));
+        table_ass_list.getTableHeader().setForeground(new Color(187,214,233));
+        table_ass_list.getTableHeader().setFont(
+            table_ass_list.getTableHeader().getFont().deriveFont(Font.BOLD)
+        );
 
         assessment_details_pane.setBackground(new java.awt.Color(202, 219, 231));
         assessment_details_pane.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Assessment Details ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
@@ -4050,15 +4121,34 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         table_leave_request_list.setRowHeight(25);
+        table_leave_request_list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        table_leave_request_list.getTableHeader().setReorderingAllowed(false);
         table_leave_scrollpane.setViewportView(table_leave_request_list);
         if (table_leave_request_list.getColumnModel().getColumnCount() > 0) {
             table_leave_request_list.getColumnModel().getColumn(0).setResizable(false);
             table_leave_request_list.getColumnModel().getColumn(1).setResizable(false);
             table_leave_request_list.getColumnModel().getColumn(2).setResizable(false);
+            table_leave_request_list.getColumnModel().getColumn(2).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_leave_request_list.getColumnModel().getColumn(3).setResizable(false);
+            table_leave_request_list.getColumnModel().getColumn(3).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_leave_request_list.getColumnModel().getColumn(4).setResizable(false);
+            table_leave_request_list.getColumnModel().getColumn(4).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_leave_request_list.getColumnModel().getColumn(5).setResizable(false);
+            table_leave_request_list.getColumnModel().getColumn(5).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
         }
+        table_leave_request_list.getTableHeader().setBackground(new Color(31, 78, 121));
+        table_leave_request_list.getTableHeader().setForeground(new Color(187,214,233));
+        table_leave_request_list.getTableHeader().setFont(
+            table_leave_request_list.getTableHeader().getFont().deriveFont(Font.BOLD)
+        );
 
         jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel31.setForeground(new java.awt.Color(13, 59, 102));
@@ -4870,8 +4960,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         profile.setBackground(new java.awt.Color(202, 219, 231));
 
-        jScrollPane1.setBorder(null);
-        jScrollPane1.setHorizontalScrollBar(null);
+        profile_scrollpane.setBorder(null);
+        profile_scrollpane.setHorizontalScrollBar(null);
 
         jPanel26.setBackground(new java.awt.Color(202, 219, 231));
 
@@ -5146,7 +5236,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel45.setText("Profile");
 
         lb_profile_pic.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/default_profile_pic.png"))); // NOI18N
-        lb_profile_pic.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lb_profile_pic.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lb_profile_pic.setMaximumSize(new java.awt.Dimension(133, 133));
         lb_profile_pic.setMinimumSize(new java.awt.Dimension(133, 133));
@@ -5171,6 +5260,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_profile_dob.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_profile_dob.setForeground(new java.awt.Color(0, 0, 0));
 
+        jSeparator1.setForeground(new java.awt.Color(170, 169, 169));
+
         javax.swing.GroupLayout jPanel26Layout = new javax.swing.GroupLayout(jPanel26);
         jPanel26.setLayout(jPanel26Layout);
         jPanel26Layout.setHorizontalGroup(
@@ -5179,34 +5270,36 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(26, 26, 26)
                 .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel26Layout.createSequentialGroup()
-                        .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel28, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel20, javax.swing.GroupLayout.DEFAULT_SIZE, 729, Short.MAX_VALUE))
+                        .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jPanel28, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jPanel20, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 729, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel26Layout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(51, 51, 51)
+                                .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(50, 50, 50)
+                                .addComponent(btn_cancel_profile_change, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(53, 53, 53)
+                                .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(32, 32, 32)))
                         .addContainerGap(30, Short.MAX_VALUE))
                     .addGroup(jPanel26Layout.createSequentialGroup()
                         .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel45)
                             .addGroup(jPanel26Layout.createSequentialGroup()
-                                .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel78, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel87, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(jLabel87, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(lb_profile_dob, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(lb_profile_gender, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(lb_profile_dob, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel26Layout.createSequentialGroup()
+                                .addComponent(jLabel78, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lb_profile_gender, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lb_profile_pic, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(39, 39, 39))))
-            .addGroup(jPanel26Layout.createSequentialGroup()
-                .addGap(53, 53, 53)
-                .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51)
-                .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(50, 50, 50)
-                .addComponent(btn_cancel_profile_change, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(53, 53, 53)
-                .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel26Layout.setVerticalGroup(
             jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -5215,43 +5308,45 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addGroup(jPanel26Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jLabel45)
-                        .addGap(38, 38, 38)
-                        .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lb_profile_gender, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel78, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(3, 3, 3)
+                        .addGap(23, 23, 23)
                         .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel87, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lb_profile_dob, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jLabel78, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lb_profile_gender, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel87, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lb_profile_dob, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel26Layout.createSequentialGroup()
                         .addGap(22, 22, 22)
                         .addComponent(lb_profile_pic, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
-                .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
+                .addGap(24, 24, 24)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, Short.MAX_VALUE)
                 .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_cancel_profile_change, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(51, 51, 51))
+                .addGap(22, 22, 22)
+                .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(36, 36, 36))
         );
 
-        jScrollPane1.setViewportView(jPanel26);
+        profile_scrollpane.setViewportView(jPanel26);
 
         javax.swing.GroupLayout profileLayout = new javax.swing.GroupLayout(profile);
         profile.setLayout(profileLayout);
         profileLayout.setHorizontalGroup(
             profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(profileLayout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 786, Short.MAX_VALUE)
+                .addComponent(profile_scrollpane, javax.swing.GroupLayout.DEFAULT_SIZE, 786, Short.MAX_VALUE)
                 .addGap(14, 14, 14))
         );
         profileLayout.setVerticalGroup(
             profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1)
+            .addComponent(profile_scrollpane)
         );
 
         card_layout_container.add(profile, "profile");
@@ -5343,7 +5438,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         NavigationHandler.activeLabel(lb_report, navigationLabels);
         scrollToTop(report_scrollpane);
-         
+        report_container.setSelectedComponent(revenue);
         
     }//GEN-LAST:event_lb_reportMouseClicked
 
@@ -5352,6 +5447,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         profileCard.show(card_layout_container, "profile");
         
         NavigationHandler.activeLabel(lb_profile, navigationLabels);
+        scrollToTop(profile_scrollpane);
         try {
             displayProfile();
         } catch (IOException ex) {
@@ -5535,8 +5631,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
             }           
             
-            ShiftRoster addShift = new ShiftRoster();            
-            addShift.addShift(shiftId, shiftData);
+            ShiftRoster shiftRoster = new ShiftRoster(shiftId, shiftType, shiftDepartment, shiftDoctorAssigned, workingHours, shiftScheduleDate);            
+            FileManager.updateData(false, shiftRoster.getShiftId(), shiftRoster.getShiftHeader(), shiftRoster.shiftArrayList(), FilePath.SHIFT_ROSTER.get(), null, "Shift created successfully!");
+            //addShift.addShift(shiftId, shiftData);
             add_shift_dialog.dispose();
             
             //clear all input
@@ -5591,9 +5688,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String assessmentId = IdGenerator.generateId("assessment");
         String assessmentName = tf_ass_name.getText();
         String assessmentDesc = ta_ass_desc.getText();        
-        DecimalFormat df = new DecimalFormat("0.00");
-        String assessmentFee = df.format(spinner_ass_fee.getValue());        
-        String assessmentDuration = String.valueOf(spinner_ass_duration.getValue());
+        //DecimalFormat df = new DecimalFormat("0.00");
+        //String fee = df.format(spinner_ass_fee.getValue());
+        double assessmentFee = Double.parseDouble(spinner_ass_fee.getValue().toString());
+        int assessmentDuration = Integer.parseInt(spinner_ass_duration.getValue().toString());
         String assessmentStatus = null;
         if (radio_ass_status_active.isSelected()) {
             assessmentStatus = "Active";
@@ -5601,11 +5699,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             assessmentStatus = "Inactive";
         }
         
-        if (assessmentFee.equals("0.00")) {
+        if (assessmentFee == 0.00) {
             JOptionPane.showMessageDialog(null, "Please fill in assessment fee", null, JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if (assessmentDuration.equals("0")) {
+        if (assessmentDuration == 0) {
             JOptionPane.showMessageDialog(null, "Please fill in duration.", null, JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -5613,15 +5711,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
         
-        String[] AssessmentData = {assessmentId, assessmentName, assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus};        
+        //String[] AssessmentData = {assessmentId, assessmentName, assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus};        
         
         try {
             if (assessmentObj.checkDuplicateAssName(null, assessmentName)) {
                 JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            Assessment createAssessment = new Assessment();
-            createAssessment.createAssessment(assessmentId, AssessmentData);  
+            Assessment assessment = new Assessment(assessmentId, assessmentName, assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus);
+            FileManager.updateData(false, assessmentId, assessment.getAssessmentHeader(), assessment.assessmentArrayList(), FilePath.ASSESSMENT.get(), null, "Assessment created successfully!");
+            //createAssessment.createAssessment(assessmentId, AssessmentData);  
             add_assessment_dialog.dispose();
             
             //clear all input
@@ -5677,7 +5776,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            assessmentObj.updateAssessment(selectedAssessmentId, assessmentData);
+            FileManager.updateData(true, selectedAssessmentId, assessmentObj.getAssessmentHeader(), assessmentData, FilePath.ASSESSMENT.get(), "Assessment updated successfully!", null);
+            //assessmentObj.updateAssessment(selectedAssessmentId, assessmentData);
             assessment_details_pane.setVisible(false);
             btn_save_modify_assessment.setVisible(false);
             btn_delete_assessment.setVisible(false);
@@ -5708,9 +5808,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }            
         }        
         
-        String checkupAssessment = String.join(", ", assessmentArray);
-        String checkupFee = lb_checkup_fee.getText();
-        String checkupDuration = lb_checkup_duration.getText();
+        //String checkupAssessment = String.join(", ", assessmentArray);
+        double checkupFee = Double.parseDouble(lb_checkup_fee.getText());
+        int checkupDuration = Integer.parseInt(lb_checkup_duration.getText());
         String checkupStatus = null;
         if (radio_add_checkup_active.isSelected()) {
             checkupStatus = "Active";
@@ -5726,17 +5826,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
         
-        String[] checkupData = {checkupId, checkupName, checkupDesc, checkupCategory, 
-            checkupAssessment, checkupFee, checkupDuration, checkupStatus};
-
         try {            
             if (checkupObj.checkDuplicateCheckupName(null, checkupName)) {
                 JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             
-            Checkup addCheckup = new Checkup();
-            addCheckup.createCheckup(checkupId, checkupData);
+            Checkup checkup = new Checkup(checkupId, checkupName, checkupDesc, checkupCategory, assessmentArray, checkupFee, checkupDuration, checkupStatus);
+            FileManager.updateData(false, checkupId, checkup.getCheckupHeader(), checkup.checkupArrayList(), FilePath.CHECKUP.get(), null, "Checkup created successfully!");
             add_checkup_dialog.dispose();
             
             //clear all input
@@ -5804,7 +5901,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
             }
             
-            checkupObj.updateCheckup(selectedCheckupId, checkupData);
+            FileManager.updateData(true, selectedCheckupId, checkupObj.getCheckupHeader(), checkupData, FilePath.CHECKUP.get(), "Checkup updated successfully!", null);
+            //checkupObj.updateCheckup(selectedCheckupId, checkupData);
             checkup_details_pane.setVisible(false);
             btn_save_modify_checkup.setVisible(false);
             btn_delete_checkup.setVisible(false);
@@ -5829,7 +5927,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String leaveType = lb_leave_type.getText();
         String requestDate = lb_request_date.getText();
         String leaveDesc = lb_leave_desc.getText();
-        String days = lb_days.getText();
+        int days = Integer.parseInt(lb_days.getText());
 
         String requestStatus = null;
         if (radio_leave_approve.isSelected()) {
@@ -5840,12 +5938,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
         
-        LeaveRequest request = new LeaveRequest();
-        String[] requestData = {selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus};        
+        LeaveRequest request = new LeaveRequest(selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus);
+        //String[] requestData = {selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus};        
         
         try {
             leave_approval_dialog.dispose();
-            request.updateRequest(selectedRequestId, requestData, lb_total_request);  
+            FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), leaveRequestObj.leaveRequestArrayList(), FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);  
+            //request.updateRequest(selectedRequestId, leaveRequestObj.leaveRequestArrayList(), lb_total_request);  
                                     
             //reload table
             TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
@@ -5971,7 +6070,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
             }
 
-            shiftRosterObj.updateShift(selectedShiftId, shiftData);
+            FileManager.updateData(true, selectedShiftId, shiftRosterObj.getShiftHeader(), shiftData, FilePath.SHIFT_ROSTER.get(), "Shift updated successfully!", null);
+            //shiftRosterObj.updateShift(selectedShiftId, shiftData);
             modify_shift_pane.setVisible(false);
 
             //reload table
@@ -6563,7 +6663,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane12;
     private javax.swing.JScrollPane jScrollPane14;
     private javax.swing.JScrollPane jScrollPane15;
@@ -6573,6 +6672,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane7;
     private javax.swing.JScrollPane jScrollPane9;
+    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator6;
     private javax.swing.JSeparator jSeparator7;
     private javax.swing.JLabel lb_HMS;
@@ -6656,6 +6756,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JPanel pn_request_status_chart;
     private javax.swing.JPanel pn_request_type_chart;
     private javax.swing.JPanel profile;
+    private javax.swing.JScrollPane profile_scrollpane;
     private javax.swing.JRadioButton radio_add_checkup_active;
     private javax.swing.JRadioButton radio_add_checkup_inactive;
     private javax.swing.JRadioButton radio_ass_status_active;

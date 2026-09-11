@@ -17,7 +17,6 @@ public class Department {
     private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus;
     private int totalDoctors;
     private static final String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors", "Status"};
-    //private String departmentFile = FilePath.DEPARTMENT.get();
     private JTable departmentTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> dptTableSorter;
@@ -108,6 +107,7 @@ public class Department {
         }
     }
     
+    //methods
     public String[] dptArrayList() {
         return new String[] {
             id,
