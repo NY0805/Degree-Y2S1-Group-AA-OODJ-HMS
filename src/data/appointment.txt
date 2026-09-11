@@ -4,7 +4,7 @@ Patient ID: PT002
 Patient Name: Jane Smith
 Start Time: 10:00 AM
 End Time: 10:15 AM
-Status: Pending
+Status: Completed
 --------------------------------------------------
 Slot ID: SL003
 Date: 2026-09-10
