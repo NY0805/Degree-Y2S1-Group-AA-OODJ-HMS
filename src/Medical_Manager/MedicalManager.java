@@ -18,7 +18,7 @@ import util.Validator;
  */
 public class MedicalManager extends User {
         
-    private String biography, qualifications, departmentManaged;
+    private String biography, qualifications;
     
     private static final String[] ManagerHeader = {
         "Manager ID",
@@ -74,23 +74,11 @@ public class MedicalManager extends User {
         
         for(String[] user : users){
             if (user.length >= 13 && user[0].equals(id)){
-                String[] userData = {
-                    id, 
-                    user[1],
-                    name.trim().toUpperCase(),
-                    user[3],
-                    user[4],
-                    user[5],
-                    email.trim(),
-                    TextFormatter.finalPhoneNum(phoneNum),
-                    user[8],
-                    user[9],
-                    user[10],
-                    user[11],
-                    user[12]
-                };
+                user[2] = name.trim().toUpperCase();
+                user[6] = email.trim();
+                user[7] = TextFormatter.finalPhoneNum(phoneNum);
                 
-                FileManager.updateData(true, id, getUserHeader(), userData, FilePath.USER.get(), null, null);                
+                FileManager.updateData(true, id, getUserHeader(), user, FilePath.USER.get(), null, null);                
                 break;
             }
         }
