@@ -184,7 +184,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 lblPendingFeedback.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
                 btnGiveFeedback.setVisible(false);
             }else{
-                lblPendingFeedback.setText("You have " + pendingCount + "appointment(s) waiting for feedback.");
+                lblPendingFeedback.setText("You have " + pendingCount + " appointment(s) waiting for feedback.");
                 btnGiveFeedback.setVisible(true);
                 btnGiveFeedback.setEnabled(true);
             }
@@ -2023,6 +2023,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
     private void btnGiveFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGiveFeedbackActionPerformed
         loadFeedbackAppointments();
+        loadClinicVisits();
         tabbedFeedback.setSelectedIndex(0);
         
         CardLayout feedbackCard = (CardLayout) card_layout_container.getLayout();
@@ -2033,6 +2034,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String appointmentId = (String) cmbClinicVisit.getSelectedItem();
         if(appointmentId == null || appointmentId.equals("Select Visit")){
             lblClinic.setText("-");
+            return;
         }
         
         try{
