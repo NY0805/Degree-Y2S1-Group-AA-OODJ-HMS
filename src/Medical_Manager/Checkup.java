@@ -32,19 +32,31 @@ public class Checkup {
     private JTable checkupTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> checkupTableSorter;    
-    private String[] headers = {"Checkup ID", "Checkup Name", "Description", "Checkup Category", 
+    private static final String[] headers = {"Checkup ID", "Checkup Name", "Description", "Checkup Category", 
         "Assessment(s)", "Checkup Fee (RM)", "Checkup Duration (minutes)", "Status"};
-    private String checkupFile = FilePath.CHECKUP.get();
+    //private String checkupFile = FilePath.CHECKUP.get();
     private String[] originalData;
     
     //constructor
-    public Checkup() {
-        this.id = "CH000";
-        this.checkupName = null;
-        this.checkupDesc = null;
-        this.checkupCategory = null;
-        this.checkupStatus = null;
-        this.checkupAssessment = new ArrayList<>();
+//    public Checkup() {
+//        this.id = "CH000";
+//        this.checkupName = null;
+//        this.checkupDesc = null;
+//        this.checkupCategory = null;
+//        this.checkupStatus = null;
+//        this.checkupAssessment = new ArrayList<>();
+//    }
+    
+    public Checkup(String id, String checkupName, String checkupDesc, String checkupCategory, ArrayList<String> checkupAssessment, 
+            double checkupFee, int checkupDuration, String checkupStatus) {
+        this.id = id;
+        this.checkupName = checkupName;
+        this.checkupDesc = checkupDesc;
+        this.checkupCategory = checkupCategory;
+        this.checkupStatus = checkupStatus;
+        this.checkupAssessment = checkupAssessment;
+        this.checkupFee = checkupFee;
+        this.checkupDuration = checkupDuration;
     }
     
     public Checkup(JPanel panel, JLabel label, JLabel duration) {
@@ -74,6 +86,38 @@ public class Checkup {
         return checkupTableSorter;
     }
     
+    public String getCheckupId() {
+        return id;
+    }
+    
+    public String getCheckupName() {
+        return checkupName;
+    }
+    
+    public String getCheckupDesc() {
+        return checkupDesc;
+    }
+    
+    public String getCheckupCategory() {
+        return checkupCategory;
+    }
+    
+    public String getcheckupStatus() {
+        return checkupStatus;
+    }
+    
+    public double getCheckupFee() {
+        return checkupFee;
+    }
+    
+    public int getCheckupDuration() {
+        return checkupDuration;
+    }
+    
+    public ArrayList<String> getCheckupAssessment() {
+        return checkupAssessment;
+    }
+    
     public String[] getOriginalData() {
         if (originalData == null) {
             return null;
@@ -90,13 +134,27 @@ public class Checkup {
         }
     }
     
-    public void createCheckup(String id, String[] checkupData) throws IOException {   
-        FileManager.updateData(false, id, headers, checkupData, checkupFile, null, "Checkup created successfully!");        
+    //methods
+    public String[] checkupArrayList() {
+        return new String[] {
+            id,
+            checkupName,
+            checkupDesc,
+            checkupCategory,
+            String.join(", ", checkupAssessment),
+            String.valueOf(checkupFee),
+            String.valueOf(checkupDuration),
+            checkupStatus
+        };
     }
     
-    public void updateCheckup(String id, String[] checkupData) throws IOException {
-        FileManager.updateData(true, id, headers, checkupData, checkupFile, "Checkup updated successfully!", null);    
-    }
+//    public void createCheckup(String id, String[] checkupData) throws IOException {   
+//        FileManager.updateData(false, id, headers, checkupData, FilePath.CHECKUP.get(), null, "Checkup created successfully!");        
+//    }
+//    
+//    public void updateCheckup(String id, String[] checkupData) throws IOException {
+//        FileManager.updateData(true, id, headers, checkupData, checkupFile, "Checkup updated successfully!", null);    
+//    }
     
     public void retrieveAssessment() throws IOException {
         panel.removeAll();

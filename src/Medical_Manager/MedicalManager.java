@@ -20,12 +20,7 @@ public class MedicalManager extends User {
         
     private String biography, qualifications;
     
-    private static final String[] ManagerHeader = {
-        "Manager ID",
-        "Name",
-        "Biography",
-        "Qualifications",
-    };
+    private static final String[] ManagerHeader = {"Manager ID", "Name", "Biography", "Qualifications"};
     
     public MedicalManager(
             String userId, 

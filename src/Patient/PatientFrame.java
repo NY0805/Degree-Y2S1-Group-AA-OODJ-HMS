@@ -5,6 +5,7 @@
 package Patient;
 
 import com.formdev.flatlaf.FlatLightLaf;
+import handler.AppointmentHandler;
 import handler.FeedbackHandler;
 import handler.LoginHandler;
 import java.awt.CardLayout;
@@ -207,6 +208,39 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }
     
+    private void loadAppointmentSpecialities(){
+        try{
+            ArrayList<String> specialities = AppointmentHandler.getSpecialities();
+            cmbSpeciality.removeAllItems();
+            cmbSpeciality.addItem("Select Speciality");
+            
+            for(String speciality : specialities){
+                cmbSpeciality.addItem(speciality);
+            }
+
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load appointment specialities.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void clearDoctorFeedbackForm(){
+        cmbAppointment.setSelectedIndex(0);
+        lblDoctorFeedback.setText("-");
+        cmbDoctorRating.setSelectedIndex(0);
+        txtDoctorComment.setText("");
+    }
+    
+    private void clearClinicFeedbackForm(){
+        cmbClinicVisit.setSelectedIndex(0);
+        lblClinic.setText("-");
+        cmbClinicRating.setSelectedIndex(0);
+        txtClinicComment.setText("");
+    }
+    
+    private boolean confirmClearFeedback(){
+        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to clear the form?", "Confirm Clear", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        return choice == JOptionPane.YES_OPTION;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -1011,9 +1045,11 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel51.setForeground(new java.awt.Color(0, 102, 153));
         jLabel51.setText("Date:");
 
-        cmbDoctor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbDoctor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Doctor" }));
+        cmbDoctor.addActionListener(this::cmbDoctorActionPerformed);
 
-        cmbSpeciality.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbSpeciality.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Speciality" }));
+        cmbSpeciality.addActionListener(this::cmbSpecialityActionPerformed);
 
         btnSearch.setText("Search");
 
@@ -1025,7 +1061,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Slot ID", "Doctor", "Speciality", "Date", "Time", "Room", "Availbility"
+                "Slot ID", "Doctor", "Speciality", "Date", "Time", "Room", "Availability"
             }
         ) {
             Class[] types = new Class [] {
@@ -1875,6 +1911,7 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_lblHomeMouseClicked
 
     private void lblAppointmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAppointmentMouseClicked
+        loadAppointmentSpecialities();
         CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
         appointmentCard.show(card_layout_container, "appointment");
     }//GEN-LAST:event_lblAppointmentMouseClicked
@@ -2082,25 +2119,28 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnSubmitClinicFeedbackActionPerformed
 
-    private void clearDoctorFeedbackForm(){
-        cmbAppointment.setSelectedIndex(0);
-        lblDoctorFeedback.setText("-");
-        cmbDoctorRating.setSelectedIndex(0);
-        txtDoctorComment.setText("");
-    }
-    
-    private void clearClinicFeedbackForm(){
-        cmbClinicVisit.setSelectedIndex(0);
-        lblClinic.setText("-");
-        cmbClinicRating.setSelectedIndex(0);
-        txtClinicComment.setText("");
-    }
-    
+    private void cmbDoctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDoctorActionPerformed
         
-    private boolean confirmClearFeedback(){
-        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to clear the form?", "Confirm Clear", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        return choice == JOptionPane.YES_OPTION;
-    }
+    }//GEN-LAST:event_cmbDoctorActionPerformed
+
+    private void cmbSpecialityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSpecialityActionPerformed
+        String selectedSpeciality = (String) cmbSpeciality.getSelectedItem();
+        cmbDoctor.removeAllItems();
+        cmbDoctor.addItem("Select Doctor");
+        if(selectedSpeciality == null || selectedSpeciality.equals("Select Speciality")){
+            return;
+        }
+        
+        try{
+            ArrayList<String[]> doctors = AppointmentHandler.getDoctorsBySpeciality(selectedSpeciality);
+            for(String[] doctor : doctors){
+                cmbDoctor.addItem(doctor[1]);
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load doctors.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_cmbSpecialityActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2125,7 +2165,7 @@ public class PatientFrame extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
     }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel appointment;
     private javax.swing.JButton btnBook;

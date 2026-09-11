@@ -36,24 +36,33 @@ import util.TableLoader;
  */
 public class ShiftRoster {
     private String id, shiftType, shiftDepartment, shiftDoctorAssigned, shiftHours, shiftScheduleDate;
-    private String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor Assigned", "Working Hours", "Schedule Date"};
-    private String shiftRosterFile = FilePath.SHIFT_ROSTER.get();
+    private static final String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor Assigned", "Working Hours", "Schedule Date"};
+    //private String shiftRosterFile = FilePath.SHIFT_ROSTER.get();
     private JTable shiftRosterTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> shiftTableSorter;        
     private JLabel weekChooser;
     private String[] originalData;
         
-    public ShiftRoster() {
-        this.id = "SR000";
-        this.shiftType = null;
-        this.shiftDepartment = null;
-        this.shiftDoctorAssigned = null;
-        this.shiftHours = null;
-        this.shiftScheduleDate = null;
-    }
+//    public ShiftRoster() {
+//        this.id = "SR000";
+//        this.shiftType = null;
+//        this.shiftDepartment = null;
+//        this.shiftDoctorAssigned = null;
+//        this.shiftHours = null;
+//        this.shiftScheduleDate = null;
+//    }
     
     //constructor
+    public ShiftRoster(String id, String shiftType, String shiftDepartment, String shiftDoctorAssigned, String shiftHours, String shiftScheduleDate) {
+        this.id = id;
+        this.shiftType = shiftType;
+        this.shiftDepartment = shiftDepartment;
+        this.shiftDoctorAssigned = shiftDoctorAssigned;
+        this.shiftHours = shiftHours;
+        this.shiftScheduleDate = shiftScheduleDate;
+    }
+    
     public ShiftRoster(JTable shiftRosterTable, JLabel weekChooser) {
         this.shiftRosterTable = shiftRosterTable;
         this.weekChooser = weekChooser;
@@ -76,6 +85,30 @@ public class ShiftRoster {
         return shiftTableSorter;
     }
     
+    public String getShiftId() {
+        return id;
+    }
+    
+    public String getShiftType() {
+        return shiftType;
+    }
+    
+    public String getShiftDepartment() {
+        return shiftDepartment;
+    }
+    
+    public String getShiftDoctorAssigned() {
+        return shiftDoctorAssigned;
+    }
+    
+    public String getshiftHours() {
+        return shiftHours;
+    }
+    
+    public String shiftScheduleDate() {
+        return shiftScheduleDate;
+    }
+    
     public JLabel getWeekChooser() {
         return weekChooser;
     }
@@ -96,23 +129,34 @@ public class ShiftRoster {
         }
     }
     
-    public void addShift(String id, String[] shiftData) throws IOException {
-        FileManager.updateData(false, id, headers, shiftData, shiftRosterFile, null, "Shift added successfully!"); 
+    //methods
+    public String[] shiftArrayList() {
+        return new String[] {
+            id,
+            shiftType,
+            shiftDepartment,
+            shiftDoctorAssigned,
+            shiftHours,
+            shiftScheduleDate
+        };
     }
     
-    public void updateShift(String id, String[] shiftData) throws IOException {
-        FileManager.updateData(true, id, headers, shiftData, shiftRosterFile, "Shift updated successfully!", null);    
-    }
+//    public void addShift(String id, String[] shiftData) throws IOException {
+//        FileManager.updateData(false, id, headers, shiftData, shiftRosterFile, null, "Shift added successfully!"); 
+//    }
+//    
+//    public void updateShift(String id, String[] shiftData) throws IOException {
+//        FileManager.updateData(true, id, headers, shiftData, shiftRosterFile, "Shift updated successfully!", null);    
+//    }
     
     public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table, String currentManagerId) {
-        TableLoader loadWeekTable = new TableLoader(shiftRosterFile, table);
+        TableLoader loadWeekTable = new TableLoader(FilePath.SHIFT_ROSTER.get(), table);
         try {
             loadWeekTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this, false, currentManagerId);
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
         }
     }
-    
     
     public void updateWeekDisplay(LocalDate weekStart) {
         LocalDate weekEnd = weekStart.plusDays(6);
@@ -143,26 +187,7 @@ public class ShiftRoster {
                     return cellToRender;
                     }
             });
-        }
-        
-        //design table header
-        DefaultTableCellRenderer header = new DefaultTableCellRenderer() {
-            @Override
-            public Component getTableCellRendererComponent(JTable table, Object value, 
-                    boolean isSelected, boolean hasFocus, int row, int column) {
-
-                Component component = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                component.setFont(component.getFont().deriveFont(Font.BOLD));
-                component.setBackground(new Color(31, 78, 121));
-                component.setForeground(new Color(187, 214, 233));
-
-                return component;
-            }
-        };
-        header.setHorizontalAlignment(SwingConstants.CENTER);
-        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 25));
-        table.getTableHeader().setDefaultRenderer(header);
-        
+        }                
     }
     
     //combobox settings
