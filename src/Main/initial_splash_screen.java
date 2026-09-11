@@ -4,6 +4,11 @@
  */
 package Main;
 
+import com.formdev.flatlaf.FlatLightLaf;
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.plaf.basic.BasicProgressBarUI;
+
 /**
  *
  * @author user
@@ -49,10 +54,13 @@ public class initial_splash_screen extends javax.swing.JFrame {
 
         lb_logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
 
-        progression_bar.setBackground(new java.awt.Color(204, 204, 204));
-        progression_bar.setForeground(new java.awt.Color(0, 0, 0));
+        progression_bar.setBackground(new java.awt.Color(232, 232, 232));
+        progression_bar.setForeground(new java.awt.Color(71, 179, 156));
+        progression_bar.setBorder(null);
+        progression_bar.setBorderPainted(false);
         progression_bar.setMaximumSize(new java.awt.Dimension(32767, 18));
         progression_bar.setMinimumSize(new java.awt.Dimension(10, 18));
+        progression_bar.setOpaque(true);
         progression_bar.setPreferredSize(new java.awt.Dimension(146, 18));
         progression_bar.setStringPainted(true);
 
@@ -111,6 +119,7 @@ public class initial_splash_screen extends javax.swing.JFrame {
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
+        FlatLightLaf.setup();
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
@@ -138,12 +147,20 @@ public class initial_splash_screen extends javax.swing.JFrame {
     }
     
     private void startLoading() {
-        javax.swing.Timer timer = new javax.swing.Timer(15, null);
+        javax.swing.Timer timer = new javax.swing.Timer(20, null);
         timer.addActionListener(new java.awt.event.ActionListener() {
             int value = 0;
             
             @Override
             public void actionPerformed(java.awt.event.ActionEvent e) {
+                progression_bar.setUI(new BasicProgressBarUI() {
+                    @Override
+                    protected Color getSelectionForeground() {
+                        return Color.WHITE;
+                    }
+                });
+                progression_bar.setFont(progression_bar.getFont().deriveFont(Font.BOLD));
+                
                 progression_bar.setValue(value);
                 if (value < 30) {
                     lb_loading.setText("Loading modules...");
