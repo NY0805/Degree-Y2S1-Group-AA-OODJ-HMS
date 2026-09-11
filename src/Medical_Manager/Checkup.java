@@ -62,6 +62,10 @@ public class Checkup {
     }
     
     //getter
+    public String[] getCheckupHeader() {
+        return headers;
+    }
+    
     public JTable getcheckupTable() {
         return checkupTable;
     }

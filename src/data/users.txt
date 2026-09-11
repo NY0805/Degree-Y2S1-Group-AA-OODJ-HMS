@@ -89,7 +89,7 @@ IC Number: 011022-07-0183
 Gender: MALE
 Date of Birth: 2001-10-22
 Email: stitch@gmail.com
-Phone Number: +60123456789
+Phone Number: +60123456779
 Password: Stitch@1234
 Status: Active
 Last Login: -
@@ -249,20 +249,6 @@ Status: Active
 Last Login: 08/09/2026, 10:31:09 am
 Last Password Change: -
 Account Created At: 07/09/2026, 10:26:11 pm
---------------------------------------------------
-User ID: DT855
-Role: Doctor
-Name: ABC
-IC Number: 051223-80-2845
-Gender: MALE
-Date of Birth: 2005-12-23
-Email: abc@gmail.com
-Phone Number: +60123456789
-Password: Abcqwer@123
-Status: Active
-Last Login: -
-Last Password Change: -
-Account Created At: 08/09/2026, 12:36:59 am
 --------------------------------------------------
 User ID: MA781
 Role: Medical Manager

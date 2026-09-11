@@ -22,6 +22,9 @@ public class Report {
     //update background color of revenue toggle button
     public static void updateRevenueToggleColor(JToggleButton monthly_button, JToggleButton yearly_button) {
         if (monthly_button.isSelected()) {
+            
+//            monthly_button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+            monthly_button.setBackground(new Color(31,78,121));
             monthly_button.setOpaque(true);
             monthly_button.setForeground(Color.white);
             
@@ -34,6 +37,8 @@ public class Report {
             
             yearly_button.setOpaque(true);
             yearly_button.setForeground(Color.white);
+            yearly_button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+//            yearly_button.setBackground(new Color(31,78,121));
         }
     }
     

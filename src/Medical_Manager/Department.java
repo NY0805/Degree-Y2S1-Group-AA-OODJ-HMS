@@ -156,13 +156,12 @@ public class Department {
                 combobox.addItem(item);
             }
         }
-        
-        
     }
     
-    public void filterDptDoctorComboBox(JComboBox cb_HOD) throws IOException {
+    public void filterDptDoctorComboBox(JComboBox cb_HOD, String departmentName) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
+        
         TreeSet<String> doctors = new TreeSet<>();
 
         cb_HOD.removeAllItems();
@@ -171,18 +170,19 @@ public class Department {
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
-                    if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-")) {
+                    if (user[0].equals(doctorRow[0]) && doctorRow[2].equals(departmentName) && !doctorRow[2].trim().equals("-")) {
                         doctors.add(doctorRow[1]);
                     }
                 }
             }
         }
         
+        
         for (String doctor : doctors) {
             cb_HOD.addItem(doctor);
         }
     }
-        
+    
     public boolean checkDuplicateDptName(String departmentId, String departmentName) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
 

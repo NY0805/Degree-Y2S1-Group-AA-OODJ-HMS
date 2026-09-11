@@ -48,6 +48,10 @@ public class Assessment {
     }
     
     //getter
+    public String[] getAssessmentHeader() {
+        return headers;
+    }
+    
     public JTable getAssessmentTable() {
         return assessmentTable;
     }

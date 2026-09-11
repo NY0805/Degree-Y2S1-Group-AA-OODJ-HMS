@@ -37,9 +37,9 @@ Status: Active
 Department ID: DP072
 Department Name: Aaa
 Description: -
-H.O.D: PANTHER
+H.O.D: -
 Location: Block A, Level 3
 Operating Hours: 19:36 - 20:36
 No. of Doctors: 0
-Status: Inactive
+Status: Active
 --------------------------------------------------

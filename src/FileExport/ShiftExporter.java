@@ -62,7 +62,7 @@ public class ShiftExporter extends Exporter {
                 if (!doctor.equals("All Doctor") && !shift[3].equals(doctor)) {
                     continue;
                 }
-                if (!shiftType.equals("Select Shift Type") && !shift[1].equals(shiftType)) {
+                if (!shiftType.equals("All Shift Type") && !shift[1].equals(shiftType)) {
                     continue;
                 }
                 filteredShift.add(shift);

@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Locale;
 import javax.swing.JOptionPane;
 import model.FilePath;
 
@@ -180,6 +181,33 @@ public class Validator {
         return true;
     }
     
+    public static boolean validateStartEndDate(LocalDate startDate, LocalDate endDate) throws IOException {
+        ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
+
+        LocalDate earliestDate = null;
+        LocalDate latestDate = LocalDate.now();
+
+        for (String[] shift : shifts) {
+            LocalDate shiftDate = LocalDate.parse(shift[5], formatter);
+            if (earliestDate == null || shiftDate.isBefore(earliestDate)) {
+                earliestDate = shiftDate;
+            }
+            if(latestDate == null || shiftDate.isAfter(latestDate)) {
+                latestDate = shiftDate;
+            }
+        }
+        if (!startDate.isBefore(endDate)) {
+            JOptionPane.showMessageDialog(null, "Start date should be earlier than end date.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        if (startDate.isBefore(earliestDate) || endDate.isAfter(latestDate)) {
+            JOptionPane.showMessageDialog(null, "Date range should be between " + earliestDate.format(formatter) + " and " + latestDate.format(formatter) + ".", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+    
     public static boolean validateDepartment(String department){
         if(department == null || department.trim().isEmpty()){
             JOptionPane.showMessageDialog(null, "Department cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
@@ -189,13 +217,16 @@ public class Validator {
         }
     }
     
-    public static boolean validateHOD(String HOD) throws IOException {
+    public static boolean validateHOD(String HOD, String departmentId) throws IOException {
         ArrayList<String[]> departments =  FileManager.readFile(FilePath.DEPARTMENT.get());
         if (HOD == null || HOD.equals("Select Doctor")) {
             return true;
         }
         
         for (String[] department : departments) {
+            if(department[0].equals(departmentId)) {
+                continue;
+            }
             if (department[3].equals(HOD)){
                 JOptionPane.showMessageDialog(null, "Selected doctor has been assigned for other department.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return false;

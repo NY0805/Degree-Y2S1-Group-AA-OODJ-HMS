@@ -6,25 +6,18 @@ package FileExport;
 
 import com.itextpdf.kernel.colors.ColorConstants;
 import com.itextpdf.kernel.colors.DeviceRgb;
+import com.itextpdf.kernel.font.PdfFont;
+import com.itextpdf.kernel.font.PdfFontFactory;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.Document;
-import com.itextpdf.layout.element.Cell;
-import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.properties.TextAlignment;
-import com.itextpdf.layout.properties.UnitValue;
 import java.awt.Component;
 import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Locale;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import model.FilePath;
-import util.PdfContent;
 
 
 
@@ -39,8 +32,11 @@ public class Exporter {
     protected String filename;
     protected PdfContent content;
     
+    public interface PdfContent {
+        void create(Document document) throws Exception;
+    }
+    
     public Exporter(Component parent, String filename, PdfContent content) {
-        this.document = document;
         this.parent = parent;
         this.filename = filename;
         this.content = content;
@@ -67,6 +63,21 @@ public class Exporter {
 
         if (fileChooser.showSaveDialog(parent) != JFileChooser.APPROVE_OPTION) {
             return;
+        }
+        
+        File file = fileChooser.getSelectedFile();
+        if (file.exists()) {
+            int result = JOptionPane.showConfirmDialog(
+                parent,
+                "File already exists. Do you want to overwrite it?",
+                "Confirm Overwrite",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+            );
+
+            if (result != JOptionPane.YES_OPTION) {
+                return;
+            }
         }
 
         PdfWriter writer = new PdfWriter(fileChooser.getSelectedFile().getAbsolutePath());
