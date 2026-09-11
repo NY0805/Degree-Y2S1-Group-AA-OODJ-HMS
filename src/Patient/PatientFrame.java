@@ -194,6 +194,19 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }
     
+    private void loadClinicVisits(){
+        try{
+            ArrayList<String[]> visits = FeedbackHandler.getCompletedClinicVisits(currentPatientId);
+            cmbClinicVisit.removeAllItems();
+            cmbClinicVisit.addItem("Select Visit");
+            for(String[] visit : visits){
+                cmbClinicVisit.addItem(visit[0]);
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load completed clinic visits.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -871,7 +884,8 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel45.setForeground(new java.awt.Color(0, 102, 153));
         jLabel45.setText("Select Completed Visit:");
 
-        cmbClinicVisit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbClinicVisit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Visit" }));
+        cmbClinicVisit.addActionListener(this::cmbClinicVisitActionPerformed);
 
         jLabel46.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel46.setForeground(new java.awt.Color(0, 102, 153));
@@ -884,13 +898,14 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel47.setForeground(new java.awt.Color(0, 102, 153));
         jLabel47.setText("Rating:");
 
-        cmbClinicRating.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbClinicRating.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Rating", "1", "2", "3", "4", "5" }));
 
         jLabel48.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel48.setForeground(new java.awt.Color(0, 102, 153));
         jLabel48.setText("Comment:");
 
         btnSubmitClinicFeedback.setText("Submit");
+        btnSubmitClinicFeedback.addActionListener(this::btnSubmitClinicFeedbackActionPerformed);
 
         btnClearClinicFeedback.setText("Clear");
         btnClearClinicFeedback.addActionListener(this::btnClearClinicFeedbackActionPerformed);
@@ -1866,6 +1881,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
     private void lblFeedbackMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFeedbackMouseClicked
         loadFeedbackAppointments();
+        loadClinicVisits();
         CardLayout feedbackCard = (CardLayout) card_layout_container.getLayout();
         feedbackCard.show(card_layout_container, "feedback");
     }//GEN-LAST:event_lblFeedbackMouseClicked
@@ -1994,11 +2010,15 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSubmitDocFeedbackActionPerformed
 
     private void btnClearClinicFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearClinicFeedbackActionPerformed
-        
+            if(confirmClearFeedback()){
+                clearClinicFeedbackForm();
+            }
     }//GEN-LAST:event_btnClearClinicFeedbackActionPerformed
 
     private void btnClearDocFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearDocFeedbackActionPerformed
-        clearDoctorFeedbackForm();
+        if(confirmClearFeedback()){
+            clearDoctorFeedbackForm();
+        }
     }//GEN-LAST:event_btnClearDocFeedbackActionPerformed
 
     private void btnGiveFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGiveFeedbackActionPerformed
@@ -2009,6 +2029,57 @@ public class PatientFrame extends javax.swing.JFrame {
         feedbackCard.show(card_layout_container, "feedback");
     }//GEN-LAST:event_btnGiveFeedbackActionPerformed
 
+    private void cmbClinicVisitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbClinicVisitActionPerformed
+        String appointmentId = (String) cmbClinicVisit.getSelectedItem();
+        if(appointmentId == null || appointmentId.equals("Select Visit")){
+            lblClinic.setText("-");
+        }
+        
+        try{
+            String[] appointment = FeedbackHandler.getAppointmentById(appointmentId);
+            
+            if(appointment == null || appointment.length <7){
+                lblClinic.setText("Visit details unavailable.");
+                return;
+            }
+            
+            String date = appointment[3];
+            String time = appointment[4];
+            
+            lblClinic.setText("Date: " + date + "| Time: " + time);
+        }catch(IOException e){
+            lblClinic.setText("Unable to load visit details.");
+        }
+    }//GEN-LAST:event_cmbClinicVisitActionPerformed
+
+    private void btnSubmitClinicFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitClinicFeedbackActionPerformed
+        String appointmentId = (String) cmbClinicVisit.getSelectedItem();
+        if(appointmentId == null || appointmentId.equals("Select Visit")){
+            JOptionPane.showMessageDialog(this, "Please select a completed visit.");
+            return;
+        }
+        
+        if(cmbClinicRating.getSelectedIndex() == 0){
+            JOptionPane.showMessageDialog(this, "Please select a rating.");
+            return;
+        }
+        
+        int rating = Integer.parseInt(cmbClinicRating.getSelectedItem().toString());
+        String comment = txtClinicComment.getText();
+        try{
+            boolean submitted = FeedbackHandler.submitClinicVisitFeedback(currentPatientId, appointmentId, rating, comment);
+            if(submitted){
+                clearClinicFeedbackForm();
+                loadClinicVisits();
+                loadPendingFeedback();
+            }else{
+                JOptionPane.showMessageDialog(this, "Unable to submit clinic feedback");
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to save clinic visit feedback", "Submission error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSubmitClinicFeedbackActionPerformed
+
     private void clearDoctorFeedbackForm(){
         cmbAppointment.setSelectedIndex(0);
         lblDoctorFeedback.setText("-");
@@ -2016,6 +2087,18 @@ public class PatientFrame extends javax.swing.JFrame {
         txtDoctorComment.setText("");
     }
     
+    private void clearClinicFeedbackForm(){
+        cmbClinicVisit.setSelectedIndex(0);
+        lblClinic.setText("-");
+        cmbClinicRating.setSelectedIndex(0);
+        txtClinicComment.setText("");
+    }
+    
+        
+    private boolean confirmClearFeedback(){
+        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to clear the form?", "Confirm Clear", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        return choice == JOptionPane.YES_OPTION;
+    }
     /**
      * @param args the command line arguments
      */
