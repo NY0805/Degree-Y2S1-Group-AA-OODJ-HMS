@@ -1,9 +1,18 @@
-Feedback ID: FE192
+Feedback ID: FE170
 Feedback Type: Doctor
 Patient ID: PA369
 Appointment ID: SL006
 ID: DT031
-Rating: 5
+Rating: 4
 Comment: Good Consultation
-Submit Time: 2026-09-11T03:13:03.702879900
+Submit Time: 11-09-2026 02:23 pm
+--------------------------------------------------
+Feedback ID: FE676
+Feedback Type: Clinic Visit
+Patient ID: PA369
+Appointment ID: SL006
+ID: -
+Rating: 4
+Comment: Comfortable environment
+Submit Time: 11-09-2026 02:31 pm
 --------------------------------------------------
