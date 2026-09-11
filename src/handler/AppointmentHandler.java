@@ -13,10 +13,11 @@ import util.SearchFunction;
 public class AppointmentHandler {
     private static final String[] appointmentHeader = {
         "Slot ID",
+        "Date",
         "Patient ID",
         "Patient Name",
-        "Date",
-        "Time",
+        "Start Time",
+        "End Time",
         "Status",
         "Doctor ID"
     };
@@ -55,45 +56,48 @@ public class AppointmentHandler {
     }
     
     public static ArrayList<String[]> searchAvailableSlots(String speciality, String doctorName, String date) throws IOException{
+        ArrayList<String[]> allAvailableSlots = getAvailableSlots();
+        ArrayList<String[]> matchingSlots = new ArrayList<>();
+        for(String[] slot : allAvailableSlots){
+            String storedDoctorName = slot[1];
+            String storedSpeciality = slot[2];
+            String storedDate = slot[3];
+            
+            if(storedDoctorName.equalsIgnoreCase(doctorName) && storedSpeciality.equalsIgnoreCase(speciality) && storedDate.equals(date)){
+                matchingSlots.add(slot);
+            }
+        }
+        
+        return matchingSlots;
+    }
+    
+    public static ArrayList<String[]> getAvailableSlots() throws IOException{
         ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
         ArrayList<String[]> availableSlots = new ArrayList<>();
-        
         for(String[] appointment : appointments){
-            if(appointment.length >= 7){
-                String status = appointment[5];
-                String doctorId = appointment[6];
-                
-                if(!status.equals("Available")){
-                    continue;
-                }
-                
+            if(appointment.length >= 8 && appointment[6].equals("Available")){
+                String doctorId = appointment[7];
                 String[] doctor = getDoctorById(doctorId);
-                
                 if(doctor == null || doctor.length < 3){
                     continue;
                 }
                 
-                String storedDoctorName = doctor[1];
-                String storedSpeciality = doctor[2];
-                String storedDate = appointment[3];
+                String time = appointment[4] + " - " + appointment[5];
                 
-                if(storedDoctorName.equalsIgnoreCase(doctorName) && storedSpeciality.equalsIgnoreCase(speciality) && storedDate.equals(date.trim())){
-                    String[] displayData = {
-                        appointment[0],
-                        storedDoctorName,
-                        storedSpeciality,
-                        appointment[3],
-                        appointment[4],
-                        appointment[5]
-                    };
-                    
-                    availableSlots.add(displayData);
-                }
+                String[] displayData = {
+                    appointment[0],
+                    doctor[1],
+                    doctor[2],
+                    appointment[1],
+                    time
+                };
+                
+                availableSlots.add(displayData);
             }
         }
-        
         return availableSlots;
     }
+            
     
     public static boolean bookAppointment(String slotId, String patientId) throws IOException{
         return false;
