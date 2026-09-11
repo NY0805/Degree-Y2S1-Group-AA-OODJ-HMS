@@ -12,6 +12,7 @@ import model.FilePath;
 import util.FileManager;
 import util.IdGenerator;
 import util.Validator;
+import java.time.format.DateTimeFormatter;
 
 
 public class FeedbackHandler {
@@ -26,7 +27,9 @@ public class FeedbackHandler {
         
         String feedbackId = generateFeedbackId();
         LocalDateTime submitTime = LocalDateTime.now();
-        Feedback feedback = new Feedback(feedbackId, feedbackType, patientId, appointmentId, targetId, rating, comment, submitTime);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
+        String formattedSubmitTime = submitTime.format(formatter);
+        Feedback feedback = new Feedback(feedbackId,    feedbackType, patientId, appointmentId, targetId, rating, comment, submitTime);
         String[] feedbackData = {
             feedback.getFeedbackId(),
             feedback.getFeedbackType(),
@@ -35,7 +38,7 @@ public class FeedbackHandler {
             feedback.getTargetId(),
             String.valueOf(feedback.getRating()),
             feedback.getComment(),
-            feedback.getSubmitTime().toString()
+            formattedSubmitTime
         };
         
         
@@ -180,7 +183,7 @@ public class FeedbackHandler {
     }
     
     public static boolean submitClinicVisitFeedback(String patientId, String appointmentId, int rating, String comment)throws IOException{
-        String[] appointment = getAppointmentById(patientId);
+        String[] appointment = getAppointmentById(appointmentId);
         if(appointment.length < 7 || appointment == null){
             return false;
         }
