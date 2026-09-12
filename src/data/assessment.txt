@@ -3,7 +3,7 @@ Assessment Name: aaaaa
 Description: xxx
 Assessment Fee (RM): 40.00
 Assessment Duration (minutes): 20
-Status: Active
+Status: Inactive
 --------------------------------------------------
 Assessment ID: AS591
 Assessment Name: Routine Health Checkup

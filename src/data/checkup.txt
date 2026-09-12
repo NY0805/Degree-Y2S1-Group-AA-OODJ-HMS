@@ -43,12 +43,3 @@ Checkup Fee (RM): 40.00
 Checkup Duration (minutes): 50
 Status: Active
 --------------------------------------------------
-Checkup ID: CH465
-Checkup Name: aa
-Description: 
-Checkup Category: Neurology
-Assessment(s): Routine Health Checkup
-Checkup Fee (RM): 10.00
-Checkup Duration (minutes): 20
-Status: Active
---------------------------------------------------

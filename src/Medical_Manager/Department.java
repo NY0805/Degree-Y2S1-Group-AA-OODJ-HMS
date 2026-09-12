@@ -129,9 +129,15 @@ public class Department {
 //        FileManager.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
 //    }
     
-    public void filterDptComboBox(JComboBox combobox, String obj) throws IOException {
-        ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+    public void filterDptComboBox(JComboBox combobox, String obj, String currentManagerId) throws IOException {
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+        ArrayList<String> doctorDepartment = new ArrayList<>();
+        for (String[] doctor : doctors) {
+            if (doctor[5].equals(currentManagerId)) {
+                doctorDepartment.add(doctor[2]);
+            }
+        }
         
         TreeSet<String> itemList = new TreeSet<>(); //treeset is a java collection that store unique values in sorted order
 
@@ -149,8 +155,11 @@ public class Department {
             }
         } else if (obj.equals("department")) {
             combobox.addItem("All Department");
+            
             for (String[] row : departments) {
-                itemList.add(row[1]);            
+                if (doctorDepartment.contains(row[1])) {
+                    itemList.add(row[1]);
+                }
             }
             for (String item : itemList) {
                 combobox.addItem(item);
