@@ -20,7 +20,8 @@ public enum FilePath {
     FEEDBACK("src/data/feedback.txt"),
     CLAIM("src/data/claims.txt"),
     ASSET("src/data/assets.txt"),
-    APPOINTMENT("src/data/appointment.txt");
+    APPOINTMENT("src/data/appointment.txt"),
+    FINANCE("src/data/finance.txt");
     
     private final String path;
     
