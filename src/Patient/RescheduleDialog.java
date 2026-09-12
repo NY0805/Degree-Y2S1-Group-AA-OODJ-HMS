@@ -13,7 +13,6 @@ import javax.swing.table.DefaultTableModel;
 public class RescheduleDialog extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RescheduleDialog.class.getName());
-
     private String currentPatientId;
     private String oldSlotId;
     private boolean rescheduled = false;
