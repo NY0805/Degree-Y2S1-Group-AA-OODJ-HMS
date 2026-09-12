@@ -280,6 +280,19 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
     }
+    
+    private void loadPatientAppointments(){
+        try{
+            ArrayList<String[]> appointments = AppointmentHandler.getPatientAppointments(currentPatientId);
+            DefaultTableModel tableModel = (DefaultTableModel) tblAppointments.getModel();
+            tableModel.setRowCount(0);
+            for(String[] appointment : appointments){
+                tableModel.addRow(appointment);
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load your appointments.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -382,7 +395,6 @@ public class PatientFrame extends javax.swing.JFrame {
         btnReschedule = new javax.swing.JButton();
         btnCancel = new javax.swing.JButton();
         jLabel52 = new javax.swing.JLabel();
-        lblWelcome1 = new javax.swing.JLabel();
         medicalHistory = new javax.swing.JPanel();
         btnClear = new javax.swing.JButton();
         btnSearch1 = new javax.swing.JButton();
@@ -1144,12 +1156,10 @@ public class PatientFrame extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btnSearch)
                         .addContainerGap(350, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBookAppointmentLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(btnBook, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(41, 41, 41))
                     .addGroup(pnlBookAppointmentLayout.createSequentialGroup()
-                        .addComponent(scrAvailableSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 709, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnBook, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(scrAvailableSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 709, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
         pnlBookAppointmentLayout.setVerticalGroup(
@@ -1169,10 +1179,10 @@ public class PatientFrame extends javax.swing.JFrame {
                     .addComponent(btnSearch)
                     .addComponent(spnAppointmentDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(scrAvailableSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 324, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrAvailableSlots, javax.swing.GroupLayout.DEFAULT_SIZE, 347, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addComponent(btnBook)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addGap(31, 31, 31))
         );
 
         tabbedAppointment.addTab("Book Appointment", pnlBookAppointment);
@@ -1181,20 +1191,20 @@ public class PatientFrame extends javax.swing.JFrame {
 
         tblAppointments.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Appointment ID", "Doctor", "Speciality", "Date", "Time", "Room", "Status"
+                "Appointment ID", "Doctor", "Speciality", "Date", "Time", "Status"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
+                false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -1208,6 +1218,7 @@ public class PatientFrame extends javax.swing.JFrame {
         scrMyAppointment.setViewportView(tblAppointments);
 
         btnViewDetails.setText("View Details");
+        btnViewDetails.addActionListener(this::btnViewDetailsActionPerformed);
 
         btnReschedule.setText("Reschedule");
         btnReschedule.setPreferredSize(new java.awt.Dimension(96, 23));
@@ -1255,28 +1266,20 @@ public class PatientFrame extends javax.swing.JFrame {
 
         tabbedAppointment.addTab("My Appointment", pnlMyAppointment);
 
-        lblWelcome1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        lblWelcome1.setForeground(new java.awt.Color(13, 59, 102));
-        lblWelcome1.setText("Appointment");
-
         javax.swing.GroupLayout appointmentLayout = new javax.swing.GroupLayout(appointment);
         appointment.setLayout(appointmentLayout);
         appointmentLayout.setHorizontalGroup(
             appointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(appointmentLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addGroup(appointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblWelcome1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 755, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 755, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(25, Short.MAX_VALUE))
         );
         appointmentLayout.setVerticalGroup(
             appointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, appointmentLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblWelcome1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 518, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(16, Short.MAX_VALUE)
+                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(46, 46, 46))
         );
 
@@ -1953,6 +1956,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private void lblAppointmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAppointmentMouseClicked
         loadAppointmentSpecialities();
         loadAllAvailableSlots();
+        loadPatientAppointments();
         CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
         appointmentCard.show(card_layout_container, "appointment");
     }//GEN-LAST:event_lblAppointmentMouseClicked
@@ -2019,7 +2023,30 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEditActionPerformed
 
     private void btnBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBookActionPerformed
-        // TODO add your handling code here:
+        int selectedRow = tblAvailableSlots.getSelectedRow();   
+        if(selectedRow == -1){
+            JOptionPane.showMessageDialog(this, "Please select an available slot");
+            return;
+        }
+        
+        String slotId = tblAvailableSlots.getValueAt(selectedRow, 0).toString();
+        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to book " + slotId +"?", "Booking Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if(choice != JOptionPane.YES_OPTION){
+            return;
+        }
+        
+        try{
+            boolean booked = AppointmentHandler.bookAppointment(slotId, currentPatientId);
+            if(booked){
+                JOptionPane.showMessageDialog(this, "Appointment booked successfully");
+                loadAllAvailableSlots();
+                loadPatientAppointments();
+            }else{
+                JOptionPane.showMessageDialog(this, "This selected slot is no longer available.");
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to book appointment.", "Booking Error",JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnBookActionPerformed
 
     private void btnCompleteProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompleteProfileActionPerformed
@@ -2215,6 +2242,32 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnSearchActionPerformed
 
+    private void btnViewDetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewDetailsActionPerformed
+        int selectedRow = tblAppointments.getSelectedRow();
+        if(selectedRow == -1){
+            JOptionPane.showMessageDialog(this, "Please select an appointment.");
+            return;
+        }
+        
+        int modelRow = tblAppointments.convertRowIndexToModel(selectedRow);
+        String appointmentId = tblAppointments.getModel().getValueAt(modelRow, 0).toString();
+        String doctor = tblAppointments.getModel().getValueAt(modelRow, 1).toString();
+        String speciality = tblAppointments.getModel().getValueAt(modelRow, 2).toString();
+        String date = tblAppointments.getModel().getValueAt(modelRow, 3).toString();
+        String time = tblAppointments.getModel().getValueAt(modelRow, 4).toString();
+        String status = tblAppointments.getModel().getValueAt(modelRow, 5).toString();
+        
+        String details = 
+                "Appointment ID: " + appointmentId
+                + "\nDoctor: " + doctor
+                + "\nSpeciality: " + speciality
+                + "\nDate: " + date
+                + "\nTime: " + time
+                + "\nStatus: " + status;
+        
+        JOptionPane.showMessageDialog(this, details, "Appointment Details", JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnViewDetailsActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2355,7 +2408,6 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblUpcomingAppointment;
     private javax.swing.JLabel lblUserID;
     private javax.swing.JLabel lblWelcome;
-    private javax.swing.JLabel lblWelcome1;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel logo_panel;
     private javax.swing.JLabel logout_icon;
