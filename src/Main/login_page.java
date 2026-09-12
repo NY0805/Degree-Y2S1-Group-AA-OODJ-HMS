@@ -33,14 +33,11 @@ public class login_page extends javax.swing.JFrame {
         initComponents();
         
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-        setIconImage(icon.getImage());
+//        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+//        setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
         updateVisibility();
-        
-        ImageIcon showPwdIcon = new ImageIcon("src/images/show_pwd.png");
-        ImageIcon hidePwdIcon = new ImageIcon("src/images/hide_pwd.png");
         
         //press Enter to login / register
         tf_l_pwd.addActionListener(e -> {
@@ -137,6 +134,8 @@ public class login_page extends javax.swing.JFrame {
         btn_role_staff = new javax.swing.JRadioButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png")).getImage()
+        );
         setLocation(new java.awt.Point(380, 140));
         setResizable(false);
         setSize(new java.awt.Dimension(950, 550));
@@ -376,11 +375,13 @@ public class login_page extends javax.swing.JFrame {
                         .addComponent(lb_r_pwd)
                         .addGap(77, 77, 77)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btn_register)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(tf_r_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lb_register_pwd_icon))))
+                                .addComponent(lb_register_pwd_icon))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(14, 14, 14)
+                                .addComponent(btn_register))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(lb_address, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(52, 52, 52)
@@ -433,9 +434,9 @@ public class login_page extends javax.swing.JFrame {
                         .addComponent(tf_r_pwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lb_r_pwd))
                     .addComponent(lb_register_pwd_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(32, 32, 32)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
                 .addComponent(btn_register)
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addGap(34, 34, 34))
         );
 
         pn_register.setViewportView(jPanel1);
@@ -471,11 +472,13 @@ public class login_page extends javax.swing.JFrame {
         loginBackgroundPanelLayout.setHorizontalGroup(
             loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, loginBackgroundPanelLayout.createSequentialGroup()
-                .addGap(75, 75, 75)
-                .addComponent(tp_login_register, javax.swing.GroupLayout.PREFERRED_SIZE, 446, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 348, Short.MAX_VALUE)
+                .addContainerGap(869, Short.MAX_VALUE)
                 .addComponent(btn_role_patient, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(44, 44, 44))
+            .addGroup(loginBackgroundPanelLayout.createSequentialGroup()
+                .addGap(96, 96, 96)
+                .addComponent(tp_login_register, javax.swing.GroupLayout.PREFERRED_SIZE, 446, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, loginBackgroundPanelLayout.createSequentialGroup()
                     .addContainerGap(792, Short.MAX_VALUE)
@@ -484,14 +487,12 @@ public class login_page extends javax.swing.JFrame {
         );
         loginBackgroundPanelLayout.setVerticalGroup(
             loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, loginBackgroundPanelLayout.createSequentialGroup()
-                .addContainerGap(135, Short.MAX_VALUE)
-                .addComponent(tp_login_register, javax.swing.GroupLayout.PREFERRED_SIZE, 399, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(86, 86, 86))
             .addGroup(loginBackgroundPanelLayout.createSequentialGroup()
                 .addGap(35, 35, 35)
                 .addComponent(btn_role_patient, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(54, 54, 54)
+                .addComponent(tp_login_register, javax.swing.GroupLayout.PREFERRED_SIZE, 399, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(95, Short.MAX_VALUE))
             .addGroup(loginBackgroundPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(loginBackgroundPanelLayout.createSequentialGroup()
                     .addGap(75, 75, 75)
@@ -521,7 +522,7 @@ public class login_page extends javax.swing.JFrame {
         updateVisibility();
         
         int index = tp_login_register.indexOfComponent(pn_register);
-        if (index == -1) { // -1 means the tab not found
+        if (index == -1) { //-1 means the tab not found
             tp_login_register.addTab("Register", pn_register);
         }
     }//GEN-LAST:event_btn_role_patientItemStateChanged

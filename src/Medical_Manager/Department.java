@@ -120,15 +120,7 @@ public class Department {
             departmentStatus
         };
     }
-    
-//    public void createDepartment(String id, String[] departmentData) throws IOException {                
-//        FileManager.updateData(false, id, headers, departmentData, departmentFile, null, "Department created successfully!");        
-//    }
-    
-//    public void updateDepartment(String id, String[] departmentData) throws IOException {
-//        FileManager.updateData(true, id, headers, departmentData, departmentFile, "Department updated successfully!", null);    
-//    }
-    
+
     public void filterDptComboBox(JComboBox combobox, String obj, String currentManagerId) throws IOException {
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());

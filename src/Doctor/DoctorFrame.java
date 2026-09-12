@@ -6,6 +6,7 @@ package Doctor;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.LoginHandler;
+import handler.NavigationHandler;
 import java.awt.CardLayout;
 import model.*;
 import javax.swing.table.DefaultTableModel;
@@ -17,6 +18,7 @@ import javax.swing.JOptionPane;
 import util.TableLoader;
 import java.io.IOException;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 
 /**
  *
@@ -29,6 +31,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;    
     
+    private JLabel[] navigationLabels;
 
     private Doctor currentDoctor;
     private String currentDoctorId;
@@ -40,8 +43,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         currentDoctor = (Doctor)LoginHandler.getUserData(id);
 
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-        setIconImage(icon.getImage());
+//        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+//        setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
         
@@ -193,6 +196,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         Profile = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png")).getImage());
         setMinimumSize(new java.awt.Dimension(1028, 620));
         setResizable(false);
 
@@ -979,27 +983,32 @@ public class DoctorFrame extends javax.swing.JFrame {
 
     private void lblAppointmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAppointmentMouseClicked
         CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
-        appointmentCard.show(card_layout_container, "Apppointment");        // TODO add your handling code here:
+        appointmentCard.show(card_layout_container, "Apppointment");
+        NavigationHandler.activeLabel(lblAppointment, navigationLabels);
     }//GEN-LAST:event_lblAppointmentMouseClicked
 
     private void lblMedicalHistoryMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMedicalHistoryMouseClicked
         CardLayout MedicalHistoryCard = (CardLayout) card_layout_container.getLayout();
-        MedicalHistoryCard.show(card_layout_container, "Medical History");        // TODO add your handling code here:
+        MedicalHistoryCard.show(card_layout_container, "Medical History");
+        NavigationHandler.activeLabel(lblMedicalHistory, navigationLabels);
     }//GEN-LAST:event_lblMedicalHistoryMouseClicked
 
     private void lblLabReportMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLabReportMouseClicked
         CardLayout LabReportCard = (CardLayout) card_layout_container.getLayout();
-        LabReportCard.show(card_layout_container, "Lab Report");        // TODO add your handling code here:
+        LabReportCard.show(card_layout_container, "Lab Report");
+        NavigationHandler.activeLabel(lblLabReport, navigationLabels);
     }//GEN-LAST:event_lblLabReportMouseClicked
 
     private void lblLeaveRequestMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLeaveRequestMouseClicked
         CardLayout LeaveRequestCard = (CardLayout) card_layout_container.getLayout();
-        LeaveRequestCard.show(card_layout_container, "Leave Request");        // TODO add your handling code here:
+        LeaveRequestCard.show(card_layout_container, "Leave Request");
+        NavigationHandler.activeLabel(lblLeaveRequest, navigationLabels);
     }//GEN-LAST:event_lblLeaveRequestMouseClicked
 
     private void lblProfileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblProfileMouseClicked
         CardLayout ProfileCard = (CardLayout) card_layout_container.getLayout();
-        ProfileCard.show(card_layout_container, "Profile");        // TODO add your handling code here:
+        ProfileCard.show(card_layout_container, "Profile");
+        NavigationHandler.activeLabel(lblProfile, navigationLabels);
     }//GEN-LAST:event_lblProfileMouseClicked
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed

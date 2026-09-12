@@ -26,19 +26,9 @@ public class Assessment {
     private TableRowSorter<DefaultTableModel> assessmentTableSorter;    
     private static final String[] headers = {"Assessment ID", "Assessment Name", "Description", "Assessment Fee (RM)", 
         "Assessment Duration (minutes)", "Status"};
-    //private String assessmentFile = FilePath.ASSESSMENT.get();
     private String[] originalData;
     
-    //constructor
-//    public Assessment() {
-//        this.id = "AS000";
-//        this.assessmentName = null;
-//        this.assessmentDesc = null;
-//        this.assessmentStatus = null;
-//        this.assessmentFee = 0.00;
-//        this.assessmentDuration = 0;
-//    }
-    
+    //constructor    
     public Assessment(String id, String assName, String assDesc, double assFee, int assDuration, String assStatus) {
         this.id = id;
         this.assessmentName = assName;
@@ -120,14 +110,6 @@ public class Assessment {
             assessmentStatus
         };
     }
-    
-//    public void createAssessment(String id, String[] assessmentData) throws IOException {        
-//        FileManager.updateData(false, id, headers, assessmentData, assessmentFile, null, "Assessment created successfully!");        
-//    }
-//    
-//    public void updateAssessment(String id, String[] assessmentData) throws IOException {
-//        FileManager.updateData(true, id, headers, assessmentData, assessmentFile, "Assessment updated successfully!", null);    
-//    }
     
     public void filterAssComboBox(JComboBox cb_assessment) throws IOException {
 

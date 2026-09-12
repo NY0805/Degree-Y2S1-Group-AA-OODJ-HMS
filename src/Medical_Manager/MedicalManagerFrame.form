@@ -6886,10 +6886,10 @@
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="103" groupAlignment="1" attributes="0">
                                                   <Component id="jLabel28" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                  <Component id="jPanel17" alignment="0" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="pn_monthly_patient_visit_chart" alignment="0" min="-2" max="-2" attributes="0"/>
                                                   <Group type="102" alignment="0" attributes="0">
                                                       <Group type="103" groupAlignment="0" attributes="0">
-                                                          <Component id="pn_patient_distribution_chart" alignment="0" min="-2" max="-2" attributes="0"/>
+                                                          <Component id="pn_rating_overview_chart" alignment="0" min="-2" max="-2" attributes="0"/>
                                                           <Component id="jLabel24" alignment="0" min="-2" max="-2" attributes="0"/>
                                                       </Group>
                                                       <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
@@ -6899,7 +6899,7 @@
                                                       </Group>
                                                   </Group>
                                                   <Group type="103" alignment="1" groupAlignment="0" attributes="0">
-                                                      <Component id="pn_rating_overview" alignment="0" min="-2" pref="734" max="-2" attributes="0"/>
+                                                      <Component id="pn_patient_distribution_chart" alignment="0" min="-2" pref="734" max="-2" attributes="0"/>
                                                       <Component id="pn_doctor_performance" min="-2" max="-2" attributes="0"/>
                                                       <Component id="jLabel27" alignment="0" min="-2" max="-2" attributes="0"/>
                                                   </Group>
@@ -6947,7 +6947,7 @@
                                           <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                                           <Component id="jLabel23" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
-                                          <Component id="jPanel17" min="-2" max="-2" attributes="0"/>
+                                          <Component id="pn_monthly_patient_visit_chart" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="jLabel24" alignment="1" min="-2" max="-2" attributes="0"/>
@@ -6956,7 +6956,7 @@
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                               <Component id="pn_appointment_status_chart" max="32767" attributes="0"/>
-                                              <Component id="pn_patient_distribution_chart" min="-2" max="-2" attributes="0"/>
+                                              <Component id="pn_rating_overview_chart" min="-2" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                                           <Component id="jLabel28" min="-2" max="-2" attributes="0"/>
@@ -6965,7 +6965,7 @@
                                           <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                                           <Component id="jLabel27" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
-                                          <Component id="pn_rating_overview" min="-2" max="-2" attributes="0"/>
+                                          <Component id="pn_patient_distribution_chart" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace pref="34" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
@@ -7314,7 +7314,7 @@
                                     <Property name="text" type="java.lang.String" value="Monthly Patient Visit"/>
                                   </Properties>
                                 </Component>
-                                <Container class="javax.swing.JPanel" name="jPanel17">
+                                <Container class="javax.swing.JPanel" name="pn_monthly_patient_visit_chart">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -7346,7 +7346,7 @@
                                     <Property name="text" type="java.lang.String" value="Rating Overview"/>
                                   </Properties>
                                 </Component>
-                                <Container class="javax.swing.JPanel" name="pn_patient_distribution_chart">
+                                <Container class="javax.swing.JPanel" name="pn_rating_overview_chart">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -7463,7 +7463,7 @@
                                     <Property name="text" type="java.lang.String" value="Doctor Performance"/>
                                   </Properties>
                                 </Component>
-                                <Container class="javax.swing.JPanel" name="pn_rating_overview">
+                                <Container class="javax.swing.JPanel" name="pn_patient_distribution_chart">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -7602,6 +7602,11 @@
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Component id="lb_profile_gender" min="-2" pref="211" max="-2" attributes="0"/>
                                               </Group>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Component id="jLabel89" min="-2" pref="115" max="-2" attributes="0"/>
+                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <Component id="lb_profile_rating" min="-2" pref="211" max="-2" attributes="0"/>
+                                              </Group>
                                           </Group>
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
@@ -7619,7 +7624,11 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" attributes="0">
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                                          <Component id="lb_profile_pic" min="-2" pref="133" max="-2" attributes="0"/>
+                                      </Group>
+                                      <Group type="102" alignment="0" attributes="0">
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="jLabel45" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
@@ -7632,13 +7641,14 @@
                                               <Component id="jLabel87" min="-2" pref="26" max="-2" attributes="0"/>
                                               <Component id="lb_profile_dob" min="-2" pref="26" max="-2" attributes="0"/>
                                           </Group>
-                                      </Group>
-                                      <Group type="102" attributes="0">
-                                          <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
-                                          <Component id="lb_profile_pic" min="-2" pref="133" max="-2" attributes="0"/>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="jLabel89" alignment="0" min="-2" pref="26" max="-2" attributes="0"/>
+                                              <Component id="lb_profile_rating" alignment="0" min="-2" pref="26" max="-2" attributes="0"/>
+                                          </Group>
                                       </Group>
                                   </Group>
-                                  <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                                   <Component id="jSeparator1" min="-2" pref="10" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="32767" attributes="0"/>
                                   <Group type="103" groupAlignment="3" attributes="0">
@@ -8321,6 +8331,27 @@
                           <Properties>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="a9" green="a9" red="aa" type="rgb"/>
+                            </Property>
+                          </Properties>
+                        </Component>
+                        <Component class="javax.swing.JLabel" name="jLabel89">
+                          <Properties>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="14" style="1"/>
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="79" green="4e" red="1f" type="rgb"/>
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="Ratings:"/>
+                          </Properties>
+                        </Component>
+                        <Component class="javax.swing.JLabel" name="lb_profile_rating">
+                          <Properties>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="14" style="0"/>
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="0" green="0" red="0" type="rgb"/>
                             </Property>
                           </Properties>
                         </Component>

@@ -24,8 +24,8 @@ public class PatientManagement extends javax.swing.JFrame {
         initComponents();
         
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-        setIconImage(icon.getImage());
+//        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+//        setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
         
@@ -64,6 +64,7 @@ public class PatientManagement extends javax.swing.JFrame {
         jTextField3 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png")).getImage());
         setMinimumSize(new java.awt.Dimension(1028, 640));
         setResizable(false);
 

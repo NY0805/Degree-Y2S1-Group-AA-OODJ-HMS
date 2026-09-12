@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package Medical_Manager;
+package handler;
 
 import java.awt.Color;
 import java.io.IOException;
@@ -17,13 +17,11 @@ import util.FileManager;
  *
  * @author user
  */
-public class Report {
+public class ReportHandler {
     
     //update background color of revenue toggle button
     public static void updateRevenueToggleColor(JToggleButton monthly_button, JToggleButton yearly_button) {
         if (monthly_button.isSelected()) {
-            
-//            monthly_button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
             monthly_button.setBackground(new Color(31,78,121));
             monthly_button.setOpaque(true);
             monthly_button.setForeground(Color.white);
@@ -38,7 +36,6 @@ public class Report {
             yearly_button.setOpaque(true);
             yearly_button.setForeground(Color.white);
             yearly_button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-//            yearly_button.setBackground(new Color(31,78,121));
         }
     }
     
@@ -72,6 +69,45 @@ public class Report {
                     new String[]{"Completed", "Pending", "Cancelled"},
                     new int[]{completed, pending, cancelled},
                     new Color[]{new Color(0x6bcb9f), new Color(0xe88b9c), new Color(0xa99be8)}
+            );
+        } catch (IOException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+    
+    //rating overview
+    public static void ratingOverviewBarChart(JPanel pn_rating_overview_chart) {
+        try {
+            ArrayList<String[]> data = FileManager.readFile(FilePath.FEEDBACK.get());
+            
+            int rating1 = 0;
+            int rating2 = 0;
+            int rating3 = 0;
+            int rating4 = 0;
+            int rating5 = 0;
+            
+            for(String[] row : data) {
+                if (row[5].equals("1")) {
+                    rating1 ++;
+                } else if (row[5].equals("2")) {
+                    rating2 ++;
+                } else if (row[5].equals("3")) {
+                    rating3 ++;
+                } else if (row[5].equals("4")) {
+                    rating4 ++;
+                } else if (row[5].equals("5")) {
+                    rating5 ++;
+                }
+            }
+            
+            createBarChart(
+                    pn_rating_overview_chart,
+                    null,
+                    "Rating",
+                    "Number of Patients",
+                    new String[]{"1 star", "2 star", "3 star", "4 star", "5 star"},
+                    new int[]{rating1, rating2, rating3, rating4, rating5},
+                    new Color[]{new Color(0xb8a4d9), new Color(0x9b8afb), new Color(0x7c83fd), new Color(0x5b8def), new Color(0x3f72e5)}
             );
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());

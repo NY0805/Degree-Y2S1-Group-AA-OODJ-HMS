@@ -6,23 +6,15 @@ package Medical_Manager;
 
 import java.awt.Color;
 import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.Font;
 import java.io.IOException;
-import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Locale;
 import java.util.TreeSet;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JSpinner;
 import javax.swing.JTable;
-import javax.swing.SpinnerDateModel;
-import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
@@ -37,22 +29,12 @@ import util.TableLoader;
 public class ShiftRoster {
     private String id, shiftType, shiftDepartment, shiftDoctorAssigned, shiftHours, shiftScheduleDate;
     private static final String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor Assigned", "Working Hours", "Schedule Date"};
-    //private String shiftRosterFile = FilePath.SHIFT_ROSTER.get();
     private JTable shiftRosterTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> shiftTableSorter;        
     private JLabel weekChooser;
     private String[] originalData;
-        
-//    public ShiftRoster() {
-//        this.id = "SR000";
-//        this.shiftType = null;
-//        this.shiftDepartment = null;
-//        this.shiftDoctorAssigned = null;
-//        this.shiftHours = null;
-//        this.shiftScheduleDate = null;
-//    }
-    
+
     //constructor
     public ShiftRoster(String id, String shiftType, String shiftDepartment, String shiftDoctorAssigned, String shiftHours, String shiftScheduleDate) {
         this.id = id;
@@ -140,14 +122,6 @@ public class ShiftRoster {
             shiftScheduleDate
         };
     }
-    
-//    public void addShift(String id, String[] shiftData) throws IOException {
-//        FileManager.updateData(false, id, headers, shiftData, shiftRosterFile, null, "Shift added successfully!"); 
-//    }
-//    
-//    public void updateShift(String id, String[] shiftData) throws IOException {
-//        FileManager.updateData(true, id, headers, shiftData, shiftRosterFile, "Shift updated successfully!", null);    
-//    }
     
     public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table, String currentManagerId) {
         TableLoader loadWeekTable = new TableLoader(FilePath.SHIFT_ROSTER.get(), table);

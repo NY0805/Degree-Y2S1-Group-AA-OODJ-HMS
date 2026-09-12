@@ -7,6 +7,7 @@ package Administrative_Staff;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.AdminHandler;
 import handler.LoginHandler;
+import handler.NavigationHandler;
 import handler.RegisterHandler;
 import util.FilterFunction;
 import util.Validator;
@@ -35,6 +36,8 @@ public class AdminFrame extends javax.swing.JFrame {
 
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;
+    
+    private JLabel[] navigationLabels;
 
     private final AdminHandler adminHandler = new AdminHandler();
     private final FilterFunction userTableFilter = new FilterFunction();
@@ -64,12 +67,12 @@ public class AdminFrame extends javax.swing.JFrame {
         cmbRoleFilter.addActionListener(evt ->
             userTableFilter.setComboFilter(cmbRoleFilter, usersSorter, "All Roles", 2));
         
-        try {
-            ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-            setIconImage(icon.getImage());
-        } catch (Exception e) {
-            // Fallback if image path is missing
-        }
+//        try {
+//            ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+//            setIconImage(icon.getImage());
+//        } catch (Exception e) {
+//            // Fallback if image path is missing
+//        }
         
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         setLocationRelativeTo(null);
@@ -129,7 +132,7 @@ public class AdminFrame extends javax.swing.JFrame {
         side_nav2 = new javax.swing.JPanel();
         logout_icon2 = new javax.swing.JLabel();
         lb_logout2 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        HomeNav = new javax.swing.JLabel();
         UserManagementNav = new javax.swing.JLabel();
         DoctorAssignmentNav = new javax.swing.JLabel();
         BillingNav = new javax.swing.JLabel();
@@ -278,6 +281,7 @@ public class AdminFrame extends javax.swing.JFrame {
         lblWelcome7 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png")).getImage());
         setMinimumSize(new java.awt.Dimension(1028, 620));
         setResizable(false);
 
@@ -304,15 +308,15 @@ public class AdminFrame extends javax.swing.JFrame {
             }
         });
 
-        jLabel1.setBackground(new java.awt.Color(60, 109, 156));
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Home");
-        jLabel1.setOpaque(true);
-        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
+        HomeNav.setBackground(new java.awt.Color(60, 109, 156));
+        HomeNav.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        HomeNav.setForeground(new java.awt.Color(255, 255, 255));
+        HomeNav.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        HomeNav.setText("Home");
+        HomeNav.setOpaque(true);
+        HomeNav.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jLabel1MouseClicked(evt);
+                HomeNavMouseClicked(evt);
             }
         });
 
@@ -375,7 +379,7 @@ public class AdminFrame extends javax.swing.JFrame {
         side_nav2.setLayout(side_nav2Layout);
         side_nav2Layout.setHorizontalGroup(
             side_nav2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(HomeNav, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(UserManagementNav, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(DoctorAssignmentNav, javax.swing.GroupLayout.DEFAULT_SIZE, 228, Short.MAX_VALUE)
             .addComponent(BillingNav, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -395,7 +399,7 @@ public class AdminFrame extends javax.swing.JFrame {
             side_nav2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(side_nav2Layout.createSequentialGroup()
                 .addGap(6, 6, 6)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(HomeNav, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(UserManagementNav, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1745,27 +1749,33 @@ public class AdminFrame extends javax.swing.JFrame {
 
     private void ProfileNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ProfileNavMouseClicked
         switchCard("adminProfile");
+        NavigationHandler.activeLabel(ProfileNav, navigationLabels);
     }//GEN-LAST:event_ProfileNavMouseClicked
 
     private void AssetManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AssetManagementNavMouseClicked
         switchCard("assetManagement");
+        NavigationHandler.activeLabel(AssetManagementNav, navigationLabels);
     }//GEN-LAST:event_AssetManagementNavMouseClicked
 
     private void BillingNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BillingNavMouseClicked
         switchCard("billingInsurance");
+        NavigationHandler.activeLabel(BillingNav, navigationLabels);
     }//GEN-LAST:event_BillingNavMouseClicked
 
     private void DoctorAssignmentNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentNavMouseClicked
         switchCard("doctorAssignment");
+        NavigationHandler.activeLabel(DoctorAssignmentNav, navigationLabels);
     }//GEN-LAST:event_DoctorAssignmentNavMouseClicked
 
     private void UserManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UserManagementNavMouseClicked
         switchCard("userManagement");
+        NavigationHandler.activeLabel(UserManagementNav, navigationLabels);
     }//GEN-LAST:event_UserManagementNavMouseClicked
 
-    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+    private void HomeNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_HomeNavMouseClicked
         switchCard("dashboard");
-    }//GEN-LAST:event_jLabel1MouseClicked
+        NavigationHandler.activeLabel(HomeNav, navigationLabels);
+    }//GEN-LAST:event_HomeNavMouseClicked
 
     private void RegisterNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterNewUserBtnActionPerformed
         switchCard("userManagement");
@@ -1957,6 +1967,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JButton ClearFormBtn;
     private javax.swing.JButton DeactivateBtn;
     private javax.swing.JLabel DoctorAssignmentNav;
+    private javax.swing.JLabel HomeNav;
     private javax.swing.JLabel PendingClaimsLbl;
     private javax.swing.JLabel PendingClaimsValueLbl;
     private javax.swing.JLabel ProfileNav;
@@ -2001,7 +2012,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> jComboBox6;
     private javax.swing.JComboBox<String> jComboBox7;
     private javax.swing.JComboBox<String> jComboBox8;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel20;

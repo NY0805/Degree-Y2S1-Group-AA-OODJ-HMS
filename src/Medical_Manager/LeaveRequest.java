@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.RowSorter;
@@ -28,22 +27,11 @@ public class LeaveRequest {
     private String id, applicant, leaveType, requestDate, description, status;
     private int days;
     private static final String[] headers = {"Request ID", "Applicant", "Leave Type", "Request Date", "Description", "Days", "Status"};
-    //private String requestFile = FilePath.LEAVE_REQUEST.get();
     private JTable leaveRequestTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> leaveRequestTableSorter; 
-    
+
     //constructor
-//    public LeaveRequest() {
-//        this.id = "LR000";
-//        this.applicant = null;
-//        this.leaveType = null;
-//        this.requestDate = null;
-//        this.description = null;
-//        this.days = null;
-//        this.status = null;
-//    }
-    
     public LeaveRequest(String id, String applicant, String leaveType, String requestDate, String description, int days, String status) {
         this.id = id;
         this.applicant = applicant;
@@ -115,10 +103,7 @@ public class LeaveRequest {
             status
         };
     }
-    
-//    public void updateRequest(String id, String[] requestData, JLabel totalRequest) throws IOException {
-//        FileManager.updateData(true, id, headers, requestData, requestFile, "Request updated successfully!", null);  
-//    }
+
     
     private int statusOrder(String status) {        
         switch (status) {
