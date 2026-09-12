@@ -4,6 +4,7 @@
  */
 package Doctor;
 
+import Main.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.LoginHandler;
 import handler.NavigationHandler;
@@ -42,6 +43,9 @@ public class DoctorFrame extends javax.swing.JFrame {
         this.currentDoctorId = id;
         currentDoctor = (Doctor)LoginHandler.getUserData(id);
 
+        //activate navigation tab
+        this.navigationLabels = new JLabel[]{lblAppointment, lblMedicalHistory, lblLabReport, lblLeaveRequest, lblProfile};
+        
         // set window icon
 //        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
 //        setIconImage(icon.getImage());
@@ -217,6 +221,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         lb_logout.setForeground(new java.awt.Color(255, 255, 255));
         lb_logout.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lb_logout.setText("Log Out");
+        lb_logout.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lb_logoutMouseClicked(evt);
+            }
+        });
 
         lblAppointment.setBackground(new java.awt.Color(60, 109, 156));
         lblAppointment.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -1014,6 +1023,17 @@ public class DoctorFrame extends javax.swing.JFrame {
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void lb_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logoutMouseClicked
+        int logout = JOptionPane.showConfirmDialog(null, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION);
+        if (logout == JOptionPane.YES_OPTION) {
+            this.dispose();
+            login_page login = new login_page();
+            login.setVisible(true);
+        } else {
+            return;
+        }
+    }//GEN-LAST:event_lb_logoutMouseClicked
 
     /**
      * @param args the command line arguments

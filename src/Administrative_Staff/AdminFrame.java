@@ -4,6 +4,7 @@
  */
 package Administrative_Staff;
 
+import Main.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.AdminHandler;
 import handler.LoginHandler;
@@ -53,6 +54,8 @@ public class AdminFrame extends javax.swing.JFrame {
         
         this.currentAdminId = adminId;
         currentAdmin = (Admin)LoginHandler.getUserData(adminId);  //use this to load profile(eg: currentAdmin.getName())
+        //activate navigation tab
+        this.navigationLabels = new JLabel[]{HomeNav, UserManagementNav, BillingNav, DoctorAssignmentNav, AssetManagementNav, ProfileNav};
         
         setupRoleComboBoxes();
         refreshDashboardMetrics();
@@ -1904,9 +1907,13 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_DeactivateBtnActionPerformed
 
     private void lb_logout2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logout2MouseClicked
-        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Logout", JOptionPane.YES_NO_OPTION);
-        if (confirm == JOptionPane.YES_OPTION) {
+        int logout = JOptionPane.showConfirmDialog(null, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION);
+        if (logout == JOptionPane.YES_OPTION) {
             this.dispose();
+            login_page login = new login_page();
+            login.setVisible(true);
+        } else {
+            return;
         }
     }//GEN-LAST:event_lb_logout2MouseClicked
 
