@@ -176,11 +176,91 @@ public class AppointmentHandler {
     }
     
     public static boolean cancelAppointment(String slotId, String patientId) throws IOException{
-        return false;
+        String[] appointment = getAppointmentById(slotId);
+        if(appointment == null || appointment.length < 8){
+            return false;
+        }
+        
+        if(!appointment[2].equals(patientId)){
+            return false;
+        }
+        
+        if(!appointment[6].equals("Pending")){
+            return false;
+        }
+        
+        String[] availableSlots = {
+            appointment[0],
+            appointment[1],
+            "-",
+            "-",
+            appointment[4],
+            appointment[5],
+            "Available",
+            appointment[7]
+        };
+        
+        FileManager.updateData(true, slotId,appointmentHeader, availableSlots, FilePath.APPOINTMENT.get(), null, null);
+        return true;
     }
     
     public static boolean rescheduleAppointment(String oldSlotId, String newSlotId, String patientId) throws IOException{
-        return false;
+        if(oldSlotId.equals(newSlotId)){
+            return false;
+        }
+        
+        String[] oldAppointment = getAppointmentById(oldSlotId);
+        String[] newAppointment = getAppointmentById(newSlotId);
+        if(oldAppointment == null || newAppointment == null || oldAppointment.length < 8 || newAppointment.length < 8){
+            return false;
+        }
+        
+        if(!oldAppointment[2].equals(patientId)){
+            return false;
+        }
+        
+        if(!oldAppointment[6].equals("Pending")){
+            return false;
+        }
+        
+        if(!newAppointment[6].equals("Available")){
+            return false;
+        }
+        
+        String patientName = getPatientName(patientId);
+        if(patientName == null){
+            return false;
+        }
+        
+        String[] bookedNewSlot = {
+            newAppointment[0],
+            newAppointment[1],
+            patientId,
+            patientName,
+            newAppointment[4],
+            newAppointment[5],
+            "Pending",
+            newAppointment[7]
+        };
+        
+         String[] releasedOldSlot = {
+            oldAppointment[0],
+            oldAppointment[1],
+            "-",
+            "-",
+            oldAppointment[4],
+            oldAppointment[5],
+            "Available",
+            oldAppointment[7]
+        };
+         
+         // new
+         FileManager.updateData(true, newSlotId, appointmentHeader, bookedNewSlot, FilePath.APPOINTMENT.get(), null, null);
+         
+         // old
+         FileManager.updateData(true, oldSlotId, appointmentHeader, releasedOldSlot, FilePath.APPOINTMENT.get(), null, null);
+         
+         return true;
     }
     
     private static String[] getAppointmentById(String slotId) throws IOException{
