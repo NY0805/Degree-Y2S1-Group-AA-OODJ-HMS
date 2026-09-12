@@ -212,32 +212,26 @@ public class AdminHandler {
     }
 
     // ADMIN MODEL
-
-    /*
-     * HOLD: uncomment only AFTER Admin.java's constructor is fixed to the convention order
-     * (accountStatus/lastLogin/lastPwdChange/accountCreated BEFORE accessLevel — see forwards list).
-     * Until then this would compile but silently scramble values.
-     *
-     * public List<Admin> getAllAdmins() {
-     *     List<Admin> admins = new ArrayList<>();
-     *     try {
-     *         List<String[]> extras = FileManager.readFile(ADMIN_FILE);
-     *         for (String[] user : FileManager.readFile(USERS_FILE)) {
-     *             if (user.length >= 13 && "Admin".equalsIgnoreCase(user[1])) {
-     *                 String access = "-";
-     *                 for (String[] ex : extras) {
-     *                     if (ex.length >= 3 && ex[0].equalsIgnoreCase(user[0])) { access = ex[2]; break; }
-     *                 }
-     *                 admins.add(new Admin(user[0], user[2], user[3], user[8], user[6], user[7],
-     *                         user[9], user[10], user[11], user[12], access));
-     *             }
-     *         }
-     *     } catch (IOException e) {
-     *         System.err.println("getAllAdmins failed: " + e.getMessage());
-     *     }
-     *     return admins;
-     * }
-     */
+    public List<Admin> getAllAdmins() {
+        List<Admin> admins = new ArrayList<>();
+        try {
+            List<String[]> extras = FileManager.readFile(ADMIN_FILE);
+            for (String[] user : FileManager.readFile(USERS_FILE)) {
+                if (user.length >= 13 && "Admin".equalsIgnoreCase(user[1])) {
+                    String access = "-";
+                    for (String[] ex : extras) {
+                         if (ex.length >= 3 && ex[0].equalsIgnoreCase(user[0])) { access = ex[2]; break; }
+                    }
+                    admins.add(new Admin(user[0], user[2], user[3], user[8], user[6], user[7],
+                            user[9], user[10], user[11], user[12], access));
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("getAllAdmins failed: " + e.getMessage());
+        }
+        return admins;
+    }
+    
 
     // PRIVATE HELPERS
 
