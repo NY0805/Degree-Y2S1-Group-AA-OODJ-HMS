@@ -4,11 +4,13 @@
  */
 package Patient;
 
+import Main.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.AppointmentHandler;
 import handler.FeedbackHandler;
 import handler.LoginHandler;
 import handler.MedicalHistoryHandler;
+import handler.NavigationHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.io.IOException;
@@ -18,6 +20,7 @@ import java.util.Calendar;
 import java.util.Date;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
@@ -40,11 +43,15 @@ public class PatientFrame extends javax.swing.JFrame {
     private Patient currentPatient;
     private String currentPatientId;
     private ArrayList<String[]> historyDoctors = new ArrayList<>();
+    
+    private JLabel[] navigationLabels;
 
     public PatientFrame(String patientId) {
         initComponents();
         
         this.currentPatientId = patientId;
+        //activate navigation tab
+        this.navigationLabels = new JLabel[]{lblHome, lblAppointment, lblHistory, lblFeedback, lblProfile};
         
         configureAppointmentDateSpinner();
         configureHistoryDateSpinners();
@@ -74,8 +81,8 @@ public class PatientFrame extends javax.swing.JFrame {
         loadUpcomingAppointment();
         
         // set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-        setIconImage(icon.getImage());
+//        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+//        setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
         
@@ -568,6 +575,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnChangePw = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setIconImage(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png")).getImage());
         setMinimumSize(new java.awt.Dimension(1028, 620));
         setResizable(false);
 
@@ -588,6 +596,11 @@ public class PatientFrame extends javax.swing.JFrame {
         lb_logout.setForeground(new java.awt.Color(255, 255, 255));
         lb_logout.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lb_logout.setText("Log Out");
+        lb_logout.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lb_logoutMouseClicked(evt);
+            }
+        });
 
         lblHome.setBackground(new java.awt.Color(60, 109, 156));
         lblHome.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
@@ -2059,6 +2072,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadUpcomingAppointment();
         CardLayout homeCard = (CardLayout) card_layout_container.getLayout();
         homeCard.show(card_layout_container, "home");
+        NavigationHandler.activeLabel(lblHome, navigationLabels);
     }//GEN-LAST:event_lblHomeMouseClicked
 
     private void lblAppointmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAppointmentMouseClicked
@@ -2067,6 +2081,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadPatientAppointments();
         CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
         appointmentCard.show(card_layout_container, "appointment");
+        NavigationHandler.activeLabel(lblAppointment, navigationLabels);
     }//GEN-LAST:event_lblAppointmentMouseClicked
 
     private void lblFeedbackMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFeedbackMouseClicked
@@ -2074,6 +2089,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadClinicVisits();
         CardLayout feedbackCard = (CardLayout) card_layout_container.getLayout();
         feedbackCard.show(card_layout_container, "feedback");
+        NavigationHandler.activeLabel(lblFeedback, navigationLabels);
     }//GEN-LAST:event_lblFeedbackMouseClicked
 
     private void lblHistoryMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblHistoryMouseClicked
@@ -2081,6 +2097,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadMedicalHistory();
         CardLayout historyCard = (CardLayout) card_layout_container.getLayout();
         historyCard.show(card_layout_container, "medicalHistory");
+        NavigationHandler.activeLabel(lblHistory, navigationLabels);
     }//GEN-LAST:event_lblHistoryMouseClicked
 
     private void btnViewDetails1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewDetails1ActionPerformed
@@ -2116,6 +2133,7 @@ public class PatientFrame extends javax.swing.JFrame {
         setEditMode(false);
         CardLayout profileCard = (CardLayout) card_layout_container.getLayout();
         profileCard.show(card_layout_container, "profile");
+        NavigationHandler.activeLabel(lblProfile, navigationLabels);
     }//GEN-LAST:event_lblProfileMouseClicked
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
@@ -2491,6 +2509,17 @@ public class PatientFrame extends javax.swing.JFrame {
         txtPrescription.setText("");
         txtDoctorNotes.setText("");
     }//GEN-LAST:event_btnClearActionPerformed
+
+    private void lb_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logoutMouseClicked
+        int logout = JOptionPane.showConfirmDialog(null, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION);
+        if (logout == JOptionPane.YES_OPTION) {
+            this.dispose();
+            login_page login = new login_page();
+            login.setVisible(true);
+        } else {
+            return;
+        }
+    }//GEN-LAST:event_lb_logoutMouseClicked
 
     /**
      * @param args the command line arguments
