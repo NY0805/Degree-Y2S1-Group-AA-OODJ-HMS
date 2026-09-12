@@ -2145,7 +2145,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 return;
             }
             
-            String date = appointment[3];
+            String date = appointment[1];
             String time = appointment[4] + " - " + appointment[5];
             
             lblClinic.setText("Date: " + date + " | Time: " + time);
