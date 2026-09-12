@@ -391,7 +391,6 @@ public class PatientFrame extends javax.swing.JFrame {
         pnlMyAppointment = new javax.swing.JPanel();
         scrMyAppointment = new javax.swing.JScrollPane();
         tblAppointments = new javax.swing.JTable();
-        btnViewDetails = new javax.swing.JButton();
         btnReschedule = new javax.swing.JButton();
         btnCancel = new javax.swing.JButton();
         jLabel52 = new javax.swing.JLabel();
@@ -1097,7 +1096,6 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel51.setText("Date:");
 
         cmbDoctor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Doctor" }));
-        cmbDoctor.addActionListener(this::cmbDoctorActionPerformed);
 
         cmbSpeciality.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Speciality" }));
         cmbSpeciality.addActionListener(this::cmbSpecialityActionPerformed);
@@ -1217,14 +1215,13 @@ public class PatientFrame extends javax.swing.JFrame {
         });
         scrMyAppointment.setViewportView(tblAppointments);
 
-        btnViewDetails.setText("View Details");
-        btnViewDetails.addActionListener(this::btnViewDetailsActionPerformed);
-
         btnReschedule.setText("Reschedule");
         btnReschedule.setPreferredSize(new java.awt.Dimension(96, 23));
+        btnReschedule.addActionListener(this::btnRescheduleActionPerformed);
 
         btnCancel.setText("Cancel");
         btnCancel.setPreferredSize(new java.awt.Dimension(96, 23));
+        btnCancel.addActionListener(this::btnCancelActionPerformed);
 
         jLabel52.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         jLabel52.setForeground(new java.awt.Color(13, 59, 102));
@@ -1235,19 +1232,17 @@ public class PatientFrame extends javax.swing.JFrame {
         pnlMyAppointmentLayout.setHorizontalGroup(
             pnlMyAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMyAppointmentLayout.createSequentialGroup()
-                .addGap(58, 58, 58)
-                .addComponent(btnViewDetails)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnReschedule, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(181, 181, 181)
+                .addGap(89, 89, 89)
                 .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(68, 68, 68))
+                .addGap(251, 251, 251))
             .addGroup(pnlMyAppointmentLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addGroup(pnlMyAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel52, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(scrMyAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
         pnlMyAppointmentLayout.setVerticalGroup(
             pnlMyAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1256,12 +1251,11 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addComponent(jLabel52)
                 .addGap(18, 18, 18)
                 .addComponent(scrMyAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 376, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlMyAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnReschedule, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnViewDetails))
-                .addGap(32, 32, 32))
+                    .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
 
         tabbedAppointment.addTab("My Appointment", pnlMyAppointment);
@@ -2070,7 +2064,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 return;
             }
             
-            String doctorId = appointment[6];
+            String doctorId = appointment[7];
             String doctorName = FeedbackHandler.getDoctorNameById(doctorId);
             
             if(doctorName == null){
@@ -2145,13 +2139,13 @@ public class PatientFrame extends javax.swing.JFrame {
         try{
             String[] appointment = FeedbackHandler.getAppointmentById(appointmentId);
             
-            if(appointment == null || appointment.length <7){
+            if(appointment == null || appointment.length <8){
                 lblClinic.setText("Visit details unavailable.");
                 return;
             }
             
-            String date = appointment[3];
-            String time = appointment[4];
+            String date = appointment[1];
+            String time = appointment[4] + " - " + appointment[5];
             
             lblClinic.setText("Date: " + date + " | Time: " + time);
         }catch(IOException e){
@@ -2186,10 +2180,6 @@ public class PatientFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Unable to save clinic visit feedback", "Submission error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSubmitClinicFeedbackActionPerformed
-
-    private void cmbDoctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDoctorActionPerformed
-        
-    }//GEN-LAST:event_cmbDoctorActionPerformed
 
     private void cmbSpecialityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSpecialityActionPerformed
         String selectedSpeciality = (String) cmbSpeciality.getSelectedItem();
@@ -2242,31 +2232,83 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnSearchActionPerformed
 
-    private void btnViewDetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewDetailsActionPerformed
+    private void btnRescheduleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRescheduleActionPerformed
         int selectedRow = tblAppointments.getSelectedRow();
+        
         if(selectedRow == -1){
-            JOptionPane.showMessageDialog(this, "Please select an appointment.");
+            JOptionPane.showMessageDialog(this, "Please select an appointment to reschedule.");
             return;
         }
         
         int modelRow = tblAppointments.convertRowIndexToModel(selectedRow);
-        String appointmentId = tblAppointments.getModel().getValueAt(modelRow, 0).toString();
+
+        String oldSlotId = tblAppointments.getModel().getValueAt(modelRow, 0).toString();
         String doctor = tblAppointments.getModel().getValueAt(modelRow, 1).toString();
-        String speciality = tblAppointments.getModel().getValueAt(modelRow, 2).toString();
         String date = tblAppointments.getModel().getValueAt(modelRow, 3).toString();
         String time = tblAppointments.getModel().getValueAt(modelRow, 4).toString();
         String status = tblAppointments.getModel().getValueAt(modelRow, 5).toString();
+
+       if (!status.equalsIgnoreCase("Pending")){
+           JOptionPane.showMessageDialog(this,"Only pending appointments can be rescheduled.");
+           return;
+       }
+
+       RescheduleDialog dialog = new RescheduleDialog(this, true, currentPatientId, oldSlotId, doctor, date, time);
+       dialog.setVisible(true);
+       if(dialog.isRescheduled()){
+           loadAllAvailableSlots();
+           loadPatientAppointments();
+       }
+    }//GEN-LAST:event_btnRescheduleActionPerformed
+
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+        int selectedRow = tblAppointments.getSelectedRow();
         
-        String details = 
-                "Appointment ID: " + appointmentId
-                + "\nDoctor: " + doctor
-                + "\nSpeciality: " + speciality
-                + "\nDate: " + date
-                + "\nTime: " + time
-                + "\nStatus: " + status;
+        if(selectedRow == -1){
+            JOptionPane.showMessageDialog(this, "Please select an appointment to cancel.");
+            return;
+        }
         
-        JOptionPane.showMessageDialog(this, details, "Appointment Details", JOptionPane.INFORMATION_MESSAGE);
-    }//GEN-LAST:event_btnViewDetailsActionPerformed
+        int modelRow = tblAppointments.convertRowIndexToModel(selectedRow);
+
+        String slotId = tblAppointments.getModel().getValueAt(modelRow, 0).toString();
+        String doctor = tblAppointments.getModel().getValueAt(modelRow, 1).toString();
+        String date = tblAppointments.getModel().getValueAt(modelRow, 3).toString();
+        String time = tblAppointments.getModel().getValueAt(modelRow, 4).toString();
+        String status = tblAppointments.getModel().getValueAt(modelRow, 5).toString();
+
+       if (!status.equalsIgnoreCase("Pending")){
+           JOptionPane.showMessageDialog(this,"Only pending appointments can be cancelled.");
+           return;
+       }
+
+        int confirmation = JOptionPane.showConfirmDialog(
+                this,
+                "Doctor: " + doctor
+                +"\nDate: " + date
+                +"\nTime: " + time
+                +"\n\nAre you sure you want to cancel?",
+                "Confirm Cancellation",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        
+        if(confirmation != JOptionPane.YES_OPTION){
+            return;
+        }
+        
+        try{
+            boolean cancelled = AppointmentHandler.cancelAppointment(slotId, currentPatientId);
+            if(cancelled){
+                JOptionPane.showMessageDialog(this, "Appointment cancelled successfully.");
+                loadPatientAppointments();
+                loadAllAvailableSlots();
+            }else{
+                JOptionPane.showMessageDialog(this, "Unable to cancel this appointment.");
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to cancel appointment", "Cancellation Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnCancelActionPerformed
 
     /**
      * @param args the command line arguments
@@ -2312,7 +2354,6 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnSearch1;
     private javax.swing.JButton btnSubmitClinicFeedback;
     private javax.swing.JButton btnSubmitDocFeedback;
-    private javax.swing.JButton btnViewDetails;
     private javax.swing.JButton btnViewDetails1;
     private javax.swing.JButton btnViewPrescriptions;
     private javax.swing.JPanel card_layout_container;

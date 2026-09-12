@@ -272,4 +272,6 @@ public class AppointmentHandler {
         SearchFunction search = new SearchFunction(FilePath.DOCTOR.get(), doctorId);
         return search.searchDataById();
     }
+    
+    
 }
