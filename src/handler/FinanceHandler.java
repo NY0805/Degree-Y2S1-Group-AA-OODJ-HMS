@@ -69,8 +69,10 @@ public class FinanceHandler {
     public static double getTotalIncome() throws IOException {
         double total = 0;
         for (String[] rec : FileManager.readFile(FINANCE_FILE)) {
-            if (rec.length >= 4 && "Income".equalsIgnoreCase(rec[1].trim())) {
-                total += Double.parseDouble(rec[3].trim());
+                if (rec.length >= 4 && "Income".equalsIgnoreCase(rec[1].trim())) {
+                try {
+                    total += Double.parseDouble(rec[3].trim());
+                } catch (NumberFormatException ignored) { }
             }
         }
         return total;
@@ -80,8 +82,10 @@ public class FinanceHandler {
     public static double getTotalExpenses() throws IOException {
         double total = 0;
         for (String[] rec : FileManager.readFile(FINANCE_FILE)) {
-            if (rec.length >= 4 && "Expense".equalsIgnoreCase(rec[1].trim())) {
-                total += Double.parseDouble(rec[3].trim());
+            if (rec.length >= 4 && "Expense".equalsIgnoreCase(rec[1].trim())) {  // was "Income"
+                try {
+                    total += Double.parseDouble(rec[3].trim());
+                } catch (NumberFormatException ignored) { } // skip malformed rows
             }
         }
         return total;
