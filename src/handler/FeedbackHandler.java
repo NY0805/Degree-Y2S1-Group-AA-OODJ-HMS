@@ -82,7 +82,7 @@ public class FeedbackHandler {
         ArrayList<String[]> completedAppointments = new ArrayList<>();
         
         for(String[] appointment : appointments){
-            if (appointment.length >= 7){
+            if (appointment.length >= 8){
                 String appointmentId = appointment[0];
                 String storedPatientId = appointment[1];
                 String status = appointment[5];
@@ -101,7 +101,7 @@ public class FeedbackHandler {
     public static String[] getAppointmentById(String appointmentId) throws IOException{
         ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
         for(String[] appointment : appointments){
-            if(appointment.length >= 7 && appointment[0].equals(appointmentId)){
+            if(appointment.length >= 8 && appointment[0].equals(appointmentId)){
                 return appointment;
             }
         }
@@ -122,13 +122,13 @@ public class FeedbackHandler {
     
     public static boolean submitDoctorFeedback(String patientId, String appointmentId, int rating, String comment) throws IOException{
         String[] appointment = getAppointmentById(appointmentId);
-        if(appointment == null || appointment.length < 7){
+        if(appointment == null || appointment.length < 8){
             return false;
         }
         
-        String storedPatientId = appointment[1];
-        String status = appointment[5];
-        String doctorId = appointment[6];
+        String storedPatientId = appointment[2];
+        String status = appointment[6];
+        String doctorId = appointment[7];
         if(!storedPatientId.equals(patientId)){
             return false;
         }
@@ -148,7 +148,7 @@ public class FeedbackHandler {
         ArrayList<String[]> feedbacks = FileManager.readFile(FilePath.FEEDBACK.get());
         
         for(String[] feedback : feedbacks){
-            if(feedback.length >= 4){
+                if(feedback.length >= 4){
                 String storedType = feedback[1];
                 String storedPatientId = feedback[2];
                 String storedAppointmentId = feedback[3];
@@ -167,10 +167,10 @@ public class FeedbackHandler {
         ArrayList<String[]> completedVisits = new ArrayList<>();
         
         for(String[] appointment : appointments){
-            if(appointment.length >= 7){
+            if(appointment.length >= 8){
                 String appointmentId = appointment[0];
-                String storedPatientId = appointment[1];
-                String status = appointment[5];
+                String storedPatientId = appointment[2];
+                String status = appointment[6];
                 
                 boolean alreadySubmitted = feedbackAlreadySubmitted ("Clinic Visit", patientId, appointmentId);
                 if(storedPatientId.equals(patientId) && status.equals("Completed") && !alreadySubmitted){
@@ -184,12 +184,12 @@ public class FeedbackHandler {
     
     public static boolean submitClinicVisitFeedback(String patientId, String appointmentId, int rating, String comment)throws IOException{
         String[] appointment = getAppointmentById(appointmentId);
-        if(appointment.length < 7 || appointment == null){
+        if(appointment.length < 8 || appointment == null){
             return false;
         }
         
-        String storedPatientId = appointment[1];
-        String status = appointment[5];
+        String storedPatientId = appointment[2];
+        String status = appointment[6];
         if(!storedPatientId.equals(patientId)){
             return false;
         }
@@ -209,9 +209,9 @@ public class FeedbackHandler {
         ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
         int pendingCount = 0;
         for(String[] appointment : appointments){
-            if(appointment.length >= 7){
+            if(appointment.length >= 8){
                 String appointmentId = appointment[0];
-                String storedPatientId = appointment[1];
+                String storedPatientId = appointment[2];
                 String status = appointment[5];
                 
                 if(storedPatientId.equals(patientId) && status.equals("Completed")){
