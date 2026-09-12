@@ -1096,7 +1096,6 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel51.setText("Date:");
 
         cmbDoctor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Doctor" }));
-        cmbDoctor.addActionListener(this::cmbDoctorActionPerformed);
 
         cmbSpeciality.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Speciality" }));
         cmbSpeciality.addActionListener(this::cmbSpecialityActionPerformed);
@@ -2181,10 +2180,6 @@ public class PatientFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Unable to save clinic visit feedback", "Submission error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSubmitClinicFeedbackActionPerformed
-
-    private void cmbDoctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDoctorActionPerformed
-        
-    }//GEN-LAST:event_cmbDoctorActionPerformed
 
     private void cmbSpecialityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSpecialityActionPerformed
         String selectedSpeciality = (String) cmbSpeciality.getSelectedItem();
