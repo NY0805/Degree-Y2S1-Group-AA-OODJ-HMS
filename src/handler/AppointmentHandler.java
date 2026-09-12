@@ -5,6 +5,8 @@
 package handler;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import model.FilePath;
 import util.FileManager;
@@ -273,5 +275,52 @@ public class AppointmentHandler {
         return search.searchDataById();
     }
     
-    
+    public static String[] getUpcomingAppointment(String patientId) throws IOException{
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        String[] nearestAppointment = null;
+        LocalDateTime nearestDateTime = null;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("uuuu-MM-dd h:mm a", java.util.Locale.ENGLISH);
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        
+        for(String[] appointment : appointments){
+            if(appointment.length < 8){
+                continue;
+            }
+            
+            if(!appointment[2].equals(patientId) || !appointment[6].equals("Pending")){
+                continue;
+            }
+            
+            try{
+                LocalDateTime appointmentDateTime = LocalDateTime.parse(appointment[1] + " " + appointment[4], formatter);
+                if(appointmentDateTime.isBefore(currentDateTime)){
+                    continue;
+                }
+                
+                if(nearestDateTime == null || appointmentDateTime.isBefore(nearestDateTime)){
+                    nearestDateTime = appointmentDateTime;
+                    nearestAppointment = appointment;
+                }
+            }catch(Exception e){
+                System.out.println("Cannot read appointment date.");
+            }
+        }
+        
+        if(nearestAppointment == null){
+            return null;
+        }
+        
+        String[] doctor = getDoctorById(nearestAppointment[7]);
+        String doctorName = "Unavailable";
+        if(doctor != null && doctor.length >= 2){
+            doctorName = doctor[1];
+        }
+        
+        return new String[]{
+            nearestAppointment[1],
+            nearestAppointment[4] + " - " + nearestAppointment[5],
+            doctorName,
+            nearestAppointment[6]
+        };
+    }
 }
