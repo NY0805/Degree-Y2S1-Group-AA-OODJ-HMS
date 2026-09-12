@@ -84,8 +84,8 @@ public class FeedbackHandler {
         for(String[] appointment : appointments){
             if (appointment.length >= 8){
                 String appointmentId = appointment[0];
-                String storedPatientId = appointment[1];
-                String status = appointment[5];
+                String storedPatientId = appointment[2];
+                String status = appointment[6];
                 
                 boolean alreadySubmitted = feedbackAlreadySubmitted("Doctor", patientId, appointmentId);
                 
@@ -184,7 +184,7 @@ public class FeedbackHandler {
     
     public static boolean submitClinicVisitFeedback(String patientId, String appointmentId, int rating, String comment)throws IOException{
         String[] appointment = getAppointmentById(appointmentId);
-        if(appointment.length < 8 || appointment == null){
+        if(appointment == null || appointment.length < 8){
             return false;
         }
         
@@ -212,7 +212,7 @@ public class FeedbackHandler {
             if(appointment.length >= 8){
                 String appointmentId = appointment[0];
                 String storedPatientId = appointment[2];
-                String status = appointment[5];
+                String status = appointment[6];
                 
                 if(storedPatientId.equals(patientId) && status.equals("Completed")){
                     boolean doctorFeedbackSubmitted = feedbackAlreadySubmitted("Doctor", patientId, appointmentId);
