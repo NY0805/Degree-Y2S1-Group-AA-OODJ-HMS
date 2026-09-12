@@ -85,7 +85,7 @@ public class CreateChart {
         barplot.getRangeAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
         
         //set y-axis into integer only
-        if (xAxisLabel.equals("Appointment Status") || xAxisLabel.equals("Request Type")) {
+        if (xAxisLabel.equals("Appointment Status") || xAxisLabel.equals("Request Type") || xAxisLabel.equals("Rating")) {
             NumberAxis yAxis = (NumberAxis) barplot.getRangeAxis();
             yAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
         }

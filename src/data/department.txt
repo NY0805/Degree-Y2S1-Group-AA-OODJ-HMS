@@ -31,6 +31,6 @@ Description: -
 H.O.D: -
 Location: Block B, Level 5
 Operating Hours: 08:00 - 22:00
-No. of Doctors: 0
+No. of Doctors: 1
 Status: Active
 --------------------------------------------------

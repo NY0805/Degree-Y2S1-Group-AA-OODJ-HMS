@@ -6,7 +6,9 @@ package handler;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import model.FilePath;
 import model.MedicalHistory;
 import util.FileManager;
@@ -90,5 +92,65 @@ public class MedicalHistoryHandler {
         
         return filteredHistories;
     }
-}
+    public static String getDoctorName(String doctorId) throws IOException{
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        for (String[] doctor : doctors){
+            if (doctor.length >= 2 && doctor[0].equals(doctorId)){
+                return doctor[1];
+            }
+        }
+        return "Unknown";
+    }
+    
+    public static ArrayList<String[]> getHistoryDoctors(String patientId) throws IOException{
+        ArrayList<MedicalHistory> histories = getMedicalHistoryByPatientId(patientId);
+        ArrayList<String[]> doctors = new ArrayList<>();
 
+        for (MedicalHistory history : histories){
+            boolean alreadyAdded = false;
+            for (String[] doctor : doctors){
+                if (doctor[0].equals(history.getDoctorId())){
+                    alreadyAdded = true;
+                    break;
+                }
+            }
+
+            if (!alreadyAdded){
+                doctors.add(new String[]{history.getDoctorId(),getDoctorName(history.getDoctorId())});
+            }
+        }
+        return doctors;
+    }
+    
+    public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, Date fromDateValue, Date toDateValue, String doctorId) throws IOException{
+        LocalDate fromDate = fromDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate toDate = toDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        
+        if(fromDate.isAfter(toDate)){
+            throw new IllegalArgumentException("From Date cannot be after To Date.");
+        }
+        
+        ArrayList<MedicalHistory> fullHistories = getMedicalHistoryByPatientId(patientId);
+        ArrayList<MedicalHistory> filteredHistories = new ArrayList<>();
+        for(MedicalHistory history : fullHistories){
+            boolean matches = true;
+            if(history.getDate().isBefore(fromDate)){
+                matches = false;
+            }
+            
+            if(history.getDate().isAfter(toDate)){
+                matches = false;
+            }
+            
+            if(doctorId != null && !history.getDoctorId().equals(doctorId)){
+                matches = false;
+            }
+            
+            if(matches){
+                filteredHistories.add(history);
+            } 
+        }
+        
+        return filteredHistories;
+    }
+}

@@ -30,7 +30,7 @@ public class ShiftExporter extends Exporter {
         super(document);
     }
     
-    public void createShiftPdf(String department, String doctor, String shiftType, LocalDate startDate, LocalDate endDate) {
+    public void createShiftPdf(String currentManagerId, String department, String doctor, String shiftType, LocalDate startDate, LocalDate endDate) {
         addTitle("Shift Roster");
         
         Table table = new Table(6);
@@ -50,10 +50,21 @@ public class ShiftExporter extends Exporter {
         
         try {
             ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            ArrayList<String> managedDoctors = new ArrayList<>();
+            for (String[] doc : doctors) {
+                if (doc[5].equals(currentManagerId)) {
+                    managedDoctors.add(doc[1]);
+                }
+            }
+            
             ArrayList<String[]> filteredShift = new ArrayList<>();
             for (String[] shift : shifts) {
                 LocalDate shiftDate = LocalDate.parse(shift[5], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
                 if (shiftDate.isBefore(startDate) || shiftDate.isAfter(endDate)) {
+                    continue;
+                }
+                if (!managedDoctors.contains(shift[3])) {
                     continue;
                 }
                 if (!department.equals("All Department") && !shift[2].equals(department)) {
