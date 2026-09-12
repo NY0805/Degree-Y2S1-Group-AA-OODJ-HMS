@@ -25,21 +25,12 @@ Operating Hours: 03:44 - 21:44
 No. of Doctors: 2
 Status: Inactive
 --------------------------------------------------
-Department ID: DP440
-Department Name: Emergency Department
-Description: wiiii
-H.O.D: -
-Location: Block A, Level 3
-Operating Hours: 21:18 - 22:18
-No. of Doctors: 0
-Status: Active
---------------------------------------------------
-Department ID: DP072
-Department Name: Aaa
+Department ID: DP904
+Department Name: Oncology
 Description: -
 H.O.D: -
-Location: Block A, Level 3
-Operating Hours: 19:36 - 20:36
+Location: Block B, Level 5
+Operating Hours: 08:00 - 22:00
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------

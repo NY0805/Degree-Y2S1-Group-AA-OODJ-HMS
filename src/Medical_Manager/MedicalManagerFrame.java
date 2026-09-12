@@ -3004,7 +3004,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         department_overviewLayout.setHorizontalGroup(
             department_overviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(department_overviewLayout.createSequentialGroup()
-                .addGap(28, 28, 28)
+                .addGap(19, 19, 19)
                 .addGroup(department_overviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel34)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, department_overviewLayout.createSequentialGroup()
@@ -3023,7 +3023,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         .addComponent(total_departmnet, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(table_dpt_list_scrollpane)
                     .addComponent(jLabel33, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(54, Short.MAX_VALUE))
+                .addContainerGap(63, Short.MAX_VALUE))
         );
         department_overviewLayout.setVerticalGroup(
             department_overviewLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -3461,7 +3461,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             table_checkup_list.getColumnModel().getColumn(1).setPreferredWidth(180);
             table_checkup_list.getColumnModel().getColumn(2).setResizable(false);
             table_checkup_list.getColumnModel().getColumn(2).setPreferredWidth(150);
-            table_checkup_list.getColumnModel().getColumn(2).setCellRenderer(null);
             table_checkup_list.getColumnModel().getColumn(3).setResizable(false);
             table_checkup_list.getColumnModel().getColumn(3).setPreferredWidth(50);
             table_checkup_list.getColumnModel().getColumn(3).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
@@ -4506,9 +4505,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             .addGroup(revenueLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addComponent(jPanel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jPanel9, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, revenueLayout.createSequentialGroup()
-                                    .addComponent(jLabel9)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(javax.swing.GroupLayout.Alignment.LEADING, revenueLayout.createSequentialGroup()
                                     .addComponent(jLabel8)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -4854,9 +4851,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             .addGap(26, 26, 26)
                             .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(pn_appointment_status_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(hospital_metricsLayout.createSequentialGroup()
-                                    .addComponent(jLabel25)
-                                    .addGap(9, 9, 9))))
+                                .addComponent(jLabel25)))
                         .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(pn_rating_overview, javax.swing.GroupLayout.PREFERRED_SIZE, 734, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(pn_doctor_performance, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -5237,9 +5232,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         lb_profile_pic.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/default_profile_pic.png"))); // NOI18N
         lb_profile_pic.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        lb_profile_pic.setMaximumSize(new java.awt.Dimension(133, 133));
-        lb_profile_pic.setMinimumSize(new java.awt.Dimension(133, 133));
-        lb_profile_pic.setPreferredSize(new java.awt.Dimension(133, 133));
         lb_profile_pic.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lb_profile_picMouseClicked(evt);
@@ -5283,8 +5275,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                 .addGap(50, 50, 50)
                                 .addComponent(btn_cancel_profile_change, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(53, 53, 53)
-                                .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(32, 32, 32)))
+                                .addComponent(btn_change_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addContainerGap(30, Short.MAX_VALUE))
                     .addGroup(jPanel26Layout.createSequentialGroup()
                         .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -5494,7 +5485,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_create_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_create_dptActionPerformed
         add_department_dialog.pack();
         add_department_dialog.setLocationRelativeTo(dpt_base_pane);
-        add_department_dialog.setVisible(true);        
+        add_department_dialog.setVisible(true);
     }//GEN-LAST:event_btn_create_dptActionPerformed
 
     private void btn_save_add_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_add_dptActionPerformed
@@ -5550,6 +5541,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_back_modify_dpt_departmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_modify_dpt_departmentActionPerformed
         modify_department_dialog.dispose();
+        radio_dpt_active.setSelected(true);
     }//GEN-LAST:event_btn_back_modify_dpt_departmentActionPerformed
 
     private void btn_save_modify_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_dptActionPerformed
@@ -5968,36 +5960,59 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         try {
             DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
             ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
-            if (dataList.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "No shift data found.", null, JOptionPane.INFORMATION_MESSAGE);
-                return;
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            
+            ArrayList<String> doctorAssigned = new ArrayList<>();
+            for (String[] doctor : doctors) {
+                if (doctor[5].equals(currentManagerId)) {
+                    doctorAssigned.add(doctor[1]);
+                }
             }
             
-            LocalDate earliestDate = LocalDate.parse(dataList.get(0)[5], dateFormatter);
-            for (String[] row : dataList) {
-                LocalDate dateFound = LocalDate.parse(row[5], dateFormatter);
-                if (dateFound.isBefore(earliestDate)) {
-                    earliestDate = dateFound;
-                }
+            if (dataList.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "No shift data found.", "No Data", JOptionPane.INFORMATION_MESSAGE);
+                return;
             }
             
             LocalDate previousWeekStart = currentWeekStart.minusWeeks(1);
             
-            while(!previousWeekStart.isBefore(earliestDate)) {
+            while(true) {
                 LocalDate previousWeekEnd = previousWeekStart.plusDays(6);
+                boolean weekHasData = false;
 
                 for (String[] row : dataList) {
+                    String employee = row[3];
+                    if (!doctorAssigned.contains(employee)) {
+                        continue;
+                    }
                     LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
                     if (!scheduleDate.isBefore(previousWeekStart) && !scheduleDate.isAfter(previousWeekEnd)) {
-                        currentWeekStart = previousWeekStart;
-                        currentWeekEnd = previousWeekEnd;
-                        shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
-                        return;                        
+                        weekHasData = true;
+                        break;
                     }
                 }
+                
+                if (weekHasData) {
+                    currentWeekStart = previousWeekStart;
+                    currentWeekEnd = previousWeekEnd;
+                    shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
+                    return;
+                }
                 previousWeekStart = previousWeekStart.minusWeeks(1);
+                
+                //if no more previosu week
+                LocalDate earliestDate = LocalDate.parse(dataList.get(0)[5], dateFormatter);
+                for (String[] row : dataList) {
+                    LocalDate dateFound = LocalDate.parse(row[5], dateFormatter);
+                    if (dateFound.isBefore(earliestDate)) {
+                        earliestDate = dateFound;
+                    }
+                }
+                if (previousWeekStart.isBefore(earliestDate.with(DayOfWeek.SUNDAY))) {
+                    break;
+                }
             }
-            JOptionPane.showMessageDialog(null, "No shift data for the previous week.", null, JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No shift data for the previous week.", "No Data", JOptionPane.INFORMATION_MESSAGE);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());
@@ -6008,38 +6023,60 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         try {
             DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
             ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            
+            ArrayList<String> doctorAssigned = new ArrayList<>();
+            for (String[] doctor : doctors) {
+                if (doctor[5].equals(currentManagerId)) {
+                    doctorAssigned.add(doctor[1]);
+                }
+            }
             
             if (dataList.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "No shift data found.", null, JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
             
-            LocalDate latestDate = LocalDate.parse(dataList.get(0)[5], dateFormatter);         
-            for (String[] row : dataList) {
-                LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
-
-                if (scheduleDate.isAfter(latestDate)) {
-                    latestDate = scheduleDate;
-                }
-            }
-            
             LocalDate nextWeekStart = currentWeekStart.plusWeeks(1);
             
-            while(!nextWeekStart.isAfter(latestDate)) {
+            while(true) {
                 LocalDate nextWeekEnd = nextWeekStart.plusDays(6);
+                
+                boolean weekHasData = false;
 
                 for (String[] row : dataList) {
+                    String employee = row[3];
+                    if (!doctorAssigned.contains(employee)) {
+                        continue;
+                    }
                     LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
                     if (!scheduleDate.isBefore(nextWeekStart) && !scheduleDate.isAfter(nextWeekEnd)) {
-                        currentWeekStart = nextWeekStart;
-                        currentWeekEnd = nextWeekEnd;
-                        shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
-                        return;
+                        weekHasData = true;
+                        break;
                     }
                 }
+                
+                if (weekHasData) {
+                    currentWeekStart = nextWeekStart;
+                    currentWeekEnd = nextWeekEnd;
+                    shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
+                    return;
+                }
                 nextWeekStart = nextWeekStart.plusWeeks(1);
+                LocalDate latestDate = LocalDate.parse(dataList.get(0)[5], dateFormatter);         
+                for (String[] row : dataList) {
+                    LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+
+                    if (scheduleDate.isAfter(latestDate)) {
+                        latestDate = scheduleDate;
+                    }
+                }
+                
+                if (nextWeekStart.isAfter(latestDate.with(DayOfWeek.SUNDAY))) {
+                    break;
+                }
             }
-            JOptionPane.showMessageDialog(null, "No shift data for next week.", null, JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(null, "No shift data for next week.", "No Data", JOptionPane.INFORMATION_MESSAGE);
             
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());

@@ -12,8 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Locale;
-import java.util.function.Predicate;
-import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import model.FilePath;
@@ -91,6 +90,7 @@ public class TableLoader {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String> doctorAssigned = new ArrayList<>();
         
+        //get doctors managed by current manager
         for (String[] doctor : doctorList) {
             if (doctor[5].equals(currentManagerId)) {
                 doctorAssigned.add(doctor[1]);
@@ -101,44 +101,44 @@ public class TableLoader {
         
         if (initialLoad) {
             boolean currentWeekHasData = false;
-            latestWeekStart = null;
 
             for (String[] shift : shiftRosterList) {
-                
+                //load only current managed doctor shift
                 String employee = shift[3];
                 if (!doctorAssigned.contains(employee)) {
                     continue;
-                }
-                
-
+                }                
                 LocalDate scheduleDate = LocalDate.parse(shift[5], dateFormatter);
+                
+                //adjust the  day of week start based on schedule date
+                //if schedule date is Sunday itself, weekstart set to that date, else. set find the Sunday that contain the schedule date
                 LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
 
-                // Find latest week with data
+                //find latest week with data
                 if (latestWeekStart == null || weekStart.isAfter(latestWeekStart)) {
                     latestWeekStart = weekStart;
                 }
 
-                // Check whether current week has data
+                //check whether current week has data
                 if (!scheduleDate.isBefore(currentWeekStart) && !scheduleDate.isAfter(currentWeekEnd)) {
                     currentWeekHasData = true;
                 }
             }
 
-            // Current week has no data
+            //if current week has no data, move to latest week that has data
             if (!currentWeekHasData && latestWeekStart != null) {
                 currentWeekStart = latestWeekStart;
                 currentWeekEnd = latestWeekStart.plusDays(6);
             }        
         }
-
+        
         //update the week label
         shiftRosterObj.updateWeekDisplay(currentWeekStart);
 
         //load data into table
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
-
+        
         for (String[] shift : shiftRosterList) {
             
             String employee = shift[3];
@@ -164,20 +164,21 @@ public class TableLoader {
             }
             String day = shift[5].split(", ")[1].trim();
 
-            int r = -1;
+            int row = -1;  //no row found
             for (int i = 0; i < model.getRowCount(); i++) {
                 
                 if (model.getValueAt(i, 0).equals(employee) && model.getValueAt(i, 1).equals(department)) {
-                    r = i;
+                    row = i;
                     break;
                 }
             }
 
-            if (r == -1) {
+            if (row == -1) {
                 model.addRow(new String[]{employee, department, "", "", "", "", "", "", "", id});
-                r = model.getRowCount() - 1;
+                row = model.getRowCount() - 1; //after added a row, get the last row count for append purpose
             }
             
+            //convert day into column index
             int getDay = switch (day) {
                 case "Sunday" -> 2;
                 case "Monday" -> 3;
@@ -190,10 +191,9 @@ public class TableLoader {
             };
 
             if (getDay != -1) {
-                model.setValueAt(hours, r, getDay);
+                model.setValueAt(hours, row, getDay);  //value, row index, column index
             }
         }
-        return new LocalDate[] {currentWeekStart, currentWeekEnd};
+        return new LocalDate[] {currentWeekStart, currentWeekEnd}; //return current week for initial load
     }
-    
 }
