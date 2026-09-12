@@ -6228,6 +6228,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         if (logout == JOptionPane.YES_OPTION) {
             this.dispose();
             login_page login = new login_page();
+            login.selectRole("staff");
             login.setVisible(true);
         } else {
             return;

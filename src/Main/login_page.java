@@ -91,6 +91,14 @@ public class login_page extends javax.swing.JFrame {
         tf_r_pwd.setText("");
     }
     
+    public void selectRole(String role) {
+        if (role.equals("patient")) {
+            btn_role_patient.setSelected(true);
+        } else if (role.equals("staff")) {
+            btn_role_staff.setSelected(true);
+        }
+    }
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {

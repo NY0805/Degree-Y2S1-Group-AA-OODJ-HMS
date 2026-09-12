@@ -2515,6 +2515,7 @@ public class PatientFrame extends javax.swing.JFrame {
         if (logout == JOptionPane.YES_OPTION) {
             this.dispose();
             login_page login = new login_page();
+            login.selectRole("patient");
             login.setVisible(true);
         } else {
             return;
