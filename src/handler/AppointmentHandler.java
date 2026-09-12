@@ -100,11 +100,79 @@ public class AppointmentHandler {
             
     
     public static boolean bookAppointment(String slotId, String patientId) throws IOException{
-        return false;
+        String[] appointment = getAppointmentById(slotId);
+        if(appointment == null || appointment.length < 8){
+            return false;
+        }
+        
+        if(!appointment[6].equals("Available")){
+            return false;
+        }
+        
+        String patientName = getPatientName(patientId);
+        
+        if(patientName == null){
+            return false;
+        }
+        
+        String[] updatedAppointment = {
+            appointment[0],
+            appointment[1],
+            patientId,
+            patientName,
+            appointment[4],
+            appointment[5],
+            "Pending",
+            appointment[7]
+        };
+        
+        FileManager.updateData(true, slotId, appointmentHeader, updatedAppointment, FilePath.APPOINTMENT.get(), null, null);
+        
+        return true;
     }
     
-    public static ArrayList<String[]> getPatientsAppointments(String patientId) throws IOException{
-        return null;
+    private static String getPatientName(String patientId) throws IOException{
+        SearchFunction search = new SearchFunction(FilePath.USER.get(), patientId);
+        String[] user = search.searchDataById();
+        if(user == null || user.length < 3){
+            return null;
+        }
+        
+        return user[2];
+    }
+    
+    public static ArrayList<String[]> getPatientAppointments(String patientId) throws IOException{
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        ArrayList<String[]> patientAppointments = new ArrayList<>();
+        
+        for(String[] appointment : appointments){
+            if(appointment.length < 8){
+                continue;
+            }
+            
+            if(!appointment[2].equals(patientId)){
+                continue;
+            }
+            
+            String[] doctor = getDoctorById(appointment[7]);
+            if(doctor == null || doctor.length < 3){
+                continue;
+            }
+            
+            String time = appointment[4] + " - " + appointment[5];
+            String[] displayData = {
+                appointment[0],
+                doctor[1],
+                doctor[2],
+                appointment[1],
+                time,
+                appointment[6]
+            };
+            
+            patientAppointments.add(displayData);
+        }
+        
+        return patientAppointments;
     }
     
     public static boolean cancelAppointment(String slotId, String patientId) throws IOException{
