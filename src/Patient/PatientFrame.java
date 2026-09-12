@@ -67,6 +67,7 @@ public class PatientFrame extends javax.swing.JFrame {
         
         loadProfileCompletion();  
         loadPendingFeedback();
+        loadUpcomingAppointment();
         
         // set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
@@ -291,6 +292,29 @@ public class PatientFrame extends javax.swing.JFrame {
             }
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load your appointments.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void loadUpcomingAppointment(){
+        try{
+            String[] appointment = AppointmentHandler.getUpcomingAppointment(currentPatientId);
+            if(appointment == null){
+                lblAppointmentDate.setText("-");;
+                lblAppointmentTime.setText("-");
+                lblDoctorName.setText("-");
+                lblStatus.setText("None");
+                return;
+            }
+            
+            lblAppointmentDate.setText(appointment[0]);;
+            lblAppointmentTime.setText(appointment[1]);
+            lblDoctorName.setText("DR. " + appointment[2]);
+            lblStatus.setText(appointment[3]);
+        }catch(IOException e){
+            lblAppointmentDate.setText("-");;
+            lblAppointmentTime.setText("-");
+            lblDoctorName.setText("-");
+            lblStatus.setText("Unable to load");
         }
     }
     /**
@@ -660,19 +684,19 @@ public class PatientFrame extends javax.swing.JFrame {
 
         lblAppointmentDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblAppointmentDate.setForeground(new java.awt.Color(0, 102, 102));
-        pnlUpcomingAppointment.add(lblAppointmentDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 7, 130, 20));
+        pnlUpcomingAppointment.add(lblAppointmentDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 7, 210, 20));
 
         lblAppointmentTime.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblAppointmentTime.setForeground(new java.awt.Color(0, 102, 102));
-        pnlUpcomingAppointment.add(lblAppointmentTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 33, 130, 20));
+        pnlUpcomingAppointment.add(lblAppointmentTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 33, 280, 20));
 
         lblDoctorName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblDoctorName.setForeground(new java.awt.Color(0, 102, 102));
-        pnlUpcomingAppointment.add(lblDoctorName, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 59, 130, 20));
+        pnlUpcomingAppointment.add(lblDoctorName, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 59, 240, 20));
 
         lblStatus.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblStatus.setForeground(new java.awt.Color(0, 102, 102));
-        pnlUpcomingAppointment.add(lblStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 85, 130, 20));
+        pnlUpcomingAppointment.add(lblStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 85, 260, 20));
 
         home.add(pnlUpcomingAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 760, 120));
 
@@ -1943,6 +1967,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private void lblHomeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblHomeMouseClicked
         loadProfileCompletion();
         loadPendingFeedback();
+        loadUpcomingAppointment();
         CardLayout homeCard = (CardLayout) card_layout_container.getLayout();
         homeCard.show(card_layout_container, "home");
     }//GEN-LAST:event_lblHomeMouseClicked
