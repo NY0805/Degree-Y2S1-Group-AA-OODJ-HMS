@@ -129,28 +129,33 @@ public class AdminFrame extends javax.swing.JFrame {
     }
     
     // Exports all transactions + totals to a PDF via the shared Exporter
+        // Exports all transactions + totals to a PDF via the shared Exporter
     private void GenerateFinanceReport() {
-        new FileExport.Exporter(this, "finance_report.pdf", document -> {
-            document.add(new com.itextpdf.layout.element.Paragraph("Hospital Finance Report")
-                    .setBold().setFontSize(18)
-                    .setHorizontalAlignment(com.itextpdf.layout.properties.HorizontalAlignment.CENTER));
-            document.add(new com.itextpdf.layout.element.Paragraph(
-                    "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
-                  + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses())));
+        try {
+            new FileExport.Exporter(this, "finance_report.pdf", document -> {
+                document.add(new com.itextpdf.layout.element.Paragraph("Hospital Finance Report")
+                        .setBold().setFontSize(18)
+                        .setHorizontalAlignment(com.itextpdf.layout.properties.HorizontalAlignment.CENTER));
+                document.add(new com.itextpdf.layout.element.Paragraph(
+                        "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
+                      + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses())));
 
-            com.itextpdf.layout.element.Table table = new com.itextpdf.layout.element.Table(5);
-            for (String h : new String[]{"Transaction ID", "Type", "Description", "Amount (RM)", "Date"}) {
-                table.addHeaderCell(new com.itextpdf.layout.element.Cell()
-                        .add(new com.itextpdf.layout.element.Paragraph(h).setBold()));
-            }
-            for (String[] rec : FinanceHandler.getAllTransactions()) {
-                for (String val : new String[]{rec[0], rec[1], rec[2], rec[3], rec[4]}) {
-                    table.addCell(new com.itextpdf.layout.element.Cell()
-                            .add(new com.itextpdf.layout.element.Paragraph(val)));
+                com.itextpdf.layout.element.Table table = new com.itextpdf.layout.element.Table(5);
+                for (String h : new String[]{"Transaction ID", "Type", "Description", "Amount (RM)", "Date"}) {
+                    table.addHeaderCell(new com.itextpdf.layout.element.Cell()
+                            .add(new com.itextpdf.layout.element.Paragraph(h).setBold()));
                 }
-            }
-            document.add(table);
-        }).createPdf();
+                for (String[] rec : FinanceHandler.getAllTransactions()) {
+                    for (String val : new String[]{rec[0], rec[1], rec[2], rec[3], rec[4]}) {
+                        table.addCell(new com.itextpdf.layout.element.Cell()
+                                .add(new com.itextpdf.layout.element.Paragraph(val)));
+                    }
+                }
+                document.add(table);
+            }).createPdf();
+        } catch (Exception ex) {   // createPdf() throws Exception — must be caught here
+            JOptionPane.showMessageDialog(this, "Could not export report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
     
     private void clearUserForm() {
