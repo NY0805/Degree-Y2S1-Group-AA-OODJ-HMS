@@ -2065,7 +2065,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 return;
             }
             
-            String doctorId = appointment[6];
+            String doctorId = appointment[7];
             String doctorName = FeedbackHandler.getDoctorNameById(doctorId);
             
             if(doctorName == null){
@@ -2140,13 +2140,13 @@ public class PatientFrame extends javax.swing.JFrame {
         try{
             String[] appointment = FeedbackHandler.getAppointmentById(appointmentId);
             
-            if(appointment == null || appointment.length <7){
+            if(appointment == null || appointment.length <8){
                 lblClinic.setText("Visit details unavailable.");
                 return;
             }
             
             String date = appointment[3];
-            String time = appointment[4];
+            String time = appointment[4] + " - " + appointment[5];
             
             lblClinic.setText("Date: " + date + " | Time: " + time);
         }catch(IOException e){
