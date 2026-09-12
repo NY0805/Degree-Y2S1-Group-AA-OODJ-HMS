@@ -282,6 +282,8 @@ public class AdminFrame extends javax.swing.JFrame {
         AdminChangePasswordBtn = new javax.swing.JButton();
         AdminUpdateProfileBtn = new javax.swing.JButton();
         lblWelcome7 = new javax.swing.JLabel();
+        PhotoLbl = new javax.swing.JLabel();
+        UploadPhotoBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1028, 620));
@@ -1597,7 +1599,7 @@ public class AdminFrame extends javax.swing.JFrame {
             .addGroup(jPanel14Layout.createSequentialGroup()
                 .addGap(28, 28, 28)
                 .addComponent(lblWelcome6)
-                .addContainerGap(514, Short.MAX_VALUE))
+                .addContainerGap(544, Short.MAX_VALUE))
         );
         jPanel14Layout.setVerticalGroup(
             jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1715,6 +1717,14 @@ public class AdminFrame extends javax.swing.JFrame {
         lblWelcome7.setForeground(new java.awt.Color(13, 59, 102));
         lblWelcome7.setText("Admin Profile Details");
 
+        PhotoLbl.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        PhotoLbl.setForeground(new java.awt.Color(13, 59, 102));
+        PhotoLbl.setText("PhotoLbl");
+        PhotoLbl.setPreferredSize(new java.awt.Dimension(133, 133));
+
+        UploadPhotoBtn.setText("Upload Photo");
+        UploadPhotoBtn.addActionListener(this::UploadPhotoBtnActionPerformed);
+
         javax.swing.GroupLayout dashboard5Layout = new javax.swing.GroupLayout(dashboard5);
         dashboard5.setLayout(dashboard5Layout);
         dashboard5Layout.setHorizontalGroup(
@@ -1723,44 +1733,45 @@ public class AdminFrame extends javax.swing.JFrame {
             .addGroup(dashboard5Layout.createSequentialGroup()
                 .addGap(73, 73, 73)
                 .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PhotoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(UploadPhotoBtn))
+                .addGap(18, 18, 18)
+                .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblWelcome5)
                     .addGroup(dashboard5Layout.createSequentialGroup()
                         .addComponent(AdminChangePasswordBtn)
                         .addGap(18, 18, 18)
                         .addComponent(AdminUpdateProfileBtn))
-                    .addComponent(lblWelcome5)
-                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(dashboard5Layout.createSequentialGroup()
-                    .addGap(83, 83, 83)
                     .addComponent(lblWelcome7)
-                    .addContainerGap(473, Short.MAX_VALUE)))
+                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, 550, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         dashboard5Layout.setVerticalGroup(
             dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(dashboard5Layout.createSequentialGroup()
                 .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(76, 76, 76)
-                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23)
+                .addGap(18, 18, 18)
+                .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblWelcome7, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PhotoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(UploadPhotoBtn))
+                .addGap(18, 18, 18)
                 .addComponent(lblWelcome5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(AdminUpdateProfileBtn)
                     .addComponent(AdminChangePasswordBtn))
-                .addContainerGap(105, Short.MAX_VALUE))
-            .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(dashboard5Layout.createSequentialGroup()
-                    .addGap(97, 97, 97)
-                    .addComponent(lblWelcome7, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(476, Short.MAX_VALUE)))
+                .addContainerGap(95, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout adminProfileLayout = new javax.swing.GroupLayout(adminProfile);
         adminProfile.setLayout(adminProfileLayout);
         adminProfileLayout.setHorizontalGroup(
             adminProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 800, Short.MAX_VALUE)
+            .addGap(0, 830, Short.MAX_VALUE)
             .addGroup(adminProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(adminProfileLayout.createSequentialGroup()
                     .addGap(0, 0, Short.MAX_VALUE)
@@ -1772,9 +1783,9 @@ public class AdminFrame extends javax.swing.JFrame {
             .addGap(0, 620, Short.MAX_VALUE)
             .addGroup(adminProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(adminProfileLayout.createSequentialGroup()
-                    .addGap(0, 5, Short.MAX_VALUE)
+                    .addGap(0, 0, Short.MAX_VALUE)
                     .addComponent(dashboard5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 5, Short.MAX_VALUE)))
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
 
         card_layout_container.add(adminProfile, "adminProfile");
@@ -2183,6 +2194,10 @@ public class AdminFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_RoleFilterTxtActionPerformed
 
+    private void UploadPhotoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UploadPhotoBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UploadPhotoBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2259,6 +2274,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JTable InsuranceProvidersTbl;
     private javax.swing.JLabel PendingClaimsLbl;
     private javax.swing.JLabel PendingClaimsValueLbl;
+    private javax.swing.JLabel PhotoLbl;
     private javax.swing.JLabel ProfileNav;
     private javax.swing.JTextField ProviderIDTF;
     private javax.swing.JTextField ProviderNameTF;
@@ -2277,6 +2293,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JButton UpdateConsultationFeeBtn;
     private javax.swing.JButton UpdateProviderBtn;
     private javax.swing.JButton UpdateUserBtn;
+    private javax.swing.JButton UploadPhotoBtn;
     private javax.swing.JTextField UserContactTF;
     private javax.swing.JTextField UserEmailTF;
     private javax.swing.JTextField UserFulNameTF;
