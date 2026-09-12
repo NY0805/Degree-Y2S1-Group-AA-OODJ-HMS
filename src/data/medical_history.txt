@@ -1,1 +1,8 @@
-
+Record ID: MH001
+Patient ID: PA369
+Doctor ID: DT031
+Date: 2026-09-08
+Diagnosis: General Checkup
+Prescription: None
+Doctor Notes: Patient is in stable condition.
+--------------------------------------------------
