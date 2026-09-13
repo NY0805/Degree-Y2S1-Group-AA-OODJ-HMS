@@ -86,8 +86,19 @@ public class AppointmentHandler {
             }
             
             String[] existingAppointment = getAppointmentById(slot[0]);
-            if(existingAppointment != null && (existingAppointment.length < 7 || existingAppointment[6].equals("Cancelled"))){
-                continue;
+            
+            
+            if(existingAppointment != null){
+
+                if(existingAppointment.length < 7){
+                    continue;
+                }
+
+                String appointmentStatus = existingAppointment[6];
+
+                if(appointmentStatus.equalsIgnoreCase("Pending")|| appointmentStatus.equalsIgnoreCase("Completed")){
+                    continue;
+                }
             }
             
             String storedDate = slot[4].split(",")[0].trim();
@@ -259,8 +270,9 @@ public class AppointmentHandler {
         }
         
         String[] oldAppointment = getAppointmentById(oldSlotId);
-        String[] newAppointment = getAppointmentById(newSlotId);
-        if(oldAppointment == null || newAppointment == null || oldAppointment.length < 8 || newAppointment.length < 8){
+        String[] oldSlot = getSlotById(oldSlotId);
+        String[] newSlot = getSlotById(newSlotId);
+        if(oldAppointment == null || oldSlot == null || newSlot == null || oldAppointment.length < 7 || oldSlot.length < 7 || newSlot.length < 7){
             return false;
         }
         
@@ -272,42 +284,61 @@ public class AppointmentHandler {
             return false;
         }
         
-        if(!newAppointment[6].equals("Available")){
+        if(!newSlot[6].equals("Available")){
             return false;
         }
+        
+        String[] existingNewAppointment = getAppointmentById(newSlotId);
+        if(existingNewAppointment != null && (existingNewAppointment.length < 7 || !existingNewAppointment[6].equals("Cancelled"))){
+            return false;
+        }
+        
+        boolean newAppointmentExists = existingNewAppointment != null;
         
         String patientName = getPatientName(patientId);
         if(patientName == null){
             return false;
         }
         
-        String[] bookedNewSlot = {
-            newAppointment[0],
-            newAppointment[1],
-            patientId,
-            patientName,
-            newAppointment[4],
-            newAppointment[5],
-            "Pending",
-            newAppointment[7]
-        };
+        String[] timeParts = newSlot[3].split("\\s*-\\s*");
+        if(timeParts.length != 2){
+            return false;
+        }
         
-         String[] releasedOldSlot = {
-            oldAppointment[0],
-            oldAppointment[1],
-            "-",
-            "-",
-            oldAppointment[4],
-            oldAppointment[5],
-            "Available",
-            oldAppointment[7]
-        };
+        String newDate;
+        String newStartTime;
+        String newEndTime;
+        
+        try{
+            String storedDate = newSlot[4].split(",")[0].trim();
+            newDate = LocalDate.parse(storedDate, DateTimeFormatter.ofPattern("dd/MM/uuuu")).toString();
+            DateTimeFormatter inputTime = DateTimeFormatter.ofPattern("H:mm");
+            DateTimeFormatter outputTime = DateTimeFormatter.ofPattern("hh:mm a", java.util.Locale.ENGLISH);
+            newStartTime = LocalTime.parse(timeParts[0].trim(), inputTime).format(outputTime);
+            newEndTime = LocalTime.parse(timeParts[1].trim(), inputTime).format(outputTime);
+        }catch(Exception e){
+            return false;
+        }
+        
+        String[] oldAppointmentData = oldAppointment.clone();
+        oldAppointmentData[6] = "Cancelled";
+        String[] newAppointmentData = {newSlotId, newDate, patientId, patientName, newStartTime, newEndTime, "Pending"};
+        String[] releasedOldSlot = oldSlot.clone();
+        releasedOldSlot[6] = "Available";
+        String[] bookedNewSlot = newSlot.clone();
+        bookedNewSlot[6] = "Booked";
+
+         // old (appointment)
+         FileManager.updateData(true, oldSlotId, appointmentHeader, oldAppointmentData, FilePath.APPOINTMENT.get(), null, null);
          
-         // new
-         FileManager.updateData(true, newSlotId, appointmentHeader, bookedNewSlot, FilePath.APPOINTMENT.get(), null, null);
+         // new (appointment)
+         FileManager.updateData(newAppointmentExists, newSlotId, appointmentHeader, newAppointmentData, FilePath.APPOINTMENT.get(), null, null);
          
-         // old
-         FileManager.updateData(true, oldSlotId, appointmentHeader, releasedOldSlot, FilePath.APPOINTMENT.get(), null, null);
+         // old (slot)
+        FileManager.updateData(true, oldSlotId, SlotAvailability.HEADERS, releasedOldSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
+         
+         // new (slot)
+        FileManager.updateData(true, newSlotId, SlotAvailability.HEADERS, bookedNewSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
          
          return true;
     }

@@ -52,7 +52,7 @@ Department: Cardiology
 Slot Time: 17:00 - 17:30
 Schedule Date: 09/08/2026, Sunday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL008
 Doctor ID: STITCH
