@@ -3,7 +3,7 @@ Name: STITCH
 Department: Cardiology
 Biography: -
 Qualifications: -
-Manager ID: MA003
+Manager ID: MA002
 --------------------------------------------------
 Doctor ID: DT032
 Name: MINION
