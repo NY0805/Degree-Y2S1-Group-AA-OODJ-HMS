@@ -54,3 +54,9 @@ Biography: -
 Qualifications: -
 Manager ID: MA001
 --------------------------------------------------
+Doctor ID: DT834
+Name: TEST DOCTOR
+Department: -
+Biography: -
+Qualifications: -
+--------------------------------------------------
