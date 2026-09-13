@@ -95,6 +95,12 @@ public class AdminFrame extends javax.swing.JFrame {
         
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         setLocationRelativeTo(null);
+
+        // load saved profile photo so it persists across logins
+        File savedPhoto = new File("src/images/profile_" + currentAdminId + ".jpg");
+        if (savedPhoto.exists()) {
+            ProfileHandler.uploadProfilePic(savedPhoto.getPath(), PhotoLbl);
+        }
     }
     
     private void setupRoleComboBoxes() {
