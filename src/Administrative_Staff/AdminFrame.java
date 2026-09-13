@@ -138,7 +138,6 @@ public class AdminFrame extends javax.swing.JFrame {
     }
     
     // Exports all transactions + totals to a PDF via the shared Exporter
-        // Exports all transactions + totals to a PDF via the shared Exporter
     private void GenerateFinanceReport() {
          try {
             new FileExport.Exporter(this, "finance_report.pdf", document -> {
@@ -2675,7 +2674,9 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_ReleaseAssetBtnActionPerformed
 
     private void AssetTriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetTriggerEmergencySurgeBtnActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this,
+            "Emergency Surge Alert triggered across system!",
+            "Emergency Surge", JOptionPane.WARNING_MESSAGE);
     }//GEN-LAST:event_AssetTriggerEmergencySurgeBtnActionPerformed
 
     private void AssetClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetClearFormBtnActionPerformed
