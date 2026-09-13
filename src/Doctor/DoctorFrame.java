@@ -121,7 +121,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         });
     }
 
-    // Populate cbShiftSelection with this doctor's shifts
+    // Populate cbShiftSelection with doctor's shifts
     private void loadDoctorShift() {
         try {
             List<ShiftRoster> allShifts = slotHandler.loadAllShifts();
@@ -130,7 +130,6 @@ public class DoctorFrame extends javax.swing.JFrame {
             cbShiftSelection.removeAllItems();
             for (ShiftRoster shift : allShifts) {
                 if (shift.getShiftDoctorAssigned().equals(doctorName)) {
-                    // This will show: SR685 - 14:00 – 22:00
                     cbShiftSelection.addItem(shift.getShiftId() + " - " + shift.getshiftHours());
                 }
             }
@@ -145,7 +144,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         String selectedDisplay = (String) cbShiftSelection.getSelectedItem();
         if (selectedDisplay == null) return;
 
-        // Extract only the Shift ID from "SR685 - 14:00 – 22:00"
         String selectedShiftId = selectedDisplay.split(" - ")[0].trim();
 
         try {
@@ -166,7 +164,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }
 
-    // Populate cbSlotDuration with 15 / 30 minute options
     private void loadSlotDurations() {
         cbSlotDuration.removeAllItems();
         cbSlotDuration.addItem("15");
@@ -182,7 +179,6 @@ public class DoctorFrame extends javax.swing.JFrame {
             return;
         }
 
-        // Extract Shift ID
         String selectedShiftId = selectedDisplay.split(" - ")[0].trim();
         int interval = Integer.parseInt(durationStr);
 
