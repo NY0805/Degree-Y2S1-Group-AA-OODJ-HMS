@@ -18,7 +18,7 @@ public class Appointment {
     private String slotId, patientId, patientName, status;
     private LocalDateTime start_time;
     private LocalDateTime end_time;
-    private static String[] headers = {"Slot ID", "Date", "Patient ID","Patient Name", "Start Time", "End Time", "Status"};
+    private static final String[] headers = {"Slot ID", "Date", "Patient ID","Patient Name", "Start Time", "End Time", "Status"};
     private static String appointmentFile = FilePath.APPOINTMENT.get();
     
     
@@ -40,10 +40,11 @@ public class Appointment {
     public void setStartTime(LocalDateTime start_time){this.start_time = start_time;}
     public void setEndTime(LocalDateTime end_time){this.end_time = end_time;}
     
+    
     // Save/update status to file
     public static void updateAppointmentStatus(
-            String slotId,
-            String[] appointmentData
+        String slotId,
+        String[] appointmentData
     ) throws IOException {
         FileManager.updateData(
             true,
