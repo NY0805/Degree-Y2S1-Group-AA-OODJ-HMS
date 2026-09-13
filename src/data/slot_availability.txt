@@ -1,1 +1,256 @@
-
+Slot ID: SL001
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 14:00 - 14:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL002
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 14:15 - 14:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL003
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 14:30 - 14:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL004
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 14:45 - 15:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL005
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 15:00 - 15:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL006
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 15:15 - 15:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL007
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 15:30 - 15:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL008
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 15:45 - 16:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL009
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 16:00 - 16:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL010
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 16:15 - 16:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL011
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 16:30 - 16:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL012
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 16:45 - 17:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL013
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 17:00 - 17:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL014
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 17:15 - 17:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL015
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 17:30 - 17:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL016
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 17:45 - 18:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL017
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 18:00 - 18:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL018
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 18:15 - 18:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL019
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 18:30 - 18:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL020
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 18:45 - 19:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL021
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 19:00 - 19:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL022
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 19:15 - 19:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL023
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 19:30 - 19:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL024
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 19:45 - 20:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL025
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 20:00 - 20:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL026
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 20:15 - 20:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL027
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 20:30 - 20:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL028
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 20:45 - 21:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL029
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 21:00 - 21:15
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL030
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 21:15 - 21:30
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL031
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 21:30 - 21:45
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL032
+Doctor ID: STITCH
+Department: Cardiology
+Slot Time: 21:45 - 22:00
+Schedule Date: 09/08/2026, Sunday
+Duration: 15
+Status: Available
+--------------------------------------------------
