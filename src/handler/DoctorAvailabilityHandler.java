@@ -21,7 +21,7 @@ public class DoctorAvailabilityHandler {
 
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
-    // ---- Load all shifts from file ----
+    // Load all shifts from file 
     public List<ShiftRoster> loadAllShifts() throws IOException {
         ArrayList<String[]> rawData = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
         List<ShiftRoster> shifts = new ArrayList<>();
