@@ -85,7 +85,8 @@ public class AppointmentHandler {
                 continue;
             }
             
-            if(getAppointmentById(slot[0]) != null){
+            String[] existingAppointment = getAppointmentById(slot[0]);
+            if(existingAppointment != null && (existingAppointment.length < 7 || existingAppointment[6].equals("Cancelled"))){
                 continue;
             }
             
@@ -195,7 +196,7 @@ public class AppointmentHandler {
             if(!appointment[2].equals(patientId)){
                 continue;
             }
-            
+                        
             String doctorName = "Unavailable";
             String speciality = "Unavailable";
             
