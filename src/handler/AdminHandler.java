@@ -298,7 +298,7 @@ public class AdminHandler {
 
     public boolean removeProvider(String providerId) throws IOException {
         if (!recordExistsIn(PROVIDERS_FILE, providerId)) return false;
-        FileManager.deleteData(PROVIDERS_FILE, PROVIDERS_HEADER, providerId, null);
+        FileManager.deleteData(PROVIDERS_FILE, PROVIDERS_HEADER, providerId, "Provider removed.");
         return true;
     }
 
