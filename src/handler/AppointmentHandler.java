@@ -4,8 +4,11 @@
  */
 package handler;
 
+import Doctor.SlotAvailability;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import model.FilePath;
@@ -21,7 +24,6 @@ public class AppointmentHandler {
         "Start Time",
         "End Time",
         "Status",
-        "Doctor ID"
     };
     
     public static ArrayList<String> getSpecialities() throws IOException{
@@ -58,56 +60,66 @@ public class AppointmentHandler {
     }
     
     public static ArrayList<String[]> searchAvailableSlots(String speciality, String doctorName, String date) throws IOException{
-        ArrayList<String[]> allAvailableSlots = getAvailableSlots();
-        ArrayList<String[]> matchingSlots = new ArrayList<>();
-        for(String[] slot : allAvailableSlots){
-            String storedDoctorName = slot[1];
-            String storedSpeciality = slot[2];
-            String storedDate = slot[3];
+        ArrayList<String[]> slots = getAvailableSlots();
+        ArrayList<String[]> availableSlots = new ArrayList<>();
+        for(String[] slot : slots){
             
-            if(storedDoctorName.equalsIgnoreCase(doctorName) && storedSpeciality.equalsIgnoreCase(speciality) && storedDate.equals(date)){
-                matchingSlots.add(slot);
-            }
+            if(slot[1].equals(doctorName) && slot[2].equals(speciality) && slot[3].equals(date)){
+                availableSlots.add(slot);
+            } 
+
         }
         
-        return matchingSlots;
+        return availableSlots;
     }
     
     public static ArrayList<String[]> getAvailableSlots() throws IOException{
-        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        ArrayList<String[]> slots = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
         ArrayList<String[]> availableSlots = new ArrayList<>();
-        for(String[] appointment : appointments){
-            if(appointment.length >= 8 && appointment[6].equals("Available")){
-                String doctorId = appointment[7];
-                String[] doctor = getDoctorById(doctorId);
-                if(doctor == null || doctor.length < 3){
-                    continue;
-                }
-                
-                String time = appointment[4] + " - " + appointment[5];
+        for(String[] slot : slots){
+            if(slot.length <7){
+                continue;
+            }
+            
+            if(!slot[6].equals("Available")){
+                continue;
+            }
+            
+            if(getAppointmentById(slot[0]) != null){
+                continue;
+            }
+            
+            String storedDate = slot[4].split(",")[0].trim();
+            
+            String formattedDate;
+            
+            try{
+                formattedDate = LocalDate.parse(storedDate, DateTimeFormatter.ofPattern("dd/MM/uuuu")).toString();
+            }catch(Exception e){
+                formattedDate = storedDate;
+            }
                 
                 String[] displayData = {
-                    appointment[0],
-                    doctor[1],
-                    doctor[2],
-                    appointment[1],
-                    time
+                    slot[0],
+                    slot[1],
+                    slot[2],
+                    formattedDate,
+                    slot[3]
                 };
                 
                 availableSlots.add(displayData);
             }
-        }
         return availableSlots;
     }
             
     
     public static boolean bookAppointment(String slotId, String patientId) throws IOException{
-        String[] appointment = getAppointmentById(slotId);
-        if(appointment == null || appointment.length < 8){
+        String[] slot = getSlotById(slotId);
+        if(slot == null || slot.length < 7){
             return false;
         }
         
-        if(!appointment[6].equals("Available")){
+        if(!slot[6].equals("Available")){
             return false;
         }
         
@@ -117,18 +129,40 @@ public class AppointmentHandler {
             return false;
         }
         
-        String[] updatedAppointment = {
-            appointment[0],
-            appointment[1],
+        String[] timeParts = slot[3].split("\\s*-\\s*");
+        if(timeParts.length != 2){
+            return false;
+        }
+        
+        String appointmentDate;
+        String startTime;
+        String endTime;
+        
+        try{
+            String storedDate = slot[4].split(",")[0].trim();
+            appointmentDate = LocalDate.parse(storedDate, DateTimeFormatter.ofPattern("dd/MM/uuuu")).toString();
+            DateTimeFormatter inputTime = DateTimeFormatter.ofPattern("H:mm");
+            DateTimeFormatter outputTime = DateTimeFormatter.ofPattern("hh:mm a", java.util.Locale.ENGLISH);
+            startTime = LocalTime.parse(timeParts[0].trim(), inputTime).format(outputTime);
+            endTime = LocalTime.parse(timeParts[1].trim(), inputTime).format(outputTime);
+        }catch(Exception e){
+            return false;
+        }
+        
+        String[] appointmentData = {
+            slot[0],
+            appointmentDate,
             patientId,
             patientName,
-            appointment[4],
-            appointment[5],
-            "Pending",
-            appointment[7]
+            startTime,
+            endTime,
+            "Pending"
         };
         
-        FileManager.updateData(true, slotId, appointmentHeader, updatedAppointment, FilePath.APPOINTMENT.get(), null, null);
+        FileManager.updateData(false, null, appointmentHeader, appointmentData, FilePath.APPOINTMENT.get(), null, null);
+        String[] updatedSlot = slot.clone();
+        updatedSlot[6] = "Booked";
+        FileManager.updateData(true, slotId, SlotAvailability.HEADERS, updatedSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
         
         return true;
     }
@@ -148,7 +182,7 @@ public class AppointmentHandler {
         ArrayList<String[]> patientAppointments = new ArrayList<>();
         
         for(String[] appointment : appointments){
-            if(appointment.length < 8){
+            if(appointment.length < 7){
                 continue;
             }
             
@@ -156,16 +190,20 @@ public class AppointmentHandler {
                 continue;
             }
             
-            String[] doctor = getDoctorById(appointment[7]);
-            if(doctor == null || doctor.length < 3){
-                continue;
+            String doctorName = "Unavailable";
+            String speciality = "Unavailable";
+            
+            String[] slot = getSlotById(appointment[0]);
+            if(slot != null && slot.length >= 3){
+                doctorName = slot[1];
+                speciality = slot[2];
             }
             
             String time = appointment[4] + " - " + appointment[5];
             String[] displayData = {
                 appointment[0],
-                doctor[1],
-                doctor[2],
+                doctorName,
+                speciality,
                 appointment[1],
                 time,
                 appointment[6]
@@ -174,6 +212,7 @@ public class AppointmentHandler {
             patientAppointments.add(displayData);
         }
         
+        patientAppointments.sort((first, second) -> first[0].compareToIgnoreCase(second[0]));
         return patientAppointments;
     }
     
@@ -191,18 +230,19 @@ public class AppointmentHandler {
             return false;
         }
         
-        String[] availableSlots = {
-            appointment[0],
-            appointment[1],
-            "-",
-            "-",
-            appointment[4],
-            appointment[5],
-            "Available",
-            appointment[7]
-        };
+        String[] slot = getSlotById(slotId);
+        if(slot == null || slot.length < 7){
+            return false;
+        }
         
-        FileManager.updateData(true, slotId,appointmentHeader, availableSlots, FilePath.APPOINTMENT.get(), null, null);
+        String[] cancelledAppointment = appointment.clone();
+        cancelledAppointment[6] = "Cancelled";
+        
+        String[] releasedSlot = slot.clone();
+        releasedSlot[6] = "Available";
+        
+        FileManager.updateData(true, slotId,appointmentHeader, cancelledAppointment, FilePath.APPOINTMENT.get(), null, null);
+        FileManager.updateData(true, slotId, SlotAvailability.HEADERS, releasedSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
         return true;
     }
     
@@ -280,10 +320,10 @@ public class AppointmentHandler {
         String[] nearestAppointment = null;
         LocalDateTime nearestDateTime = null;
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("uuuu-MM-dd h:mm a", java.util.Locale.ENGLISH);
-        LocalDateTime currentDateTime = LocalDateTime.now();
+        LocalDateTime currentDateTime = LocalDateTime.now();    
         
         for(String[] appointment : appointments){
-            if(appointment.length < 8){
+            if(appointment.length < 7){
                 continue;
             }
             
@@ -310,10 +350,10 @@ public class AppointmentHandler {
             return null;
         }
         
-        String[] doctor = getDoctorById(nearestAppointment[7]);
         String doctorName = "Unavailable";
-        if(doctor != null && doctor.length >= 2){
-            doctorName = doctor[1];
+        String[] slot = getSlotById(nearestAppointment[0]);
+        if(slot != null && slot.length >= 2){
+            doctorName = slot[1];
         }
         
         return new String[]{
@@ -322,5 +362,10 @@ public class AppointmentHandler {
             doctorName,
             nearestAppointment[6]
         };
+    }
+    
+    private static String[] getSlotById(String slotId) throws IOException{
+        SearchFunction search = new SearchFunction(FilePath.SLOT_AVAILABILITY.get(), slotId);
+        return search.searchDataById();
     }
 }
