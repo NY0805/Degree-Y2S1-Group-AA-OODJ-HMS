@@ -1,21 +1,16 @@
-Transaction ID: FN378
+Transaction ID: FN535
 Type: Income
-Description: Patient payments test
+Category: Consultation Fee
+Description: Consultation revenue test
 Amount (RM): 500.00
-Date: 12/09/2026
+Date: 13/09/2026
 Recorded By: AD123
 --------------------------------------------------
-Transaction ID: FN510
-Type: Income
-Description: Donation
-Amount (RM): 250.50
-Date: 12/09/2026
-Recorded By: AD123
---------------------------------------------------
-Transaction ID: FN345
+Transaction ID: FN940
 Type: Expense
-Description: Medical supplies
+Category: Medication Supply
+Description: Gloves and masks
 Amount (RM): 120.00
-Date: 12/09/2026
+Date: 13/09/2026
 Recorded By: AD123
 --------------------------------------------------
