@@ -57,8 +57,14 @@ public class AdminFrame extends javax.swing.JFrame {
         currentAdmin = (Admin)LoginHandler.getUserData(adminId);  //use this to load profile(eg: currentAdmin.getName())
         
         loadProfile();
+        
         AdminIdTF.setEditable(false);  // profile ID is display-only
         ICNumTF.setEditable(false);    // leader: show IC from users.txt, never edit
+        AssignmentIdTF.setEditable(false);   // leader rule: IDs generated, never typed
+        AssetIdTF.setEditable(false);
+        ProviderIDTF.setEditable(false);
+        DoctorAssignmentDateTF.setEditable(false);
+        
         setupRoleComboBoxes();
         refreshDashboardMetrics();
         loadUsersTable();
@@ -134,29 +140,11 @@ public class AdminFrame extends javax.swing.JFrame {
     // Exports all transactions + totals to a PDF via the shared Exporter
         // Exports all transactions + totals to a PDF via the shared Exporter
     private void GenerateFinanceReport() {
-        try {
+         try {
             new FileExport.Exporter(this, "finance_report.pdf", document -> {
-                document.add(new com.itextpdf.layout.element.Paragraph("Hospital Finance Report")
-                        .setBold().setFontSize(18)
-                        .setHorizontalAlignment(com.itextpdf.layout.properties.HorizontalAlignment.CENTER));
-                document.add(new com.itextpdf.layout.element.Paragraph(
-                        "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
-                      + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses())));
-
-                com.itextpdf.layout.element.Table table = new com.itextpdf.layout.element.Table(6);
-                for (String h : new String[]{"Transaction ID", "Type", "Category", "Description", "Amount (RM)", "Date"}) {
-                    table.addHeaderCell(new com.itextpdf.layout.element.Cell()
-                            .add(new com.itextpdf.layout.element.Paragraph(h).setBold()));
-                }
-                for (String[] rec : FinanceHandler.getAllTransactions()) {
-                    for (String val : new String[]{rec[0], rec[1], rec[2], rec[3], rec[4], rec[5]}) {
-                        table.addCell(new com.itextpdf.layout.element.Cell()
-                                .add(new com.itextpdf.layout.element.Paragraph(val)));
-                    }
-                }
-                document.add(table);
+                new FileExport.FinanceExporter(document).createFinancePdf();
             }).createPdf();
-        } catch (Exception ex) {   // createPdf() throws Exception — must be caught here
+        } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Could not export report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -171,7 +159,58 @@ public class AdminFrame extends javax.swing.JFrame {
         RoleCB.setSelectedIndex(0);
         UserStatusTF.setSelectedIndex(0);
     }
+    
+   // ===== DOCTOR ASSIGNMENT =====
+    private void loadAssignmentPage() {
+        ArrayList<String> doctors = new ArrayList<>(), managers = new ArrayList<>();
+        for (String[] u : adminHandler.getAllUsers()) {
+            if ("Doctor".equalsIgnoreCase(u[1])) doctors.add(u[0] + " - " + u[2]);
+            else if ("Medical Manager".equalsIgnoreCase(u[1])) managers.add(u[0] + " - " + u[2]);
+        }
+        SelectDoctorCB.setModel(new DefaultComboBoxModel<>(doctors.toArray(new String[0])));
+        SelectManagerCB.setModel(new DefaultComboBoxModel<>(managers.toArray(new String[0])));
+        DoctorAssignmentDateTF.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        loadAssignmentTable();
+    }
 
+    private void loadAssignmentTable() {
+        DefaultTableModel model = (DefaultTableModel) DoctorAssignmentTbl.getModel();
+        model.setRowCount(0);
+        try {
+            for (String[] row : adminHandler.getAllAssignments()) model.addRow(row);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    // ===== ASSET MANAGEMENT =====
+    private void loadAssetPage() {
+        AssetTypeCB.setModel(new DefaultComboBoxModel<>(new String[]{"Equipment", "Furniture", "Vehicle", "Consumable", "Other"}));
+        AssetCategoryCB.setModel(new DefaultComboBoxModel<>(new String[]{"Medical", "IT", "Office", "Ward", "Other"}));
+        loadAssetTable();
+    }
+
+    private void loadAssetTable() {
+        DefaultTableModel model = (DefaultTableModel) AssetsTbl.getModel();
+        model.setRowCount(0);
+        for (String[] a : adminHandler.getAllAssets()) {
+            if (a.length >= 5) model.addRow(a);
+        }
+    }
+    
+    // ===== BILLING: PROVIDERS + BASE FEE =====
+    private void loadBillingPage() {
+        ConsultationFeeTF.setText(adminHandler.getBaseConsultationFee());
+        loadProviderTable();
+    }
+
+    private void loadProviderTable() {
+        DefaultTableModel model = (DefaultTableModel) InsuranceProvidersTbl.getModel();
+        model.setRowCount(0);
+        for (String[] p : adminHandler.getAllProviders()) {
+            if (p.length >= 4) model.addRow(p);
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -492,7 +531,7 @@ public class AdminFrame extends javax.swing.JFrame {
         DoctorAssignmentNav.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         DoctorAssignmentNav.setForeground(new java.awt.Color(255, 255, 255));
         DoctorAssignmentNav.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        DoctorAssignmentNav.setText("Doctor Assingment");
+        DoctorAssignmentNav.setText("Doctor Assignment");
         DoctorAssignmentNav.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 DoctorAssignmentNavMouseClicked(evt);
@@ -2137,31 +2176,34 @@ public class AdminFrame extends javax.swing.JFrame {
     private void ProfileNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ProfileNavMouseClicked
         NavigationHandler.activeLabel(ProfileNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
-        switchCard("adminprofile");
+        switchCard("adminProfile");
     }//GEN-LAST:event_ProfileNavMouseClicked
 
     private void AssetManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AssetManagementNavMouseClicked
         NavigationHandler.activeLabel(AssetManagementNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
-        switchCard("assetmanagement");
+        switchCard("assetManagement");
+        loadAssetPage();
     }//GEN-LAST:event_AssetManagementNavMouseClicked
 
     private void BillingNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BillingNavMouseClicked
         NavigationHandler.activeLabel(BillingNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
-        switchCard("billinginsurance");
+        switchCard("billingInsurance");
+        loadBillingPage();
     }//GEN-LAST:event_BillingNavMouseClicked
 
     private void DoctorAssignmentNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentNavMouseClicked
         NavigationHandler.activeLabel(DoctorAssignmentNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
-        switchCard("doctorassignment");
+        switchCard("doctorAssignment");
+        loadAssignmentPage();
     }//GEN-LAST:event_DoctorAssignmentNavMouseClicked
 
     private void UserManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UserManagementNavMouseClicked
         NavigationHandler.activeLabel(UserManagementNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
-        switchCard("usermanagement");
+        switchCard("userManagement");
     }//GEN-LAST:event_UserManagementNavMouseClicked
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
@@ -2173,7 +2215,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private void RegisterNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterNewUserBtnActionPerformed
         NavigationHandler.activeLabel(UserManagementNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
-        switchCard("usermanagement");
+        switchCard("userManagement");
     }//GEN-LAST:event_RegisterNewUserBtnActionPerformed
 
     private void AddNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddNewUserBtnActionPerformed
@@ -2320,7 +2362,8 @@ public class AdminFrame extends javax.swing.JFrame {
     private void AssignDoctorToManagerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignDoctorToManagerBtnActionPerformed
         NavigationHandler.activeLabel(DoctorAssignmentNav , jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
-        switchCard("doctorassignment");
+        switchCard("doctorAssignment");
+        loadAssignmentPage();
     }//GEN-LAST:event_AssignDoctorToManagerBtnActionPerformed
 
     private void TriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TriggerEmergencySurgeBtnActionPerformed
@@ -2328,15 +2371,43 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_TriggerEmergencySurgeBtnActionPerformed
 
     private void AssignDoctorBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignDoctorBtnActionPerformed
-        // TODO add your handling code here:
+        Object docItem = SelectDoctorCB.getSelectedItem();
+        Object mgrItem = SelectManagerCB.getSelectedItem();
+        if (docItem == null || mgrItem == null || docItem.toString().isEmpty() || mgrItem.toString().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select both a doctor and a manager.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        String doctorId = docItem.toString().split(" - ")[0];
+        String managerId = mgrItem.toString().split(" - ")[0];
+        try {
+            String assignId = adminHandler.assignDoctor(doctorId, managerId);
+            if (assignId == null) {
+                JOptionPane.showMessageDialog(this, "Doctor or manager not found (or wrong role).", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            JOptionPane.showMessageDialog(this, "Doctor assigned! Assign ID: " + assignId);
+            loadAssignmentTable();
+            DoctorAssignmentClearFormBtnActionPerformed(evt);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_AssignDoctorBtnActionPerformed
 
     private void DoctorAssignmentClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DoctorAssignmentClearFormBtnActionPerformed
-        // TODO add your handling code here:
+        AssignmentIdTF.setText("");
+        if (SelectDoctorCB.getItemCount() > 0) SelectDoctorCB.setSelectedIndex(0);
+        if (SelectManagerCB.getItemCount() > 0) SelectManagerCB.setSelectedIndex(0);
+        DoctorAssignmentDateTF.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
     }//GEN-LAST:event_DoctorAssignmentClearFormBtnActionPerformed
 
     private void DoctorAssignmentTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentTblMouseClicked
-        // TODO add your handling code here:
+        int row = DoctorAssignmentTbl.getSelectedRow();
+        if (row != -1) {
+            AssignmentIdTF.setText(DoctorAssignmentTbl.getValueAt(row, 0).toString());
+            SelectDoctorCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 1) + " - " + DoctorAssignmentTbl.getValueAt(row, 2));
+            SelectManagerCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 3) + " - " + DoctorAssignmentTbl.getValueAt(row, 4));
+            DoctorAssignmentDateTF.setText(DoctorAssignmentTbl.getValueAt(row, 5).toString());
+        }
     }//GEN-LAST:event_DoctorAssignmentTblMouseClicked
 
     private void ActivityLogTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ActivityLogTblMouseClicked
@@ -2348,31 +2419,107 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AssetStatusCBActionPerformed
 
     private void AssetsTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AssetsTblMouseClicked
-        // TODO add your handling code here:
+        int row = AssetsTbl.getSelectedRow();
+        if (row != -1) {
+            AssetIdTF.setText(AssetsTbl.getValueAt(row, 0).toString());
+            AssetNameTF.setText(AssetsTbl.getValueAt(row, 1).toString());
+            AssetTypeCB.setSelectedItem(AssetsTbl.getValueAt(row, 2).toString());
+            AssetCategoryCB.setSelectedItem(AssetsTbl.getValueAt(row, 3).toString());
+            AssetStatusCB.setSelectedItem(AssetsTbl.getValueAt(row, 4).toString());
+        }
     }//GEN-LAST:event_AssetsTblMouseClicked
 
     private void AddProviderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddProviderBtnActionPerformed
-        // TODO add your handling code here:
+        String name = ProviderNameTF.getText().trim();
+        String contact = ContactTF.getText().trim();
+        String coverage = CoverageTypeTF.getText().trim();
+        if (name.isEmpty() || contact.isEmpty() || coverage.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "All provider fields are required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        try {
+            String providerId = adminHandler.generateProviderId();
+            adminHandler.saveProvider(providerId, name, contact, coverage);
+            JOptionPane.showMessageDialog(this, "Provider added as " + providerId + "!");
+            ClearFormProviderBtnActionPerformed(evt);
+            loadProviderTable();
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_AddProviderBtnActionPerformed
 
     private void UpdateProviderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateProviderBtnActionPerformed
-        // TODO add your handling code here:
+        String id = ProviderIDTF.getText().trim();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a provider row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            adminHandler.saveProvider(id, ProviderNameTF.getText().trim(), ContactTF.getText().trim(), CoverageTypeTF.getText().trim());
+            JOptionPane.showMessageDialog(this, "Provider updated.");
+            loadProviderTable();
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_UpdateProviderBtnActionPerformed
 
     private void RemoveProviderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveProviderBtnActionPerformed
-        // TODO add your handling code here:
+        String id = ProviderIDTF.getText().trim();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a provider row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(this, "Remove provider " + id + "?", "Confirm", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+        try {
+            if (adminHandler.removeProvider(id)) {
+                JOptionPane.showMessageDialog(this, "Provider removed.");
+                ClearFormProviderBtnActionPerformed(evt);
+                loadProviderTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Provider ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_RemoveProviderBtnActionPerformed
 
     private void ClearFormProviderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearFormProviderBtnActionPerformed
-        // TODO add your handling code here:
+        ProviderIDTF.setText("");
+        ProviderNameTF.setText("");
+        ContactTF.setText("");
+        CoverageTypeTF.setText("");
     }//GEN-LAST:event_ClearFormProviderBtnActionPerformed
 
     private void UpdateConsultationFeeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateConsultationFeeBtnActionPerformed
-        // TODO add your handling code here:
+        double fee;
+        try {
+            fee = Double.parseDouble(ConsultationFeeTF.getText().trim());
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Fee must be a number.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (fee <= 0) {
+            JOptionPane.showMessageDialog(this, "Fee must be greater than 0.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        try {
+            adminHandler.setBaseConsultationFee(fee);
+            ConsultationFeeTF.setText(String.format("%.2f", fee));
+            JOptionPane.showMessageDialog(this, "Base consultation fee updated.");
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_UpdateConsultationFeeBtnActionPerformed
 
     private void InsuranceProvidersTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_InsuranceProvidersTblMouseClicked
-        // TODO add your handling code here:
+        int row = InsuranceProvidersTbl.getSelectedRow();
+        if (row != -1) {
+            ProviderIDTF.setText(InsuranceProvidersTbl.getValueAt(row, 0).toString());
+            ProviderNameTF.setText(InsuranceProvidersTbl.getValueAt(row, 1).toString());
+            ContactTF.setText(InsuranceProvidersTbl.getValueAt(row, 2).toString());
+            CoverageTypeTF.setText(InsuranceProvidersTbl.getValueAt(row, 3).toString());
+        }
     }//GEN-LAST:event_InsuranceProvidersTblMouseClicked
 
     private void ProviderIDTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProviderIDTFActionPerformed
@@ -2396,7 +2543,7 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_ConsultationFeeTFActionPerformed
 
     private void GenerateInvoiceTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateInvoiceTFActionPerformed
-        // TODO add your handling code here:
+        GenerateFinanceReport();
     }//GEN-LAST:event_GenerateInvoiceTFActionPerformed
 
     private void AdminIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminIdTFActionPerformed
@@ -2484,11 +2631,47 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AssetCategoryCBActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        // TODO add your handling code here:
+        String name = AssetNameTF.getText().trim();
+        if (name.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Asset Name is required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        try {
+            String assetId = AssetIdTF.getText().trim();
+            if (assetId.isEmpty()) assetId = adminHandler.generateAssetId(); // leader rule: ID generated in save
+            adminHandler.saveAsset(assetId, name,
+                    AssetTypeCB.getSelectedItem().toString(),
+                    AssetCategoryCB.getSelectedItem().toString(),
+                    AssetStatusCB.getSelectedItem().toString());
+            JOptionPane.showMessageDialog(this, "Asset saved as " + assetId + "!");
+            AssetClearFormBtnActionPerformed(evt);
+            loadAssetTable();
+            refreshDashboardMetrics();
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_jButton11ActionPerformed
 
     private void ReleaseAssetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReleaseAssetBtnActionPerformed
-        // TODO add your handling code here:
+        String id = AssetIdTF.getText().trim();
+        if (id.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select an asset row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(this, "Release asset " + id + " (status -> Available)?", "Confirm", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+        try {
+            if (adminHandler.setAssetStatus(id, "Available")) {
+                JOptionPane.showMessageDialog(this, "Asset released.");
+                AssetClearFormBtnActionPerformed(evt);
+                loadAssetTable();
+                refreshDashboardMetrics();
+            } else {
+                JOptionPane.showMessageDialog(this, "Asset ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_ReleaseAssetBtnActionPerformed
 
     private void AssetTriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetTriggerEmergencySurgeBtnActionPerformed
@@ -2496,7 +2679,11 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AssetTriggerEmergencySurgeBtnActionPerformed
 
     private void AssetClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetClearFormBtnActionPerformed
-        // TODO add your handling code here:
+        AssetIdTF.setText("");
+        AssetNameTF.setText("");
+        if (AssetTypeCB.getItemCount() > 0) AssetTypeCB.setSelectedIndex(0);
+        if (AssetCategoryCB.getItemCount() > 0) AssetCategoryCB.setSelectedIndex(0);
+        if (AssetStatusCB.getItemCount() > 0) AssetStatusCB.setSelectedIndex(0);
     }//GEN-LAST:event_AssetClearFormBtnActionPerformed
 
     private void AssignmentIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignmentIdTFActionPerformed
