@@ -8,6 +8,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 import handler.AdminHandler;
 import handler.LoginHandler;
 import handler.RegisterHandler;
+import handler.NavigationHandler;
 import util.FilterFunction;
 import util.Validator;
 import java.awt.CardLayout;
@@ -87,6 +88,8 @@ public class AdminFrame extends javax.swing.JFrame {
         RoleFilterTxt.setModel(new DefaultComboBoxModel<>(new String[] { "All Roles", "Doctor", "Patient", "Admin", "Medical Manager" }));
         UserStatusTF.setModel(new DefaultComboBoxModel<>(new String[] { "Active", "Inactive" }));
         RoleFilterTxt.setEditable(false);
+        FinanceTypeCB.setModel(new DefaultComboBoxModel<>(new String[] { "Income", "Expense" }));
+        FinanceCategoryCB.setModel(new DefaultComboBoxModel<>(FinanceHandler.INCOME_CATEGORIES));
     }
 
     public void refreshDashboardMetrics() {
@@ -140,13 +143,13 @@ public class AdminFrame extends javax.swing.JFrame {
                         "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
                       + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses())));
 
-                com.itextpdf.layout.element.Table table = new com.itextpdf.layout.element.Table(5);
-                for (String h : new String[]{"Transaction ID", "Type", "Description", "Amount (RM)", "Date"}) {
+                com.itextpdf.layout.element.Table table = new com.itextpdf.layout.element.Table(6);
+                for (String h : new String[]{"Transaction ID", "Type", "Category", "Description", "Amount (RM)", "Date"}) {
                     table.addHeaderCell(new com.itextpdf.layout.element.Cell()
                             .add(new com.itextpdf.layout.element.Paragraph(h).setBold()));
                 }
                 for (String[] rec : FinanceHandler.getAllTransactions()) {
-                    for (String val : new String[]{rec[0], rec[1], rec[2], rec[3], rec[4]}) {
+                    for (String val : new String[]{rec[0], rec[1], rec[2], rec[3], rec[4], rec[5]}) {
                         table.addCell(new com.itextpdf.layout.element.Cell()
                                 .add(new com.itextpdf.layout.element.Paragraph(val)));
                     }
@@ -324,12 +327,14 @@ public class AdminFrame extends javax.swing.JFrame {
         jLabel46 = new javax.swing.JLabel();
         FinanceTypeCB = new javax.swing.JComboBox<>();
         FinanceDescTF = new javax.swing.JTextField();
-        AddFinanceBtn = new javax.swing.JButton();
+        jLabel47 = new javax.swing.JLabel();
+        FinanceCategoryCB = new javax.swing.JComboBox<>();
         AddProviderBtn = new javax.swing.JButton();
         UpdateProviderBtn = new javax.swing.JButton();
         ClearFormProviderBtn = new javax.swing.JButton();
         RemoveProviderBtn = new javax.swing.JButton();
         GenerateInvoiceTF = new javax.swing.JButton();
+        AddFinanceBtn = new javax.swing.JButton();
         adminProfile = new javax.swing.JPanel();
         dashboard5 = new javax.swing.JPanel();
         lblWelcome5 = new javax.swing.JLabel();
@@ -1684,8 +1689,11 @@ public class AdminFrame extends javax.swing.JFrame {
 
         FinanceDescTF.addActionListener(this::FinanceDescTFActionPerformed);
 
-        AddFinanceBtn.setText("Record Transaction");
-        AddFinanceBtn.addActionListener(this::AddFinanceBtnActionPerformed);
+        jLabel47.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel47.setText("Category");
+
+        FinanceCategoryCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Income", "Expense" }));
+        FinanceCategoryCB.addActionListener(this::FinanceCategoryCBActionPerformed);
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
         jPanel13.setLayout(jPanel13Layout);
@@ -1713,14 +1721,13 @@ public class AdminFrame extends javax.swing.JFrame {
                     .addGroup(jPanel13Layout.createSequentialGroup()
                         .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel45)
-                            .addComponent(jLabel46))
+                            .addComponent(jLabel46)
+                            .addComponent(jLabel47))
                         .addGap(50, 50, 50)
                         .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(FinanceCategoryCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(FinanceAmountTF)
-                            .addComponent(FinanceDescTF)))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel13Layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(AddFinanceBtn)))
+                            .addComponent(FinanceDescTF))))
                 .addContainerGap())
         );
         jPanel13Layout.setVerticalGroup(
@@ -1736,20 +1743,27 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel34)
                     .addComponent(ProviderNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel45)
-                    .addComponent(FinanceDescTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel47)
+                    .addComponent(FinanceCategoryCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel35)
-                    .addComponent(ContactTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel46)
-                    .addComponent(FinanceAmountTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel36)
-                    .addComponent(CoverageTypeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(AddFinanceBtn))
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel13Layout.createSequentialGroup()
+                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel35)
+                            .addComponent(ContactTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel36)
+                            .addComponent(CoverageTypeTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel13Layout.createSequentialGroup()
+                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel45)
+                            .addComponent(FinanceDescTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel46)
+                            .addComponent(FinanceAmountTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
 
         AddProviderBtn.setText("Add Provider");
@@ -1767,6 +1781,9 @@ public class AdminFrame extends javax.swing.JFrame {
         GenerateInvoiceTF.setText("Generate Invoice");
         GenerateInvoiceTF.addActionListener(this::GenerateInvoiceTFActionPerformed);
 
+        AddFinanceBtn.setText("Record Transaction");
+        AddFinanceBtn.addActionListener(this::AddFinanceBtnActionPerformed);
+
         javax.swing.GroupLayout dashboard4Layout = new javax.swing.GroupLayout(dashboard4);
         dashboard4.setLayout(dashboard4Layout);
         dashboard4Layout.setHorizontalGroup(
@@ -1783,7 +1800,9 @@ public class AdminFrame extends javax.swing.JFrame {
                     .addGroup(dashboard4Layout.createSequentialGroup()
                         .addGap(11, 11, 11)
                         .addGroup(dashboard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(dashboard4Layout.createSequentialGroup()
+                                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(53, Short.MAX_VALUE))
                             .addGroup(dashboard4Layout.createSequentialGroup()
                                 .addComponent(AddProviderBtn)
                                 .addGap(18, 18, 18)
@@ -1791,8 +1810,10 @@ public class AdminFrame extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addComponent(RemoveProviderBtn)
                                 .addGap(18, 18, 18)
-                                .addComponent(ClearFormProviderBtn)))
-                        .addContainerGap(53, Short.MAX_VALUE))
+                                .addComponent(ClearFormProviderBtn)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(AddFinanceBtn)
+                                .addGap(62, 62, 62))))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashboard4Layout.createSequentialGroup()
                         .addGroup(dashboard4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(dashboard4Layout.createSequentialGroup()
@@ -1829,7 +1850,8 @@ public class AdminFrame extends javax.swing.JFrame {
                     .addComponent(AddProviderBtn)
                     .addComponent(UpdateProviderBtn)
                     .addComponent(RemoveProviderBtn)
-                    .addComponent(ClearFormProviderBtn))
+                    .addComponent(ClearFormProviderBtn)
+                    .addComponent(AddFinanceBtn))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
 
@@ -2113,31 +2135,45 @@ public class AdminFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ProfileNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ProfileNavMouseClicked
-        switchCard("adminProfile");
+        NavigationHandler.activeLabel(ProfileNav, jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
+        switchCard("adminprofile");
     }//GEN-LAST:event_ProfileNavMouseClicked
 
     private void AssetManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AssetManagementNavMouseClicked
-        switchCard("assetManagement");
+        NavigationHandler.activeLabel(AssetManagementNav, jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
+        switchCard("assetmanagement");
     }//GEN-LAST:event_AssetManagementNavMouseClicked
 
     private void BillingNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BillingNavMouseClicked
-        switchCard("billingInsurance");
+        NavigationHandler.activeLabel(BillingNav, jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
+        switchCard("billinginsurance");
     }//GEN-LAST:event_BillingNavMouseClicked
 
     private void DoctorAssignmentNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentNavMouseClicked
-        switchCard("doctorAssignment");
+        NavigationHandler.activeLabel(DoctorAssignmentNav, jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
+        switchCard("doctorassignment");
     }//GEN-LAST:event_DoctorAssignmentNavMouseClicked
 
     private void UserManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UserManagementNavMouseClicked
-        switchCard("userManagement");
+        NavigationHandler.activeLabel(UserManagementNav, jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
+        switchCard("usermanagement");
     }//GEN-LAST:event_UserManagementNavMouseClicked
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
+        NavigationHandler.activeLabel(jLabel1, jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
         switchCard("dashboard");
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void RegisterNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterNewUserBtnActionPerformed
-        switchCard("userManagement");
+        NavigationHandler.activeLabel(UserManagementNav, jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
+        switchCard("usermanagement");
     }//GEN-LAST:event_RegisterNewUserBtnActionPerformed
 
     private void AddNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddNewUserBtnActionPerformed
@@ -2282,7 +2318,9 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_lb_logout2MouseClicked
 
     private void AssignDoctorToManagerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignDoctorToManagerBtnActionPerformed
-        switchCard("doctorAssignment");
+        NavigationHandler.activeLabel(DoctorAssignmentNav , jLabel1, UserManagementNav,
+                DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
+        switchCard("doctorassignment");
     }//GEN-LAST:event_AssignDoctorToManagerBtnActionPerformed
 
     private void TriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TriggerEmergencySurgeBtnActionPerformed
@@ -2421,6 +2459,8 @@ public class AdminFrame extends javax.swing.JFrame {
                     break;
                 }
             }
+            // re-load the in-memory object from file so it matches what we just saved
+            currentAdmin = (Admin) LoginHandler.getUserData(currentAdminId);
             loadProfile();
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -2560,7 +2600,10 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_FinanceAmountTFActionPerformed
 
     private void FinanceTypeCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FinanceTypeCBActionPerformed
-        // TODO add your handling code here:
+        String[] options = FinanceTypeCB.getSelectedItem().toString().equalsIgnoreCase("Income")
+                ? new String[]{"Consultation Fee", "Medication Fee", "Insurance Claim", "Donation", "Other Income"}
+                : new String[]{"Staff Salary", "Medication Supply", "Asset Purchase", "Equipment Maintenance", "Utilities", "Other Expense"};
+        FinanceCategoryCB.setModel(new DefaultComboBoxModel<>(options));
     }//GEN-LAST:event_FinanceTypeCBActionPerformed
 
     private void FinanceDescTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FinanceDescTFActionPerformed
@@ -2569,10 +2612,11 @@ public class AdminFrame extends javax.swing.JFrame {
 
     private void AddFinanceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddFinanceBtnActionPerformed
         String type = FinanceTypeCB.getSelectedItem().toString();
+        String category = FinanceCategoryCB.getSelectedItem().toString();
         String desc = FinanceDescTF.getText().trim();
         String amount = FinanceAmountTF.getText().trim();
         try {
-            if (FinanceHandler.addFinanceRecord(type, desc, amount, currentAdminId)) {
+            if (FinanceHandler.addFinanceRecord(type, category, desc, amount, currentAdminId)) {
                 FinanceDescTF.setText("");
                 FinanceAmountTF.setText("");
                 refreshDashboardMetrics();
@@ -2581,6 +2625,10 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_AddFinanceBtnActionPerformed
+
+    private void FinanceCategoryCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FinanceCategoryCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_FinanceCategoryCBActionPerformed
 
     /**
      * @param args the command line arguments
@@ -2659,6 +2707,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JTable DoctorAssignmentTbl;
     private javax.swing.JLabel ExpensesValueLbl;
     private javax.swing.JTextField FinanceAmountTF;
+    private javax.swing.JComboBox<String> FinanceCategoryCB;
     private javax.swing.JTextField FinanceDescTF;
     private javax.swing.JComboBox<String> FinanceTypeCB;
     private javax.swing.JButton GenerateInvoiceTF;
@@ -2742,6 +2791,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel44;
     private javax.swing.JLabel jLabel45;
     private javax.swing.JLabel jLabel46;
+    private javax.swing.JLabel jLabel47;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
