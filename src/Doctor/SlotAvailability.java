@@ -3,72 +3,77 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Doctor;
+import java.io.IOException;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatter;
+import model.FilePath;
+import util.FileManager;
 /**
  *
  * @author jx102
  */
 public class SlotAvailability {
+    private String slotId;
+    private String doctorId;
+    private String department;
+    private String slotTime;
+    private String scheduleDate;
+    private String duration;
+    private String status;
 
-    private String availabilityId, doctorId, day, shift, scheduleDate;
-    private LocalTime availableFrom, availableTo;
-    private int appointmentDuration;
-    private static final String[] headers = {"Availability ID", "Doctor ID", "Shift ID", "Schedule Date", "Available From", "Available To", "Slot Duration"};
+    public static final String[] HEADERS = {
+        "Slot ID", "Doctor ID", "Department", 
+        "Slot Time", "Schedule Date", "Duration", "Status"
+    };
 
-    public SlotAvailability(String availabilityId, String doctorId, String day, String shift, 
-            String scheduleDate, LocalTime availableFrom, LocalTime availableTo, int appointmentDuration) {
+    public SlotAvailability() {}
 
-        this.availabilityId = availabilityId;
+    public SlotAvailability(String slotId, String doctorId, String department,
+                             String slotTime, String scheduleDate, String duration, String status) {
+        this.slotId = slotId;
         this.doctorId = doctorId;
-        this.day = day;
-        this.shift = shift;
+        this.department = department;
+        this.slotTime = slotTime;
         this.scheduleDate = scheduleDate;
-        this.availableFrom = availableFrom;
-        this.availableTo = availableTo;
-        this.appointmentDuration = appointmentDuration;
+        this.duration = duration;
+        this.status = status;
     }
 
-    //Getters
-    public String getAvailabilityId() {
-        return availabilityId;
+    // Getters and Setters
+    public String getSlotId() { return slotId; }
+    public void setSlotId(String slotId) { this.slotId = slotId; }
+
+    public String getDoctorId() { return doctorId; }
+    public void setDoctorId(String doctorId) { this.doctorId = doctorId; }
+
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+
+    public String getSlotTime() { return slotTime; }
+    public void setSlotTime(String slotTime) { this.slotTime = slotTime; }
+
+    public String getScheduleDate() { return scheduleDate; }
+    public void setScheduleDate(String scheduleDate) { this.scheduleDate = scheduleDate; }
+
+    public String getDuration() { return duration; }
+    public void setDuration(String duration) { this.duration = duration; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public static SlotAvailability fromArray(String[] data) {
+        return new SlotAvailability(
+            data[0], data[1], data[2], data[3], data[4], data[5], data[6]
+        );
     }
 
-    public String getDoctorId() {
-        return doctorId;
-    }
-
-    public String getDay() {
-        return day;
-    }
-
-    public String getShift() {
-        return shift;
-    }
-
-    public LocalTime getAvailableFrom() {
-        return availableFrom;
-    }
-
-    public LocalTime getAvailableTo() {
-        return availableTo;
-    }
-
-    public int getAppointmentDuration() {
-        return appointmentDuration;
-    }
-    
     public String[] toArray() {
-        return new String[]{
-            availabilityId,
-            doctorId,
-            scheduleDate,
-            availableFrom.toString(),
-            availableTo.toString(),
-            String.valueOf(slotDurations)
-        };
+        return new String[]{ slotId, doctorId, department, slotTime, scheduleDate, duration, status };
     }
-    
-    public static String[] getHeaders() {
-        return headers;
-    }    
+
+    @Override
+    public String toString() {
+        return slotId + " | " + slotTime + " | " + status;
+    }
 }
