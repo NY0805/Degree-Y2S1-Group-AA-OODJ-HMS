@@ -11,15 +11,21 @@ import handler.FeedbackHandler;
 import handler.LoginHandler;
 import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
+import handler.ProfileHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
@@ -75,6 +81,13 @@ public class PatientFrame extends javax.swing.JFrame {
         progressProfile.setBackground(new Color(220,230,238));
         progressProfile.setStringPainted(true);
         progressProfile.setBorderPainted(false);
+        
+        tblAvailableSlots.getTableHeader().setReorderingAllowed(false);
+        tblAvailableSlots.getTableHeader().setResizingAllowed(false);
+        tblAppointments.getTableHeader().setReorderingAllowed(false);
+        tblAppointments.getTableHeader().setResizingAllowed(false);
+        tblMedicalHistory.getTableHeader().setReorderingAllowed(false);
+        tblMedicalHistory.getTableHeader().setResizingAllowed(false);
         
         loadProfileCompletion();  
         loadPendingFeedback();
@@ -400,6 +413,7 @@ public class PatientFrame extends javax.swing.JFrame {
             });
         }
     }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -1724,7 +1738,7 @@ public class PatientFrame extends javax.swing.JFrame {
         );
         pnlPersonalInfo1Layout.setVerticalGroup(
             pnlPersonalInfo1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPersonalInfo1Layout.createSequentialGroup()
+            .addGroup(pnlPersonalInfo1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel64)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -1970,6 +1984,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnCancelChanges.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnCancelChanges.setForeground(new java.awt.Color(0, 102, 153));
         btnCancelChanges.setText("Cancel Changes");
+        btnCancelChanges.addActionListener(this::btnCancelChangesActionPerformed);
 
         btnChangePw.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnChangePw.setForeground(new java.awt.Color(0, 102, 153));
@@ -2522,6 +2537,15 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_lb_logoutMouseClicked
 
+    private void btnCancelChangesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelChangesActionPerformed
+        int choice = JOptionPane.showConfirmDialog(this, "Discard all unsaved changes?", "Confirm Cancel", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if(choice == JOptionPane.YES_OPTION){
+            loadProfile();
+            setEditMode(false);
+        }
+    }//GEN-LAST:event_btnCancelChangesActionPerformed
+
+    
     /**
      * @param args the command line arguments
      */
@@ -2636,6 +2660,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lb_HMS;
     private javax.swing.JLabel lb_logout;
+    private javax.swing.JLabel lb_profile_pic;
+    private javax.swing.JLabel lb_profile_pic1;
     private javax.swing.JLabel lblAppointment;
     private javax.swing.JLabel lblAppointmentDate;
     private javax.swing.JLabel lblAppointmentTime;
