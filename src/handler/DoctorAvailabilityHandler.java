@@ -40,7 +40,7 @@ public class DoctorAvailabilityHandler {
         return shifts;
     }
 
-    // ---- Parse "14:00 – 22:00" into start/end LocalTime ----
+    // Parse Time
     public LocalTime[] parseWorkingHours(String workingHours) {
         String[] parts = workingHours.split("[-–]");
         LocalTime start = LocalTime.parse(parts[0].trim(), TIME_FORMATTER);
@@ -48,7 +48,7 @@ public class DoctorAvailabilityHandler {
         return new LocalTime[]{start, end};
     }
 
-    // ---- Generate slot time strings like "14:00 - 14:15" ----
+    // Generate slot time strings
     public List<String> generateSlotTimes(LocalTime start, LocalTime end, int intervalMinutes) {
         List<String> slots = new ArrayList<>();
         LocalTime current = start;
@@ -61,7 +61,7 @@ public class DoctorAvailabilityHandler {
         return slots;
     }
 
-    // ---- Build SlotAvailability objects from a Shift ----
+    // Build SlotAvailability objects 
     public List<SlotAvailability> createSlotAvailability(ShiftRoster shift, int intervalMinutes) throws IOException {
         List<SlotAvailability> slotList = new ArrayList<>();
 
@@ -87,7 +87,7 @@ public class DoctorAvailabilityHandler {
         return slotList;
     }
 
-    // ---- Save multiple slots using existing FileManager.updateData() ----
+    // Save multiple slots
     public void saveSlots(List<SlotAvailability> slots) throws IOException {
         for (SlotAvailability slot : slots) {
             FileManager.updateData(
@@ -102,7 +102,7 @@ public class DoctorAvailabilityHandler {
         }
     }
 
-    // ---- Auto-increment Slot ID by reading existing file ----
+    // Auto-increment Slot ID 
     private int getNextSlotIdNumber() throws IOException {
         ArrayList<String[]> existing = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
         int maxId = 0;
@@ -118,7 +118,7 @@ public class DoctorAvailabilityHandler {
         return maxId + 1;
     }
 
-    // ---- Load all slots (for displaying in ComboBox later) ----
+    // Load all slots 
     public List<SlotAvailability> loadAllSlots() throws IOException {
         ArrayList<String[]> rawData = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
         List<SlotAvailability> slots = new ArrayList<>();
@@ -144,7 +144,6 @@ public class DoctorAvailabilityHandler {
     ArrayList<String[]> existing = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
 
     for (String[] row : existing) {
-        // row[1]=doctorId, row[4]=scheduleDate  (based on SlotAvailability.HEADERS order)
         if (row[1].equals(shift.getShiftDoctorAssigned()) && 
             row[4].equals(shift.shiftScheduleDate())) {
             return true;
