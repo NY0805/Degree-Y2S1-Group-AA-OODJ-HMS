@@ -2226,7 +2226,9 @@ public class AdminFrame extends javax.swing.JFrame {
         NavigationHandler.activeLabel(DoctorAssignmentNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
         switchCard("doctorAssignment");
+
         NavigationHandler.activeLabel(DoctorAssignmentNav, navigationLabels);
+
         loadAssignmentPage();
     }//GEN-LAST:event_DoctorAssignmentNavMouseClicked
 
@@ -2237,8 +2239,12 @@ public class AdminFrame extends javax.swing.JFrame {
         NavigationHandler.activeLabel(UserManagementNav, navigationLabels);
     }//GEN-LAST:event_UserManagementNavMouseClicked
 
+<<<<<<< HEAD
     private void HomeNavMouseClicked(java.awt.event.MouseEvent evt) {                                     
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {                                     
+
+    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {                                     
+
         NavigationHandler.activeLabel(jLabel1, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, ProfileNav);
         switchCard("dashboard");
