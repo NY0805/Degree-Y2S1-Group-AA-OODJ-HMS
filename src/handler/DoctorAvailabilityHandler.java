@@ -91,13 +91,13 @@ public class DoctorAvailabilityHandler {
     public void saveSlots(List<SlotAvailability> slots) throws IOException {
         for (SlotAvailability slot : slots) {
             FileManager.updateData(
-                false,                       // isEdit = false --> add new
-                null,                        // currentId not needed when adding
+                false,
+                null,
                 SlotAvailability.HEADERS,
                 slot.toArray(),
                 FilePath.SLOT_AVAILABILITY.get(),   
-                null,                        // no update message needed
-                null                         // suppress popup per-slot (we'll show one summary message instead)
+                null,
+                null
             );
         }
     }
@@ -108,8 +108,8 @@ public class DoctorAvailabilityHandler {
         int maxId = 0;
 
         for (String[] row : existing) {
-            String slotId = row[0]; // e.g. "SL003"
-            String numPart = slotId.replaceAll("\\D+", ""); // strip non-digits
+            String slotId = row[0];
+            String numPart = slotId.replaceAll("\\D+", "");
             if (!numPart.isEmpty()) {
                 int num = Integer.parseInt(numPart);
                 if (num > maxId) maxId = num;
