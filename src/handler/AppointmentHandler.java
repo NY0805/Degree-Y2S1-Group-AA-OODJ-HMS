@@ -123,6 +123,12 @@ public class AppointmentHandler {
             return false;
         }
         
+        String[] existingAppointment = getAppointmentById(slotId);
+        if(existingAppointment != null && (existingAppointment.length < 7 || !existingAppointment[6].equals("Cancelled"))){
+            return false;
+        }
+        
+        boolean appointmentExists = existingAppointment != null;
         String patientName = getPatientName(patientId);
         
         if(patientName == null){
@@ -218,7 +224,7 @@ public class AppointmentHandler {
     
     public static boolean cancelAppointment(String slotId, String patientId) throws IOException{
         String[] appointment = getAppointmentById(slotId);
-        if(appointment == null || appointment.length < 8){
+        if(appointment == null || appointment.length < 7){
             return false;
         }
         
