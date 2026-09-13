@@ -44,8 +44,17 @@ public class IdGenerator {
             case "leave_request": {
                 return String.format("LR%03d", randomID);
             }
-            case "availability": {
-                return String.format("AV%03d", randomID);
+            case "finance": {
+                return String.format("FN%03d", randomID);
+            }
+                        case "asset": {
+                return String.format("AT%03d", randomID);
+            }
+            case "provider": {
+                return String.format("IN%03d", randomID);
+            }
+            case "assignment": {
+                return String.format("AG%03d", randomID);
             }
             default:
                 return "Invalid ID";

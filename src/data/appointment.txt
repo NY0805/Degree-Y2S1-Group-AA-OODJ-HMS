@@ -5,7 +5,6 @@ Patient Name: Jane Smith
 Start Time: 10:00 AM
 End Time: 10:15 AM
 Status: Completed
-Doctor ID: DT031
 --------------------------------------------------
 Slot ID: SL003
 Date: 2026-09-10
@@ -14,7 +13,6 @@ Patient Name: Michael Lee
 Start Time: 11:00 AM
 End Time: 11:15 AM
 Status: Pending
-Doctor ID: DT031
 --------------------------------------------------
 Slot ID: SL005
 Date: 2025-06-11
@@ -23,7 +21,6 @@ Patient Name: David Kim
 Start Time: 02:30 PM
 End Time: 2:45 AM
 Status: Pending
-Doctor ID: DT031
 --------------------------------------------------
 Slot ID: SL006
 Date: 2026-09-08
@@ -32,7 +29,6 @@ Patient Name: -
 Start Time: 10:00 AM
 End Time: 10:15 AM
 Status: Completed
-Doctor ID: DT031
 --------------------------------------------------
 Slot ID: SL007
 Date: 2026-09-15
@@ -41,7 +37,6 @@ Patient Name: JYP
 Start Time: 10:00 AM
 End Time: 10:15 AM
 Status: Pending
-Doctor ID: DT031
 --------------------------------------------------
 Slot ID: SL008
 Date: 2026-09-16
@@ -50,5 +45,4 @@ Patient Name: JYP
 Start Time: 11:00 AM
 End Time: 11:15 AM
 Status: Pending
-Doctor ID: DT031
 --------------------------------------------------

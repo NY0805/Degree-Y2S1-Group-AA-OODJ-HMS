@@ -4,78 +4,153 @@
  */
 package handler;
 
+import Medical_Manager.ShiftRoster;
+import Doctor.SlotAvailability;
+import model.FilePath;
 import java.io.IOException;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import model.FilePath;
+import java.util.List;
 import util.FileManager;
-import Doctor.SlotAvailability;
 /**
  *
  * @author jx102
  */
 public class DoctorAvailabilityHandler {
 
-    // Get all shifts assigned to doctor
-    public static ArrayList<String[]> getDoctorShifts(String doctorName) throws IOException {
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
-        ArrayList<String[]> allShifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
-        ArrayList<String[]> doctorShifts = new ArrayList<>();
+    // ---- Load all shifts from file ----
+    public List<ShiftRoster> loadAllShifts() throws IOException {
+        ArrayList<String[]> rawData = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+        List<ShiftRoster> shifts = new ArrayList<>();
 
-        for (String[] shift : allShifts) {
-
-            // 0 Shift ID
-            // 1 Shift Type
-            // 2 Department
-            // 3 Doctor Assigned
-            // 4 Working Hours
-            // 5 Schedule Date
-
-            if (shift.length >= 6 && shift[3].equalsIgnoreCase(doctorName)) {
-                doctorShifts.add(shift);
-            }
+        for (String[] row : rawData) {
+            ShiftRoster shift = new ShiftRoster(
+                row[0],  // id
+                row[1],  // shiftType
+                row[2],  // shiftDepartment
+                row[3],  // shiftDoctorAssigned
+                row[4],  // shiftHours
+                row[5]   // shiftScheduleDate
+            );
+            shifts.add(shift);
         }
-
-        return doctorShifts;
+        return shifts;
     }
 
-
-    // Convert time
-    public static LocalTime[] getWorkingHours(String workingHours) {
-
-        String[] parts = workingHours.split("\\s*-\\s*");
-        LocalTime start = LocalTime.parse(parts[0]);
-        LocalTime end = LocalTime.parse(parts[1]);
+    // ---- Parse "14:00 – 22:00" into start/end LocalTime ----
+    public LocalTime[] parseWorkingHours(String workingHours) {
+        String[] parts = workingHours.split("[-–]");
+        LocalTime start = LocalTime.parse(parts[0].trim(), TIME_FORMATTER);
+        LocalTime end = LocalTime.parse(parts[1].trim(), TIME_FORMATTER);
         return new LocalTime[]{start, end};
     }
 
-
-    // Check doctor's availability is inside shift
-    public static boolean isWithinShift(LocalTime availableFrom, LocalTime availableTo, LocalTime shiftStart,LocalTime shiftEnd) {
-
-        return !availableFrom.isBefore(shiftStart)
-                && !availableTo.isAfter(shiftEnd)
-                && availableFrom.isBefore(availableTo);
+    // ---- Generate slot time strings like "14:00 - 14:15" ----
+    public List<String> generateSlotTimes(LocalTime start, LocalTime end, int intervalMinutes) {
+        List<String> slots = new ArrayList<>();
+        LocalTime current = start;
+        while (current.isBefore(end)) {
+            LocalTime next = current.plusMinutes(intervalMinutes);
+            if (next.isAfter(end)) break;
+            slots.add(current + " - " + next);
+            current = next;
+        }
+        return slots;
     }
 
+    // ---- Build SlotAvailability objects from a Shift ----
+    public List<SlotAvailability> createSlotAvailability(ShiftRoster shift, int intervalMinutes) throws IOException {
+        List<SlotAvailability> slotList = new ArrayList<>();
 
-    // Check two availability periods overlap
-    public static boolean isOverlapping(LocalTime newStart, LocalTime newEnd, LocalTime existingStart, LocalTime existingEnd) {
+        LocalTime[] times = parseWorkingHours(shift.getshiftHours());
+        List<String> slotTimes = generateSlotTimes(times[0], times[1], intervalMinutes);
 
-        return newStart.isBefore(existingEnd)
-                && newEnd.isAfter(existingStart);
+        int nextId = getNextSlotIdNumber();
+
+        for (String slotTime : slotTimes) {
+            String slotId = "SL" + String.format("%03d", nextId);
+            SlotAvailability slot = new SlotAvailability(
+                slotId,
+                shift.getShiftDoctorAssigned(),
+                shift.getShiftDepartment(),
+                slotTime,
+                shift.shiftScheduleDate(),
+                String.valueOf(intervalMinutes),
+                "Available"
+            );
+            slotList.add(slot);
+            nextId++;
+        }
+        return slotList;
+    }
+
+    // ---- Save multiple slots using existing FileManager.updateData() ----
+    public void saveSlots(List<SlotAvailability> slots) throws IOException {
+        for (SlotAvailability slot : slots) {
+            FileManager.updateData(
+                false,                       // isEdit = false --> add new
+                null,                        // currentId not needed when adding
+                SlotAvailability.HEADERS,
+                slot.toArray(),
+                FilePath.SLOT_AVAILABILITY.get(),   
+                null,                        // no update message needed
+                null                         // suppress popup per-slot (we'll show one summary message instead)
+            );
+        }
+    }
+
+    // ---- Auto-increment Slot ID by reading existing file ----
+    private int getNextSlotIdNumber() throws IOException {
+        ArrayList<String[]> existing = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
+        int maxId = 0;
+
+        for (String[] row : existing) {
+            String slotId = row[0]; // e.g. "SL003"
+            String numPart = slotId.replaceAll("\\D+", ""); // strip non-digits
+            if (!numPart.isEmpty()) {
+                int num = Integer.parseInt(numPart);
+                if (num > maxId) maxId = num;
+            }
+        }
+        return maxId + 1;
+    }
+
+    // ---- Load all slots (for displaying in ComboBox later) ----
+    public List<SlotAvailability> loadAllSlots() throws IOException {
+        ArrayList<String[]> rawData = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
+        List<SlotAvailability> slots = new ArrayList<>();
+        for (String[] row : rawData) {
+            slots.add(SlotAvailability.fromArray(row));
+        }
+        return slots;
     }
     
-    public static void saveAvailability(SlotAvailability availability) throws IOException {
+    public List<ShiftRoster> loadShiftsByDoctor(String doctorId) throws IOException {
+    List<ShiftRoster> allShifts = loadAllShifts();
+    List<ShiftRoster> doctorShifts = new ArrayList<>();
 
-        FileManager.updateData(
-                false,
-                null,
-                SlotAvailability.getHeaders(),
-                availability.toArray(),
-                FilePath.SLOT_AVAILABILITY.get(),
-                null,
-                "Availability saved successfully!"
-        );
+    for (ShiftRoster shift : allShifts) {
+        if (shift.getShiftDoctorAssigned().equals(doctorId)) {
+            doctorShifts.add(shift);
+        }
     }
+    return doctorShifts;
+    }
+    
+    public boolean slotsAlreadyExistForShift(ShiftRoster shift) throws IOException {
+    ArrayList<String[]> existing = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
+
+    for (String[] row : existing) {
+        // row[1]=doctorId, row[4]=scheduleDate  (based on SlotAvailability.HEADERS order)
+        if (row[1].equals(shift.getShiftDoctorAssigned()) && 
+            row[4].equals(shift.shiftScheduleDate())) {
+            return true;
+        }
+    }
+    return false;
+    }
+
 }

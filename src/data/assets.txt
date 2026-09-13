@@ -1,0 +1,12 @@
+Asset ID: Asgn ID
+Asset Name: Patient Monitor v2
+Type: Equipment
+Category: Medical
+Status: Available
+--------------------------------------------------
+Asset ID: AT547
+Asset Name: Wheelchair
+Type: Equipment
+Category: Ward
+Status: Available
+--------------------------------------------------

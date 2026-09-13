@@ -21,7 +21,11 @@ public enum FilePath {
     CLAIM("src/data/claims.txt"),
     ASSET("src/data/assets.txt"),
     APPOINTMENT("src/data/appointment.txt"),
-    SLOT_AVAILABILITY("src/data/slot_availability.txt");
+    FINANCE("src/data/finance.txt"),
+    ASSIGNMENT("src/data/assignment.txt"),
+    INSURANCE("src/data/insurance.txt"),
+    SETTINGS("src/data/settings.txt"),
+    SLOT_AVAILABILITY("src/data/slot_availability");
     
     private final String path;
     
