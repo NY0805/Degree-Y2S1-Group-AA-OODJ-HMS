@@ -59,7 +59,6 @@ public class AdminFrame extends javax.swing.JFrame {
         loadProfile();
         
         AdminIdTF.setEditable(false);  // profile ID is display-only
-        ICNumTF.setEditable(false);    // leader: show IC from users.txt, never edit
         AssignmentIdTF.setEditable(false);   // leader rule: IDs generated, never typed
         AssetIdTF.setEditable(false);
         ProviderIDTF.setEditable(false);
@@ -74,6 +73,15 @@ public class AdminFrame extends javax.swing.JFrame {
         usersSorter = new TableRowSorter<>((DefaultTableModel) UsersTbl.getModel());
         UsersTbl.setRowSorter(usersSorter);
         userTableFilter.setSearchFilter(SearchTxt, usersSorter);
+        // live search: FilterFunction no longer self-wires, so attach the listener here (team pattern from MM frame)
+        SearchTxt.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            private void search() {
+                userTableFilter.setSearchFilter(SearchTxt, usersSorter);
+            }
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { search(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { search(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { search(); }
+        });
         userTableFilter.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); // col 2 = Role
         RoleFilterTxt.addActionListener(evt ->
             userTableFilter.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
@@ -150,6 +158,7 @@ public class AdminFrame extends javax.swing.JFrame {
     
     private void clearUserForm() {
         selectedUserId = null;
+        ICNumTF.setEditable(true);
         UserFulNameTF.setText("");
         ICNumTF.setText("");
         UserContactTF.setText("");
@@ -2239,6 +2248,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 for (String[] user : FileManager.readFile(FilePath.USER.get())) {
                     if (user.length >= 13 && user[0].equals(selectedUserId)) {
                         ICNumTF.setText(user[3]);
+                        ICNumTF.setEditable(false);
                         break;
                     }
                 }
@@ -2354,6 +2364,8 @@ public class AdminFrame extends javax.swing.JFrame {
     private void lb_logout2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logout2MouseClicked
         int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Logout", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
+            Main.login_page login = new Main.login_page();
+            login.setVisible(true);
             this.dispose();
         }
     }//GEN-LAST:event_lb_logout2MouseClicked
@@ -2472,7 +2484,6 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.removeProvider(id)) {
-                JOptionPane.showMessageDialog(this, "Provider removed.");
                 ClearFormProviderBtnActionPerformed(evt);
                 loadProviderTable();
             } else {
