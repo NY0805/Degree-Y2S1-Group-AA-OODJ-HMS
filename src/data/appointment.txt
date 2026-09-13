@@ -52,5 +52,5 @@ Patient ID: PA369
 Patient Name: JYP
 Start Time: 03:30 PM
 End Time: 04:00 PM
-Status: Pending
+Status: Cancelled
 --------------------------------------------------
