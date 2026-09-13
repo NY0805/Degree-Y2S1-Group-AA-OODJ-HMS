@@ -1,0 +1,5 @@
+Provider ID: IN498
+Name: Great Eastern
+Contact: +60121234567
+Coverage Type: Dental + Full
+--------------------------------------------------
