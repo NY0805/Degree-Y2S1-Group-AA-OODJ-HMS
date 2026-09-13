@@ -22,10 +22,7 @@ public class SlotAvailability {
     private String duration;
     private String status;
 
-    public static final String[] HEADERS = {
-        "Slot ID", "Doctor ID", "Department", 
-        "Slot Time", "Schedule Date", "Duration", "Status"
-    };
+    public static final String[] HEADERS = {"Slot ID", "Doctor ID", "Department", "Slot Time", "Schedule Date", "Duration", "Status"};
 
     public SlotAvailability() {}
 
