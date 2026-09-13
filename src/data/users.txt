@@ -22,7 +22,7 @@ Email: bobo@gmail.com
 Phone Number: +60123456733
 Password: NewPass@123
 Status: Active
-Last Login: 13/09/2026, 07:01:47 PM
+Last Login: 13/09/2026, 07:45:07 PM
 Last Password Change: 13/09/2026, 07:00:45 PM
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -277,4 +277,32 @@ Status: Active
 Last Login: -
 Last Password Change: -
 Account Created At: 08/09/2026, 01:01:58 am
+--------------------------------------------------
+User ID: DT664
+Role: Patient
+Name: TEST PATIENT 2
+IC Number: 010203-04-1234
+Gender: FEMALE
+Date of Birth: 2001-02-03
+Email: testpatient@gmail.com
+Phone Number: +60199999999
+Password: Test@1234
+Status: Inactive
+Last Login: -
+Last Password Change: -
+Account Created At: 13/09/2026, 07:32:58 PM
+--------------------------------------------------
+User ID: DT834
+Role: Doctor
+Name: TEST DOCTOR
+IC Number: 010204-04-2234
+Gender: FEMALE
+Date of Birth: 2001-02-04
+Email: testdoctor@gmail.com
+Phone Number: +60123456792
+Password: Doctor@123
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 13/09/2026, 07:34:50 PM
 --------------------------------------------------
