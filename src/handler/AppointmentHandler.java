@@ -102,25 +102,30 @@ public class AppointmentHandler {
             }
             
             String storedDate = slot[4].split(",")[0].trim();
-            
-            String formattedDate;
+            LocalDate slotDate;
             
             try{
-                formattedDate = LocalDate.parse(storedDate, DateTimeFormatter.ofPattern("dd/MM/uuuu")).toString();
+                slotDate = LocalDate.parse(storedDate, DateTimeFormatter.ofPattern("dd/MM/uuuu"));
             }catch(Exception e){
-                formattedDate = storedDate;
+                continue;
             }
-                
-                String[] displayData = {
-                    slot[0],
-                    slot[1],
-                    slot[2],
-                    formattedDate,
-                    slot[3]
-                };
-                
-                availableSlots.add(displayData);
+            
+            if(slotDate.isBefore(LocalDate.now())){
+                continue;
             }
+            
+            String formattedDate = slotDate.toString();
+            
+            String[] displayData = {
+                slot[0],
+                slot[1],
+                slot[2],
+                formattedDate,
+                slot[3]
+            };
+            
+            availableSlots.add(displayData);
+        }
         return availableSlots;
     }
             

@@ -107,10 +107,10 @@ public class PatientFrame extends javax.swing.JFrame {
     private void configureAppointmentDateSpinner(){
         Date today = new Date();
         
-        SpinnerDateModel dateModel = new SpinnerDateModel(today, null, null, Calendar.DAY_OF_MONTH);
+        SpinnerDateModel dateModel = new SpinnerDateModel(today, today, null, Calendar.DAY_OF_MONTH);
         
         spnAppointmentDate.setModel(dateModel);
-        spnAppointmentDate.setEditor(new JSpinner.DateEditor(spnAppointmentDate, "yyyy-MM-dd"));
+        
         
         JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spnAppointmentDate, "yyyy-MM-dd");
         spnAppointmentDate.setEditor(dateEditor);
