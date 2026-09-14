@@ -6,9 +6,15 @@ package handler;
 
 import java.awt.Color;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.JToggleButton;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import static util.CreateChart.createBarChart;
 import util.FileManager;
@@ -18,6 +24,22 @@ import util.FileManager;
  * @author user
  */
 public class ReportHandler {
+    
+    private JTable transactionTable;
+    private DefaultTableModel transactionTableModel;
+    private TableRowSorter<DefaultTableModel> transactionTableSorter;
+    
+    public ReportHandler(JTable transactionTable) {
+        this.transactionTable = transactionTable;
+    }
+    
+    public TableRowSorter<DefaultTableModel> getTransactionTableSorter() {
+        this.transactionTableModel = (DefaultTableModel) transactionTable.getModel();
+        this.transactionTableSorter = new TableRowSorter<>(transactionTableModel);
+        transactionTable.setRowSorter(transactionTableSorter);
+        
+        return transactionTableSorter;
+    }
     
     //update background color of revenue toggle button
     public static void updateRevenueToggleColor(JToggleButton monthly_button, JToggleButton yearly_button) {
@@ -38,6 +60,31 @@ public class ReportHandler {
             yearly_button.setUI(new javax.swing.plaf.basic.BasicButtonUI());
         }
     }
+    
+        //update revenue
+    public static void updateRevenue(JLabel revenueToDate, JLabel revenueToday, JLabel expensesToDate) throws IOException {
+        ArrayList<String[]> transactions = FileManager.readFile(FilePath.FINANCE.get());
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyy");
+        
+        double valueRevenueToDate = 0;
+        double valueRevenueToday = 0;
+        double valueExpensesToDate = 0;
+        for (String[] transaction : transactions) {
+            if (transaction[1].equals("Expense")) {
+                valueExpensesToDate += Double.parseDouble(transaction[4]);
+                
+            } else if (transaction[1].equals("Income")) {
+                if (LocalDate.parse(transaction[5], formatter).isEqual(LocalDate.now())) {
+                    valueRevenueToday += Double.parseDouble(transaction[4]);
+                }
+                valueRevenueToDate += Double.parseDouble(transaction[4]);
+            }
+        }
+        revenueToDate.setText("RM " + String.valueOf(String.format("%.2f", valueRevenueToDate)));
+        revenueToday.setText("RM " + String.valueOf(String.format("%.2f", valueRevenueToday)));
+        expensesToDate.setText("RM " + String.valueOf(String.format("%.2f", valueExpensesToDate)));
+    }
+
     
     //appointment status chart
     public static void appointmentStatusBarChart(JPanel pn_appointment_status_chart) {

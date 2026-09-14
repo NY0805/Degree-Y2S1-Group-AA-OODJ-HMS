@@ -17,7 +17,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
-import static util.CreateChart.*;
+import static handler.ChartHandler.*;
 
 /**
  *
@@ -162,7 +162,7 @@ public class LeaveRequest {
                 }
             }
 
-            createPieChart(
+            createChart(
                     pn_request_status_chart, 
                     new String[]{"Approved", "Rejected", "Pending"},
                     new int[]{approve, reject, pending},
@@ -198,7 +198,7 @@ public class LeaveRequest {
                 }
             }
             
-            createBarChart(
+            createChart(
                     pn_request_type_chart,
                     null,
                     "Request Type",

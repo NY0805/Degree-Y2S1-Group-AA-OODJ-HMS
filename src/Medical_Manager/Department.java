@@ -16,7 +16,8 @@ import util.FileManager;
 public class Department {
     private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus;
     private int totalDoctors;
-    private static final String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "Operating Hours", "No. of Doctors", "Status"};
+    private static final String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", 
+        "Operating Hours", "No. of Doctors", "Status"};
     private JTable departmentTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> dptTableSorter;
@@ -42,18 +43,10 @@ public class Department {
         departmentTable.setRowSorter(dptTableSorter);
     }
     
-     //getter
+    //getter
     public String[] getDepartmentHeader() {
         return headers;
-    }
-    
-    public JTable getDepartmentTable() {
-        return departmentTable;
-    }
-    
-    public TableRowSorter<DefaultTableModel> getDptTableSorter() {
-        return dptTableSorter;
-    }
+    }  
     
     public String getDptId() {
         return id;
@@ -92,6 +85,14 @@ public class Department {
             return null;
         }
         return originalData.clone();
+    }
+    
+    public JTable getDepartmentTable() {
+        return departmentTable;
+    }
+    
+    public TableRowSorter<DefaultTableModel> getDptTableSorter() {
+        return dptTableSorter;
     }
     
     //setter

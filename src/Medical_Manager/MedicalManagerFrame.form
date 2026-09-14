@@ -3745,7 +3745,9 @@
                                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
                                       <Title/>
                                       <Editor/>
-                                      <Renderer/>
+                                      <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                        <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
+                                      </Renderer>
                                     </Column>
                                     <Column maxWidth="-1" minWidth="-1" prefWidth="180" resizable="false">
                                       <Title/>
@@ -4810,17 +4812,19 @@
                                             <Column editable="false" title="ID" type="java.lang.String"/>
                                             <Column editable="false" title="Name" type="java.lang.String"/>
                                             <Column editable="false" title="Category" type="java.lang.String"/>
-                                            <Column editable="false" title="Fee" type="java.lang.String"/>
-                                            <Column editable="false" title="Duration" type="java.lang.String"/>
+                                            <Column editable="false" title="Fee (RM)" type="java.lang.String"/>
+                                            <Column editable="false" title="Duration (minutes)" type="java.lang.String"/>
                                             <Column editable="false" title="Status" type="java.lang.String"/>
                                           </Table>
                                         </Property>
                                         <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                                           <TableColumnModel selectionModel="0">
-                                            <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
+                                            <Column maxWidth="-1" minWidth="-1" prefWidth="50" resizable="false">
                                               <Title/>
                                               <Editor/>
-                                              <Renderer/>
+                                              <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                                <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
+                                              </Renderer>
                                             </Column>
                                             <Column maxWidth="-1" minWidth="-1" prefWidth="180" resizable="false">
                                               <Title/>
@@ -4839,7 +4843,7 @@
                                                 <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
                                               </Renderer>
                                             </Column>
-                                            <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
+                                            <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="false">
                                               <Title/>
                                               <Editor/>
                                               <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
@@ -4855,7 +4859,16 @@
                                             </Column>
                                           </TableColumnModel>
                                         </Property>
+                                        <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="cb" green="cb" red="cb" type="rgb"/>
+                                        </Property>
                                         <Property name="rowHeight" type="int" value="25"/>
+                                        <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="dd" green="e5" red="c3" type="rgb"/>
+                                        </Property>
+                                        <Property name="selectionForeground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="0" green="0" red="0" type="rgb"/>
+                                        </Property>
                                         <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                           <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                                         </Property>
@@ -5517,8 +5530,8 @@
                                           <Table columnCount="5" rowCount="4">
                                             <Column editable="false" title="ID" type="java.lang.String"/>
                                             <Column editable="false" title="Name" type="java.lang.String"/>
-                                            <Column editable="false" title="Fee" type="java.lang.String"/>
-                                            <Column editable="false" title="Duration" type="java.lang.String"/>
+                                            <Column editable="false" title="Fee (RM)" type="java.lang.String"/>
+                                            <Column editable="false" title="Duration (minutes)" type="java.lang.String"/>
                                             <Column editable="false" title="Status" type="java.lang.String"/>
                                           </Table>
                                         </Property>
@@ -5527,7 +5540,9 @@
                                             <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
                                               <Title/>
                                               <Editor/>
-                                              <Renderer/>
+                                              <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                                <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
+                                              </Renderer>
                                             </Column>
                                             <Column maxWidth="-1" minWidth="-1" prefWidth="180" resizable="false">
                                               <Title/>
@@ -5557,7 +5572,16 @@
                                             </Column>
                                           </TableColumnModel>
                                         </Property>
+                                        <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="cb" green="cb" red="cb" type="rgb"/>
+                                        </Property>
                                         <Property name="rowHeight" type="int" value="25"/>
+                                        <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="dd" green="e5" red="c3" type="rgb"/>
+                                        </Property>
+                                        <Property name="selectionForeground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="0" green="0" red="0" type="rgb"/>
+                                        </Property>
                                         <Property name="selectionMode" type="int" value="0"/>
                                         <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                           <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
@@ -6102,7 +6126,9 @@
                                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
                                       <Title/>
                                       <Editor/>
-                                      <Renderer/>
+                                      <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                        <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
+                                      </Renderer>
                                     </Column>
                                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
                                       <Title/>
@@ -6139,7 +6165,16 @@
                                     </Column>
                                   </TableColumnModel>
                                 </Property>
+                                <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                  <Color blue="cb" green="cb" red="cb" type="rgb"/>
+                                </Property>
                                 <Property name="rowHeight" type="int" value="25"/>
+                                <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                  <Color blue="dd" green="e5" red="c3" type="rgb"/>
+                                </Property>
+                                <Property name="selectionForeground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                  <Color blue="0" green="0" red="0" type="rgb"/>
+                                </Property>
                                 <Property name="selectionMode" type="int" value="0"/>
                                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
                                   <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
@@ -6357,7 +6392,7 @@
 
                           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
                           <SubComponents>
-                            <Container class="javax.swing.JPanel" name="revenue">
+                            <Container class="javax.swing.JPanel" name="transaction">
                               <Properties>
                                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                   <Color blue="e7" green="db" red="ca" type="rgb"/>
@@ -6371,8 +6406,8 @@
                               </Properties>
                               <Constraints>
                                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
-                                  <JTabbedPaneConstraints tabName="Revenue">
-                                    <Property name="tabTitle" type="java.lang.String" value="Revenue"/>
+                                  <JTabbedPaneConstraints tabName="Transaction">
+                                    <Property name="tabTitle" type="java.lang.String" value="Transaction"/>
                                   </JTabbedPaneConstraints>
                                 </Constraint>
                               </Constraints>
@@ -6380,76 +6415,96 @@
                               <Layout>
                                 <DimensionLayout dim="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" alignment="1" attributes="0">
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="1" attributes="0">
-                                              <Group type="102" attributes="0">
-                                                  <EmptySpace max="32767" attributes="0"/>
-                                                  <Component id="btn_export_shift1" min="-2" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Group type="102" attributes="0">
-                                                  <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                                                  <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" alignment="0" attributes="0">
-                                                          <Component id="jLabel10" min="-2" max="-2" attributes="0"/>
-                                                          <EmptySpace pref="528" max="-2" attributes="0"/>
-                                                      </Group>
-                                                      <Group type="103" alignment="0" groupAlignment="1" attributes="0">
-                                                          <Component id="jPanel4" alignment="0" max="32767" attributes="0"/>
-                                                          <Component id="jPanel9" alignment="0" max="32767" attributes="0"/>
-                                                          <Component id="jLabel9" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                          <Group type="102" alignment="0" attributes="0">
-                                                              <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
+                                              <Group type="103" groupAlignment="1" attributes="0">
+                                                  <Component id="jPanel4" alignment="1" min="-2" max="-2" attributes="0"/>
+                                                  <Group type="103" alignment="0" groupAlignment="1" attributes="0">
+                                                      <Component id="jPanel3" alignment="1" min="-2" max="-2" attributes="0"/>
+                                                      <Group type="103" alignment="1" groupAlignment="1" max="-2" attributes="0">
+                                                          <Group type="102" alignment="1" attributes="0">
+                                                              <Component id="jLabel26" min="-2" max="-2" attributes="0"/>
                                                               <EmptySpace max="32767" attributes="0"/>
                                                               <Component id="jPanel36" min="-2" pref="208" max="-2" attributes="0"/>
                                                           </Group>
+                                                          <Component id="jScrollPane1" alignment="0" max="32767" attributes="0"/>
+                                                          <Component id="jLabel9" alignment="0" min="-2" max="-2" attributes="0"/>
+                                                          <Group type="102" alignment="0" attributes="0">
+                                                              <Component id="dateChooser_transaction_startdate" min="-2" pref="157" max="-2" attributes="0"/>
+                                                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                              <Component id="jLabel10" min="-2" max="-2" attributes="0"/>
+                                                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                              <Component id="dateChooser_transaction_enddate" min="-2" pref="157" max="-2" attributes="0"/>
+                                                              <EmptySpace min="-2" pref="229" max="-2" attributes="0"/>
+                                                              <Component id="cb_transaction_type" min="-2" pref="124" max="-2" attributes="0"/>
+                                                          </Group>
                                                           <Group type="102" alignment="1" attributes="0">
-                                                              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                                                              <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                                                  <Component id="jPanel3" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                                  <Group type="102" alignment="0" attributes="0">
-                                                                      <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-                                                                      <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
-                                                                      <Component id="jPanel5" min="-2" max="-2" attributes="0"/>
-                                                                      <EmptySpace max="32767" attributes="0"/>
-                                                                      <Component id="jPanel6" min="-2" max="-2" attributes="0"/>
-                                                                  </Group>
-                                                              </Group>
+                                                              <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
+                                                              <EmptySpace max="32767" attributes="0"/>
+                                                              <Component id="btn_export_transaction" min="-2" max="-2" attributes="0"/>
                                                           </Group>
                                                       </Group>
                                                   </Group>
                                               </Group>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
+                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                  <Component id="jPanel5" min="-2" max="-2" attributes="0"/>
+                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
+                                                  <Component id="jPanel6" min="-2" max="-2" attributes="0"/>
+                                              </Group>
                                           </Group>
-                                          <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
+                                          <EmptySpace pref="58" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
                                 <DimensionLayout dim="1">
                                   <Group type="103" groupAlignment="0" attributes="0">
                                       <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                                          <Component id="btn_export_shift1" min="-2" pref="46" max="-2" attributes="0"/>
-                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="1" attributes="0">
                                               <Component id="jPanel2" alignment="1" min="-2" max="-2" attributes="0"/>
                                               <Component id="jPanel6" alignment="1" min="-2" max="-2" attributes="0"/>
                                               <Component id="jPanel5" min="-2" max="-2" attributes="0"/>
                                           </Group>
-                                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                              <Component id="jPanel36" max="32767" attributes="0"/>
-                                              <Component id="jLabel8" min="-2" pref="35" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Component id="jLabel8" min="-2" pref="35" max="-2" attributes="0"/>
+                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Group type="103" groupAlignment="3" attributes="0">
+                                                          <Component id="jLabel10" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                          <Component id="cb_transaction_type" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <Group type="103" groupAlignment="0" attributes="0">
+                                                          <Component id="dateChooser_transaction_startdate" alignment="1" min="-2" pref="26" max="-2" attributes="0"/>
+                                                          <Component id="dateChooser_transaction_enddate" min="-2" pref="26" max="-2" attributes="0"/>
+                                                      </Group>
+                                                  </Group>
+                                                  <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
+                                              </Group>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Component id="btn_export_transaction" min="-2" pref="46" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="52" max="-2" attributes="0"/>
+                                              </Group>
                                           </Group>
-                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                          <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
-                                          <Component id="jLabel9" min="-2" max="-2" attributes="0"/>
+                                          <Component id="jScrollPane1" min="-2" pref="270" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <Component id="jPanel36" min="-2" max="-2" attributes="0"/>
+                                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                                  <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
+                                                  <Component id="jLabel9" min="-2" max="-2" attributes="0"/>
+                                              </Group>
+                                              <Component id="jLabel26" min="-2" pref="35" max="-2" attributes="0"/>
+                                          </Group>
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Component id="jPanel4" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
-                                          <Component id="jLabel10" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Component id="jPanel9" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace pref="462" max="32767" attributes="0"/>
+                                          <EmptySpace pref="414" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                                 </DimensionLayout>
@@ -6464,7 +6519,7 @@
                                       <Color blue="66" green="3b" red="d" type="rgb"/>
                                     </Property>
                                     <Property name="horizontalAlignment" type="int" value="0"/>
-                                    <Property name="text" type="java.lang.String" value="Revenue Summary"/>
+                                    <Property name="text" type="java.lang.String" value="Transaction List"/>
                                   </Properties>
                                 </Component>
                                 <Container class="javax.swing.JPanel" name="jPanel3">
@@ -6477,7 +6532,7 @@
                                   <Layout>
                                     <DimensionLayout dim="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <EmptySpace min="0" pref="734" max="32767" attributes="0"/>
+                                          <EmptySpace min="0" pref="711" max="32767" attributes="0"/>
                                       </Group>
                                     </DimensionLayout>
                                     <DimensionLayout dim="1">
@@ -6502,7 +6557,7 @@
                                               <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace pref="35" max="32767" attributes="0"/>
                                           </Group>
-                                          <Component id="jLabel6" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="lb_expenses_to_date" alignment="0" max="32767" attributes="0"/>
                                       </Group>
                                     </DimensionLayout>
                                     <DimensionLayout dim="1">
@@ -6511,14 +6566,14 @@
                                               <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                                               <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                                              <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lb_expenses_to_date" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace pref="36" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                     </DimensionLayout>
                                   </Layout>
                                   <SubComponents>
-                                    <Component class="javax.swing.JLabel" name="jLabel6">
+                                    <Component class="javax.swing.JLabel" name="lb_expenses_to_date">
                                       <Properties>
                                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                           <Font name="Segoe UI" size="36" style="1"/>
@@ -6562,7 +6617,7 @@
                                               <Component id="jLabel4" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace pref="60" max="32767" attributes="0"/>
                                           </Group>
-                                          <Component id="jLabel5" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="lb_revenue_today" alignment="0" max="32767" attributes="0"/>
                                       </Group>
                                     </DimensionLayout>
                                     <DimensionLayout dim="1">
@@ -6571,7 +6626,7 @@
                                               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
                                               <Component id="jLabel4" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                                              <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lb_revenue_today" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace pref="37" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
@@ -6590,7 +6645,7 @@
                                         <Property name="text" type="java.lang.String" value="Revenue Today"/>
                                       </Properties>
                                     </Component>
-                                    <Component class="javax.swing.JLabel" name="jLabel5">
+                                    <Component class="javax.swing.JLabel" name="lb_revenue_today">
                                       <Properties>
                                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                           <Font name="Segoe UI" size="36" style="1"/>
@@ -6622,7 +6677,7 @@
                                               <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace pref="37" max="32767" attributes="0"/>
                                           </Group>
-                                          <Component id="jLabel3" alignment="0" max="32767" attributes="0"/>
+                                          <Component id="lb_revenue_to_date" alignment="0" max="32767" attributes="0"/>
                                       </Group>
                                     </DimensionLayout>
                                     <DimensionLayout dim="1">
@@ -6631,7 +6686,7 @@
                                               <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
                                               <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                                              <Component id="jLabel3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="lb_revenue_to_date" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace pref="35" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
@@ -6650,7 +6705,7 @@
                                         <Property name="text" type="java.lang.String" value="Total Revenue to Date"/>
                                       </Properties>
                                     </Component>
-                                    <Component class="javax.swing.JLabel" name="jLabel3">
+                                    <Component class="javax.swing.JLabel" name="lb_revenue_to_date">
                                       <Properties>
                                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                           <Font name="Segoe UI" size="36" style="1"/>
@@ -6686,39 +6741,7 @@
                                   <Layout>
                                     <DimensionLayout dim="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                                      </Group>
-                                    </DimensionLayout>
-                                    <DimensionLayout dim="1">
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <EmptySpace min="0" pref="234" max="32767" attributes="0"/>
-                                      </Group>
-                                    </DimensionLayout>
-                                  </Layout>
-                                </Container>
-                                <Component class="javax.swing.JLabel" name="jLabel10">
-                                  <Properties>
-                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                      <Font name="Segoe UI" size="18" style="1"/>
-                                    </Property>
-                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="66" green="3b" red="d" type="rgb"/>
-                                    </Property>
-                                    <Property name="horizontalAlignment" type="int" value="0"/>
-                                    <Property name="text" type="java.lang.String" value="Revenue by Department"/>
-                                  </Properties>
-                                </Component>
-                                <Container class="javax.swing.JPanel" name="jPanel9">
-                                  <Properties>
-                                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                                      <Color blue="ff" green="ff" red="ff" type="rgb"/>
-                                    </Property>
-                                  </Properties>
-
-                                  <Layout>
-                                    <DimensionLayout dim="0">
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                          <EmptySpace min="0" pref="711" max="32767" attributes="0"/>
                                       </Group>
                                     </DimensionLayout>
                                     <DimensionLayout dim="1">
@@ -6754,7 +6777,7 @@
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Group type="103" alignment="1" groupAlignment="3" attributes="0">
                                               <Component id="btn_toggle_revenue_monthly" alignment="3" max="32767" attributes="0"/>
-                                              <Component id="btn_toggle_revenue_yearly" alignment="3" pref="0" max="32767" attributes="0"/>
+                                              <Component id="btn_toggle_revenue_yearly" alignment="3" pref="35" max="32767" attributes="0"/>
                                           </Group>
                                       </Group>
                                     </DimensionLayout>
@@ -6839,7 +6862,7 @@
                                     </Component>
                                   </SubComponents>
                                 </Container>
-                                <Component class="javax.swing.JButton" name="btn_export_shift1">
+                                <Component class="javax.swing.JButton" name="btn_export_transaction">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>
@@ -6856,6 +6879,142 @@
                                     <Property name="text" type="java.lang.String" value="Export"/>
                                     <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
                                       <Color id="Hand Cursor"/>
+                                    </Property>
+                                  </Properties>
+                                </Component>
+                                <Component class="javax.swing.JLabel" name="jLabel26">
+                                  <Properties>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Segoe UI" size="18" style="1"/>
+                                    </Property>
+                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="66" green="3b" red="d" type="rgb"/>
+                                    </Property>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
+                                    <Property name="text" type="java.lang.String" value="Revenue Summary"/>
+                                  </Properties>
+                                </Component>
+                                <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+                                  <AuxValues>
+                                    <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                                  </AuxValues>
+
+                                  <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                                  <SubComponents>
+                                    <Component class="javax.swing.JTable" name="table_transaction_list">
+                                      <Properties>
+                                        <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                                          <Table columnCount="5" rowCount="0">
+                                            <Column editable="false" title="Transaction ID" type="java.lang.String"/>
+                                            <Column editable="false" title="Type" type="java.lang.String"/>
+                                            <Column editable="false" title="Category" type="java.lang.String"/>
+                                            <Column editable="false" title="Amount (RM)" type="java.lang.String"/>
+                                            <Column editable="false" title="Date" type="java.lang.String"/>
+                                          </Table>
+                                        </Property>
+                                        <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                                          <TableColumnModel selectionModel="0">
+                                            <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
+                                              <Title/>
+                                              <Editor/>
+                                              <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                                <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
+                                              </Renderer>
+                                            </Column>
+                                            <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
+                                              <Title/>
+                                              <Editor/>
+                                              <Renderer/>
+                                            </Column>
+                                            <Column maxWidth="-1" minWidth="-1" prefWidth="200" resizable="false">
+                                              <Title/>
+                                              <Editor/>
+                                              <Renderer/>
+                                            </Column>
+                                            <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
+                                              <Title/>
+                                              <Editor/>
+                                              <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                                <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
+                                              </Renderer>
+                                            </Column>
+                                            <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="false">
+                                              <Title/>
+                                              <Editor/>
+                                              <Renderer editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                                <Connection code="new javax.swing.table.DefaultTableCellRenderer() {{&#xd;&#xa;    setHorizontalAlignment(javax.swing.SwingConstants.CENTER);&#xd;&#xa;}}" type="code"/>
+                                              </Renderer>
+                                            </Column>
+                                          </TableColumnModel>
+                                        </Property>
+                                        <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="cb" green="cb" red="cb" type="rgb"/>
+                                        </Property>
+                                        <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="dd" green="e5" red="c3" type="rgb"/>
+                                        </Property>
+                                        <Property name="selectionForeground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                          <Color blue="0" green="0" red="0" type="rgb"/>
+                                        </Property>
+                                        <Property name="selectionMode" type="int" value="0"/>
+                                        <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
+                                          <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
+                                        </Property>
+                                      </Properties>
+                                      <AuxValues>
+                                        <AuxValue name="JavaCodeGenerator_allCodePost" type="java.lang.String" value="table_transaction_list.getTableHeader().setBackground(new Color(31, 78, 121));&#xa;table_transaction_list.getTableHeader().setForeground(new Color(187,214,233));&#xa;table_transaction_list.getTableHeader().setFont(&#xa;    table_transaction_list.getTableHeader().getFont().deriveFont(Font.BOLD)&#xa;);"/>
+                                      </AuxValues>
+                                    </Component>
+                                  </SubComponents>
+                                </Container>
+                                <Component class="javax.swing.JComboBox" name="cb_transaction_type">
+                                  <Properties>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Segoe UI" size="14" style="0"/>
+                                    </Property>
+                                    <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                                      <StringArray count="3">
+                                        <StringItem index="0" value="All Type"/>
+                                        <StringItem index="1" value="Income"/>
+                                        <StringItem index="2" value="Expense"/>
+                                      </StringArray>
+                                    </Property>
+                                  </Properties>
+                                  <Events>
+                                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cb_transaction_typeActionPerformed"/>
+                                  </Events>
+                                  <AuxValues>
+                                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+                                  </AuxValues>
+                                </Component>
+                                <Component class="javax.swing.JLabel" name="jLabel10">
+                                  <Properties>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Segoe UI" size="14" style="1"/>
+                                    </Property>
+                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="0" green="0" red="0" type="rgb"/>
+                                    </Property>
+                                    <Property name="horizontalAlignment" type="int" value="0"/>
+                                    <Property name="text" type="java.lang.String" value="TO"/>
+                                  </Properties>
+                                </Component>
+                                <Component class="com.toedter.calendar.JDateChooser" name="dateChooser_transaction_startdate">
+                                  <Properties>
+                                    <Property name="dateFormatString" type="java.lang.String" value="dd/MM/yyyy"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Segoe UI" size="14" style="0"/>
+                                    </Property>
+                                  </Properties>
+                                </Component>
+                                <Component class="com.toedter.calendar.JDateChooser" name="dateChooser_transaction_enddate">
+                                  <Properties>
+                                    <Property name="date" type="java.util.Date" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                                      <Connection code="new Date()" type="code"/>
+                                    </Property>
+                                    <Property name="dateFormatString" type="java.lang.String" value="dd/MM/yyyy"/>
+                                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                                      <Font name="Segoe UI" size="14" style="0"/>
                                     </Property>
                                   </Properties>
                                 </Component>
@@ -7602,11 +7761,6 @@
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Component id="lb_profile_gender" min="-2" pref="211" max="-2" attributes="0"/>
                                               </Group>
-                                              <Group type="102" alignment="1" attributes="0">
-                                                  <Component id="jLabel89" min="-2" pref="115" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="lb_profile_rating" min="-2" pref="211" max="-2" attributes="0"/>
-                                              </Group>
                                           </Group>
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
@@ -7641,14 +7795,9 @@
                                               <Component id="jLabel87" min="-2" pref="26" max="-2" attributes="0"/>
                                               <Component id="lb_profile_dob" min="-2" pref="26" max="-2" attributes="0"/>
                                           </Group>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="jLabel89" alignment="0" min="-2" pref="26" max="-2" attributes="0"/>
-                                              <Component id="lb_profile_rating" alignment="0" min="-2" pref="26" max="-2" attributes="0"/>
-                                          </Group>
                                       </Group>
                                   </Group>
-                                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                                   <Component id="jSeparator1" min="-2" pref="10" max="-2" attributes="0"/>
                                   <EmptySpace type="separate" max="32767" attributes="0"/>
                                   <Group type="103" groupAlignment="3" attributes="0">
@@ -8331,27 +8480,6 @@
                           <Properties>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="a9" green="a9" red="aa" type="rgb"/>
-                            </Property>
-                          </Properties>
-                        </Component>
-                        <Component class="javax.swing.JLabel" name="jLabel89">
-                          <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="14" style="1"/>
-                            </Property>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="79" green="4e" red="1f" type="rgb"/>
-                            </Property>
-                            <Property name="text" type="java.lang.String" value="Ratings:"/>
-                          </Properties>
-                        </Component>
-                        <Component class="javax.swing.JLabel" name="lb_profile_rating">
-                          <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="14" style="0"/>
-                            </Property>
-                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                              <Color blue="0" green="0" red="0" type="rgb"/>
                             </Property>
                           </Properties>
                         </Component>

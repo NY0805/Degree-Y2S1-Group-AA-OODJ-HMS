@@ -59,4 +59,5 @@ Name: TEST DOCTOR
 Department: -
 Biography: -
 Qualifications: -
+Manager ID: MA001
 --------------------------------------------------
