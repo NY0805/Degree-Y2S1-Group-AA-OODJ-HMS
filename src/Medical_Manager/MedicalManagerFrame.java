@@ -170,7 +170,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true, currentManagerId);
         currentWeekStart = currentWeek[0];
         currentWeekEnd = currentWeek[1];
-        table_shift_roster.setFocusable(false);
+        //table_shift_roster.setFocusable(false);
         //assessment
         TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
         assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
@@ -382,7 +382,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     }
 
                     try {
-                        SearchFunction selectedShift = new SearchFunction(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
+                        SearchFunction selectedShift = new SearchFunction(FilePath.SHIFT_ROSTER.get(), table_shift_roster);                        
                         String[] shift = selectedShift.searchShiftTableDataById();
 
                         if (shift != null) {
@@ -636,14 +636,24 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         
+        //update today's patient - Department tab
+        ArrayList<String[]> medicalHistory = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+        int patient = 0;
+        for (String[] history : medicalHistory) {
+            if (history[3].equals(LocalDate.now().toString())) {                
+                patient += 1;
+            }
+        }        
+        lb_today_patient.setText(String.valueOf(patient));
+        
         //update total department - Department tab
         lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
 
         //update total doctor - Department tab
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
         int totalDoctors = 0;
-        for (int i = 0; i < table_department_list.getRowCount(); i++) {
-            int numDoctor = Integer.parseInt(table_department_list.getValueAt(i, 5).toString());
-            totalDoctors += numDoctor;
+        for (int i = 0; i < doctors.size(); i++) {
+            totalDoctors += 1;
         }
         lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));    
         
@@ -774,8 +784,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 spinner_export_shift_startdate.setValue(new Date());
                 spinner_export_shift_enddate.setValue(new Date());
             }
-            case "report" -> {
-                report_container.setSelectedComponent(transaction);
+            case "report" -> {                
                 cb_transaction_type.setSelectedIndex(0);
                 report_scrollpane.getVerticalScrollBar().setValue(0);
             }
@@ -985,7 +994,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_dpt_total_doctor = new javax.swing.JLabel();
         total_patient = new javax.swing.JPanel();
         jLabel106 = new javax.swing.JLabel();
-        jLabel107 = new javax.swing.JLabel();
+        lb_today_patient = new javax.swing.JLabel();
         total_departmnet = new javax.swing.JPanel();
         jLabel112 = new javax.swing.JLabel();
         lb_total_dpt = new javax.swing.JLabel();
@@ -1578,6 +1587,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_name3.setForeground(new java.awt.Color(31, 78, 121));
         lb_name3.setText("Department Doctor List");
 
+        table_dpt_doctor_list.setForeground(new java.awt.Color(0, 0, 0));
         table_dpt_doctor_list.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -1601,15 +1611,26 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        table_dpt_doctor_list.setGridColor(new java.awt.Color(203, 203, 203));
         table_dpt_doctor_list.setRowHeight(25);
+        table_dpt_doctor_list.setSelectionBackground(new java.awt.Color(195, 229, 221));
+        table_dpt_doctor_list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         shift_table_container1.setViewportView(table_dpt_doctor_list);
         if (table_dpt_doctor_list.getColumnModel().getColumnCount() > 0) {
             table_dpt_doctor_list.getColumnModel().getColumn(0).setResizable(false);
+            table_dpt_doctor_list.getColumnModel().getColumn(0).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {{
+                setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            }});
             table_dpt_doctor_list.getColumnModel().getColumn(1).setResizable(false);
-            table_dpt_doctor_list.getColumnModel().getColumn(1).setPreferredWidth(300);
+            table_dpt_doctor_list.getColumnModel().getColumn(1).setPreferredWidth(200);
             table_dpt_doctor_list.getColumnModel().getColumn(2).setResizable(false);
             table_dpt_doctor_list.getColumnModel().getColumn(3).setResizable(false);
         }
+        table_dpt_doctor_list.getTableHeader().setBackground(new Color(31, 78, 121));
+        table_dpt_doctor_list.getTableHeader().setForeground(new Color(187,214,233));
+        table_dpt_doctor_list.getTableHeader().setFont(
+            table_dpt_doctor_list.getTableHeader().getFont().deriveFont(Font.BOLD)
+        );
 
         btn_save_modify_dpt.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btn_save_modify_dpt.setText("Save");
@@ -2894,16 +2915,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel106.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel106.setText("Today's Patient");
 
-        jLabel107.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel107.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel107.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel107.setText("??");
+        lb_today_patient.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lb_today_patient.setForeground(new java.awt.Color(255, 255, 255));
+        lb_today_patient.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lb_today_patient.setText("??");
 
         javax.swing.GroupLayout total_patientLayout = new javax.swing.GroupLayout(total_patient);
         total_patient.setLayout(total_patientLayout);
         total_patientLayout.setHorizontalGroup(
             total_patientLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel107, javax.swing.GroupLayout.DEFAULT_SIZE, 225, Short.MAX_VALUE)
+            .addComponent(lb_today_patient, javax.swing.GroupLayout.DEFAULT_SIZE, 225, Short.MAX_VALUE)
             .addComponent(jLabel106, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         total_patientLayout.setVerticalGroup(
@@ -2912,7 +2933,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(27, 27, 27)
                 .addComponent(jLabel106)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel107)
+                .addComponent(lb_today_patient)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -3503,6 +3524,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         table_checkup_list.setRowHeight(25);
         table_checkup_list.setSelectionBackground(new java.awt.Color(195, 229, 221));
         table_checkup_list.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        table_checkup_list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         table_checkup_list.getTableHeader().setReorderingAllowed(false);
         table_checkup_scrollpane.setViewportView(table_checkup_list);
         if (table_checkup_list.getColumnModel().getColumnCount() > 0) {
@@ -5569,6 +5591,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         NavigationHandler.activeLabel(lb_report, navigationLabels);
         resetToDefaultSettings("report");
+        report_container.setSelectedComponent(transaction);
         
         try {
             ReportHandler.updateRevenue(lb_revenue_to_date, lb_revenue_today, lb_expenses_to_date);
@@ -5577,8 +5600,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }
         
         dateChooserMinimumDate();
-        //reportHandler.getTransactionTableSorter().setSortKeys(Arrays.asList(new RowSorter.SortKey(4, SortOrder.DESCENDING)));
-        reportHandler.getTransactionTableSorter().toggleSortOrder(4);
+        reportHandler.getTransactionTableSorter().setSortKeys(Arrays.asList(new RowSorter.SortKey(4, SortOrder.DESCENDING)));
     }//GEN-LAST:event_lb_reportMouseClicked
 
     private void lb_profileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_profileMouseClicked
@@ -6741,7 +6763,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel106;
-    private javax.swing.JLabel jLabel107;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel110;
     private javax.swing.JLabel jLabel111;
@@ -6937,6 +6958,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lb_to;
     private javax.swing.JLabel lb_to1;
     private javax.swing.JLabel lb_today_appointment;
+    private javax.swing.JLabel lb_today_patient;
     private javax.swing.JLabel lb_total_doctor;
     private javax.swing.JLabel lb_total_dpt;
     private javax.swing.JLabel lb_total_request;

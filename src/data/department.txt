@@ -4,7 +4,7 @@ Description: Heyhye
 H.O.D: STITCH
 Location: Block A, Level 4
 Operating Hours: 21:27 - 22:27
-No. of Doctors: 1
+No. of Doctors: 2
 Status: Active
 --------------------------------------------------
 Department ID: DP933
@@ -19,7 +19,7 @@ Status: Active
 Department ID: DP528
 Department Name: Dermatology
 Description: xyz
-H.O.D: JERRY
+H.O.D: -
 Location: Block A, Level 6
 Operating Hours: 03:44 - 21:44
 No. of Doctors: 2
@@ -31,6 +31,6 @@ Description: -
 H.O.D: -
 Location: Block B, Level 5
 Operating Hours: 08:00 - 22:00
-No. of Doctors: 1
+No. of Doctors: 0
 Status: Active
 --------------------------------------------------

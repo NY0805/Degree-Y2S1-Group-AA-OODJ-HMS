@@ -16,7 +16,6 @@ import javax.swing.JToggleButton;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
-import static util.CreateChart.createBarChart;
 import util.FileManager;
 
 /**
@@ -108,7 +107,7 @@ public class ReportHandler {
                 }
             }
             
-            createBarChart(
+            ChartHandler.createChart(
                     pn_appointment_status_chart,
                     null,
                     "Appointment Status",
@@ -147,7 +146,7 @@ public class ReportHandler {
                 }
             }
             
-            createBarChart(
+            ChartHandler.createChart(
                     pn_rating_overview_chart,
                     null,
                     "Rating",
