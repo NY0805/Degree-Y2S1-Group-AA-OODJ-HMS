@@ -47,7 +47,7 @@ public class IdGenerator {
             case "finance": {
                 return String.format("FN%03d", randomID);
             }
-                        case "asset": {
+            case "asset": {
                 return String.format("AT%03d", randomID);
             }
             case "provider": {
@@ -55,6 +55,9 @@ public class IdGenerator {
             }
             case "assignment": {
                 return String.format("AG%03d", randomID);
+            }
+            case "medicalHistory":{
+                return String.format("MH%03d", randomID);
             }
             default:
                 return "Invalid ID";
