@@ -186,7 +186,7 @@ public class Validator {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
 
         LocalDate earliestDate = null;
-        LocalDate latestDate = LocalDate.now();
+        LocalDate latestDate = null;
 
         for (String[] shift : shifts) {
             LocalDate shiftDate = LocalDate.parse(shift[5], formatter);
@@ -199,10 +199,6 @@ public class Validator {
         }
         if (!startDate.isBefore(endDate)) {
             JOptionPane.showMessageDialog(null, "Start date should be earlier than end date.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-        if (startDate.isBefore(earliestDate) || endDate.isAfter(latestDate)) {
-            JOptionPane.showMessageDialog(null, "Date range should be between " + earliestDate.format(formatter) + " and " + latestDate.format(formatter) + ".", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }
         return true;

@@ -19,14 +19,14 @@ import handler.FinanceHandler;
  */
 public class FinanceExporter extends Exporter {
 
-    public FinanceExporter(Document document) {
-        super(document);
+    public FinanceExporter(String filename) {
+        super(filename);
     }
 
     public void createFinancePdf() throws Exception {
         addTitle("Hospital Finance Report");
 
-        com.itextpdf.layout.element.Paragraph totals = new com.itextpdf.layout.element.Paragraph(
+        Paragraph totals = new Paragraph(
                 "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
               + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses()));
         totals.setBold();
@@ -50,5 +50,6 @@ public class FinanceExporter extends Exporter {
             }
         }
         document.add(table);
+        document.close();
     }
 }

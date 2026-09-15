@@ -6555,18 +6555,17 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
             }
             
-            Exporter exporter = new Exporter(this, "Shift Roster.pdf", document -> {
-                ShiftExporter shiftExporter = new ShiftExporter(document);
-                shiftExporter.createShiftPdf(
-                    currentManagerId,
-                    department,
-                    doctor,
-                    shiftType,
-                    startDate,
-                    endDate
-                );
-            });
-            exporter.createPdf();
+            ShiftExporter shiftExporter = new ShiftExporter("Shift Roster.pdf");
+            if (!shiftExporter.hasData(currentManagerId, shiftType, doctor, department, startDate, endDate)) {
+                JOptionPane.showMessageDialog(null, "No shift data found.", "Export Shift", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            if(!shiftExporter.createPdf()) {
+                return;
+            };
+            shiftExporter.createShiftPdf(currentManagerId, shiftType, doctor, department, startDate, endDate);
+            JOptionPane.showMessageDialog(null, "PDF exported successfully!");
+            
             export_shift_dialog.dispose();
             resetToDefaultSettings("export_shift");
             
