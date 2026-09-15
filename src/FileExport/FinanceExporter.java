@@ -23,11 +23,11 @@ public class FinanceExporter extends Exporter {
         super(filename);
     }
 
-    public void createFinancePdf() throws Exception {
-        addTitle("Hospital Finance Report");
+    public void createFinancePdf(String title) throws Exception {
+        addTitle(title);
 
         Paragraph totals = new Paragraph(
-                "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
+                "Total Revenue: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
               + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses()));
         totals.setBold();
         document.add(totals);
@@ -35,7 +35,7 @@ public class FinanceExporter extends Exporter {
 
         Table table = new Table(6);
         table.setWidth(UnitValue.createPercentValue(100));
-        String[] headers = {"Transaction ID", "Type", "Category", "Description", "Amount (RM)", "Date"};
+        String[] headers = {"ID", "Type", "Category", "Description", "Amount (RM)", "Date"};
         DeviceRgb headerColor = new DeviceRgb(70, 179, 156);
         for (String h : headers) {
             table.addHeaderCell(new Cell().add(new Paragraph(h).setBold())

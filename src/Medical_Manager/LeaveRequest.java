@@ -205,7 +205,9 @@ public class LeaveRequest {
                     "Number of Requests",
                     new String[]{"Annual", "Medical", "Maternity", "Unpaid"},
                     new int[]{annual, medical, maternity, unpaid},
-                    new Color[]{new Color(0x4844f2), new Color(0x2cc6be), new Color(0xff9800), new Color(0xd50355)}
+                    null,
+                    new Color[]{new Color(0x4844f2), new Color(0x2cc6be), new Color(0xff9800), new Color(0xd50355)},
+                    null
             );
         } catch (IOException e) {
             System.err.println("Error: " + e.getMessage());

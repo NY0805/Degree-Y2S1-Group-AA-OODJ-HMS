@@ -43,7 +43,6 @@ public class ShiftExporter extends Exporter {
                 }
             }
             
-            ArrayList<String[]> filteredShift = new ArrayList<>();
             for (String[] shift : shifts) {
                 LocalDate shiftDate = LocalDate.parse(shift[5], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
                 if (shiftDate.isBefore(startDate) || shiftDate.isAfter(endDate)) {
