@@ -4,6 +4,7 @@
  */
 package Medical_Manager;
 
+import handler.ChartHandler;
 import java.awt.Color;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -17,7 +18,6 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
-import static handler.ChartHandler.*;
 
 /**
  *
@@ -162,7 +162,7 @@ public class LeaveRequest {
                 }
             }
 
-            createChart(
+            ChartHandler.createChart(
                     pn_request_status_chart, 
                     new String[]{"Approved", "Rejected", "Pending"},
                     new int[]{approve, reject, pending},
@@ -170,7 +170,7 @@ public class LeaveRequest {
             );
             
         } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
     
@@ -198,7 +198,7 @@ public class LeaveRequest {
                 }
             }
             
-            createChart(
+            ChartHandler.createChart(
                     pn_request_type_chart,
                     null,
                     "Request Type",
@@ -210,7 +210,7 @@ public class LeaveRequest {
                     null
             );
         } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }

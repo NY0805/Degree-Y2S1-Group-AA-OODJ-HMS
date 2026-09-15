@@ -4,20 +4,23 @@
  */
 package FileExport;
 
-import com.itextpdf.kernel.colors.ColorConstants;
-import com.itextpdf.kernel.colors.DeviceRgb;
-import com.itextpdf.kernel.font.PdfFont;
-import com.itextpdf.kernel.font.PdfFontFactory;
+import com.itextpdf.io.image.ImageDataFactory;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.element.Paragraph;
+import com.itextpdf.layout.element.Image;
 import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Div;
 import com.itextpdf.layout.properties.TextAlignment;
-import java.awt.Component;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
-import model.FilePath;
+import javax.swing.JPanel;
 
 
 
@@ -29,6 +32,7 @@ public class Exporter {
     
     protected Document document;
     protected String filename;
+    protected File selectedFile;
     
     public Exporter(String filename) {
         this.filename = filename;
@@ -53,7 +57,7 @@ public class Exporter {
             return false;
         }
         
-        File file = fileChooser.getSelectedFile();
+        File file = fileChooser.getSelectedFile();        
         if (file.exists()) {
             int result = JOptionPane.showConfirmDialog(
                 null,
@@ -68,11 +72,39 @@ public class Exporter {
             }
         }
 
+        selectedFile = file;
         PdfWriter writer = new PdfWriter(fileChooser.getSelectedFile().getAbsolutePath());
         PdfDocument pdf = new PdfDocument(writer);
         document = new Document(pdf);
         document.setMargins(40, 40, 40, 40);
 
         return true;
+    }
+    
+    protected void addPanelToPdf(String title, JPanel chartPanel) throws IOException {
+        chartPanel.setSize(chartPanel.getPreferredSize());
+        chartPanel.doLayout();
+        
+        BufferedImage image = new BufferedImage(
+            chartPanel.getWidth(),
+            chartPanel.getHeight(),
+            BufferedImage.TYPE_INT_RGB
+        );
+
+        Graphics2D graphics = image.createGraphics();
+        chartPanel.printAll(graphics);
+        graphics.dispose();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", outputStream);
+        Image pdfImage = new Image(ImageDataFactory.create(outputStream.toByteArray()));
+        pdfImage.scaleToFit(500, 300);;
+        
+        Div block = new Div();
+        block.setKeepTogether(true);
+        block.add(new Paragraph(title).setBold().setMarginBottom(10));
+        block.add(pdfImage);
+        block.add(new Paragraph().setMarginBottom(30));
+
+        document.add(block);
     }
 }

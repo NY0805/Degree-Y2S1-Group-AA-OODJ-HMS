@@ -128,7 +128,7 @@ public class ShiftRoster {
         try {
             loadWeekTable.loadShiftToTable(currentWeekStart, currentWeekEnd, this, false, currentManagerId);
         } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
     

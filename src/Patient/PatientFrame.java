@@ -468,7 +468,7 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
+        lblViewDetails = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
         lblAppointmentDate = new javax.swing.JLabel();
         lblAppointmentTime = new javax.swing.JLabel();
@@ -801,10 +801,15 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel8.setText("Status:");
         pnlUpcomingAppointment.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 85, -1, -1));
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(0, 102, 153));
-        jLabel13.setText("View Details");
-        pnlUpcomingAppointment.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 100, -1, -1));
+        lblViewDetails.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblViewDetails.setForeground(new java.awt.Color(0, 102, 153));
+        lblViewDetails.setText("View Details");
+        lblViewDetails.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblViewDetailsMouseClicked(evt);
+            }
+        });
+        pnlUpcomingAppointment.add(lblViewDetails, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 100, -1, -1));
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(0, 102, 102));
@@ -2579,19 +2584,38 @@ public class PatientFrame extends javax.swing.JFrame {
         loadAppointmentSpecialities();
         loadAllAvailableSlots();
         loadPatientAppointments();
-        tabbedAppointment.setSelectedComponent(pnlBookAppointment);
         CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
         appointmentCard.show(card_layout_container,"appointment");
+        tabbedAppointment.setSelectedComponent(pnlBookAppointment);
         NavigationHandler.activeLabel(lblAppointment, navigationLabels);
-        if(tblMedicalHistory.getRowCount() > 0){
-            tblMedicalHistory.setRowSelectionInterval(0,0);
-            btnViewDetails.doClick();
-        }
     }//GEN-LAST:event_btnBookAppointmentActionPerformed
 
     private void btnViewPrescriptionsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewPrescriptionsActionPerformed
         
     }//GEN-LAST:event_btnViewPrescriptionsActionPerformed
+
+    private void lblViewDetailsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblViewDetailsMouseClicked
+        loadPatientAppointments();
+        if(lblAppointmentDate.getText().equals("-")){
+            JOptionPane.showMessageDialog(this, "You have no upcoming appointment.");
+            return;
+        }
+        CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
+        appointmentCard.show(card_layout_container, "appointment");
+        tabbedAppointment.setSelectedComponent(pnlMyAppointment);
+        NavigationHandler.activeLabel(lblAppointment, navigationLabels);
+        for(int row = 0; row < tblAppointments.getRowCount(); row ++){
+            String date = tblAppointments.getValueAt(row, 3).toString();
+            String time = tblAppointments.getValueAt(row, 4).toString();
+            String status = tblAppointments.getValueAt(row,5).toString();
+            if(date.equals(lblAppointmentDate.getText()) && time.equals(lblAppointmentTime.getText()) && status.equals("Pending")){
+                tblAppointments.setRowSelectionInterval(row,row);
+                tblAppointments.scrollRectToVisible(tblAppointments.getCellRect(row,0,true));
+                tblAppointments.requestFocusInWindow();
+                break;
+            }
+        }
+    }//GEN-LAST:event_lblViewDetailsMouseClicked
 
     
     /**
@@ -2655,7 +2679,6 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
@@ -2732,6 +2755,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblTotalVisits;
     private javax.swing.JLabel lblUpcomingAppointment;
     private javax.swing.JLabel lblUserID;
+    private javax.swing.JLabel lblViewDetails;
     private javax.swing.JLabel lblWelcome;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel logo_panel;

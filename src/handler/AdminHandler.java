@@ -70,7 +70,7 @@ public class AdminHandler {
                     return true;
             }
         } catch (IOException e) {
-            System.err.println("appendRoleRecord failed: " + e.getMessage());
+            System.out.println("appendRoleRecord failed: " + e.getMessage());
             return false;
         }
     }
@@ -109,7 +109,7 @@ public class AdminHandler {
             }
             return true;
         } catch (IOException e) {
-            System.err.println("updateUser failed: " + e.getMessage());
+            System.out.println("updateUser failed: " + e.getMessage());
             return false;
         }
     }
@@ -127,7 +127,7 @@ public class AdminHandler {
             }
             return false;
         } catch (IOException e) {
-            System.err.println("setUserStatus failed: " + e.getMessage());
+            System.out.println("setUserStatus failed: " + e.getMessage());
             return false;
         }
     }
@@ -141,7 +141,7 @@ public class AdminHandler {
                 if (rec.length >= 13) users.add(rec);
             }
         } catch (IOException e) {
-            System.err.println("getAllUsers failed: " + e.getMessage());
+            System.out.println("getAllUsers failed: " + e.getMessage());
         }
         return users;
     }
@@ -152,7 +152,7 @@ public class AdminHandler {
                 if (rec.length >= 6 && rec[0].equalsIgnoreCase(userId)) return rec;
             }
         } catch (IOException e) {
-            System.err.println("getDoctorDetailsById failed: " + e.getMessage());
+            System.out.println("getDoctorDetailsById failed: " + e.getMessage());
         }
         return null;
     }
@@ -208,7 +208,7 @@ public class AdminHandler {
             removeFromRoleFile("Admin", userId);
             removeFromRoleFile("Medical Manager", userId);
         } catch (IOException e) {
-            System.err.println("deleteUser failed: " + e.getMessage());
+            System.out.println("deleteUser failed: " + e.getMessage());
         }
         return deleted;
     }
@@ -229,7 +229,7 @@ public class AdminHandler {
                 }
             }
         } catch (IOException e) {
-            System.err.println("getAllAdmins failed: " + e.getMessage());
+            System.out.println("getAllAdmins failed: " + e.getMessage());
         }
         return admins;
     }
@@ -376,7 +376,7 @@ public class AdminHandler {
             }
             if (found) rewriteFile(path, header, kept);
         } catch (IOException e) {
-            System.err.println("removeFromRoleFile failed: " + e.getMessage());
+            System.out.println("removeFromRoleFile failed: " + e.getMessage());
         }
     }
 
@@ -411,7 +411,7 @@ public class AdminHandler {
             }
             return true;
         } catch (IOException e) {
-            System.err.println("rewriteFile failed for " + filePath + ": " + e.getMessage());
+            System.out.println("rewriteFile failed for " + filePath + ": " + e.getMessage());
             return false;
         }
     }

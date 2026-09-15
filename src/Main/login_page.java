@@ -651,7 +651,7 @@ public class login_page extends javax.swing.JFrame {
             tp_login_register.setSelectedComponent(pn_login);
             
         }catch(IOException e){
-            System.err.println("Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }//GEN-LAST:event_btn_registerActionPerformed
 

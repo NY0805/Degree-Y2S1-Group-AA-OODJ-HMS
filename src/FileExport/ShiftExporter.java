@@ -6,17 +6,16 @@ package FileExport;
 
 import com.itextpdf.kernel.colors.ColorConstants;
 import com.itextpdf.kernel.colors.DeviceRgb;
-import com.itextpdf.layout.Document;
 import com.itextpdf.layout.element.Cell;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.properties.TextAlignment;
 import com.itextpdf.layout.properties.UnitValue;
+import java.awt.Desktop;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Locale;
 import javax.swing.JOptionPane;
 import model.FilePath;
@@ -63,7 +62,7 @@ public class ShiftExporter extends Exporter {
                 return true;
             }
         } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
         return false;
     }
@@ -132,9 +131,13 @@ public class ShiftExporter extends Exporter {
             }
             document.add(table);
             document.close();
+            JOptionPane.showMessageDialog(null, "PDF exported successfully!"); 
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(selectedFile);
+            }
                     
         } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
