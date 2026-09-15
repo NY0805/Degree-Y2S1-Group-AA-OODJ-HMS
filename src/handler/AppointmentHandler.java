@@ -182,10 +182,10 @@ public class AppointmentHandler {
             "Pending"
         };
         
-        FileManager.updateData(false, null, appointmentHeader, appointmentData, FilePath.APPOINTMENT.get(), null, null);
+        FileManager.updateData(appointmentExists, slotId, appointmentHeader, appointmentData, FilePath.APPOINTMENT.get(), null, null);
         String[] updatedSlot = slot.clone();
         updatedSlot[6] = "Booked";
-        FileManager.updateData(true, slotId, SlotAvailability.HEADERS, updatedSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
+        FileManager.updateData(false, slotId, SlotAvailability.HEADERS, updatedSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
         
         return true;
     }
