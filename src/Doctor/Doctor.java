@@ -15,9 +15,9 @@ public class Doctor extends User{
     private String department, biography, qualifications, managerId;
     private static final String[] doctorHeader = {"Doctor ID", "Name", "Department","Biography", "Qualifications", "Manager ID"};
     
-    public Doctor(String userId, String name, String icNum, String password, String email, String phoneNum, 
-            String accountStatus,String department, String lastLogin, String lastPwdChange, String accountCreated, 
-            String biography, String qualifications, String managerId){
+    public Doctor(String userId, String name, String icNum, String password, String email, String phoneNum,
+              String accountStatus, String lastLogin, String lastPwdChange, String accountCreated,
+              String department, String biography, String qualifications, String managerId){
         
         super(userId, name, icNum, password, email, phoneNum, accountStatus, lastLogin, lastPwdChange, accountCreated);
         
@@ -43,6 +43,14 @@ public class Doctor extends User{
     
     public String getQualifications(){
         return qualifications;
+    }
+    
+    public String getBiography() {
+        return biography;
+    }
+
+    public String getManagerId() {
+        return managerId;
     }
     
     //setter
