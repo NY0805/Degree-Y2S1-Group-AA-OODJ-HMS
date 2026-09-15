@@ -397,7 +397,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             Date scheduleDate = scheduleDateFormat.parse(shift[5]);                        
                             spinner_shift_schedule_date1.setValue(scheduleDate);
                             lb_modify_shift_department.setText(shift[2]);
-                            cb_modify_shift_doctor_assigned.setSelectedItem(shift[3]);        
+                            cb_modify_shift_doctor_assigned.setSelectedItem(shift[3] + "-" + shift[4]);        
 
                             modify_shift_pane.setVisible(true);
                         }
@@ -1197,7 +1197,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel25 = new javax.swing.JLabel();
         pn_appointment_status_chart = new javax.swing.JPanel();
         jLabel27 = new javax.swing.JLabel();
-        pn_doctor_performance = new javax.swing.JPanel();
+        pn_doctor_performance_chart = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
         pn_patient_distribution_chart = new javax.swing.JPanel();
         btn_export_shift3 = new javax.swing.JButton();
@@ -5029,17 +5029,17 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel27.setText("Patient Distribution");
 
-        pn_doctor_performance.setBackground(new java.awt.Color(255, 255, 255));
-        pn_doctor_performance.setPreferredSize(new java.awt.Dimension(734, 234));
+        pn_doctor_performance_chart.setBackground(new java.awt.Color(255, 255, 255));
+        pn_doctor_performance_chart.setPreferredSize(new java.awt.Dimension(734, 234));
 
-        javax.swing.GroupLayout pn_doctor_performanceLayout = new javax.swing.GroupLayout(pn_doctor_performance);
-        pn_doctor_performance.setLayout(pn_doctor_performanceLayout);
-        pn_doctor_performanceLayout.setHorizontalGroup(
-            pn_doctor_performanceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout pn_doctor_performance_chartLayout = new javax.swing.GroupLayout(pn_doctor_performance_chart);
+        pn_doctor_performance_chart.setLayout(pn_doctor_performance_chartLayout);
+        pn_doctor_performance_chartLayout.setHorizontalGroup(
+            pn_doctor_performance_chartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 0, Short.MAX_VALUE)
         );
-        pn_doctor_performanceLayout.setVerticalGroup(
-            pn_doctor_performanceLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pn_doctor_performance_chartLayout.setVerticalGroup(
+            pn_doctor_performance_chartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 234, Short.MAX_VALUE)
         );
 
@@ -5077,7 +5077,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(31, 31, 31)
                 .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel23)
-                    .addComponent(jLabel24)
                     .addComponent(jLabel27)
                     .addComponent(jLabel28)
                     .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -5093,15 +5092,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addComponent(pn_monthly_patient_visit_chart, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(pn_patient_distribution_chart, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 708, Short.MAX_VALUE)
-                        .addComponent(pn_doctor_performance, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 708, Short.MAX_VALUE)
+                        .addComponent(pn_doctor_performance_chart, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 708, Short.MAX_VALUE)
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, hospital_metricsLayout.createSequentialGroup()
-                            .addComponent(pn_rating_overview_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(26, 26, 26)
                             .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(hospital_metricsLayout.createSequentialGroup()
-                                    .addGap(6, 6, 6)
-                                    .addComponent(pn_appointment_status_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(jLabel25)))))
+                                .addComponent(pn_rating_overview_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel24))
+                            .addGap(32, 32, 32)
+                            .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jLabel25)
+                                .addComponent(pn_appointment_status_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addGap(0, 61, Short.MAX_VALUE))
         );
         hospital_metricsLayout.setVerticalGroup(
@@ -5132,7 +5131,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(30, 30, 30)
                 .addComponent(jLabel28)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pn_doctor_performance, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pn_doctor_performance_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
                 .addComponent(jLabel27)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -5840,14 +5839,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftType = cb_shift_type.getSelectedItem().toString();
         String workingHours = lb_working_hour.getText();        
         String shiftDepartment = lb_add_shift_department.getText();
-        String shiftDoctorAssigned = cb_add_shift_doctor_assigned.getSelectedItem().toString();
+        String shiftDoctorId = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[0].trim();
+        String shiftDoctorAssigned = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         if (shiftDoctorAssigned.equals("Select Doctor")) {
             JOptionPane.showMessageDialog(null, "Please select a doctor to continue.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
         }
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date.getValue());
         
-        String[] shiftData = {shiftId, shiftType, shiftDepartment, shiftDoctorAssigned, workingHours, shiftScheduleDate}; 
+        String[] shiftData = {shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate}; 
         
         try {        
             if (shiftRosterObj.checkDuplicateShift(shiftData)) {
@@ -5855,9 +5855,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
             }           
             
-            ShiftRoster shiftRoster = new ShiftRoster(shiftId, shiftType, shiftDepartment, shiftDoctorAssigned, workingHours, shiftScheduleDate);            
+            ShiftRoster shiftRoster = new ShiftRoster(shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate);            
             FileManager.updateData(false, shiftRoster.getShiftId(), shiftRoster.getShiftHeader(), shiftRoster.shiftArrayList(), FilePath.SHIFT_ROSTER.get(), null, "Shift created successfully!");
-            //addShift.addShift(shiftId, shiftData);
             add_shift_dialog.dispose();
             
             //clear all input
@@ -6334,11 +6333,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftType = cb_shift_type1.getSelectedItem().toString();
         String workingHour = lb_working_hour1.getText();        
         String shiftDepartment = lb_modify_shift_department.getText();
-        String shiftDoctorAssigned = cb_modify_shift_doctor_assigned.getSelectedItem().toString();        
+        String shiftDoctorId = cb_modify_shift_doctor_assigned.getSelectedItem().toString().split("-")[0].trim();
+        String shiftDoctorAssigned = cb_modify_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date1.getValue());
         
         String[] originalData = shiftRosterObj.getOriginalData();
-        String[] shiftData = {selectedShiftId, shiftType, shiftDepartment, shiftDoctorAssigned, workingHour, shiftScheduleDate};
+        String[] shiftData = {selectedShiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHour, shiftScheduleDate};
         //if data is not modified, don't save
         if (Arrays.equals(originalData, shiftData)) {
             return;
@@ -7076,7 +7076,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JDialog modify_department_dialog;
     private javax.swing.JPanel modify_shift_pane;
     private javax.swing.JPanel pn_appointment_status_chart;
-    private javax.swing.JPanel pn_doctor_performance;
+    private javax.swing.JPanel pn_doctor_performance_chart;
     private javax.swing.JPanel pn_dpt_details;
     private javax.swing.JPanel pn_dpt_details1;
     private javax.swing.JPanel pn_monthly_patient_visit_chart;

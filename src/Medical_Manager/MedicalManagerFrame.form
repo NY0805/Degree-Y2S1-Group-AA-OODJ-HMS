@@ -7240,7 +7240,6 @@
                                           <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="jLabel23" alignment="0" min="-2" max="-2" attributes="0"/>
-                                              <Component id="jLabel24" alignment="0" min="-2" max="-2" attributes="0"/>
                                               <Component id="jLabel27" min="-2" max="-2" attributes="0"/>
                                               <Component id="jLabel28" min="-2" max="-2" attributes="0"/>
                                               <Group type="103" alignment="0" groupAlignment="1" attributes="0">
@@ -7260,16 +7259,16 @@
                                               <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
                                                   <Component id="pn_monthly_patient_visit_chart" alignment="0" max="32767" attributes="0"/>
                                                   <Component id="pn_patient_distribution_chart" alignment="0" pref="708" max="32767" attributes="0"/>
-                                                  <Component id="pn_doctor_performance" alignment="0" pref="708" max="32767" attributes="0"/>
+                                                  <Component id="pn_doctor_performance_chart" alignment="0" pref="708" max="32767" attributes="0"/>
                                                   <Group type="102" alignment="0" attributes="0">
-                                                      <Component id="pn_rating_overview_chart" min="-2" pref="336" max="-2" attributes="0"/>
-                                                      <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                                                       <Group type="103" groupAlignment="0" attributes="0">
-                                                          <Group type="102" attributes="0">
-                                                              <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
-                                                              <Component id="pn_appointment_status_chart" min="-2" pref="340" max="-2" attributes="0"/>
-                                                          </Group>
+                                                          <Component id="pn_rating_overview_chart" alignment="0" min="-2" pref="336" max="-2" attributes="0"/>
+                                                          <Component id="jLabel24" alignment="0" min="-2" max="-2" attributes="0"/>
+                                                      </Group>
+                                                      <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
+                                                      <Group type="103" groupAlignment="0" attributes="0">
                                                           <Component id="jLabel25" min="-2" max="-2" attributes="0"/>
+                                                          <Component id="pn_appointment_status_chart" min="-2" pref="340" max="-2" attributes="0"/>
                                                       </Group>
                                                   </Group>
                                               </Group>
@@ -7310,7 +7309,7 @@
                                           <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                                           <Component id="jLabel28" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
-                                          <Component id="pn_doctor_performance" min="-2" max="-2" attributes="0"/>
+                                          <Component id="pn_doctor_performance_chart" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                                           <Component id="jLabel27" min="-2" max="-2" attributes="0"/>
                                           <EmptySpace max="-2" attributes="0"/>
@@ -7668,7 +7667,7 @@
                                     <Property name="text" type="java.lang.String" value="Patient Distribution"/>
                                   </Properties>
                                 </Component>
-                                <Container class="javax.swing.JPanel" name="pn_doctor_performance">
+                                <Container class="javax.swing.JPanel" name="pn_doctor_performance_chart">
                                   <Properties>
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="ff" green="ff" red="ff" type="rgb"/>

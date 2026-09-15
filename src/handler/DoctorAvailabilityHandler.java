@@ -31,9 +31,10 @@ public class DoctorAvailabilityHandler {
                 row[0],  // id
                 row[1],  // shiftType
                 row[2],  // shiftDepartment
-                row[3],  // shiftDoctorAssigned
-                row[4],  // shiftHours
-                row[5]   // shiftScheduleDate
+                row[3],  // shiftDoctorId
+                row[4],  // shiftDoctorAssigned
+                row[5],  // shiftHours
+                row[6]   // shiftScheduleDate
             );
             shifts.add(shift);
         }

@@ -10,6 +10,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Paint;
+import java.text.DecimalFormat;
 import javax.swing.JPanel;
 
 import org.jfree.chart.*;
@@ -87,8 +88,7 @@ public class ChartHandler {
             
         }
 
-        JFreeChart chart = ChartFactory.createBarChart(
-                title, xAxisLabel, yAxisLabel, dataset, PlotOrientation.VERTICAL, false, false, false);
+        JFreeChart chart = ChartFactory.createBarChart(title, xAxisLabel, yAxisLabel, dataset, PlotOrientation.VERTICAL, false, false, false);
 
         //chart settings
         CategoryPlot barplot = chart.getCategoryPlot();
@@ -135,6 +135,58 @@ public class ChartHandler {
         renderer.setBarPainter(new StandardBarPainter());
         renderer.setMaximumBarWidth(0.15); //width of bar
         renderer.setShadowVisible(false); //remove shadow
+        barplot.setRenderer(renderer);
+
+        //display chart
+        ChartPanel chartPanel = new ChartPanel(chart);   
+        if (chartSize != null) {
+            chartPanel.setPreferredSize(chartSize);
+        }
+        panel.removeAll();
+        panel.setLayout(new BorderLayout());
+        panel.add(chartPanel, BorderLayout.CENTER);
+        panel.doLayout();
+        panel.revalidate();
+        panel.repaint();
+    }
+    
+    //grouped bar chart
+    public static void createChart(JPanel panel, String title, String xAxisLabel, String yAxisLabel, 
+            String[] categories, double[][] values, String[] seriesName, Color[] colors, Dimension chartSize) {
+        
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+        for (int i = 0; i < seriesName.length; i++) {
+            for (int j = 0; j < categories.length; j++) {
+                dataset.addValue(values[i][j], seriesName[i], categories[j]);
+            }
+        }
+        
+        JFreeChart chart = ChartFactory.createBarChart(title, xAxisLabel, yAxisLabel, dataset, PlotOrientation.HORIZONTAL, true, false, false);
+        
+        CategoryPlot barplot = chart.getCategoryPlot();
+        barplot.setBackgroundPaint(Color.WHITE);
+        barplot.setOutlineVisible(false);
+        barplot.setRangeGridlinePaint(Color.LIGHT_GRAY);
+        barplot.getDomainAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
+        barplot.getRangeAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
+        
+        //set x-axis as percentage
+        NumberAxis xAxis = (NumberAxis) barplot.getRangeAxis();
+        xAxis.setRange(0, 100);
+        xAxis.setTickUnit(new NumberTickUnit(10));
+        xAxis.setNumberFormatOverride(new DecimalFormat("0'%'"));
+        
+        BarRenderer renderer = new BarRenderer() {
+            @Override
+            public Paint getItemPaint(int row, int column) {
+                return colors[row];
+            }
+        };
+        
+        renderer.setBarPainter(new StandardBarPainter());
+        renderer.setMaximumBarWidth(0.15); //width of bar
+        renderer.setShadowVisible(false); //remove shadow
+        //renderer.setItemMargin(0.10); //grouped bars
         barplot.setRenderer(renderer);
 
         //display chart

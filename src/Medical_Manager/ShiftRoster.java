@@ -27,8 +27,8 @@ import util.TableLoader;
  * @author user
  */
 public class ShiftRoster {
-    private String id, shiftType, shiftDepartment, shiftDoctorAssigned, shiftHours, shiftScheduleDate;
-    private static final String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor Assigned", "Working Hours", "Schedule Date"};
+    private String id, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, shiftHours, shiftScheduleDate;
+    private static final String[] headers = {"Shift ID", "Shift Type", "Department", "Doctor ID", "Doctor Assigned", "Working Hours", "Schedule Date"};
     private JTable shiftRosterTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> shiftTableSorter;        
@@ -36,10 +36,11 @@ public class ShiftRoster {
     private String[] originalData;
 
     //constructor
-    public ShiftRoster(String id, String shiftType, String shiftDepartment, String shiftDoctorAssigned, String shiftHours, String shiftScheduleDate) {
+    public ShiftRoster(String id, String shiftType, String shiftDepartment, String shiftDoctorId, String shiftDoctorAssigned, String shiftHours, String shiftScheduleDate) {
         this.id = id;
         this.shiftType = shiftType;
         this.shiftDepartment = shiftDepartment;
+        this.shiftDoctorId = shiftDoctorId;
         this.shiftDoctorAssigned = shiftDoctorAssigned;
         this.shiftHours = shiftHours;
         this.shiftScheduleDate = shiftScheduleDate;
@@ -77,6 +78,10 @@ public class ShiftRoster {
     
     public String getShiftDepartment() {
         return shiftDepartment;
+    }
+    
+    public String getShiftDoctorId() {
+        return shiftDoctorId;
     }
     
     public String getShiftDoctorAssigned() {
@@ -117,6 +122,7 @@ public class ShiftRoster {
             id,
             shiftType,
             shiftDepartment,
+            shiftDoctorId,
             shiftDoctorAssigned,
             shiftHours,
             shiftScheduleDate
@@ -182,7 +188,7 @@ public class ShiftRoster {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
                     if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-") && doctorRow[5].equals(currentManagerId)) {
-                        doctors.add(doctorRow[1]);
+                        doctors.add(doctorRow[0] + "-" + doctorRow[1]);
                     }
                 }
             }

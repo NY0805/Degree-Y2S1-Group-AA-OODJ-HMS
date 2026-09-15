@@ -1,1 +1,7 @@
-
+Lab Request ID: LR880
+Patient ID: null
+Requested By: DT031
+Report Type: Blood Sugar Test
+Priority: Normal
+Remarks: testinggg
+--------------------------------------------------

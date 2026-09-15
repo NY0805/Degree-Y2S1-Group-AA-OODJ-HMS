@@ -215,13 +215,13 @@ public class ReportHandler {
         int cancelled = 0;
 
         for(String[] row : data) {
-            if (row[5].equals("Completed")) {
+            if (row[6].equals("Completed")) {
                 completed ++;
 
-            } else if (row[5].equals("Pending")) {
+            } else if (row[6].equals("Pending")) {
                 pending ++;
 
-            } else if (row[5].equals("Cancelled")) {
+            } else if (row[6].equals("Cancelled")) {
                 cancelled ++;
 
             }
@@ -275,5 +275,92 @@ public class ReportHandler {
             new Color[]{new Color(0xb8a4d9), new Color(0x9b8afb), new Color(0x7c83fd), new Color(0x5b8def), new Color(0x3f72e5)},
             null
         );
+    }
+    
+    //doctor performance
+    public static void doctorPerformanceChart(JPanel pn_doctor_performance_chart, String currentManagerId) throws IOException {
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        ArrayList<String[]> history = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+        ArrayList<String[]> feedbacks = FileManager.readFile(FilePath.FEEDBACK.get());
+        ArrayList<String[]> attendances = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+        ArrayList<String[]> doctorManaged = new ArrayList<>();
+        ArrayList<String[]> patients = new ArrayList<>();
+        
+        for (String[] user : users) {
+            if (user[1].equals("Patient")) {
+                patients.add(user);
+            }
+        }
+        for (String[] doctor : doctors) {
+            if (doctor[5].equals(currentManagerId)) {
+                doctorManaged.add(doctor);
+            }
+        }
+        
+        double[] patientsSeenPercentage = new double[doctorManaged.size()];
+        double[] avgRatingPercentage = new double[doctorManaged.size()];
+        double[] avgAttendancePercentage = new double[doctorManaged.size()];
+        String[] doctorNames = new String[doctorManaged.size()];
+
+        for (int i = 0; i < doctorManaged.size(); i++) {
+            String[] doctor = doctorManaged.get(i);
+            String doctorId = doctor[0];
+            String doctorName = doctor[1];
+            
+            //PATIENT SEEN
+            ArrayList<String> patientSeen = new ArrayList<>();
+            for (String[] his : history) {
+                String patientId = his[2];
+                String historyDoctorId = his[1];
+                if (historyDoctorId.equals(doctorId)) {
+                    if (!patientSeen.contains(patientId)) {
+                        patientSeen.add(patientId);
+                    }
+                }
+            }            
+            double patientSeenPercentage = 0;
+            if (!patients.isEmpty()) {
+                patientSeenPercentage = ((double)patientSeen.size() / patients.size()) * 100;
+            }
+            patientsSeenPercentage[i] = patientSeenPercentage;
+            
+            //AVERAGE RATING
+            Integer totalRating = 0;
+            double avgRating = 0;
+            for (String[] feedback : feedbacks) {
+                if (feedback[4].equals(doctorId)) {
+                    avgRating += Integer.parseInt(feedback[5]);
+                }
+            }
+            double ratingPercentage = (avgRating / 5) * 100;
+            avgRatingPercentage[i] = ratingPercentage;
+            
+            
+            //AVERAGE ATTENDANCE
+            double avgAttendance = 0;
+            Integer totalAttendance = 0;
+            for (String[] attendance : attendances) {
+                if (attendance[3].equals(doctorId)) {
+                    if (attendance[1].equals("Leave")) {
+                        avgAttendance += 1;
+                    }
+                    totalAttendance += 1;
+                }
+            }
+            double attendancePercentage = (avgAttendance / totalAttendance) * 100;
+            avgAttendancePercentage[i] = attendancePercentage;
+        }
+        
+        ChartHandler.createChart(
+            pn_doctor_performance_chart, 
+            null, 
+            "Doctor", 
+            "Percentage (%)", 
+            String[] categories, 
+            double[][] values, 
+            String[] seriesName, 
+            Color[] colors, 
+            Dimension chartSize);
     }
 }
