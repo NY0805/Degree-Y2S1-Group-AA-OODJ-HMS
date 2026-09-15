@@ -57,8 +57,8 @@ public class Exporter {
         if (file.exists()) {
             int result = JOptionPane.showConfirmDialog(
                 null,
-                "File already exists. Do you want to overwrite it?",
-                "Confirm Overwrite",
+                "File already exists. Do you want to replace it?",
+                "Confirm Replace",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.WARNING_MESSAGE
             );

@@ -106,9 +106,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         selectTableRowToDisplay();
         searchBarAutoSearch();        
         
-        // set window icon
-        //ImageIcon icon = new ImageIcon("src/images/logo.png");
-        //setIconImage(icon.getImage());        
+        //window settings      
         setLocationRelativeTo(null); // set the window to center        
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         
@@ -754,9 +752,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 checkup_search.setText("");
                 cb_checkup_dpt_category.setSelectedIndex(0);
                 cb_checkup_status.setSelectedIndex(0);
+                
                 checkup_details_pane.setVisible(false);
                 table_checkup_scrollpane.getVerticalScrollBar().setValue(0);
                 checkup_add_pane.getVerticalScrollBar().setValue(0);
+                btn_save_modify_checkup.setVisible(false);
+                btn_delete_checkup.setVisible(false);
+                btn_cancel_modify_checkup.setVisible(false);
             }
             case "assessment" -> {
                 tf_ass_name.setText("");
@@ -767,9 +769,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 
                 assessment_search.setText("");
                 cb_ass_status.setSelectedIndex(0);
+                
                 assessment_details_pane.setVisible(false);
                 table_ass_scrollpane.getVerticalScrollBar().setValue(0);
                 assessment_add_pane.getVerticalScrollBar().setValue(0);
+                btn_save_modify_assessment.setVisible(false);
+                btn_delete_assessment.setVisible(false);
+                btn_cancel_modify_assessment.setVisible(false);
             }
             case "leave" -> {
                 cb_leave_type.setSelectedIndex(0);

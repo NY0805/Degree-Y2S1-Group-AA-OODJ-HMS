@@ -32,7 +32,7 @@ public class ShiftExporter extends Exporter {
         super(filename);
     }
     
-    public boolean hasData(String currentManagerId, String department, String doctor, String shiftType, LocalDate startDate, LocalDate endDate) {
+    public boolean hasData(String currentManagerId, String shiftType, String doctor, String department, LocalDate startDate, LocalDate endDate) {
         try {
             ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
             ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
