@@ -1,8 +1,13 @@
-Record ID: MH001
-Patient ID: PA369
+History ID: MH157
 Doctor ID: DT031
-Date: 2026-09-14
-Diagnosis: General Checkup
-Prescription: None
-Doctor Notes: Patient is in stable condition.
+Patient ID: PT002
+DateTime: 15/09/2026 22:53
+Blood Pressure: 120/80
+Temperature: 38.0
+Heart Rate: 100
+Notes: Take more break, drink 1 cup of water a day.
+Rx: Paracetamol 500mg tablet
+Sig: Take 1 tablet every 6 hours as needed for fever
+Disp: 20 tablets
+Rf: 0
 --------------------------------------------------
