@@ -145,6 +145,7 @@ public class ChartHandler {
         panel.removeAll();
         panel.setLayout(new BorderLayout());
         panel.add(chartPanel, BorderLayout.CENTER);
+        panel.doLayout();
         panel.revalidate();
         panel.repaint();
     }

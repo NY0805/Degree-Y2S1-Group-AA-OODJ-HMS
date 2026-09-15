@@ -6,13 +6,14 @@ package FileExport;
 
 import com.itextpdf.kernel.colors.ColorConstants;
 import com.itextpdf.kernel.colors.DeviceRgb;
-import com.itextpdf.layout.Document;
 import com.itextpdf.layout.element.Cell;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.properties.TextAlignment;
 import com.itextpdf.layout.properties.UnitValue;
 import handler.FinanceHandler;
+import java.awt.Desktop;
+import javax.swing.JOptionPane;
 
 /**
  * Exports the finance ledger (income/expenses with categories) + totals as a PDF.
@@ -51,5 +52,9 @@ public class FinanceExporter extends Exporter {
         }
         document.add(table);
         document.close();
+        JOptionPane.showMessageDialog(null, "PDF exported successfully!"); 
+        if (Desktop.isDesktopSupported()) {
+            Desktop.getDesktop().open(selectedFile);
+        }
     }
 }

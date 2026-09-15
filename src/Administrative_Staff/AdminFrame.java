@@ -124,7 +124,7 @@ public class AdminFrame extends javax.swing.JFrame {
             IncomeValueLbl.setText(String.format("RM %,.2f", FinanceHandler.getTotalIncome()));
             ExpensesValueLbl.setText(String.format("RM %,.2f", FinanceHandler.getTotalExpenses()));
         } catch (IOException ex) {
-            System.err.println("Finance metrics failed: " + ex.getMessage());
+            System.out.println("Finance metrics failed: " + ex.getMessage());
         }
     }
 

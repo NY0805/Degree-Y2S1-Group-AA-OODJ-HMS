@@ -204,6 +204,7 @@ public class ReportHandler {
         );
     }
     
+    
     //HOSPITAL METRICS TAB
     //appointment status chart
     public static void appointmentStatusBarChart(JPanel pn_appointment_status_chart) throws IOException {

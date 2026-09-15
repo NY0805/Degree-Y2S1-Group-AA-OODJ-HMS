@@ -11,14 +11,12 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.properties.TextAlignment;
 import com.itextpdf.layout.properties.UnitValue;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Locale;
+import handler.FinanceHandler;
+import handler.ReportHandler;
+import java.awt.Desktop;
 import javax.swing.JCheckBox;
-import model.FilePath;
-import util.FileManager;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 /**
  *
@@ -30,24 +28,59 @@ public class ReportExporter extends Exporter {
         super(filename);
     }
     
-    public void createShiftPdf(JCheckBox checkTransactionList, JCheckBox checkRevenueSummary, JCheckBox checkRevenueTrend) throws Exception {
+    public void createRevenueExpensesPdf(JCheckBox checkTransactionList, JCheckBox checkRevenueSummary, JCheckBox checkRevenueTrend,
+            JPanel revenueSummary, JPanel revenueTrend) throws Exception {
+        
         addTitle("Financial Report Overview");
         
-        Table table = new Table(6);
-        table.setWidth(UnitValue.createPercentValue(100));  //ensure table width expand to fit page margin
-
         if (checkTransactionList.isSelected()) {
-            FinanceExporter transactionRecords = new FinanceExporter("Financial Report.pdf");
-            transactionRecords.createFinancePdf("Transaction Records");
+            Paragraph totals = new Paragraph(
+                "Total Revenue: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome()) +
+                "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses()));
+            totals.setBold();
+            totals.setTextAlignment(TextAlignment.CENTER);
+            totals.setFontColor(new DeviceRgb(13,59,102));
+            document.add(totals);
+            document.add(new Paragraph(""));
+
+            document.add(new Paragraph("Transaction Records" + "\n").setBold());
+            Table table = new Table(6);
+            table.setWidth(UnitValue.createPercentValue(100));
+            String[] headers = {"ID", "Type", "Category", "Description", "Amount (RM)", "Date"};
+            DeviceRgb headerColor = new DeviceRgb(70, 179, 156);
+            for (String h : headers) {
+                table.addHeaderCell(new Cell().add(new Paragraph(h).setBold())
+                        .setBackgroundColor(headerColor).setFontColor(ColorConstants.WHITE)
+                        .setTextAlignment(TextAlignment.CENTER));
+            }
+            int i = 0;
+            for (String[] rec : FinanceHandler.getAllTransactions()) {
+                DeviceRgb rowColor = (i++ % 2 == 0) ? new DeviceRgb(245, 248, 247) : new DeviceRgb(230, 240, 236);
+                for (String val : new String[]{rec[0], rec[1], rec[2], rec[3], rec[4], rec[5]}) {
+                    table.addCell(new Cell().add(new Paragraph(val)).setBackgroundColor(rowColor).setPadding(5));
+                }
+            }
             document.add(table);
+            document.add(new Paragraph().setMarginBottom(30));
         }
         
         if (checkRevenueSummary.isSelected()) {
+            ReportHandler.revenueSummaryBarChart(revenueSummary, true);
+            addPanelToPdf("Income Summary", revenueSummary);
             
+            ReportHandler.revenueSummaryBarChart(revenueSummary, false);
+            addPanelToPdf("Expenses Summary", revenueSummary);
         }
-       
+        
+        if (checkRevenueTrend.isSelected()) {
+            addPanelToPdf("Monthly Revenue Trend", revenueTrend);
+        }
             
         document.close();
+        JOptionPane.showMessageDialog(null, "PDF exported successfully!"); 
+        if (Desktop.isDesktopSupported()) {
+            Desktop.getDesktop().open(selectedFile);
+        }
                     
         
     }

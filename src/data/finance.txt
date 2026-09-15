@@ -42,7 +42,7 @@ Transaction ID: FN539
 Type: Income
 Category: Other Income
 Description: Consultation revenue test
-Amount (RM): 130
+Amount (RM): 130.00
 Date: 14/03/2026
 Recorded By: AD123
 --------------------------------------------------
