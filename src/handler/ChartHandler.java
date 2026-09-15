@@ -4,8 +4,10 @@
  */
 package handler;
 
+import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Paint;
 import javax.swing.JPanel;
@@ -13,12 +15,16 @@ import javax.swing.JPanel;
 import org.jfree.chart.*;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
+import org.jfree.chart.axis.CategoryAxis;
+import org.jfree.chart.axis.CategoryLabelPositions;
 import org.jfree.chart.axis.NumberAxis;
+import org.jfree.chart.axis.NumberTickUnit;
 import org.jfree.chart.labels.StandardPieSectionLabelGenerator;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.plot.PiePlot;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.renderer.category.BarRenderer;
+import org.jfree.chart.renderer.category.LineAndShapeRenderer;
 import org.jfree.chart.renderer.category.StandardBarPainter;
 import org.jfree.data.category.DefaultCategoryDataset;
 import org.jfree.data.general.DefaultPieDataset;
@@ -68,11 +74,17 @@ public class ChartHandler {
     
     //bar chart
     public static void createChart(JPanel panel, String title, String xAxisLabel, String yAxisLabel,
-            String[] categories, int[] valuesForEachCategory, Color[] colors) {
+            String[] categories, int[] intForEachCategory, double[] doubleForEachCategory, Color[] colors, Dimension chartSize) {
         
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         for (int i = 0; i < categories.length; i++) {
-            dataset.addValue(valuesForEachCategory[i], "", categories[i]); //"" is the legend
+            if (intForEachCategory != null) {
+                dataset.addValue(intForEachCategory[i], "", categories[i]); //"" is the legend
+            }
+            if (doubleForEachCategory != null) {
+                dataset.addValue(doubleForEachCategory[i], "", categories[i]);
+            }
+            
         }
 
         JFreeChart chart = ChartFactory.createBarChart(
@@ -91,7 +103,27 @@ public class ChartHandler {
             NumberAxis yAxis = (NumberAxis) barplot.getRangeAxis();
             yAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
         }
-
+        
+        if (xAxisLabel.equals("Income Category") || xAxisLabel.equals("Expenses Category")) {    
+            //set y axis max. value based on txt, and set the stepsize to 100
+            NumberAxis yAxis = (NumberAxis) barplot.getRangeAxis();            
+            double max = 0;
+            for (double value : doubleForEachCategory) {
+                if (value > max) {
+                    max = value;
+                }
+            }
+            double upper = Math.ceil(max / 100) * 100;
+            yAxis.setRange(0, upper);
+            yAxis.setTickUnit(new NumberTickUnit(100));
+            
+            //tilt  the category labels to fully seen
+            CategoryAxis xAxis = (CategoryAxis) barplot.getDomainAxis();
+            xAxis.setCategoryLabelPositions(
+                CategoryLabelPositions.createUpRotationLabelPositions(Math.PI / 4) //6 = 30°, 4 = 45°, 3 = 60°
+            );
+        }
+        
         //customize bars
         BarRenderer renderer = new BarRenderer() {
             @Override
@@ -106,7 +138,10 @@ public class ChartHandler {
         barplot.setRenderer(renderer);
 
         //display chart
-        ChartPanel chartPanel = new ChartPanel(chart);
+        ChartPanel chartPanel = new ChartPanel(chart);   
+        if (chartSize != null) {
+            chartPanel.setPreferredSize(chartSize);
+        }
         panel.removeAll();
         panel.setLayout(new BorderLayout());
         panel.add(chartPanel, BorderLayout.CENTER);
@@ -114,4 +149,52 @@ public class ChartHandler {
         panel.repaint();
     }
     
+    //line chart
+    public static void createChart(JPanel panel, String title, String xAxisLabel, 
+            String yAxisLabel, String[] xValues, double[][] yValues, String[] seriesName, Dimension chartSize) {
+
+        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+
+        for (int i = 0; i < seriesName.length; i++) {
+            for (int j  =0; j < xValues.length; j++) {
+                dataset.addValue(yValues[i][j], seriesName[i], xValues[j]);
+            }
+        }
+
+        JFreeChart chart = ChartFactory.createLineChart(title, xAxisLabel, yAxisLabel, dataset, PlotOrientation.VERTICAL, true, false, false);
+        CategoryPlot plot = chart.getCategoryPlot();
+
+        plot.setBackgroundPaint(Color.WHITE);
+        plot.setOutlineVisible(false);
+        plot.setRangeGridlinePaint(Color.LIGHT_GRAY);
+        plot.getDomainAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
+        plot.getRangeAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
+
+        LineAndShapeRenderer renderer = new LineAndShapeRenderer();
+        
+        Color[] colors = {
+            new Color(0x1565C0),  // Deep Blue
+            new Color(0xEF6C00),  // Deep Orange
+            new Color(0x2E7D32),  // Deep Green
+            new Color(0x6A1B9A),  // Deep Purple
+            new Color(0x00838F)   // Dark Cyan
+        };
+        
+        for (int i = 0; i < seriesName.length; i++) {
+            renderer.setSeriesPaint(i, colors[i % colors.length]);  //set line color, 0 means first series
+            renderer.setSeriesStroke(i, new BasicStroke(2.5f));     //set line thickness
+        }
+        renderer.setDefaultShapesVisible(false);                    //don't show points
+        plot.setRenderer(renderer);
+
+        ChartPanel chartPanel = new ChartPanel(chart);
+        if (chartSize != null) {
+            chartPanel.setPreferredSize(chartSize);
+        }
+        panel.removeAll();
+        panel.setLayout(new BorderLayout());
+        panel.add(chartPanel, BorderLayout.CENTER);
+        panel.revalidate();
+        panel.repaint();
+    }
 }

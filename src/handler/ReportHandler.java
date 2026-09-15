@@ -5,10 +5,12 @@
 package handler;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.TreeSet;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
@@ -40,6 +42,7 @@ public class ReportHandler {
         return transactionTableSorter;
     }
     
+    //TRANSACTION TAB
     //update background color of revenue toggle button
     public static void updateRevenueToggleColor(JToggleButton monthly_button, JToggleButton yearly_button) {
         if (monthly_button.isSelected()) {
@@ -60,7 +63,7 @@ public class ReportHandler {
         }
     }
     
-        //update revenue
+    //update revenue
     public static void updateRevenue(JLabel revenueToDate, JLabel revenueToday, JLabel expensesToDate) throws IOException {
         ArrayList<String[]> transactions = FileManager.readFile(FilePath.FINANCE.get());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyy");
@@ -84,79 +87,192 @@ public class ReportHandler {
         expensesToDate.setText("RM " + String.valueOf(String.format("%.2f", valueExpensesToDate)));
     }
 
-    
-    //appointment status chart
-    public static void appointmentStatusBarChart(JPanel pn_appointment_status_chart) {
-        try {
-            ArrayList<String[]> data = FileManager.readFile(FilePath.APPOINTMENT.get());
-            
-            int completed = 0;
-            int pending = 0;
-            int cancelled = 0;
-            
-            for(String[] row : data) {
-                if (row[5].equals("Completed")) {
-                    completed ++;
-
-                } else if (row[5].equals("Pending")) {
-                    pending ++;
-
-                } else if (row[5].equals("Cancelled")) {
-                    cancelled ++;
-
+    //revenue summary chart
+    public static void revenueSummaryBarChart(JPanel pn_summary_chart, boolean isRevenue) throws IOException {
+        ArrayList<String[]> data = FileManager.readFile(FilePath.FINANCE.get());
+        
+        double consultationFee = 0;
+        double medicationFee = 0;
+        double insuranceClaim = 0;
+        double donation = 0;
+        double otherIncome = 0;
+        
+        double staffSalary = 0;
+        double medicationSupply = 0;
+        double assetPurchase = 0;
+        double equipmentMaintenance = 0;
+        double utilities = 0;
+        double otherExpenses = 0;
+        
+        for (String[] row : data) {
+            String category = row[2].toLowerCase();
+            if (row[1].equals("Income")) {
+                switch(category) {
+                    case "consultation fee" -> consultationFee += Double.parseDouble(row[4]);
+                    case "medication fee" -> medicationFee += Double.parseDouble(row[4]);
+                    case "insurance claims" -> insuranceClaim += Double.parseDouble(row[4]);
+                    case "donation" -> donation += Double.parseDouble(row[4]);
+                    case "other income" -> otherIncome += Double.parseDouble(row[4]);
                 }
             }
-            
-            ChartHandler.createChart(
-                    pn_appointment_status_chart,
-                    null,
-                    "Appointment Status",
-                    "Number of Patients",
-                    new String[]{"Completed", "Pending", "Cancelled"},
-                    new int[]{completed, pending, cancelled},
-                    new Color[]{new Color(0x6bcb9f), new Color(0xe88b9c), new Color(0xa99be8)}
-            );
-        } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
+            if (row[1].equals("Expense")) {
+                switch(category) {
+                    case "staff salary" -> staffSalary += Double.parseDouble(row[4]);
+                    case "medication supply" -> medicationSupply += Double.parseDouble(row[4]);
+                    case "asset purchase" -> assetPurchase += Double.parseDouble(row[4]);
+                    case "equipment maintenance" -> equipmentMaintenance += Double.parseDouble(row[4]);
+                    case "utilities" -> utilities += Double.parseDouble(row[4]);
+                    case "other expense" -> otherExpenses += Double.parseDouble(row[4]);
+                }
+            }
         }
+        
+        String title = "";
+        String[] categories = null;
+        double[] values = null;
+        Color[] colors = null;
+
+        if (isRevenue) {
+            title = "Income Category";
+            categories = new String[]{"Consultation Fee", "Medication Fee", "Insurance Claims", "Donation", "Other Income"};
+
+            values = new double[]{consultationFee, medicationFee, insuranceClaim, donation, otherIncome};
+            colors = new Color[] {new Color(0x46b39c), new Color(0xffc154), new Color(0xec6b56), new Color(0x5b9bd5), new Color(0x9966cc)};
+        } else {
+            title = "Expenses Category";
+            categories = new String[]{"Staff Salary", "Medication Supply", "Asset Purchase", "Equipment Maintenance", "Utilities", "Other Expenses"};
+
+            values = new double[]{staffSalary, medicationSupply, assetPurchase, equipmentMaintenance, utilities, otherExpenses};
+            colors = new Color[] {new Color(0x2a9d8f), new Color(0xe76f51), new Color(0xe9c46a), new Color(0x264653), new Color(0xf4a261), new Color(0x8ab17d)};
+        }
+        
+        ChartHandler.createChart(pn_summary_chart, null, title, "Amount (RM)", categories, null, values, colors, new Dimension(711, 350));
+    }
+    
+    //monthly revenue trend chart
+    public static void monthlyRevenueTrendLineChart(JPanel pn_monthly_revenue_trend_chart) throws IOException {
+        ArrayList<String[]> data = FileManager.readFile(FilePath.FINANCE.get());
+        TreeSet<Integer> years = new TreeSet<>();
+        
+        for (String[] row : data) {
+            if (row[1].equals("Income")) {
+                String date = row[5];
+                double amount = Double.parseDouble(row[4]);
+                LocalDate formattedDate = LocalDate.parse(date, DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                years.add(formattedDate.getYear());
+            }
+        }
+        
+        //just select the latest 3 years to display
+        while (years.size() > 3) {
+            years.pollFirst();  //pollFirst() remove the smallest year until it left only 3 years
+        }
+        
+        String[] seriesName = new String[years.size()];
+        int index = 0;
+        for (Integer year : years) {
+            seriesName[index] = String.valueOf(year);
+            index++;
+        }
+        
+        double[][] monthlyRevenue = new double[years.size()][12];
+        for(String[] row : data) {
+            if (row[1].equals("Income")) {
+                String date = row[5];
+                double amount = Double.parseDouble(row[4]);
+                LocalDate formattedDate = LocalDate.parse(date, DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                int year = formattedDate.getYear();
+                int month = formattedDate.getMonthValue();
+                
+                for (int i = 0; i < seriesName.length; i++) {
+                    if (year == Integer.parseInt(seriesName[i])) {
+                        monthlyRevenue[i][month - 1] += amount;
+                    }
+                }
+            }
+        }
+        
+        ChartHandler.createChart(
+            pn_monthly_revenue_trend_chart, 
+            null, 
+            "Months", 
+            "Amount (RM)", 
+            new String[] {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Noc", "Dec"}, 
+            monthlyRevenue,
+            seriesName,
+            new Dimension(711, 275)
+        );
+    }
+    
+    //HOSPITAL METRICS TAB
+    //appointment status chart
+    public static void appointmentStatusBarChart(JPanel pn_appointment_status_chart) throws IOException {
+        ArrayList<String[]> data = FileManager.readFile(FilePath.APPOINTMENT.get());
+            
+        int completed = 0;
+        int pending = 0;
+        int cancelled = 0;
+
+        for(String[] row : data) {
+            if (row[5].equals("Completed")) {
+                completed ++;
+
+            } else if (row[5].equals("Pending")) {
+                pending ++;
+
+            } else if (row[5].equals("Cancelled")) {
+                cancelled ++;
+
+            }
+        }
+
+        ChartHandler.createChart(
+            pn_appointment_status_chart,
+            null,
+            "Appointment Status",
+            "Number of Patients",
+            new String[]{"Completed", "Pending", "Cancelled"},
+            new int[]{completed, pending, cancelled},
+            null,
+            new Color[]{new Color(0x6bcb9f), new Color(0xe88b9c), new Color(0xa99be8)},
+            null
+        );
     }
     
     //rating overview
-    public static void ratingOverviewBarChart(JPanel pn_rating_overview_chart) {
-        try {
-            ArrayList<String[]> data = FileManager.readFile(FilePath.FEEDBACK.get());
+    public static void ratingOverviewBarChart(JPanel pn_rating_overview_chart) throws IOException {
+        ArrayList<String[]> data = FileManager.readFile(FilePath.FEEDBACK.get());
             
-            int rating1 = 0;
-            int rating2 = 0;
-            int rating3 = 0;
-            int rating4 = 0;
-            int rating5 = 0;
-            
-            for(String[] row : data) {
-                if (row[5].equals("1")) {
-                    rating1 ++;
-                } else if (row[5].equals("2")) {
-                    rating2 ++;
-                } else if (row[5].equals("3")) {
-                    rating3 ++;
-                } else if (row[5].equals("4")) {
-                    rating4 ++;
-                } else if (row[5].equals("5")) {
-                    rating5 ++;
-                }
+        int rating1 = 0;
+        int rating2 = 0;
+        int rating3 = 0;
+        int rating4 = 0;
+        int rating5 = 0;
+
+        for(String[] row : data) {
+            if (row[5].equals("1")) {
+                rating1 ++;
+            } else if (row[5].equals("2")) {
+                rating2 ++;
+            } else if (row[5].equals("3")) {
+                rating3 ++;
+            } else if (row[5].equals("4")) {
+                rating4 ++;
+            } else if (row[5].equals("5")) {
+                rating5 ++;
             }
-            
-            ChartHandler.createChart(
-                    pn_rating_overview_chart,
-                    null,
-                    "Rating",
-                    "Number of Patients",
-                    new String[]{"1 star", "2 star", "3 star", "4 star", "5 star"},
-                    new int[]{rating1, rating2, rating3, rating4, rating5},
-                    new Color[]{new Color(0xb8a4d9), new Color(0x9b8afb), new Color(0x7c83fd), new Color(0x5b8def), new Color(0x3f72e5)}
-            );
-        } catch (IOException e) {
-            System.err.println("Error: " + e.getMessage());
         }
+
+        ChartHandler.createChart(
+            pn_rating_overview_chart,
+            null,
+            "Rating",
+            "Number of Patients",
+            new String[]{"1 star", "2 star", "3 star", "4 star", "5 star"},
+            new int[]{rating1, rating2, rating3, rating4, rating5},
+            null,
+            new Color[]{new Color(0xb8a4d9), new Color(0x9b8afb), new Color(0x7c83fd), new Color(0x5b8def), new Color(0x3f72e5)},
+            null
+        );
     }
 }

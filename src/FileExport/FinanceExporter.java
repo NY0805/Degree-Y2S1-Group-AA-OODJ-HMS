@@ -19,15 +19,15 @@ import handler.FinanceHandler;
  */
 public class FinanceExporter extends Exporter {
 
-    public FinanceExporter(Document document) {
-        super(document);
+    public FinanceExporter(String filename) {
+        super(filename);
     }
 
-    public void createFinancePdf() throws Exception {
-        addTitle("Hospital Finance Report");
+    public void createFinancePdf(String title) throws Exception {
+        addTitle(title);
 
-        com.itextpdf.layout.element.Paragraph totals = new com.itextpdf.layout.element.Paragraph(
-                "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
+        Paragraph totals = new Paragraph(
+                "Total Revenue: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
               + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses()));
         totals.setBold();
         document.add(totals);
@@ -35,7 +35,7 @@ public class FinanceExporter extends Exporter {
 
         Table table = new Table(6);
         table.setWidth(UnitValue.createPercentValue(100));
-        String[] headers = {"Transaction ID", "Type", "Category", "Description", "Amount (RM)", "Date"};
+        String[] headers = {"ID", "Type", "Category", "Description", "Amount (RM)", "Date"};
         DeviceRgb headerColor = new DeviceRgb(70, 179, 156);
         for (String h : headers) {
             table.addHeaderCell(new Cell().add(new Paragraph(h).setBold())
@@ -50,5 +50,6 @@ public class FinanceExporter extends Exporter {
             }
         }
         document.add(table);
+        document.close();
     }
 }

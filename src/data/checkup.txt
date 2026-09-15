@@ -29,9 +29,9 @@ Checkup ID: CH399
 Checkup Name: Routine Gynecological Checkup
 Description: sdgewrfdv
 Checkup Category: Dermatology
-Assessment(s): aaaaa, Routine Health Checkup
-Checkup Fee (RM): 50.00
-Checkup Duration (minutes): 40
+Assessment(s): Routine Health Checkup
+Checkup Fee (RM): 10.00
+Checkup Duration (minutes): 20
 Status: Active
 --------------------------------------------------
 Checkup ID: CH079

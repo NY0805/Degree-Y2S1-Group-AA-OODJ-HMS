@@ -28,22 +28,10 @@ import model.FilePath;
 public class Exporter {
     
     protected Document document;
-    protected Component parent;
     protected String filename;
-    protected PdfContent content;
     
-    public interface PdfContent {
-        void create(Document document) throws Exception;
-    }
-    
-    public Exporter(Component parent, String filename, PdfContent content) {
-        this.parent = parent;
+    public Exporter(String filename) {
         this.filename = filename;
-        this.content = content;
-    }
-    
-    public Exporter(Document document) {
-        this.document = document;
     }
 
     protected void addTitle(String title) {
@@ -55,41 +43,36 @@ public class Exporter {
         );
     }
     
-    public void createPdf() throws Exception {
+    public boolean createPdf() throws Exception {
         
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Save PDF");
         fileChooser.setSelectedFile(new File(filename));
 
-        if (fileChooser.showSaveDialog(parent) != JFileChooser.APPROVE_OPTION) {
-            return;
+        if (fileChooser.showSaveDialog(null) != JFileChooser.APPROVE_OPTION) {
+            return false;
         }
         
         File file = fileChooser.getSelectedFile();
         if (file.exists()) {
             int result = JOptionPane.showConfirmDialog(
-                parent,
-                "File already exists. Do you want to overwrite it?",
-                "Confirm Overwrite",
+                null,
+                "File already exists. Do you want to replace it?",
+                "Confirm Replace",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.WARNING_MESSAGE
             );
 
             if (result != JOptionPane.YES_OPTION) {
-                return;
+                return false;
             }
         }
 
         PdfWriter writer = new PdfWriter(fileChooser.getSelectedFile().getAbsolutePath());
-
         PdfDocument pdf = new PdfDocument(writer);
         document = new Document(pdf);
         document.setMargins(40, 40, 40, 40);
 
-        content.create(document);
-        document.close();
-        file.delete(); //delete the unsed and unexport pdf that already created
-        JOptionPane.showMessageDialog(parent, "PDF exported successfully!");
-        
+        return true;
     }
 }

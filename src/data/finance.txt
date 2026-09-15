@@ -2,8 +2,8 @@ Transaction ID: FN535
 Type: Income
 Category: Consultation Fee
 Description: Consultation revenue test
-Amount (RM): 500.00
-Date: 14/09/2026
+Amount (RM): 500.25
+Date: 14/12/2024
 Recorded By: AD123
 --------------------------------------------------
 Transaction ID: FN940
@@ -12,5 +12,37 @@ Category: Medication Supply
 Description: Gloves and masks
 Amount (RM): 120.00
 Date: 13/09/2026
+Recorded By: AD123
+--------------------------------------------------
+Transaction ID: FN536
+Type: Income
+Category: Insurance Claims
+Description: Consultation revenue test
+Amount (RM): 40.50
+Date: 14/06/2025
+Recorded By: AD123
+--------------------------------------------------
+Transaction ID: FN537
+Type: Income
+Category: Medication Fee
+Description: Consultation revenue test
+Amount (RM): 327.10
+Date: 14/01/2025
+Recorded By: AD123
+--------------------------------------------------
+Transaction ID: FN538
+Type: Income
+Category: Donation
+Description: Consultation revenue test
+Amount (RM): 80.70
+Date: 14/08/2026
+Recorded By: AD123
+--------------------------------------------------
+Transaction ID: FN539
+Type: Income
+Category: Other Income
+Description: Consultation revenue test
+Amount (RM): 130
+Date: 14/03/2026
 Recorded By: AD123
 --------------------------------------------------

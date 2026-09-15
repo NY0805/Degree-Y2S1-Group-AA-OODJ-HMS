@@ -4,6 +4,8 @@
  */
 package Administrative_Staff;
 
+import FileExport.Exporter;
+import FileExport.FinanceExporter;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.AdminHandler;
 import handler.LoginHandler;
@@ -154,9 +156,10 @@ public class AdminFrame extends javax.swing.JFrame {
     // Exports all transactions + totals to a PDF via the shared Exporter
     private void GenerateFinanceReport() {
          try {
-            new FileExport.Exporter(this, "finance_report.pdf", document -> {
-                new FileExport.FinanceExporter(document).createFinancePdf();
-            }).createPdf();
+            FinanceExporter financeExporter = new FinanceExporter("Hospital finance Report.pdf");
+            
+            financeExporter.createPdf();
+            financeExporter.createFinancePdf("Hospital Finance Report");
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Could not export report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
