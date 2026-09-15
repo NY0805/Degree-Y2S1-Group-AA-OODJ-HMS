@@ -59,6 +59,12 @@ public class IdGenerator {
             case "medicalHistory":{
                 return String.format("MH%03d", randomID);
             }
+            case "lab_request": {
+                return String.format("LR%03d", randomID);
+            }
+            case "report_result": {
+                return String.format("RR%03d", randomID);
+            }
             default:
                 return "Invalid ID";
         }
