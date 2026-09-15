@@ -4,80 +4,63 @@
  */
 package model;
 
+import java.io.IOException;
 import util.Validator;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import util.FileManager;
+import util.IdGenerator;
 
 public class MedicalHistory {
     
-    private final String recordId, patientId, doctorId;
-    private final LocalDate date;
-    private String diagnosis, prescription, doctorNotes;
+    private String historyId, doctorId, patientId, notes, rx, sig,disp,rf;
+    private LocalDateTime DateTime;
+    private int systolic, diastolic, heartRate;
+    private double temperature;
+    private JTable tableVitalSigns;
+    private static final String medicalHistoryFile = FilePath.MEDICAL_HISTORY.get();
+    private static final String[] headers = {"History ID","Doctor ID","Patient ID","DateTime","Blood Pressure","Temperature","Heart Rate","Notes",
+        "Rx","Sig","Disp","Rf"};
     
-    public MedicalHistory(String recordId, String patientId, String doctorId, LocalDate date, String diagnosis, String prescription, String doctorNotes){
-        
-        this.recordId = recordId;
-        this.patientId = patientId;
+    
+    public MedicalHistory(String doctorId, String patientId, String notes, String rx, String sig, String disp, String rf,
+            LocalDateTime DateTime, double temperature, int systolic, int diastolic, int heartRate){
         this.doctorId = doctorId;
-        this.date = date;
+        this.patientId = patientId;
+        this.notes = notes;
+        this.rx = rx;
+        this.sig = sig;
+        this.disp = disp;
+        this.rf = rf;
+        this.DateTime = DateTime;
+        this.temperature = temperature;
+        this.systolic = systolic;
+        this.diastolic = diastolic;
+        this.heartRate = heartRate;
+    
+    }
+    
+    public static void saveMedicalHistory(String doctorId, String patientId, JTable tableVitalSigns, String notes, String rx, String sig, 
+            String disp, String rf) throws IOException{
+        for(int i = 0; i < tableVitalSigns.getRowCount();i++){
+            String DateTime = tableVitalSigns.getValueAt(i, 0).toString();
+            String systolic = tableVitalSigns.getValueAt(i, 1).toString();
+            String diastolic = tableVitalSigns.getValueAt(i, 2).toString();
+            String temperature = tableVitalSigns.getValueAt(i, 3).toString();
+            String heartRate = tableVitalSigns.getValueAt(i, 4).toString();
+            
+            String bloodPressure = systolic + "/" + diastolic;
+            String historyId = IdGenerator.generateId("medicalHistory");
+            
+            String[] medicalHistoryData={
+                historyId, doctorId, patientId, DateTime, bloodPressure, temperature, heartRate, notes, rx, sig, disp, rf
+            };
+            
+            FileManager.updateData(false, historyId, headers, medicalHistoryData, medicalHistoryFile, null, null);
+        }
         
-        setDiagnosis(diagnosis);        
-        setPrescription(prescription);        
-        setDoctorNotes(doctorNotes);
-        
     }
-    
-    public String getRecordId(){
-        return recordId;
-    }
-    
-    public String getPatientId(){
-        return patientId;
-    }
-    
-    public String getDoctorId(){
-        return doctorId;
-    }
-    
-    public LocalDate getDate(){
-        return date;
-    }
-    
-    public String getDiagnosis(){
-        return diagnosis;
-    }
-    
-    public String getPrescription(){
-        return prescription;
-    }
-    
-    public String getDoctorNotes(){
-        return doctorNotes;
-    }
-    
-    public boolean setDiagnosis(String diagnosis){
-        if(!Validator.validateDiagnosis(diagnosis)){
-            return false;
-        }else{
-            this.diagnosis = diagnosis;
-            return true;
-        }
-    }
-    
-    public boolean setPrescription(String prescription){
-        if(prescription != null){
-            this.prescription = prescription.trim();
-        }else{
-            this.prescription = "";
-        }
-        return true;
-    }
-    
-    public boolean setDoctorNotes(String doctorNotes){
-        if(doctorNotes != null){
-            this.doctorNotes = doctorNotes.trim();
-        }else{
-            this.doctorNotes = "";
-        }
-        return true;
-    }
+
 }
