@@ -29,6 +29,7 @@ import org.jfree.data.general.DefaultPieDataset;
  */
 public class ChartHandler {
     
+    //pie chart
     public static void createChart(JPanel panel, String[] labels, int[] valuesForEachSlice, Color[] colorForSlices) {
         
         DefaultPieDataset dataset = new DefaultPieDataset();
@@ -65,6 +66,7 @@ public class ChartHandler {
         panel.repaint();
     }
     
+    //bar chart
     public static void createChart(JPanel panel, String title, String xAxisLabel, String yAxisLabel,
             String[] categories, int[] valuesForEachCategory, Color[] colors) {
         

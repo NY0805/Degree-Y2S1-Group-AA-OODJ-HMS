@@ -88,6 +88,7 @@ public class Exporter {
 
         content.create(document);
         document.close();
+        file.delete(); //delete the unsed and unexport pdf that already created
         JOptionPane.showMessageDialog(parent, "PDF exported successfully!");
         
     }

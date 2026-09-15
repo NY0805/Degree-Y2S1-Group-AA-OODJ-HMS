@@ -16,7 +16,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Locale;
+import javax.swing.JOptionPane;
 import model.FilePath;
 import util.FileManager;
 
@@ -77,6 +79,12 @@ public class ShiftExporter extends Exporter {
                     continue;
                 }
                 filteredShift.add(shift);
+            }
+            if (filteredShift.isEmpty()) {
+                int result = JOptionPane.showConfirmDialog(null, "No shift data found. Do you want to continue export? ", "Export shift", JOptionPane.YES_NO_OPTION);
+                if (result != JOptionPane.YES_OPTION) {
+                    return;
+                }
             }
 
             // Add filtered shift data

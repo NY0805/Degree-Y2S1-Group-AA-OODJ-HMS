@@ -153,4 +153,25 @@ public class MedicalHistoryHandler {
         
         return filteredHistories;
     }
+    
+    //For Total Visits
+    public static int getTotalVisits(String patientId) throws IOException{
+        return getMedicalHistoryByPatientId(patientId).size();
+    }
+    
+    public static MedicalHistory getLastVisit(String patientId) throws IOException{
+        ArrayList<MedicalHistory> histories = getMedicalHistoryByPatientId(patientId);
+        if(histories.isEmpty()){
+            return null;
+        }
+        
+        MedicalHistory lastVisit = histories.get(0);
+        for(MedicalHistory history : histories){
+            if(history.getDate().isAfter(lastVisit.getDate())){
+                lastVisit = history;
+            }
+        }
+        
+        return lastVisit;
+    }
 }
