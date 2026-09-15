@@ -72,6 +72,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         cardLayout = (CardLayout) card_layout_container.getLayout();
         this.currentDoctorId = id;
         currentDoctor = (Doctor)LoginHandler.getUserData(id);
+        
         //activate_navigation tab
         this.navigationLabels = new JLabel[]{lblAppointment, lblLabReport, lblLeaveRequest, lblProfile};
         
@@ -80,8 +81,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
-        
-        
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         
         //load data to table
@@ -102,7 +101,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         updateAppointmentStatus();
 
         
-        // Populate combo boxes once
+        // Populate combo boxes
         loadDoctorShift();
         loadSlotDurations();
         displayProfile();
@@ -114,7 +113,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         currentDoctor = (Doctor)LoginHandler.getUserData(currentDoctorId);
         
         if(currentDoctor == null){
-            System.out.println("Manager not found.");
+            System.out.println("Doctor not found.");
             return;
         }
         
@@ -125,15 +124,15 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblDoctorID.setText(currentDoctor.getUserId());      
         tfPhoneNum.setText(currentDoctor.getPhoneNum());
         tfEmail.setText(currentDoctor.getEmail());
-//        ta_biography.setText(currentDoctor.getBiography());
+        //ta_biography.setText(currentDoctor.getBiography());
         lb_qualifications.setText(currentDoctor.getQualifications());
         
         //account info
-//        lb_profile_role.setText(currentManager.getRole());
-//        lb_profile_acc_status.setText(currentManager.getAccountStatus());
-//        lb_profile_last_login.setText(currentManager.getLastLogin());
-//        lb_profile_last_pwd_change.setText(currentManager.getLastPwdChange());
-//        lb_profile_acc_created.setText(currentManager.getAccountCreated());
+//        lb_profile_role.setText(currentDoctor.getRole());
+//        lb_profile_acc_status.setText(currentDoctor.getAccountStatus());
+//        lb_profile_last_login.setText(currentDoctor.getLastLogin());
+//        lb_profile_last_pwd_change.setText(currentDoctor.getLastPwdChange());
+//        lb_profile_acc_created.setText(currentDoctor.getAccountCreated());
         
         //profile picture        
         File profileFolder = new File("src/images/profilePic");
@@ -215,7 +214,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }
 
-    // Parse the selected shift's working hours into currentShiftStart / currentShiftEnd
+    // Parse the selected shift's working hours into currentShiftStart & currentShiftEnd
     private void updateSelectedShiftTimes() {
         String selectedDisplay = (String) cbShiftSelection.getSelectedItem();
         if (selectedDisplay == null) return;
@@ -299,11 +298,32 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         boolean vitalSignsLogged = vitalSignModel.getRowCount() > 0;
         boolean notesFilled = ! taConsultationNotes.getText().trim().isEmpty();
-        boolean prescriptionFilled = !tfRx.getText().trim().isEmpty() || tfSig.getText().trim().isEmpty() || tfDisp.getText().trim().isEmpty() 
+        boolean prescriptionFilled = !taRx.getText().trim().isEmpty() || taSig.getText().trim().isEmpty() || tfDisp.getText().trim().isEmpty() 
                 || tfRf.getText().trim().isEmpty();
 
         return vitalSignsLogged && notesFilled && prescriptionFilled;
     }
+    
+    private void clearAllFields() {
+    // Clear Vital Sign input fields
+    tfSystolic.setText("");
+    tfDiastolic.setText("");
+    tfTemperature.setText("");
+    tfHeartRate.setText("");
+    
+    // Clear Vital Sign table
+    DefaultTableModel vitalModel = (DefaultTableModel) tableVitalSigns.getModel();
+    vitalModel.setRowCount(0);
+    
+    // Clear Consultation Notes
+    taConsultationNotes.setText("");
+    
+    // Clear Prescription fields
+    taRx.setText("");
+    taSig.setText("");
+    tfDisp.setText("");
+    tfRf.setText("");
+}
 
     
         
@@ -354,7 +374,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         btnAddVitalSigns = new javax.swing.JButton();
         jScrollPane6 = new javax.swing.JScrollPane();
         taConsultationNotes = new javax.swing.JTextArea();
-        btnSaveNotes = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
@@ -363,13 +382,13 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel16 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
         tfDisp = new javax.swing.JTextField();
-        tfRx = new javax.swing.JTextField();
-        tfSig = new javax.swing.JTextField();
         tfRf = new javax.swing.JTextField();
-        jButton2 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
         lblPrescriptionName = new javax.swing.JLabel();
         lblPrescriptionDateTime = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        taRx = new javax.swing.JTextArea();
+        jScrollPane7 = new javax.swing.JScrollPane();
+        taSig = new javax.swing.JTextArea();
         lblPatientId = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
@@ -524,11 +543,11 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addComponent(lblLeaveRequest, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblProfile, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 266, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 250, Short.MAX_VALUE)
                 .addGroup(side_navLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lb_logout)
                     .addComponent(logout_icon, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30))
+                .addGap(46, 46, 46))
         );
 
         logo_panel.setBackground(new java.awt.Color(13, 59, 102));
@@ -608,7 +627,6 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tableAppointmentList.setColumnSelectionAllowed(true);
         tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tableAppointmentListMouseClicked(evt);
@@ -648,7 +666,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                     .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addContainerGap(41, Short.MAX_VALUE))
         );
 
         card_layout_container.add(Appoinment, "Appointment");
@@ -733,43 +751,38 @@ public class DoctorFrame extends javax.swing.JFrame {
         taConsultationNotes.setRows(5);
         jScrollPane6.setViewportView(taConsultationNotes);
 
-        btnSaveNotes.setText("Save");
-        btnSaveNotes.addActionListener(this::btnSaveNotesActionPerformed);
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btnSaveNotes)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jScrollPane6)
-                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel9)
-                        .addGroup(jPanel1Layout.createSequentialGroup()
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jLabel19, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)
-                                .addComponent(jLabel18, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGap(18, 18, 18)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(tfSystolic, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(tfDiastolic, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGap(57, 57, 57)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel20)
-                                .addComponent(jLabel21))
-                            .addGap(36, 36, 36)
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addComponent(tfTemperature, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 247, Short.MAX_VALUE))
-                                .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addComponent(tfHeartRate, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(btnAddVitalSigns))))
-                        .addComponent(jScrollPane1)))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane6)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel9)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel19, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 56, Short.MAX_VALUE)
+                            .addComponent(jLabel18, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tfSystolic, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(tfDiastolic, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(57, 57, 57)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel20)
+                            .addComponent(jLabel21))
+                        .addGap(36, 36, 36)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(tfTemperature, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 247, Short.MAX_VALUE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(tfHeartRate, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnAddVitalSigns))))
+                    .addComponent(jScrollPane1))
                 .addContainerGap(34, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -796,9 +809,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addComponent(jLabel9)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnSaveNotes)
-                .addGap(15, 15, 15))
+                .addGap(48, 48, 48))
         );
 
         jTabbedPane2.addTab("Vital Sign and Consultation Notes", jPanel1);
@@ -829,18 +840,19 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel17.setForeground(new java.awt.Color(31, 78, 121));
         jLabel17.setText("Rf:");
 
-        jButton2.setForeground(new java.awt.Color(31, 78, 121));
-        jButton2.setText("Create");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
-
-        jButton4.setForeground(new java.awt.Color(31, 78, 121));
-        jButton4.setText("Cancel");
-
         lblPrescriptionName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblPrescriptionName.setForeground(new java.awt.Color(31, 78, 121));
 
         lblPrescriptionDateTime.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblPrescriptionDateTime.setForeground(new java.awt.Color(31, 78, 121));
+
+        taRx.setColumns(20);
+        taRx.setRows(5);
+        jScrollPane4.setViewportView(taRx);
+
+        taSig.setColumns(20);
+        taSig.setRows(5);
+        jScrollPane7.setViewportView(taSig);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -856,20 +868,16 @@ public class DoctorFrame extends javax.swing.JFrame {
                     .addComponent(jLabel17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButton4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2))
-                    .addComponent(tfDisp, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 555, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tfRx, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 555, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tfSig, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 555, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tfRf, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 555, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfDisp, javax.swing.GroupLayout.DEFAULT_SIZE, 555, Short.MAX_VALUE)
+                    .addComponent(tfRf, javax.swing.GroupLayout.DEFAULT_SIZE, 555, Short.MAX_VALUE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(lblPrescriptionName, javax.swing.GroupLayout.PREFERRED_SIZE, 201, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblPrescriptionDateTime, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblPrescriptionDateTime, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane7, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane4))
                 .addContainerGap(21, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -882,14 +890,14 @@ public class DoctorFrame extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel10)
                         .addComponent(lblPrescriptionName, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(64, 64, 64)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGap(66, 66, 66)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel13)
-                    .addComponent(tfRx, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel14)
-                    .addComponent(tfSig, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel14))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel16)
@@ -898,11 +906,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel17)
                     .addComponent(tfRf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 72, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
-                    .addComponent(jButton4))
-                .addGap(72, 72, 72))
+                .addContainerGap(127, Short.MAX_VALUE))
         );
 
         jTabbedPane2.addTab("Medical Prescription", jPanel2);
@@ -1144,7 +1148,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel45.setText("Profile");
 
         lblProfilePic.setForeground(new java.awt.Color(255, 255, 255));
-        lblProfilePic.setText("jLabel1");
 
         jSeparator1.setForeground(new java.awt.Color(170, 169, 169));
 
@@ -1154,7 +1157,6 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         jLabel79.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel79.setForeground(new java.awt.Color(31, 78, 121));
-        jLabel79.setText("Name");
 
         jLabel80.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel80.setForeground(new java.awt.Color(31, 78, 121));
@@ -1351,18 +1353,20 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ProfileLayout.createSequentialGroup()
                         .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel45, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(ProfileLayout.createSequentialGroup()
+                                .addComponent(jLabel82, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblGender, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(ProfileLayout.createSequentialGroup()
                                 .addComponent(lblDoctorID, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(131, 131, 131)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(lblDOB, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ProfileLayout.createSequentialGroup()
+                            .addGroup(ProfileLayout.createSequentialGroup()
                                 .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel80, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel82, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(131, 131, 131)
-                                .addComponent(lblGender, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel45, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel80, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(154, 154, 154)
                         .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ProfileLayout.createSequentialGroup()
                                 .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1387,28 +1391,28 @@ public class DoctorFrame extends javax.swing.JFrame {
             .addGroup(ProfileLayout.createSequentialGroup()
                 .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(ProfileLayout.createSequentialGroup()
+                        .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(ProfileLayout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jLabel35)
+                                .addGap(14, 14, 14)
+                                .addComponent(lblProfilePic, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(ProfileLayout.createSequentialGroup()
+                                .addGap(65, 65, 65)
+                                .addComponent(lblDOB, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblGender, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(8, 8, 8)
+                        .addComponent(jLabel79, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(ProfileLayout.createSequentialGroup()
                         .addGap(20, 20, 20)
                         .addComponent(jLabel45)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(lblDoctorID, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblDOB, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(ProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(ProfileLayout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel82, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel80, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(ProfileLayout.createSequentialGroup()
-                                .addGap(19, 19, 19)
-                                .addComponent(lblGender, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(ProfileLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jLabel35)
-                        .addGap(14, 14, 14)
-                        .addComponent(lblProfilePic, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel79, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblDoctorID, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel82, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel80, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1466,10 +1470,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     private void jScrollPane3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jScrollPane3MouseClicked
         // TODO add your handling code here:
     }//GEN-LAST:event_jScrollPane3MouseClicked
-
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
 
     private void btnAddVitalSignsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddVitalSignsActionPerformed
         String systolicStr = tfSystolic.getText().trim();
@@ -1589,7 +1589,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cbShiftSelectionActionPerformed
 
     private void tableAppointmentListMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableAppointmentListMouseClicked
-        System.out.println("CLICKED! Count: " + evt.getClickCount());
         if(evt.getClickCount() != 2){
             return;
         }
@@ -1607,6 +1606,9 @@ public class DoctorFrame extends javax.swing.JFrame {
             
             currentPatientName = model.getValueAt(selectedRow, 3).toString();
             currentPatientId = patientIdObj.toString();
+            
+            clearAllFields();
+            
             lblPatientId.setText(currentPatientId);
             lblPrescriptionName.setText(currentPatientName);
             LocalDateTime now = LocalDateTime.now();
@@ -1646,28 +1648,25 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tfTemperatureKeyTyped
 
-    private void btnSaveNotesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveNotesActionPerformed
-        String notes = taConsultationNotes.getText().trim();
-        
-        if(notes.isEmpty()){
-            JOptionPane.showMessageDialog(null, "Please enter consultation notes!");
-            return;
-        }
-        
-        if(notes.length() < 5){
-            JOptionPane.showMessageDialog(null, "Notes too short! Please provide more details.");
-            return;
-        }
-    }//GEN-LAST:event_btnSaveNotesActionPerformed
-
     private void jLabel15MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel15MouseClicked
-            if(! allFieldsFilled()){
+        String notes = taConsultationNotes.getText().trim();
+        String rx    = taRx.getText().trim();
+        String sig   = taSig.getText().trim();
+        String disp  = tfDisp.getText().trim();
+        String rf    = tfRf.getText().trim();
+  
+        if(!allFieldsFilled()){
                 JOptionPane.showMessageDialog(null, "Please fill in all details!");
                 return;
             }
-            else{
-                cardLayout.show(card_layout_container, "Appointment");
-            }
+        try{
+            MedicalHistory.saveMedicalHistory(currentDoctorId, currentPatientId,tableVitalSigns, notes, rx, sig, disp, rf);
+            JOptionPane.showMessageDialog(null, "Medical History saved successfully!");
+            clearAllFields();
+            cardLayout.show(card_layout_container, "Appointment");            
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(null, "Failed to save medical history: " + e.getMessage());
+        }
     }//GEN-LAST:event_jLabel15MouseClicked
 
     /**
@@ -1711,15 +1710,12 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JTextField appointment_search;
     private javax.swing.JButton btnAddVitalSigns;
     private javax.swing.JButton btnGenerateSlot;
-    private javax.swing.JButton btnSaveNotes;
     private javax.swing.JButton btn_edit_profile;
     private javax.swing.JButton btn_edit_profile1;
     private javax.swing.JPanel card_layout_container;
     private javax.swing.JComboBox<String> cbLeaveType;
     private javax.swing.JComboBox<String> cbShiftSelection;
     private javax.swing.JComboBox<String> cbSlotDuration;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JLabel jLabel1;
@@ -1766,8 +1762,10 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
+    private javax.swing.JScrollPane jScrollPane7;
     private javax.swing.JScrollPane jScrollPane9;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
@@ -1796,6 +1794,8 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JPanel main_bg;
     private javax.swing.JPanel side_nav;
     private javax.swing.JTextArea taConsultationNotes;
+    private javax.swing.JTextArea taRx;
+    private javax.swing.JTextArea taSig;
     private javax.swing.JTextArea ta_biography;
     private javax.swing.JTable tableAppointmentList;
     private javax.swing.JTable tableVitalSigns;
@@ -1805,8 +1805,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JTextField tfHeartRate;
     private javax.swing.JTextField tfPhoneNum;
     private javax.swing.JTextField tfRf;
-    private javax.swing.JTextField tfRx;
-    private javax.swing.JTextField tfSig;
     private javax.swing.JTextField tfSystolic;
     private javax.swing.JTextField tfTemperature;
     private javax.swing.JTextField txtDays;
