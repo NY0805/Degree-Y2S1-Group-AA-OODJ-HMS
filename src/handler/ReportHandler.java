@@ -419,7 +419,7 @@ public class ReportHandler {
             HashSet<String> patients = new HashSet<>();
             for(String[] history : medicalHistory) {
                 for (String[] doctor : doctors) {
-                    if (doctor[0].equals(history[1]) && doctor[2].equals(departmentNames[i])) {
+                    if (doctor[0].equals(history[1]) && doctor[2].equals(departments.get(i)[0])) {
                         patients.add(history[2]);
                         break;
                     }

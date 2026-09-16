@@ -105,7 +105,7 @@ public class Assessment {
             id,
             assessmentName,
             assessmentDesc,
-            String.valueOf(assessmentFee),
+            String.format("%.2f", assessmentFee),
             String.valueOf(assessmentDuration),
             assessmentStatus
         };

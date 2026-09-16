@@ -1,45 +1,108 @@
-Checkup ID: CH885
-Checkup Name: Routine Cardiac Checkup
-Description: -
+Checkup ID: CH868
+Checkup Name: routine heart checkup
+Description: A general evaluation of heart health to identify possible cardiovascular problems.
 Checkup Category: Cardiology
-Assessment(s): aaaaa
-Checkup Fee (RM): 40.00
-Checkup Duration (minutes): 20
+Assessment(s): Electrocardiogram, Echocardiogram
+Checkup Fee (RM): 330.00
+Checkup Duration (minutes): 75
 Status: Active
 --------------------------------------------------
-Checkup ID: CH544
-Checkup Name: Chest Pain Checkup
-Description: kdnvokslmdvlsdcv
-Checkup Category: Neurology
-Assessment(s): Routine Health Checkup, www
-Checkup Fee (RM): 50.00
-Checkup Duration (minutes): 70
+Checkup ID: CH739
+Checkup Name: Chest Pain Evluation
+Description: Evaluates chest pain and related symptoms to identify possible heart-related conditions.
+Checkup Category: Cardiology
+Assessment(s): Electrocardiogram, Cardiac Stress Test
+Checkup Fee (RM): 260.00
+Checkup Duration (minutes): 90
 Status: Active
 --------------------------------------------------
-Checkup ID: CH978
-Checkup Name: Trauma Checkup
-Description: dxcvsd
-Checkup Category: Emergency Department
-Assessment(s): aaaaa, www
-Checkup Fee (RM): 80.00
-Checkup Duration (minutes): 70
-Status: Inactive
---------------------------------------------------
-Checkup ID: CH399
-Checkup Name: Routine Gynecological Checkup
-Description: sdgewrfdv
+Checkup ID: CH349
+Checkup Name: General Skin Checkup
+Description: Examines the skin for common conditions, abnormalities, infections, and other concerns.
 Checkup Category: Dermatology
-Assessment(s): Routine Health Checkup
-Checkup Fee (RM): 10.00
-Checkup Duration (minutes): 20
+Assessment(s): Skin Examination, Dermoscopy
+Checkup Fee (RM): 160.00
+Checkup Duration (minutes): 50
 Status: Active
 --------------------------------------------------
-Checkup ID: CH079
-Checkup Name: Back Pain Checkup
-Description: 
-Checkup Category: Cardiology
-Assessment(s): www
-Checkup Fee (RM): 40.00
+Checkup ID: CH612
+Checkup Name: Skin Lesion Checkup
+Description: Examines unusual moles, spots, or skin lesions to determine whether further investigation is needed.
+Checkup Category: Dermatology
+Assessment(s): Skin Examination, Dermoscopy, Skin Biopsy
+Checkup Fee (RM): 340.00
+Checkup Duration (minutes): 95
+Status: Active
+--------------------------------------------------
+Checkup ID: CH466
+Checkup Name: Emergency Injury Assessment
+Description: Evaluates the severity of an injury and identifies the treatment required.
+Checkup Category: Emergency Department
+Assessment(s): Emergency Assessment, Trauma Assessment, Wound Assessment
+Checkup Fee (RM): 330.00
+Checkup Duration (minutes): 95
+Status: Active
+--------------------------------------------------
+Checkup ID: CH799
+Checkup Name: Nerve And Brain Assessment
+Description: Evaluates brain and nerve function using neurological examinations and appropriate diagnostic tests.
+Checkup Category: Neurology
+Assessment(s): Neurological Examination, Electroencephalogram, Nerve Conduction Study
+Checkup Fee (RM): 550.00
+Checkup Duration (minutes): 160
+Status: Active
+--------------------------------------------------
+Checkup ID: CH821
+Checkup Name: Antenatal Checkup
+Description: Provides regular health assessments throughout pregnancy to monitor maternal and fetal well-being.
+Checkup Category: Obstetrics And Gynecology
+Assessment(s): Pregnancy Ultrasound, Antenatal Assessment
+Checkup Fee (RM): 250.00
+Checkup Duration (minutes): 60
+Status: Active
+--------------------------------------------------
+Checkup ID: CH564
+Checkup Name: Women Health Checkup
+Description: Evaluates the health of the female reproductive system and identifies possible health concerns.
+Checkup Category: Obstetrics And Gynecology
+Assessment(s): Antenatal Assessment, Pelvic Examination
+Checkup Fee (RM): 180.00
 Checkup Duration (minutes): 50
+Status: Active
+--------------------------------------------------
+Checkup ID: CH816
+Checkup Name: Cancer Screening Checkup
+Description: Evaluates a patient's health and risk factors to identify possible signs of cancer.
+Checkup Category: Oncology
+Assessment(s): Cancer Screening Assessment, Tumor Marker Test
+Checkup Fee (RM): 330.00
+Checkup Duration (minutes): 70
+Status: Active
+--------------------------------------------------
+Checkup ID: CH876
+Checkup Name: Eye Health Screening
+Description: Provides a comprehensive assessment of vision and the structures of the eye.
+Checkup Category: Ophthalmology
+Assessment(s): Eye Examination, Retinal Examination
+Checkup Fee (RM): 180.00
+Checkup Duration (minutes): 50
+Status: Active
+--------------------------------------------------
+Checkup ID: CH263
+Checkup Name: Ent Assessment
+Description: Provides a detailed evaluation of the ear, nose, and throat to identify possible conditions.
+Checkup Category: Otolaryngology
+Assessment(s): Hearing Assessment
+Checkup Fee (RM): 100.00
+Checkup Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Checkup ID: CH307
+Checkup Name: Psychiatric Evaluation
+Description: Provides a detailed assessment of mental health symptoms, history, and treatment needs.
+Checkup Category: Psychiatry
+Assessment(s): Mental Health Assessment, Psychiatric Consultation
+Checkup Fee (RM): 300.00
+Checkup Duration (minutes): 90
 Status: Active
 --------------------------------------------------

@@ -134,7 +134,8 @@ public class ChartHandler {
         BarRenderer renderer = new BarRenderer() {
             @Override
             public Paint getItemPaint(int row, int column) {
-                return colors[column];
+                //return colors[column];
+                return colors[column % colors.length];
             }
         };
         

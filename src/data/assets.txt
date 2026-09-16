@@ -1,4 +1,4 @@
-Asset ID: Asgn ID
+Asset ID: AT541
 Asset Name: Patient Monitor v2
 Type: Equipment
 Category: Medical

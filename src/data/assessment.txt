@@ -1,21 +1,168 @@
-Assessment ID: AS153
-Assessment Name: aaaaa
-Description: xxx
-Assessment Fee (RM): 40.00
-Assessment Duration (minutes): 20
-Status: Inactive
+Assessment ID: AS260
+Assessment Name: Electrocardiogram
+Description: Records the electrical activity of the heart to detect abnormal heart rhythms and other heart conditions.
+Assessment Fee (RM): 80.00
+Assessment Duration (minutes): 30
+Status: Active
 --------------------------------------------------
-Assessment ID: AS591
-Assessment Name: Routine Health Checkup
-Description: aaa
-Assessment Fee (RM): 10.00
+Assessment ID: AS231
+Assessment Name: Cardiac Stress Test
+Description: Monitors heart activity during exercise to identify heart problems that may not appear at rest.
+Assessment Fee (RM): 180.00
+Assessment Duration (minutes): 60
+Status: Active
+--------------------------------------------------
+Assessment ID: AS051
+Assessment Name: Echocardiogram
+Description: Uses ultrasound to examine the heart structure, valves, and pumping function.
+Assessment Fee (RM): 250.00
+Assessment Duration (minutes): 45
+Status: Active
+--------------------------------------------------
+Assessment ID: AS362
+Assessment Name: Skin Examination
+Description: Examines the skin for conditions such as rashes, infections, moles, and other abnormalities.
+Assessment Fee (RM): 60.00
 Assessment Duration (minutes): 20
 Status: Active
 --------------------------------------------------
-Assessment ID: AS573
-Assessment Name: www
-Description: bbb
-Assessment Fee (RM): 40.00
-Assessment Duration (minutes): 50
+Assessment ID: AS244
+Assessment Name: Dermoscopy
+Description: Uses a specialized device to examine skin lesions and moles in greater detail.
+Assessment Fee (RM): 100.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS014
+Assessment Name: Skin Biopsy
+Description: Removes a small skin sample for laboratory examination to identify skin conditions.
+Assessment Fee (RM): 180.00
+Assessment Duration (minutes): 45
+Status: Active
+--------------------------------------------------
+Assessment ID: AS497
+Assessment Name: Emergency Assessment
+Description: Quickly evaluates the patient's condition and determines the appropriate level of emergency care.
+Assessment Fee (RM): 100.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS478
+Assessment Name: Trauma Assessment
+Description: Assesses injuries caused by accidents, falls, or other physical trauma.
+Assessment Fee (RM): 150.00
+Assessment Duration (minutes): 45
+Status: Active
+--------------------------------------------------
+Assessment ID: AS502
+Assessment Name: Wound Assessment
+Description: Examines wounds to determine their severity and appropriate treatment.
+Assessment Fee (RM): 80.00
+Assessment Duration (minutes): 20
+Status: Active
+--------------------------------------------------
+Assessment ID: AS195
+Assessment Name: Neurological Examination
+Description: Evaluates reflexes, muscle strength, coordination, sensation, and other nervous system functions.
+Assessment Fee (RM): 100.00
+Assessment Duration (minutes): 40
+Status: Active
+--------------------------------------------------
+Assessment ID: AS491
+Assessment Name: Electroencephalogram
+Description: Records electrical activity in the brain to investigate abnormal brain activity.
+Assessment Fee (RM): 200.00
+Assessment Duration (minutes): 60
+Status: Active
+--------------------------------------------------
+Assessment ID: AS683
+Assessment Name: Nerve Conduction Study
+Description: Measures how quickly electrical signals travel through the nerves.
+Assessment Fee (RM): 250.00
+Assessment Duration (minutes): 60
+Status: Active
+--------------------------------------------------
+Assessment ID: AS990
+Assessment Name: Pregnancy Ultrasound
+Description: Uses ultrasound imaging to monitor the development and condition of a pregnancy.
+Assessment Fee (RM): 150.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS055
+Assessment Name: Antenatal Assessment
+Description: Evaluates the health of the mother and baby during pregnancy.
+Assessment Fee (RM): 100.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS554
+Assessment Name: Pelvic Examination
+Description: Examines the female reproductive organs to identify abnormalities or health conditions.
+Assessment Fee (RM): 80.00
+Assessment Duration (minutes): 20
+Status: Active
+--------------------------------------------------
+Assessment ID: AS756
+Assessment Name: Cancer Screening Assessment
+Description: Evaluates a patient's risk and checks for signs that may indicate cancer.
+Assessment Fee (RM): 150.00
+Assessment Duration (minutes): 40
+Status: Active
+--------------------------------------------------
+Assessment ID: AS713
+Assessment Name: Tumor Marker Test
+Description: Uses a blood test to measure substances that may be associated with certain cancers.
+Assessment Fee (RM): 180.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS446
+Assessment Name: Eye Examination
+Description: Checks vision and overall eye health to identify common eye conditions.
+Assessment Fee (RM): 60.00
+Assessment Duration (minutes): 20
+Status: Active
+--------------------------------------------------
+Assessment ID: AS627
+Assessment Name: Retinal Examination
+Description: Examines the retina and other structures at the back of the eye.
+Assessment Fee (RM): 120.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS762
+Assessment Name: Xray Examination
+Description: Uses X-ray imaging to examine bones and identify fractures or other abnormalities.
+Assessment Fee (RM): 100.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS169
+Assessment Name: Joint Assessment
+Description: Examines joint movement, pain, stability, and function.
+Assessment Fee (RM): 80.00
+Assessment Duration (minutes): 25
+Status: Active
+--------------------------------------------------
+Assessment ID: AS597
+Assessment Name: Hearing Assessment
+Description: Evaluates hearing ability and identifies possible hearing problems.
+Assessment Fee (RM): 100.00
+Assessment Duration (minutes): 30
+Status: Active
+--------------------------------------------------
+Assessment ID: AS986
+Assessment Name: Mental Health Assessment
+Description: Evaluates emotional, psychological, and behavioral well-being.
+Assessment Fee (RM): 120.00
+Assessment Duration (minutes): 45
+Status: Active
+--------------------------------------------------
+Assessment ID: AS607
+Assessment Name: Psychiatric Consultation
+Description: Discusses symptoms, mental health concerns, diagnosis, and possible treatment options.
+Assessment Fee (RM): 180.00
+Assessment Duration (minutes): 45
 Status: Active
 --------------------------------------------------
