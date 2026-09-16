@@ -2963,27 +2963,20 @@ public class PatientFrame extends javax.swing.JFrame {
     private void btnSavePasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSavePasswordActionPerformed
         String oldPassword = new String(txtOldPassword.getPassword());
         String newPassword = new String(txtNewPassword.getPassword());
-        boolean changePassword = currentPatient.changePassword(oldPassword, newPassword);
-        if (!changePassword) {
-            return;
-        }
-        try {
-            ArrayList<String[]> managers = FileManager.readFile(FilePath.USER.get());
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentPatientId)) {
-                    manager[8] = currentPatient.getPassword();
-                    manager[11] = currentPatient.getLastPwdChange();
-                    FileManager.updateData(true, currentPatientId, Patient.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
-                    break;
-                }
+        
+        try{
+            boolean changed = PatientProfile.changePassword(currentPatientId, oldPassword, newPassword);
+            if(!changed){
+                return;
             }
+            
+            JOptionPane.showMessageDialog(this, "Password changed successfully.");
             ChangePwDialog.dispose();
-            loadProfile();
-
             txtOldPassword.setText("");
             txtNewPassword.setText("");
-        } catch (IOException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            loadProfile();
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
 
     }//GEN-LAST:event_btnSavePasswordActionPerformed
