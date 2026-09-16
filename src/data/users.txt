@@ -14,13 +14,13 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: AD123
 Role: Admin
-Name: BOBO TWOP
+Name: EMILY CHEN
 IC Number: 900101-01-1234
 Gender: FEMALE
 Date of Birth: 1990-01-01
-Email: bobo@gmail.com
+Email: emily@gmail.com
 Phone Number: +60123456733
-Password: NewPass@123
+Password: Emilychen@123
 Status: Active
 Last Login: 14/09/2026, 03:43:56 PM
 Last Password Change: 13/09/2026, 07:00:45 PM
@@ -84,13 +84,13 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: DT031
 Role: Doctor
-Name: STITCH
-IC Number: 011022-07-0183
-Gender: MALE
-Date of Birth: 2001-10-22
-Email: stitch@gmail.com
-Phone Number: +60123456779
-Password: Stitch@1234
+Name: SARAH LIM
+IC Number: 870623-14-6842
+Gender: FEMALE
+Date of Birth: 1987-06-23
+Email: sarahlim@gmail.com
+Phone Number: +60134567892
+Password: Sarahlim@1234
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -98,13 +98,13 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: DT032
 Role: Doctor
-Name: MINION
-IC Number: 011022-07-0183
+Name: MICHAEL WONG
+IC Number: 840815-08-3175
 Gender: MALE
-Date of Birth: 2001-10-22
-Email: banana@gmail.com
-Phone Number: +60123456789
-Password: Banana@1234
+Date of Birth: 1984-08-15
+Email: michaelwong@gmail.com
+Phone Number: +60145678903
+Password: Mmichael@1234
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -127,11 +127,11 @@ Account Created At: 07/09/2026, 09:35:31 pm
 User ID: DT034
 Role: Doctor
 Name: WINNIE
-IC Number: 011022-07-0183
-Gender: MALE
-Date of Birth: 2001-10-22
+IC Number: 880927-12-7463
+Gender: FEMALE
+Date of Birth: 1988-09-27
 Email: winnie@gmail.com
-Phone Number: +60123456789
+Phone Number: +60166789014
 Password: Winnie@1234
 Status: Active
 Last Login: -
@@ -140,13 +140,13 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: DT035
 Role: Doctor
-Name: PANTHER
+Name: JASON LEE
 IC Number: 011022-07-0183
 Gender: MALE
 Date of Birth: 2001-10-22
-Email: panther@gmail.com
+Email: jasonlee@gmail.com
 Phone Number: +60123456789
-Password: Panther@1234
+Password: Jason@1234
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -155,26 +155,12 @@ Account Created At: 07/09/2026, 09:35:31 pm
 User ID: DT036
 Role: Doctor
 Name: BEAN
-IC Number: 011022-07-0183
+IC Number: 860318-05-2948
 Gender: MALE
-Date of Birth: 2001-10-22
+Date of Birth: 1986-03-18
 Email: bean@gmail.com
 Phone Number: +60123456789
 Password: Bean@1234
-Status: Active
-Last Login: -
-Last Password Change: -
-Account Created At: 07/09/2026, 09:35:31 pm
---------------------------------------------------
-User ID: DT855
-Role: Doctor
-Name: ABC
-IC Number: 011022-07-0183
-Gender: MALE
-Date of Birth: 2001-10-22
-Email: abc@gmail.com
-Phone Number: +60123456789
-Password: Abcd@1234
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -196,13 +182,13 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: MA001
 Role: Medical Manager
-Name: HMH
+Name: BENJAMIN CHUA
 IC Number: 970803-07-2113
 Gender: MALE
 Date of Birth: 1997-08-03
-Email: hmh@gmail.com
+Email: benjaminchua@gmail.com
 Phone Number: +60123456789
-Password: NeoHmh$0803
+Password: Benjamin$0803
 Status: Active
 Last Login: 12/09/2026, 01:12:26 pm
 Last Password Change: -
@@ -210,13 +196,13 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: MA002
 Role: Medical Manager
-Name: OGGY
-IC Number: 970803-07-2113
-Gender: MALE
-Date of Birth: 1997-08-03
-Email: oggy@gmail.com
+Name: OLIVIA HO
+IC Number: 870204-12-9185
+Gender: FEMALE
+Date of Birth: 1987-02-04
+Email: olivia@gmail.com
 Phone Number: 012-3456789
-Password: Oggyy$0803
+Password: Olivia$0803
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -224,13 +210,13 @@ Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: MA003
 Role: Medical Manager
-Name: MONKEY
+Name: KELVIN GOH
 IC Number: 970803-07-2113
 Gender: MALE
 Date of Birth: 1997-08-03
-Email: monkey@gmail.com
+Email: kelvin@gmail.com
 Phone Number: +60123456789
-Password: Monkey$0803
+Password: Kelvin$0803
 Status: Active
 Last Login: 12/09/2026, 01:18:19 pm
 Last Password Change: 08/09/2026, 11:00:01 pm
@@ -266,13 +252,13 @@ Account Created At: 07/09/2026, 10:26:11 pm
 --------------------------------------------------
 User ID: MA781
 Role: Medical Manager
-Name: SHINCHAN
+Name: SOPHEA YEOH
 IC Number: 050713-07-0574
 Gender: FEMALE
 Date of Birth: 2005-07-13
-Email: shinchan@gmail.com
+Email: sophea@gmail.com
 Phone Number: +60123456789
-Password: Shinchan@123
+Password: Sophea@123
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -280,13 +266,13 @@ Account Created At: 08/09/2026, 01:00:30 am
 --------------------------------------------------
 User ID: AD667
 Role: Admin
-Name: ADMINNN
+Name: ANDREW KOH
 IC Number: 801212-08-9032
-Gender: FEMALE
+Gender: MALE
 Date of Birth: 1980-12-12
 Email: admin@gmail.com
 Phone Number: +601234567899
-Password: Adminabc@123
+Password: Andrew@123
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -306,17 +292,17 @@ Last Login: -
 Last Password Change: -
 Account Created At: 13/09/2026, 07:32:58 PM
 --------------------------------------------------
-User ID: DT834
+User ID: DT386
 Role: Doctor
-Name: TEST DOCTOR
-IC Number: 010204-04-2234
-Gender: FEMALE
-Date of Birth: 2001-02-04
-Email: testdoctor@gmail.com
-Phone Number: +60123456792
-Password: Doctor@123
+Name: DANIEL TAN
+IC Number: 850412-10-5231
+Gender: MALE
+Date of Birth: 1985-04-12
+Email: daniel.tan@hospital.com
+Phone Number: +60123456781
+Password: Dr@12345
 Status: Active
 Last Login: -
 Last Password Change: -
-Account Created At: 13/09/2026, 07:34:50 PM
+Account Created At: 16/09/2026, 03:12:06 pm
 --------------------------------------------------

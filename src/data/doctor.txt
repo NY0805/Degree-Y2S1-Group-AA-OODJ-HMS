@@ -1,61 +1,54 @@
 Doctor ID: DT031
-Name: STITCH
-Department: Cardiology
+Name: SARAH LIM
+Department: DP798
 Biography: -
 Qualifications: -
-Manager ID: MA002
+Manager ID: -
 --------------------------------------------------
 Doctor ID: DT032
-Name: MINION
-Department: Neurology
+Name: MICHAEL WONG
+Department: DP798
 Biography: -
 Qualifications: -
-Manager ID: MA003
+Manager ID: -
 --------------------------------------------------
 Doctor ID: DT033
 Name: JERRY
-Department: Dermatology
+Department: -
 Biography: -
 Qualifications: -
-Manager ID: MA002
+Manager ID: -
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
-Department: Dermatology
+Department: -
 Biography: -
 Qualifications: -
-Manager ID: MA003
+Manager ID: -
 --------------------------------------------------
 Doctor ID: DT035
-Name: PANTHER
-Department: Neurology
+Name: JASON LEE
+Department: -
 Biography: -
 Qualifications: -
-Manager ID: MA002
+Manager ID: -
 --------------------------------------------------
 Doctor ID: DT036
 Name: BEAN
-Department: Cardiology
+Department: -
 Biography: -
 Qualifications: -
-Manager ID: MA001
+Manager ID: -
 --------------------------------------------------
 Doctor ID: DT037
 Name: TOM
 Department: -
 Biography: -
 Qualifications: -
-Manager ID: MA002
+Manager ID: -
 --------------------------------------------------
-Doctor ID: DT855
-Name: ABC
-Department: Oncology
-Biography: -
-Qualifications: -
-Manager ID: MA001
---------------------------------------------------
-Doctor ID: DT834
-Name: TEST DOCTOR
+Doctor ID: DT386
+Name: DANIEL TAN
 Department: -
 Biography: -
 Qualifications: -

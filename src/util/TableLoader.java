@@ -56,21 +56,21 @@ public class TableLoader {
     }
     
     //DEPARTMENT modify_dialog doctor list
-    public void loadDoctorToTable(String department, int... selectedColumns) throws IOException {  //userRole can be null
-        ArrayList<String[]> dataList = readFile(filepath);
+    public void loadDoctorToTable(String departmentId, int... selectedColumns) throws IOException { 
+        ArrayList<String[]> userList = readFile(filepath);
         ArrayList<String[]> doctorList = readFile(FilePath.DOCTOR.get());
         
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
         
         for (String[] doctor : doctorList) {
-            if (doctor[2].equalsIgnoreCase(department)) {
-                for (String[] row : dataList) {                    
-                    if (doctor[0].equals(row[0])) {
+            if (doctor[2].equalsIgnoreCase(departmentId)) {
+                for (String[] user : userList) {                    
+                    if (doctor[0].equals(user[0])) {
                         String[] selectedRow = new String[selectedColumns.length];
                         for (int i = 0; i < selectedColumns.length; i++) {
-                            if (selectedColumns[i] < row.length) {
-                                selectedRow[i] = row[selectedColumns[i]];
+                            if (selectedColumns[i] < user.length) {
+                                selectedRow[i] = user[selectedColumns[i]];
                             }
                         }
                         model.addRow(selectedRow);
