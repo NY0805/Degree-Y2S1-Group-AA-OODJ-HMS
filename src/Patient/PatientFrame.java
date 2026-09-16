@@ -3018,7 +3018,7 @@ public class PatientFrame extends javax.swing.JFrame {
         //</editor-fold>
         FlatLightLaf.setup();
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new login_page().setVisible(true));
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
