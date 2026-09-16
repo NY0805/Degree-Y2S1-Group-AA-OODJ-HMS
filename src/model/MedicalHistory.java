@@ -25,21 +25,91 @@ public class MedicalHistory {
         "Rx","Sig","Disp","Rf"};
     
     
-    public MedicalHistory(String doctorId, String patientId, String notes, String rx, String sig, String disp, String rf,
-            LocalDateTime DateTime, double temperature, int systolic, int diastolic, int heartRate){
+//    public MedicalHistory(String doctorId, String patientId, String notes, String rx, String sig, String disp, String rf,
+//            LocalDateTime DateTime, double temperature, int systolic, int diastolic, int heartRate){
+//        this.doctorId = doctorId;
+//        this.patientId = patientId;
+//        this.notes = notes;
+//        this.rx = rx;
+//        this.sig = sig;
+//        this.disp = disp;
+//        this.rf = rf;
+//        this.DateTime = DateTime;
+//        this.temperature = temperature;
+//        this.systolic = systolic;
+//        this.diastolic = diastolic;
+//        this.heartRate = heartRate;
+//    
+//    }
+    
+    public MedicalHistory(String historyId, String doctorId, String patientId, LocalDateTime dateTime, int systolic, int diastolic, 
+            double temperature, int heartRate, String notes, String rx, String sig, String disp, String rf){
+        this.historyId = historyId;
         this.doctorId = doctorId;
         this.patientId = patientId;
+        this.DateTime = dateTime;
+        this.systolic = systolic;
+        this.diastolic = diastolic;
+        this.temperature = temperature;
+        this.heartRate = heartRate;
         this.notes = notes;
         this.rx = rx;
         this.sig = sig;
         this.disp = disp;
         this.rf = rf;
-        this.DateTime = DateTime;
-        this.temperature = temperature;
-        this.systolic = systolic;
-        this.diastolic = diastolic;
-        this.heartRate = heartRate;
+    }
     
+    //getter
+    public String getHistoryId(){
+        return historyId;
+    }
+    
+    public String getDoctorId(){
+        return doctorId;
+    }
+    
+    public String getPatientId(){
+        return patientId;
+    }
+    
+    public LocalDateTime getDateTime(){
+        return DateTime;
+    }
+    
+    public int getSystolic(){
+        return systolic;
+    }
+    
+    public String getBloodPressure(){
+        return systolic + "/" + diastolic;
+    }
+    
+    public double getTemperature(){
+        return temperature;
+    }
+    
+    public int getHeartRate(){
+        return heartRate;
+    }
+    
+    public String getNotes(){
+        return notes;
+    }
+    
+    public String getRx(){
+        return rx;
+    }
+    
+    public String getSig(){
+        return sig;
+    }
+    
+    public String getDisp(){
+        return disp;
+    }
+    
+    public String getRf(){
+        return rf;
     }
     
     public static void saveMedicalHistory(String doctorId, String patientId, JTable tableVitalSigns, String notes, String rx, String sig, 

@@ -6,7 +6,9 @@ package handler;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
 import model.FilePath;
@@ -18,25 +20,34 @@ public class MedicalHistoryHandler {
     
     //create MedicalHistory object using one line from medical_history.txt
     private static MedicalHistory createMedicalHistory(String[] data){
-        String recordId = data[0];
-        String patientId = data[1];
-        String doctorId = data[2];
-        LocalDate date = LocalDate.parse(data[3]);
-        String diagnosis = data[4];
-        String prescription = data[5];
-        String doctorNotes = data[6];
+        String historyId = data[0];
+        String doctorId = data[1];
+        String patientId = data[2];
         
-        return new MedicalHistory(recordId,patientId,doctorId,date,diagnosis,prescription,doctorNotes);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        LocalDateTime dateTime = LocalDateTime.parse(data[3], formatter);
+        String[] bloodPressure = data[4].split("/");
+        int systolic = Integer.parseInt(bloodPressure[0].trim());
+        int diastolic = Integer.parseInt(bloodPressure[1].trim());
+        double temperature = Double.parseDouble(data[5]);
+        int heartRate = Integer.parseInt(data[6]);
+        String notes = data[7];
+        String rx = data[8];
+        String sig = data[9];
+        String disp = data[10];
+        String rf = data[11];
+        
+        return new MedicalHistory(historyId, doctorId, patientId, dateTime, systolic,
+        diastolic, temperature, heartRate, notes, rx, sig, disp, rf);
     }
     
     // Get all histories of one patient
     public static ArrayList<MedicalHistory> getMedicalHistoryByPatientId(String patientId) throws IOException{
         ArrayList<MedicalHistory> fullHistory = new ArrayList<>();
-        
         ArrayList<String[]> histories = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
         for(String[] data : histories){
-            if(data.length == 7){
-                String storedPatientId = data[1];
+            if(data.length >= 12){
+                String storedPatientId = data[2];
                 if(storedPatientId.equals(patientId)){
                     MedicalHistory history = createMedicalHistory(data);
                     fullHistory.add(history);
@@ -48,14 +59,14 @@ public class MedicalHistoryHandler {
     }
     
     // Get one history by using record ID
-    public static MedicalHistory getMedicalHistoryByRecordId(String recordId) throws IOException{
+    public static MedicalHistory getMedicalHistoryByRecordId(String historyId) throws IOException{
         ArrayList<String[]> histories = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
         
         for(String[] data : histories){
-            if(data.length == 7){
-                String storedRecordId = data[0];
+            if(data.length >= 12){
+                String storedHistoryId = data[0];
                 
-                if(storedRecordId.equals(recordId)){
+                if(storedHistoryId.equals(historyId)){
                     return createMedicalHistory(data);
                 }
             }   
@@ -67,17 +78,17 @@ public class MedicalHistoryHandler {
     // search medical history
     public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, LocalDate fromDate, LocalDate toDate, String doctorId) throws IOException{
         ArrayList<MedicalHistory> fullHistories = getMedicalHistoryByPatientId(patientId);
-        
         ArrayList<MedicalHistory> filteredHistories =  new ArrayList<>();
         for(MedicalHistory history : fullHistories){
             
             boolean matches = true;
+            LocalDate historyDate = history.getDateTime().toLocalDate();
             
-            if(fromDate != null && history.getDate().isBefore(fromDate)){
+            if(fromDate != null && historyDate.isBefore(fromDate)){
                 matches = false;
             }
             
-            if(toDate != null && history.getDate().isAfter(toDate)){
+            if(toDate != null && historyDate.isAfter(toDate)){
                 matches = false;
             }
             
@@ -92,6 +103,17 @@ public class MedicalHistoryHandler {
         
         return filteredHistories;
     }
+    
+    public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, Date fromDateValue, Date toDateValue, String doctorId) throws IOException{
+        LocalDate fromDate = fromDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate toDate = toDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        if(fromDate.isAfter(toDate)){
+            throw new IllegalArgumentException("From Date cannot be after To Date.");
+        }
+        
+        return searchMedicalHistory(patientId, fromDate, toDate, doctorId);
+    }
+    
     public static String getDoctorName(String doctorId) throws IOException{
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
         for (String[] doctor : doctors){
@@ -122,38 +144,6 @@ public class MedicalHistoryHandler {
         return doctors;
     }
     
-    public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, Date fromDateValue, Date toDateValue, String doctorId) throws IOException{
-        LocalDate fromDate = fromDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-        LocalDate toDate = toDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-        
-        if(fromDate.isAfter(toDate)){
-            throw new IllegalArgumentException("From Date cannot be after To Date.");
-        }
-        
-        ArrayList<MedicalHistory> fullHistories = getMedicalHistoryByPatientId(patientId);
-        ArrayList<MedicalHistory> filteredHistories = new ArrayList<>();
-        for(MedicalHistory history : fullHistories){
-            boolean matches = true;
-            if(history.getDate().isBefore(fromDate)){
-                matches = false;
-            }
-            
-            if(history.getDate().isAfter(toDate)){
-                matches = false;
-            }
-            
-            if(doctorId != null && !history.getDoctorId().equals(doctorId)){
-                matches = false;
-            }
-            
-            if(matches){
-                filteredHistories.add(history);
-            } 
-        }
-        
-        return filteredHistories;
-    }
-    
     //For Total Visits
     public static int getTotalVisits(String patientId) throws IOException{
         return getMedicalHistoryByPatientId(patientId).size();
@@ -161,13 +151,14 @@ public class MedicalHistoryHandler {
     
     public static MedicalHistory getLastVisit(String patientId) throws IOException{
         ArrayList<MedicalHistory> histories = getMedicalHistoryByPatientId(patientId);
+        
         if(histories.isEmpty()){
             return null;
         }
         
         MedicalHistory lastVisit = histories.get(0);
         for(MedicalHistory history : histories){
-            if(history.getDate().isAfter(lastVisit.getDate())){
+            if(history.getDateTime().isAfter(lastVisit.getDateTime())){
                 lastVisit = history;
             }
         }
