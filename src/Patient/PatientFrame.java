@@ -11,22 +11,15 @@ import handler.FeedbackHandler;
 import handler.LoginHandler;
 import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
-import handler.ProfileHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import javax.swing.GroupLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
@@ -34,10 +27,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import javax.swing.table.DefaultTableModel;
-import model.FilePath;
 import model.MedicalHistory;
-import model.User;
-import util.FileManager;
 
 /**
  *
