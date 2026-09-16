@@ -831,24 +831,24 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }
     
     //for transaction list - report panel
-    private void dateChooserMinimumDate() {
-        Date minDate = null;
-        for (int i = 0; i < table_transaction_list.getRowCount(); i++) {
-            Date date;
-            try {
-                date = new SimpleDateFormat("dd/MM/yyyy").parse(table_transaction_list.getValueAt(i, 5).toString());
-                if (minDate == null || date.before(minDate)) {
-                    minDate = date;
-                }
-            } catch (ParseException e) {
-                System.out.println("Error: " + e.getMessage());
-            }
-            
-            
-        }
-        
-        dateChooser_transaction_startdate.setDate(minDate);
-    }
+//    private void dateChooserMinimumDate() {
+//        Date minDate = null;
+//        for (int i = 0; i < table_transaction_list.getRowCount(); i++) {
+//            Date date;
+//            try {
+//                date = new SimpleDateFormat("dd/MM/yyyy").parse(table_transaction_list.getValueAt(i, 5).toString());
+//                if (minDate == null || date.before(minDate)) {
+//                    minDate = date;
+//                }
+//            } catch (ParseException e) {
+//                System.out.println("Error: " + e.getMessage());
+//            }
+//            
+//            
+//        }
+//        
+//        dateChooser_transaction_startdate.setDate(minDate);
+//    }
     
  
     @SuppressWarnings("unchecked")
@@ -1183,9 +1183,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         table_transaction_list = new javax.swing.JTable();
         cb_transaction_type = new javax.swing.JComboBox<>();
-        jLabel10 = new javax.swing.JLabel();
-        dateChooser_transaction_startdate = new com.toedter.calendar.JDateChooser();
-        dateChooser_transaction_enddate = new com.toedter.calendar.JDateChooser();
         hospital_metrics = new javax.swing.JPanel();
         jPanel11 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
@@ -4506,7 +4503,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         );
         pn_summary_chartLayout.setVerticalGroup(
             pn_summary_chartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 350, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
 
         jPanel6.setBackground(new java.awt.Color(59, 122, 153));
@@ -4750,18 +4747,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         cb_transaction_type.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Type", "Income", "Expense" }));
         cb_transaction_type.addActionListener(this::cb_transaction_typeActionPerformed);
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setText("TO");
-
-        dateChooser_transaction_startdate.setDateFormatString("dd/MM/yyyy");
-        dateChooser_transaction_startdate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-
-        dateChooser_transaction_enddate.setDate(new Date());
-        dateChooser_transaction_enddate.setDateFormatString("dd/MM/yyyy");
-        dateChooser_transaction_enddate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-
         javax.swing.GroupLayout transactionLayout = new javax.swing.GroupLayout(transaction);
         transaction.setLayout(transactionLayout);
         transactionLayout.setHorizontalGroup(
@@ -4781,19 +4766,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                         .addComponent(jLabel26)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addComponent(jPanel36, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 711, Short.MAX_VALUE)
                                     .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, transactionLayout.createSequentialGroup()
-                                        .addComponent(dateChooser_transaction_startdate, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(jLabel10)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(dateChooser_transaction_enddate, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(229, 229, 229)
-                                        .addComponent(cb_transaction_type, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(transactionLayout.createSequentialGroup()
                                         .addComponent(jLabel8)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(cb_transaction_type, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                         .addComponent(btn_export_transaction))))
                             .addGroup(transactionLayout.createSequentialGroup()
                                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -4811,35 +4790,29 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
                 .addGroup(transactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, transactionLayout.createSequentialGroup()
-                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(transactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(transactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(jLabel10)
-                                .addComponent(cb_transaction_type, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(transactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(dateChooser_transaction_startdate, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(dateChooser_transaction_enddate, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(14, 14, 14))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, transactionLayout.createSequentialGroup()
-                        .addComponent(btn_export_transaction, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(52, 52, 52)))
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42)
+                    .addGroup(transactionLayout.createSequentialGroup()
+                        .addGap(31, 31, 31)
+                        .addComponent(btn_export_transaction, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(transactionLayout.createSequentialGroup()
+                        .addGap(44, 44, 44)
+                        .addGroup(transactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cb_transaction_type, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(6, 6, 6)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 314, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
                 .addGroup(transactionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(transactionLayout.createSequentialGroup()
                         .addComponent(jPanel36, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(pn_summary_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(pn_summary_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pn_monthly_revenue_trend_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(285, 285, 285))
+                .addGap(207, 207, 207))
         );
 
         report_container.addTab("Transaction", transaction);
@@ -5597,8 +5570,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             System.out.println("Error: " + e.getMessage());
         }
         
-        dateChooserMinimumDate();
-        reportHandler.getTransactionTableSorter().setSortKeys(Arrays.asList(new RowSorter.SortKey(4, SortOrder.DESCENDING)));
+        //dateChooserMinimumDate();
+        reportHandler.getTransactionTableSorter().setSortKeys(Arrays.asList(new RowSorter.SortKey(5, SortOrder.DESCENDING)));
+        
+        
         
     }//GEN-LAST:event_lb_reportMouseClicked
 
@@ -6802,8 +6777,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JPanel checkup_details_pane;
     private javax.swing.JTextField checkup_search;
     private javax.swing.ButtonGroup checkup_status;
-    private com.toedter.calendar.JDateChooser dateChooser_transaction_enddate;
-    private com.toedter.calendar.JDateChooser dateChooser_transaction_startdate;
     private javax.swing.JPanel department;
     private javax.swing.JPanel department_details;
     private javax.swing.JPanel department_details1;
@@ -6817,7 +6790,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JDialog export_shift_dialog;
     private javax.swing.JPanel hospital_metrics;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel106;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel110;

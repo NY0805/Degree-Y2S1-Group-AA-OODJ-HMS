@@ -64,7 +64,7 @@ public class ReportHandler {
         }
     }
     
-    //update revenue
+    //update revenue card
     public static void updateRevenue(JLabel revenueToDate, JLabel revenueToday, JLabel expensesToDate) throws IOException {
         ArrayList<String[]> transactions = FileManager.readFile(FilePath.FINANCE.get());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyy");
@@ -87,7 +87,7 @@ public class ReportHandler {
         revenueToday.setText("RM " + String.valueOf(String.format("%.2f", valueRevenueToday)));
         expensesToDate.setText("RM " + String.valueOf(String.format("%.2f", valueExpensesToDate)));
     }
-
+    
     //revenue summary chart
     public static void revenueSummaryBarChart(JPanel pn_summary_chart, boolean isRevenue) throws IOException {
         ArrayList<String[]> data = FileManager.readFile(FilePath.FINANCE.get());
