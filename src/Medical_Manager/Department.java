@@ -81,18 +81,26 @@ public class Department {
         return totalDoctors;
     }
     
-    public ArrayList<String[]> getDoctorsWithoutDepartement() throws IOException {
+    public ArrayList<String[]> getDoctorsWithoutDepartement(String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        ArrayList<String[]> assignments = FileManager.readFile(FilePath.ASSIGNMENT.get());
         ArrayList<String[]> doctors = new ArrayList<>();
-        for (String[] doctor : doctorList) {
-            for (String[] user : users ) {
-                if (doctor[0].equals(user[0]) && !user[9].equals("Inactive") && doctor[2].equals("-")) {
-                    doctors.add(doctor);
-                    break;
+        
+        for(String[] assign : assignments) {
+            for (String[] doctor : doctorList) {
+                if (assign[1].equals(doctor[0]) && doctor[5].equals(currentManagerId)) {
+                    for (String[] user : users ) {
+                        if (doctor[0].equals(user[0]) && !user[9].equals("Inactive") && doctor[2].equals("-")) {
+                            doctors.add(doctor);
+                            break;
+                        }
+                    }
                 }
+                
             }
         }
+            
         return doctors;
     }
     
@@ -170,7 +178,7 @@ public class Department {
             combobox.addItem("All Department");
             
             for (String[] row : departments) {
-                if (doctorDepartment.contains(row[1])) {
+                if (doctorDepartment.contains(row[0])) {
                     itemList.add(row[1]);
                 }
             }

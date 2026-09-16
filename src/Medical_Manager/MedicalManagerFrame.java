@@ -670,12 +670,20 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         cb_add_shift_doctor_assigned.addActionListener(e -> {
             try {
                 ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+                ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
                 for (String[] doctor : doctorList) {
                     String selectedDoctor = cb_add_shift_doctor_assigned.getSelectedItem().toString();
-                    if (!selectedDoctor.equals("Select Doctor")) {
+                    if (selectedDoctor.equals("Select Doctor")) {
+                        lb_add_shift_department.setText("-");
+                    } else {
                         if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
-                            lb_add_shift_department.setText(doctor[2]);
-                            break;
+                            for (String[] dpt : departments) {
+                                if (doctor[2].equals(dpt[0])) {
+                                    lb_add_shift_department.setText(dpt[1]);
+                                    break;
+                                }
+                            }
+                            
                         }
                     }
                 }
@@ -688,12 +696,19 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         cb_modify_shift_doctor_assigned.addActionListener(e -> {
             try {
                 ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+                ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
                 for (String[] doctor : doctorList) {
-                    String selectedDoctor = cb_add_shift_doctor_assigned.getSelectedItem().toString();
-                    if (!selectedDoctor.equals("Select Doctor")) {
+                    String selectedDoctor = cb_modify_shift_doctor_assigned.getSelectedItem().toString();
+                    if (selectedDoctor.equals("Select Doctor")) {
+                        lb_modify_shift_department.setText("-");
+                    } else {
                         if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
-                            lb_modify_shift_department.setText(doctor[2]);
-                            break;
+                            for (String[] dpt : departments) {
+                                if (doctor[2].equals(dpt[0])) {
+                                    lb_modify_shift_department.setText(dpt[1]);
+                                    break;
+                                }
+                            }
                         }
                     }
                 }
@@ -838,7 +853,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         pn_add_doctor_checkbox.removeAll();
 
         try {
-            for (String[] doctor : departmentObj.getDoctorsWithoutDepartement()) {
+            for (String[] doctor : departmentObj.getDoctorsWithoutDepartement(currentManagerId)) {
                 JCheckBox checkBox = new JCheckBox(doctor[1]);
                 checkBox.putClientProperty("doctorId", doctor[0]);
                 pn_add_doctor_checkbox.add(checkBox);
@@ -5858,6 +5873,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftDoctorAssigned = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date.getValue());
+        if (!Validator.validateShiftTime(shiftScheduleDate)) {
+            return;
+        }
         
         String[] shiftData = {shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate}; 
         
@@ -6259,7 +6277,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 previousWeekStart = previousWeekStart.minusWeeks(1);
                 
                 //if no more previosu week
-                LocalDate earliestDate = LocalDate.parse(dataList.get(0)[5], dateFormatter);
+                LocalDate earliestDate = LocalDate.parse(dataList.get(0)[6], dateFormatter);
                 for (String[] row : dataList) {
                     LocalDate dateFound = LocalDate.parse(row[6], dateFormatter);
                     if (dateFound.isBefore(earliestDate)) {
@@ -6303,7 +6321,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 boolean weekHasData = false;
 
                 for (String[] row : dataList) {
-                    String employee = row[6];
+                    String employee = row[4];
                     if (!doctorAssigned.contains(employee)) {
                         continue;
                     }
@@ -6631,6 +6649,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_confirm_shift_exportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_confirm_shift_exportActionPerformed
         String department = String.valueOf(cb_export_shift_dpt.getSelectedItem());
         String doctor = String.valueOf(cb_export_shift_doctor.getSelectedItem());
+        if (!doctor.equals("All Doctor")) {
+            doctor = doctor.split(" - ")[1];
+        }
         String shiftType = String.valueOf(cb_export_shift_type.getSelectedItem());
         LocalDate startDate = LocalDate.parse(new SimpleDateFormat("dd/MM/yyyy").format(spinner_export_shift_startdate.getValue()), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         LocalDate endDate = LocalDate.parse(new SimpleDateFormat("dd/MM/yyyy").format(spinner_export_shift_enddate.getValue()), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
@@ -6649,7 +6670,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
             };
             shiftExporter.createShiftPdf(currentManagerId, shiftType, doctor, department, startDate, endDate);
-            JOptionPane.showMessageDialog(null, "PDF exported successfully!");
             
             export_shift_dialog.dispose();
             resetToDefaultSettings("export_shift");
@@ -6806,6 +6826,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             dptDoctorTable.loadDoctorToTable(selectedDepartmentId, 0, 2, 6, 7);
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
             departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
+            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId);
             
             add_doctor_to_department_dialog.dispose();
         } catch (IOException e) {

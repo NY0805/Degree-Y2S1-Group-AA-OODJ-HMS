@@ -3,21 +3,21 @@ Name: SARAH LIM
 Department: DP798
 Biography: -
 Qualifications: -
-Manager ID: -
+Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT032
 Name: MICHAEL WONG
-Department: DP798
+Department: DP326
 Biography: -
 Qualifications: -
-Manager ID: -
+Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT033
 Name: JERRY
-Department: -
+Department: DP797
 Biography: -
 Qualifications: -
-Manager ID: -
+Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
@@ -52,5 +52,5 @@ Name: DANIEL TAN
 Department: -
 Biography: -
 Qualifications: -
-Manager ID: MA001
+Manager ID: -
 --------------------------------------------------

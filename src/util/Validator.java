@@ -189,7 +189,7 @@ public class Validator {
         LocalDate latestDate = null;
 
         for (String[] shift : shifts) {
-            LocalDate shiftDate = LocalDate.parse(shift[5], formatter);
+            LocalDate shiftDate = LocalDate.parse(shift[6], formatter);
             if (earliestDate == null || shiftDate.isBefore(earliestDate)) {
                 earliestDate = shiftDate;
             }
@@ -199,6 +199,16 @@ public class Validator {
         }
         if (!startDate.isBefore(endDate)) {
             JOptionPane.showMessageDialog(null, "Start date should be earlier than end date.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+    
+    public static boolean validateShiftTime(String scheduleDate) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate date = LocalDate.parse(scheduleDate.split(", ")[0], formatter);
+        if (date.isBefore(LocalDate.now())) {
+            JOptionPane.showMessageDialog(null, "Syou cannot schedule a shift for the previous date.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }
         return true;
