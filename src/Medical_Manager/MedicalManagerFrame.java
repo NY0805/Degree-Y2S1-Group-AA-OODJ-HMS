@@ -10,15 +10,8 @@ import handler.ReportHandler;
 import FileExport.ShiftExporter;
 import Main.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
-import handler.LoginHandler;
-import handler.NavigationHandler;
-import handler.ProfileHandler;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Cursor;
-import java.awt.Desktop;
-import java.awt.Font;
+import handler.*;
+import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -34,16 +27,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.*;
-import javax.swing.ImageIcon;
-import javax.swing.JCheckBox;
-import javax.swing.JFileChooser;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JSpinner;
-import javax.swing.RowSorter;
-import javax.swing.SortOrder;
+import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -93,6 +77,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         initComponents();       
 
         this.currentManagerId = id;
+        
         //activate navigation tab
         this.navigationLabels = new JLabel[]{lb_department, lb_shift_roster, lb_assessment, lb_leave_request, lb_report, lb_profile};     
         
@@ -152,22 +137,20 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         shiftRosterObj.filterShiftDoctorComboBox(true, cb_export_shift_doctor, currentManagerId); //export shift dialog
         shiftRosterObj.filterShiftDoctorComboBox(false, cb_add_shift_doctor_assigned, currentManagerId); //add shift dialog
         shiftRosterObj.filterShiftDoctorComboBox(false, cb_modify_shift_doctor_assigned, currentManagerId); //modify shift dialog
-        checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false);
-        checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true);
-        assessmentObj.filterAssComboBox(cb_ass_status);
-        leaveRequestObj.filterLeaveComboBox(cb_leave_type, cb_leave_request_status);
+        checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false); //checkup main panel
+        checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true); //mofify checkup panel
+        assessmentObj.filterAssComboBox(cb_ass_status);  //assessment main panel
+        leaveRequestObj.filterLeaveComboBox(cb_leave_type, cb_leave_request_status);  //leave request panel
         
         //initial table load
         //department
         TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
         departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-        
         //shift rosters
         TableLoader shiftTableLoader = new TableLoader(FilePath.SHIFT_ROSTER.get(), table_shift_roster);
         LocalDate[] currentWeek = shiftTableLoader.loadShiftToTable(currentWeekStart, currentWeekEnd, shiftRosterObj, true, currentManagerId);
         currentWeekStart = currentWeek[0];
         currentWeekEnd = currentWeek[1];
-        //table_shift_roster.setFocusable(false);
         //assessment
         TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
         assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
@@ -185,7 +168,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         //make the window focus panel instead of searchbar
         department_overview.requestFocusInWindow();
         
-        //display chart
+        //initial load of chart
         LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
         LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
         ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
@@ -6218,12 +6201,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }
         
         LeaveRequest request = new LeaveRequest(selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus);
-        //String[] requestData = {selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus};        
         
         try {
             leave_approval_dialog.dispose();
             FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), leaveRequestObj.leaveRequestArrayList(), FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);  
-            //request.updateRequest(selectedRequestId, leaveRequestObj.leaveRequestArrayList(), lb_total_request);  
                                     
             //reload table
             TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);

@@ -375,7 +375,7 @@ public class ReportHandler {
             new Dimension(708, 260));
     }
     
-    //monthly patient visit chart
+    //monthly patient visit
     public static void monthlyPatientVisitLineChart(JPanel pn_monthly_patient_visit_chart) throws IOException {
         ArrayList<String[]> data = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
         

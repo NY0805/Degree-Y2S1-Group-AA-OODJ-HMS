@@ -71,13 +71,13 @@ public class Assessment {
         return assessmentDesc;
     }
     
-    public String getAssStatus() {
-        return assessmentStatus;
-    }
+//    public String getAssStatus() {
+//        return assessmentStatus;
+//    }
     
-    public double getAssFee() {
-        return assessmentFee;
-    }
+//    public double getAssFee() {
+//        return assessmentFee;
+//    }
     
     public int getAssDuration() {
         return assessmentDuration;
