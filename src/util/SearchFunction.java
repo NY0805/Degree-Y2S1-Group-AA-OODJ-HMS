@@ -71,8 +71,8 @@ public class SearchFunction {
 
         for (String[] row : dataList) {
             String rowDepartment = row[2];
-            String rowEmployee = row[3];
-            String rowDay = row[5].split(", ")[1].trim();
+            String rowEmployee = row[4];
+            String rowDay = row[6].split(", ")[1].trim();
 
             if (rowEmployee.equals(employee) && rowDepartment.equals(department) && rowDay.equals(day)) {
 

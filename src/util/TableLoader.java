@@ -12,7 +12,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Locale;
-import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import model.FilePath;
@@ -104,11 +103,11 @@ public class TableLoader {
 
             for (String[] shift : shiftRosterList) {
                 //load only current managed doctor shift
-                String employee = shift[3];
+                String employee = shift[4];
                 if (!doctorAssigned.contains(employee)) {
                     continue;
                 }                
-                LocalDate scheduleDate = LocalDate.parse(shift[5], dateFormatter);
+                LocalDate scheduleDate = LocalDate.parse(shift[6], dateFormatter);
                 
                 //adjust the  day of week start based on schedule date
                 //if schedule date is Sunday itself, weekstart set to that date, else. set find the Sunday that contain the schedule date
@@ -141,13 +140,13 @@ public class TableLoader {
         
         for (String[] shift : shiftRosterList) {
             
-            String employee = shift[3];
+            String employee = shift[4];
 
             if (!doctorAssigned.contains(employee)) {
                 continue;
             }
         
-            LocalDate scheduleDate = LocalDate.parse(shift[5], dateFormatter);
+            LocalDate scheduleDate = LocalDate.parse(shift[6], dateFormatter);
             
             //skip records outside the selected week
             if (scheduleDate.isBefore(currentWeekStart) || scheduleDate.isAfter(currentWeekEnd)) {
@@ -157,12 +156,12 @@ public class TableLoader {
             String id = shift[0];
             String department = shift[2];
             String hours;
-            if (shift[4].equals("-")) {
+            if (shift[5].equals("-")) {
                 hours = "LEAVE";
             } else {
-                hours = shift[4];
+                hours = shift[5];
             }
-            String day = shift[5].split(", ")[1].trim();
+            String day = shift[6].split(", ")[1].trim();
 
             int row = -1;  //no row found
             for (int i = 0; i < model.getRowCount(); i++) {

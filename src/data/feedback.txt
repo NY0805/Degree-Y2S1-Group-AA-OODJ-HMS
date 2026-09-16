@@ -2,8 +2,8 @@ Feedback ID: FE170
 Feedback Type: Doctor
 Patient ID: PA369
 Appointment ID: SL006
-Doctor ID: DT031
-Rating: 4
+Doctor ID: DT036
+Rating: 5
 Comment: Good Consultation
 Submit Time: 11-09-2026 02:23 pm
 --------------------------------------------------
@@ -13,6 +13,51 @@ Patient ID: PA369
 Appointment ID: SL006
 Doctor ID: -
 Rating: 4
+Comment: Comfortable environment
+Submit Time: 11-09-2026 02:31 pm
+--------------------------------------------------
+Feedback ID: FE676
+Feedback Type: Clinic Visit
+Patient ID: PA369
+Appointment ID: SL006
+Doctor ID:DT855
+Rating: 5
+Comment: Comfortable environment
+Submit Time: 11-09-2026 02:31 pm
+--------------------------------------------------
+Feedback ID: FE676
+Feedback Type: Clinic Visit
+Patient ID: PA369
+Appointment ID: SL006
+Doctor ID: DT036
+Rating: 4
+Comment: Comfortable environment
+Submit Time: 11-09-2026 02:31 pm
+--------------------------------------------------
+Feedback ID: FE676
+Feedback Type: Clinic Visit
+Patient ID: PA369
+Appointment ID: SL006
+Doctor ID: -
+Rating: 4
+Comment: Comfortable environment
+Submit Time: 11-09-2026 02:31 pm
+--------------------------------------------------
+Feedback ID: FE676
+Feedback Type: Clinic Visit
+Patient ID: PA369
+Appointment ID: SL006
+Doctor ID: DT855
+Rating: 1
+Comment: Comfortable environment
+Submit Time: 11-09-2026 02:31 pm
+--------------------------------------------------
+Feedback ID: FE676
+Feedback Type: Clinic Visit
+Patient ID: PA369
+Appointment ID: SL006
+Doctor ID: DT855
+Rating: 2
 Comment: Comfortable environment
 Submit Time: 11-09-2026 02:31 pm
 --------------------------------------------------

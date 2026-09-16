@@ -24,6 +24,7 @@ public class Department {
     private String[] originalData;
     
     //constructor
+    public Department() {};
     public Department(String id, String dptName, String dptDesc, String HOD, String location, String operatingHours, String dptStatus) {
         this.id = id;
         this.departmentName = dptName;

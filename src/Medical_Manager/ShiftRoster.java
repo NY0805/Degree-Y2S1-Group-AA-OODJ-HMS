@@ -188,7 +188,7 @@ public class ShiftRoster {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
                     if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-") && doctorRow[5].equals(currentManagerId)) {
-                        doctors.add(doctorRow[0] + "-" + doctorRow[1]);
+                        doctors.add(doctorRow[0] + " - " + doctorRow[1]);
                     }
                 }
             }

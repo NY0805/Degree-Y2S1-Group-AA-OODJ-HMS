@@ -188,8 +188,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
         ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
         ReportHandler.monthlyRevenueTrendLineChart(pn_monthly_revenue_trend_chart);
+        ReportHandler.monthlyPatientVisitLineChart(pn_monthly_patient_visit_chart);
         ReportHandler.appointmentStatusBarChart(pn_appointment_status_chart);
-        ReportHandler.ratingOverviewBarChart(pn_rating_overview_chart);
+        ReportHandler.ratingOverviewPieChart(pn_rating_overview_chart);
+        ReportHandler.doctorPerformanceBarChart(pn_doctor_performance_chart, currentManagerId);
+        ReportHandler.patientDistributionBarChart(pn_patient_distribution_chart);
         
         //reset to default settings when switch between JTabbedpane
         assessment_container.addChangeListener(e -> {
@@ -392,12 +395,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                             selectedShiftId = shift[0];
                             cb_shift_type1.setSelectedItem(shift[1]);
-                            lb_working_hour1.setText(shift[4]);
+                            lb_working_hour1.setText(shift[5]);
                             SimpleDateFormat scheduleDateFormat = new SimpleDateFormat("dd/MM/yyyy, EEEE");
-                            Date scheduleDate = scheduleDateFormat.parse(shift[5]);                        
+                            Date scheduleDate = scheduleDateFormat.parse(shift[6]);                        
                             spinner_shift_schedule_date1.setValue(scheduleDate);
                             lb_modify_shift_department.setText(shift[2]);
-                            cb_modify_shift_doctor_assigned.setSelectedItem(shift[3] + "-" + shift[4]);        
+                            cb_modify_shift_doctor_assigned.setSelectedItem(shift[3] + " - " + shift[4]);        
 
                             modify_shift_pane.setVisible(true);
                         }
@@ -664,9 +667,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             try {
                 ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
                 for (String[] doctor : doctorList) {
-                    if (cb_add_shift_doctor_assigned.getSelectedItem() != null && doctor[1].equals(cb_add_shift_doctor_assigned.getSelectedItem().toString())) {
-                        lb_add_shift_department.setText(doctor[2]);
-                        break;
+                    String selectedDoctor = cb_add_shift_doctor_assigned.getSelectedItem().toString();
+                    if (!selectedDoctor.equals("Select Doctor")) {
+                        if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
+                            lb_add_shift_department.setText(doctor[2]);
+                            break;
+                        }
                     }
                 }
             } catch (IOException ex) {
@@ -679,9 +685,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             try {
                 ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
                 for (String[] doctor : doctorList) {
-                    if (cb_modify_shift_doctor_assigned.getSelectedItem() != null && doctor[1].equals(cb_modify_shift_doctor_assigned.getSelectedItem().toString())) {
-                        lb_modify_shift_department.setText(doctor[2]);
-                        break;
+                    String selectedDoctor = cb_add_shift_doctor_assigned.getSelectedItem().toString();
+                    if (!selectedDoctor.equals("Select Doctor")) {
+                        if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
+                            lb_modify_shift_department.setText(doctor[2]);
+                            break;
+                        }
                     }
                 }
             } catch (IOException ex) {
@@ -1184,12 +1193,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jPanel12 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
         lb_today_appointment = new javax.swing.JLabel();
-        jPanel14 = new javax.swing.JPanel();
-        jLabel17 = new javax.swing.JLabel();
-        jLabel18 = new javax.swing.JLabel();
-        jPanel16 = new javax.swing.JPanel();
-        jLabel21 = new javax.swing.JLabel();
-        jLabel22 = new javax.swing.JLabel();
         jLabel23 = new javax.swing.JLabel();
         pn_monthly_patient_visit_chart = new javax.swing.JPanel();
         jLabel24 = new javax.swing.JLabel();
@@ -1200,7 +1203,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         pn_doctor_performance_chart = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
         pn_patient_distribution_chart = new javax.swing.JPanel();
-        btn_export_shift3 = new javax.swing.JButton();
+        btn_export_hospital_metrics = new javax.swing.JButton();
         profile = new javax.swing.JPanel();
         profile_scrollpane = new javax.swing.JScrollPane();
         jPanel26 = new javax.swing.JPanel();
@@ -4484,7 +4487,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         transaction.setBackground(new java.awt.Color(202, 219, 231));
         transaction.setMinimumSize(new java.awt.Dimension(800, 620));
-        transaction.setPreferredSize(new java.awt.Dimension(800, 1600));
+        transaction.setPreferredSize(new java.awt.Dimension(800, 1536));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(13, 59, 102));
@@ -4832,18 +4835,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(pn_summary_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel26, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 99, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pn_monthly_revenue_trend_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(230, 230, 230))
+                .addGap(285, 285, 285))
         );
 
         report_container.addTab("Transaction", transaction);
 
         hospital_metrics.setBackground(new java.awt.Color(202, 219, 231));
         hospital_metrics.setMinimumSize(new java.awt.Dimension(800, 620));
-        hospital_metrics.setPreferredSize(new java.awt.Dimension(800, 1683));
+        hospital_metrics.setPreferredSize(new java.awt.Dimension(800, 1536));
 
         jPanel11.setBackground(new java.awt.Color(59, 122, 153));
         jPanel11.setPreferredSize(new java.awt.Dimension(225, 148));
@@ -4863,7 +4866,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jPanel11Layout.setHorizontalGroup(
             jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(lb_today_patients, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel11, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel11, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
         );
         jPanel11Layout.setVerticalGroup(
             jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -4903,65 +4906,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(lb_today_appointment)
                 .addContainerGap(32, Short.MAX_VALUE))
-        );
-
-        jPanel14.setBackground(new java.awt.Color(59, 122, 153));
-        jPanel14.setPreferredSize(new java.awt.Dimension(225, 148));
-
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel17.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel17.setText("Current Bed Occupancy");
-
-        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel18.setText("75%");
-
-        javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
-        jPanel14.setLayout(jPanel14Layout);
-        jPanel14Layout.setHorizontalGroup(
-            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel18, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel17, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
-        );
-        jPanel14Layout.setVerticalGroup(
-            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel14Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(jLabel17)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel18)
-                .addContainerGap(32, Short.MAX_VALUE))
-        );
-
-        jPanel16.setBackground(new java.awt.Color(59, 122, 153));
-
-        jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel21.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel21.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel21.setText("65");
-
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel22.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel22.setText("Total Discharge Today");
-
-        javax.swing.GroupLayout jPanel16Layout = new javax.swing.GroupLayout(jPanel16);
-        jPanel16.setLayout(jPanel16Layout);
-        jPanel16Layout.setHorizontalGroup(
-            jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel21, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jLabel22, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        jPanel16Layout.setVerticalGroup(
-            jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel16Layout.createSequentialGroup()
-                .addContainerGap(33, Short.MAX_VALUE)
-                .addComponent(jLabel22)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel21)
-                .addGap(29, 29, 29))
         );
 
         jLabel23.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -5040,7 +4984,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         );
         pn_doctor_performance_chartLayout.setVerticalGroup(
             pn_doctor_performance_chartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 234, Short.MAX_VALUE)
+            .addGap(0, 260, Short.MAX_VALUE)
         );
 
         jLabel28.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -5059,15 +5003,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         );
         pn_patient_distribution_chartLayout.setVerticalGroup(
             pn_patient_distribution_chartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 234, Short.MAX_VALUE)
+            .addGap(0, 270, Short.MAX_VALUE)
         );
 
-        btn_export_shift3.setBackground(new java.awt.Color(255, 255, 255));
-        btn_export_shift3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btn_export_shift3.setForeground(new java.awt.Color(0, 0, 0));
-        btn_export_shift3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/export_icon.png"))); // NOI18N
-        btn_export_shift3.setText("Export");
-        btn_export_shift3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_export_hospital_metrics.setBackground(new java.awt.Color(255, 255, 255));
+        btn_export_hospital_metrics.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btn_export_hospital_metrics.setForeground(new java.awt.Color(0, 0, 0));
+        btn_export_hospital_metrics.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/export_icon.png"))); // NOI18N
+        btn_export_hospital_metrics.setText("Export");
+        btn_export_hospital_metrics.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_export_hospital_metrics.addActionListener(this::btn_export_hospital_metricsActionPerformed);
 
         javax.swing.GroupLayout hospital_metricsLayout = new javax.swing.GroupLayout(hospital_metrics);
         hospital_metrics.setLayout(hospital_metricsLayout);
@@ -5075,32 +5020,27 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(hospital_metricsLayout.createSequentialGroup()
                 .addGap(31, 31, 31)
-                .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel23)
-                    .addComponent(jLabel27)
                     .addComponent(jLabel28)
                     .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(btn_export_shift3)
+                        .addComponent(btn_export_hospital_metrics)
                         .addGroup(hospital_metricsLayout.createSequentialGroup()
-                            .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
-                                .addComponent(jPanel14, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE))
+                            .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
-                            .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jPanel12, javax.swing.GroupLayout.DEFAULT_SIZE, 345, Short.MAX_VALUE)
-                                .addComponent(jPanel16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                    .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(pn_monthly_patient_visit_chart, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(pn_patient_distribution_chart, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 708, Short.MAX_VALUE)
-                        .addComponent(pn_doctor_performance_chart, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 708, Short.MAX_VALUE)
-                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, hospital_metricsLayout.createSequentialGroup()
-                            .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(pn_rating_overview_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jLabel24))
-                            .addGap(32, 32, 32)
-                            .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel25)
-                                .addComponent(pn_appointment_status_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                            .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(hospital_metricsLayout.createSequentialGroup()
+                        .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(pn_rating_overview_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 336, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel24))
+                        .addGap(32, 32, 32)
+                        .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel25)
+                            .addComponent(pn_appointment_status_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jLabel27)
+                    .addComponent(pn_patient_distribution_chart, javax.swing.GroupLayout.DEFAULT_SIZE, 708, Short.MAX_VALUE)
+                    .addComponent(pn_doctor_performance_chart, javax.swing.GroupLayout.DEFAULT_SIZE, 708, Short.MAX_VALUE)
+                    .addComponent(pn_monthly_patient_visit_chart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(0, 61, Short.MAX_VALUE))
         );
         hospital_metricsLayout.setVerticalGroup(
@@ -5110,12 +5050,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(28, 28, 28)
-                .addComponent(btn_export_shift3, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_export_hospital_metrics, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel23)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -5128,15 +5064,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGroup(hospital_metricsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(pn_appointment_status_chart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pn_rating_overview_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
+                .addGap(24, 24, 24)
                 .addComponent(jLabel28)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pn_doctor_performance_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
+                .addComponent(pn_doctor_performance_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(24, 24, 24)
                 .addComponent(jLabel27)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pn_patient_distribution_chart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(pn_patient_distribution_chart, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(46, Short.MAX_VALUE))
         );
 
         report_container.addTab("Hospital Metrics", hospital_metrics);
@@ -5149,7 +5085,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         );
         jPanel21Layout.setVerticalGroup(
             jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(report_container, javax.swing.GroupLayout.DEFAULT_SIZE, 1683, Short.MAX_VALUE)
+            .addComponent(report_container, javax.swing.GroupLayout.DEFAULT_SIZE, 1536, Short.MAX_VALUE)
         );
 
         report_scrollpane.setViewportView(jPanel21);
@@ -5839,12 +5775,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftType = cb_shift_type.getSelectedItem().toString();
         String workingHours = lb_working_hour.getText();        
         String shiftDepartment = lb_add_shift_department.getText();
-        String shiftDoctorId = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[0].trim();
-        String shiftDoctorAssigned = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
-        if (shiftDoctorAssigned.equals("Select Doctor")) {
+        String doctorIdName = cb_add_shift_doctor_assigned.getSelectedItem().toString();
+        if (doctorIdName.equals("Select Doctor")) {
             JOptionPane.showMessageDialog(null, "Please select a doctor to continue.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
         }
+        String shiftDoctorId = doctorIdName.split("-")[0].trim();
+        String shiftDoctorAssigned = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
+        
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date.getValue());
         
         String[] shiftData = {shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate}; 
@@ -6227,11 +6165,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 boolean weekHasData = false;
 
                 for (String[] row : dataList) {
-                    String employee = row[3];
+                    String employee = row[4];
                     if (!doctorAssigned.contains(employee)) {
                         continue;
                     }
-                    LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+                    LocalDate scheduleDate = LocalDate.parse(row[6], dateFormatter);
                     if (!scheduleDate.isBefore(previousWeekStart) && !scheduleDate.isAfter(previousWeekEnd)) {
                         weekHasData = true;
                         break;
@@ -6249,7 +6187,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 //if no more previosu week
                 LocalDate earliestDate = LocalDate.parse(dataList.get(0)[5], dateFormatter);
                 for (String[] row : dataList) {
-                    LocalDate dateFound = LocalDate.parse(row[5], dateFormatter);
+                    LocalDate dateFound = LocalDate.parse(row[6], dateFormatter);
                     if (dateFound.isBefore(earliestDate)) {
                         earliestDate = dateFound;
                     }
@@ -6291,11 +6229,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 boolean weekHasData = false;
 
                 for (String[] row : dataList) {
-                    String employee = row[3];
+                    String employee = row[6];
                     if (!doctorAssigned.contains(employee)) {
                         continue;
                     }
-                    LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+                    LocalDate scheduleDate = LocalDate.parse(row[6], dateFormatter);
                     if (!scheduleDate.isBefore(nextWeekStart) && !scheduleDate.isAfter(nextWeekEnd)) {
                         weekHasData = true;
                         break;
@@ -6309,9 +6247,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     return;
                 }
                 nextWeekStart = nextWeekStart.plusWeeks(1);
-                LocalDate latestDate = LocalDate.parse(dataList.get(0)[5], dateFormatter);         
+                LocalDate latestDate = LocalDate.parse(dataList.get(0)[6], dateFormatter);         
                 for (String[] row : dataList) {
-                    LocalDate scheduleDate = LocalDate.parse(row[5], dateFormatter);
+                    LocalDate scheduleDate = LocalDate.parse(row[6], dateFormatter);
 
                     if (scheduleDate.isAfter(latestDate)) {
                         latestDate = scheduleDate;
@@ -6355,7 +6293,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
 
             FileManager.updateData(true, selectedShiftId, shiftRosterObj.getShiftHeader(), shiftData, FilePath.SHIFT_ROSTER.get(), "Shift updated successfully!", null);
-            //shiftRosterObj.updateShift(selectedShiftId, shiftData);
             modify_shift_pane.setVisible(false);
 
             //reload table
@@ -6731,6 +6668,20 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         resetToDefaultSettings("export_report");
     }//GEN-LAST:event_btn_confirm_report_exportActionPerformed
 
+    private void btn_export_hospital_metricsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_export_hospital_metricsActionPerformed
+        ReportExporter reportExporter = new ReportExporter("Hospital Metrics.pdf");
+        try {
+            if (!reportExporter.createPdf()) {
+                return;
+            };
+            reportExporter.createHospitalMetricsPdf(lb_today_patients, lb_today_appointment, pn_monthly_patient_visit_chart,
+                    pn_rating_overview_chart, pn_appointment_status_chart, pn_doctor_performance_chart, pn_patient_distribution_chart);
+            
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btn_export_hospital_metricsActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -6803,8 +6754,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_delete_dpt;
     private javax.swing.JButton btn_delete_shift;
     private javax.swing.JButton btn_edit_profile;
+    private javax.swing.JButton btn_export_hospital_metrics;
     private javax.swing.JButton btn_export_shift;
-    private javax.swing.JButton btn_export_shift3;
     private javax.swing.JButton btn_export_transaction;
     private javax.swing.JButton btn_save_add_assessment;
     private javax.swing.JButton btn_save_add_checkup2;
@@ -6906,11 +6857,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel159;
     private javax.swing.JLabel jLabel161;
     private javax.swing.JLabel jLabel162;
-    private javax.swing.JLabel jLabel17;
-    private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
@@ -6963,8 +6910,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
-    private javax.swing.JPanel jPanel14;
-    private javax.swing.JPanel jPanel16;
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel2;

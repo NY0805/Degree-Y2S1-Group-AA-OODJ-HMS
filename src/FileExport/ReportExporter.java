@@ -15,6 +15,7 @@ import handler.FinanceHandler;
 import handler.ReportHandler;
 import java.awt.Desktop;
 import javax.swing.JCheckBox;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
@@ -83,6 +84,31 @@ public class ReportExporter extends Exporter {
         }
                     
         
+    }
+    
+    public void createHospitalMetricsPdf(JLabel todayPatient, JLabel todayAppointment, JPanel monthlyPatinetVisit, JPanel ratingOverview,
+            JPanel appointmentStatus, JPanel doctorPerformance, JPanel patientDistribution) throws Exception {
+        addTitle("Hospital Metrics Overview");
+        
+        Paragraph todayInfo = new Paragraph("Today's Patients: " + todayPatient.getText() + 
+                        "   |  Today's Appointments: " + todayAppointment.getText());
+            todayInfo.setBold();
+            todayInfo.setTextAlignment(TextAlignment.CENTER);
+            todayInfo.setFontColor(new DeviceRgb(13,59,102));
+            document.add(todayInfo);
+            document.add(new Paragraph(""));
+            
+            addPanelToPdf("Montlhy Patient Visit", monthlyPatinetVisit);
+            addPanelToPdf("Rating Overview", ratingOverview);
+            addPanelToPdf("Appointment Status", appointmentStatus);
+            addPanelToPdf("Doctor Performance", doctorPerformance);
+            addPanelToPdf("Patient Distribution", patientDistribution);
+            
+            document.close();
+            JOptionPane.showMessageDialog(null, "PDF exported successfully!"); 
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(selectedFile);
+            }
     }
     
 }

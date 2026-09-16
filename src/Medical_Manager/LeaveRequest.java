@@ -166,7 +166,8 @@ public class LeaveRequest {
                     pn_request_status_chart, 
                     new String[]{"Approved", "Rejected", "Pending"},
                     new int[]{approve, reject, pending},
-                    new Color[]{new Color(0x47b39c), new Color(0xec6b56), new Color(0xffc154)}
+                    new Color[]{new Color(0x47b39c), new Color(0xec6b56), new Color(0xffc154)},
+                    "{1} {0}"
             );
             
         } catch (IOException e) {
