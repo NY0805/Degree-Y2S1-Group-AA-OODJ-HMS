@@ -95,6 +95,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadUpcomingAppointment();
         loadTotalVisits();
         loadLastVisits();
+        loadLatestPrescription();
         
         // set window icon
 //        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
@@ -443,6 +444,21 @@ public class PatientFrame extends javax.swing.JFrame {
             lblLastVisit.setText("Unable to load");
         }
     }
+    
+    private void loadLatestPrescription(){
+        try{
+            MedicalHistory prescription = MedicalHistoryHandler.getLatestPrescription(currentPatientId);
+            if(prescription == null){
+                lblPrescription.setText("No prescription");
+            }else{
+                lblPrescription.setText(prescription.getRx());
+            }
+            
+            lblPrescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        }catch(IOException e){
+            lblPrescription.setText("Unable to load");
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -477,7 +493,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblAppointmentTime = new javax.swing.JLabel();
         lblDoctorName = new javax.swing.JLabel();
         lblStatus = new javax.swing.JLabel();
-        btnViewPrescriptions = new javax.swing.JButton();
+        btnViewPrescription = new javax.swing.JButton();
         btnBookAppointment = new javax.swing.JButton();
         lblQuickAccess = new javax.swing.JLabel();
         lblUpcomingAppointment = new javax.swing.JLabel();
@@ -492,7 +508,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnCompleteProfile = new javax.swing.JButton();
         progressProfile = new javax.swing.JProgressBar();
         pnlPrescription = new javax.swing.JPanel();
-        lblPrescriptions = new javax.swing.JLabel();
+        lblPrescription = new javax.swing.JLabel();
         pnlTotalVisits = new javax.swing.JPanel();
         lblTotalVisits = new javax.swing.JLabel();
         pnlRecentActivity = new javax.swing.JPanel();
@@ -846,13 +862,14 @@ public class PatientFrame extends javax.swing.JFrame {
 
         home.add(pnlUpcomingAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 760, 120));
 
-        btnViewPrescriptions.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnViewPrescriptions.setForeground(new java.awt.Color(0, 102, 153));
-        btnViewPrescriptions.setText("View Prescriptions");
-        btnViewPrescriptions.setBorder(null);
-        btnViewPrescriptions.setPreferredSize(new java.awt.Dimension(125, 28));
-        btnViewPrescriptions.addActionListener(this::btnViewPrescriptionsActionPerformed);
-        home.add(btnViewPrescriptions, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 90, 138, -1));
+        btnViewPrescription.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnViewPrescription.setForeground(new java.awt.Color(0, 102, 153));
+        btnViewPrescription.setText("View Prescription");
+        btnViewPrescription.setActionCommand("View Prescription");
+        btnViewPrescription.setBorder(null);
+        btnViewPrescription.setPreferredSize(new java.awt.Dimension(125, 28));
+        btnViewPrescription.addActionListener(this::btnViewPrescriptionActionPerformed);
+        home.add(btnViewPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 90, 138, -1));
 
         btnBookAppointment.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBookAppointment.setForeground(new java.awt.Color(0, 102, 153));
@@ -910,7 +927,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(60, 109, 156));
-        jLabel12.setText("Active Prescriptions");
+        jLabel12.setText("Latest Prescription");
         home.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 280, -1, -1));
 
         jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -956,8 +973,8 @@ public class PatientFrame extends javax.swing.JFrame {
 
         pnlPrescription.setBackground(new java.awt.Color(255, 255, 255));
 
-        lblPrescriptions.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lblPrescriptions.setForeground(new java.awt.Color(0, 102, 102));
+        lblPrescription.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblPrescription.setForeground(new java.awt.Color(0, 102, 102));
 
         javax.swing.GroupLayout pnlPrescriptionLayout = new javax.swing.GroupLayout(pnlPrescription);
         pnlPrescription.setLayout(pnlPrescriptionLayout);
@@ -965,14 +982,14 @@ public class PatientFrame extends javax.swing.JFrame {
             pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrescriptionLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblPrescriptions, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
+                .addComponent(lblPrescription, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
                 .addContainerGap())
         );
         pnlPrescriptionLayout.setVerticalGroup(
             pnlPrescriptionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlPrescriptionLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblPrescriptions, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)
+                .addComponent(lblPrescription, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -999,6 +1016,7 @@ public class PatientFrame extends javax.swing.JFrame {
         pnlRecentActivity.setBackground(new java.awt.Color(255, 255, 255));
 
         lblPendingFeedback.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
+        lblPendingFeedback.setForeground(new java.awt.Color(0, 102, 102));
 
         btnGiveFeedback.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnGiveFeedback.setForeground(new java.awt.Color(0, 102, 153));
@@ -2225,6 +2243,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadUpcomingAppointment();
         loadTotalVisits();
         loadLastVisits();
+        loadLatestPrescription();
         CardLayout homeCard = (CardLayout) card_layout_container.getLayout();
         homeCard.show(card_layout_container, "home");
         NavigationHandler.activeLabel(lblHome, navigationLabels);
@@ -2716,9 +2735,34 @@ public class PatientFrame extends javax.swing.JFrame {
         NavigationHandler.activeLabel(lblAppointment, navigationLabels);
     }//GEN-LAST:event_btnBookAppointmentActionPerformed
 
-    private void btnViewPrescriptionsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewPrescriptionsActionPerformed
-        
-    }//GEN-LAST:event_btnViewPrescriptionsActionPerformed
+    private void btnViewPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewPrescriptionActionPerformed
+        try{
+            MedicalHistory prescription = MedicalHistoryHandler.getLatestPrescription(currentPatientId);
+            if(prescription == null){
+                JOptionPane.showMessageDialog(this, "You have no prescription.", "Prescription", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            String details = 
+                "Date: "
+                + prescription.getDateTime().format(formatter)
+                + "\nDoctor: "
+                + MedicalHistoryHandler.getDoctorName(prescription.getDoctorId())
+                + "\n\nRx: "
+                + prescription.getRx()
+                + "\nSig: "
+                + prescription.getSig()
+                + "\nDisp: "
+                + prescription.getDisp()
+                + "\nRefill: "
+                + prescription.getRf();
+            
+            JOptionPane.showMessageDialog(this, details, "Prescription Details", JOptionPane.INFORMATION_MESSAGE);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load prescription.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnViewPrescriptionActionPerformed
 
     private void lblViewDetailsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblViewDetailsMouseClicked
         loadPatientAppointments();
@@ -2789,7 +2833,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnSubmitClinicFeedback;
     private javax.swing.JButton btnSubmitDocFeedback;
     private javax.swing.JButton btnViewDetails;
-    private javax.swing.JButton btnViewPrescriptions;
+    private javax.swing.JButton btnViewPrescription;
     private javax.swing.JPanel card_layout_container;
     private javax.swing.JComboBox<String> cmbAppointment;
     private javax.swing.JComboBox<String> cmbBloodType;
@@ -2882,7 +2926,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblICNum;
     private javax.swing.JLabel lblLastVisit;
     private javax.swing.JLabel lblPendingFeedback;
-    private javax.swing.JLabel lblPrescriptions;
+    private javax.swing.JLabel lblPrescription;
     private javax.swing.JLabel lblProfile;
     private javax.swing.JLabel lblQuickAccess;
     private javax.swing.JLabel lblRefill;
