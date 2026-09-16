@@ -165,4 +165,23 @@ public class MedicalHistoryHandler {
         
         return lastVisit;
     }
+    
+    public static MedicalHistory getLatestPrescription(String patientId) throws IOException{
+        ArrayList<MedicalHistory> histories = getMedicalHistoryByPatientId(patientId);
+        MedicalHistory latestPrescription = null;
+        
+        for(MedicalHistory history : histories){
+            String rx = history.getRx();
+            
+            if(rx == null || rx.trim().isEmpty() || rx.trim().equals("-")){
+                continue;
+            }
+            
+            if(latestPrescription == null || history.getDateTime().isAfter(latestPrescription.getDateTime())){
+                latestPrescription = history;
+            }
+        }
+        
+        return latestPrescription;
+    }
 }
