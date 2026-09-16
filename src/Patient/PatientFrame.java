@@ -862,6 +862,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
         home.add(pnlUpcomingAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 760, 120));
 
+        btnViewPrescription.setBackground(new java.awt.Color(255, 255, 255));
         btnViewPrescription.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnViewPrescription.setForeground(new java.awt.Color(0, 102, 153));
         btnViewPrescription.setText("View Prescription");
@@ -871,6 +872,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnViewPrescription.addActionListener(this::btnViewPrescriptionActionPerformed);
         home.add(btnViewPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 90, 138, -1));
 
+        btnBookAppointment.setBackground(new java.awt.Color(255, 255, 255));
         btnBookAppointment.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBookAppointment.setForeground(new java.awt.Color(0, 102, 153));
         btnBookAppointment.setText("Book Appointment");
