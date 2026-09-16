@@ -53,9 +53,6 @@ public class PatientFrame extends javax.swing.JFrame {
     private Patient currentPatient;
     private String currentPatientId;
     private ArrayList<String[]> historyDoctors = new ArrayList<>();
-    private boolean showPassword = false;
-    private ImageIcon showPwdIcon = new ImageIcon("src/images/show_pwd.png");
-    private ImageIcon hidePwdIcon = new ImageIcon("src/images/hide_pwd.png");
     
     private JLabel[] navigationLabels;
 
