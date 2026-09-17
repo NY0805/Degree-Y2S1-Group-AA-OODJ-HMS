@@ -31,11 +31,7 @@ public class login_page extends javax.swing.JFrame {
     
     public login_page() {
         initComponents();
-        
-        // set window icon
-//        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-//        setIconImage(icon.getImage());
-        
+                
         setLocationRelativeTo(null); // set the window to center
         updateVisibility();
         

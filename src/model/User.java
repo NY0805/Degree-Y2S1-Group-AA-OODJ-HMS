@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
-import handler.RegisterHandler;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -52,6 +51,8 @@ public abstract class User {
     }
     
     //getter
+    public abstract String getRole();
+    
     public static String[] getUserHeader() {
         return userHeader;
     }
@@ -91,8 +92,6 @@ public abstract class User {
     public String getAccountStatus() {
         return accountStatus;
     }
-    
-    public abstract String getRole();
     
     public String getLastLogin() {
         return lastLogin;

@@ -42,13 +42,13 @@ public class MedicalManager extends User {
     }
     
     //getter
-    public static String[] getManagerHeader() {
-        return ManagerHeader;
-    }
-    
     @Override
     public String getRole(){
         return "Medical Manager";
+    }
+    
+    public static String[] getManagerHeader() {
+        return ManagerHeader;
     }
     
     public String getBiography() {

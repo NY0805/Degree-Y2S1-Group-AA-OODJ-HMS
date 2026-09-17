@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.TreeSet;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -63,7 +64,7 @@ public class ReportHandler {
         }
     }
     
-    //update revenue
+    //update revenue card
     public static void updateRevenue(JLabel revenueToDate, JLabel revenueToday, JLabel expensesToDate) throws IOException {
         ArrayList<String[]> transactions = FileManager.readFile(FilePath.FINANCE.get());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyy");
@@ -86,7 +87,7 @@ public class ReportHandler {
         revenueToday.setText("RM " + String.valueOf(String.format("%.2f", valueRevenueToday)));
         expensesToDate.setText("RM " + String.valueOf(String.format("%.2f", valueExpensesToDate)));
     }
-
+    
     //revenue summary chart
     public static void revenueSummaryBarChart(JPanel pn_summary_chart, boolean isRevenue) throws IOException {
         ArrayList<String[]> data = FileManager.readFile(FilePath.FINANCE.get());
@@ -198,6 +199,7 @@ public class ReportHandler {
             "Months", 
             "Amount (RM)", 
             new String[] {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Noc", "Dec"}, 
+            null,
             monthlyRevenue,
             seriesName,
             new Dimension(711, 275)
@@ -215,13 +217,13 @@ public class ReportHandler {
         int cancelled = 0;
 
         for(String[] row : data) {
-            if (row[5].equals("Completed")) {
+            if (row[6].equals("Completed")) {
                 completed ++;
 
-            } else if (row[5].equals("Pending")) {
+            } else if (row[6].equals("Pending")) {
                 pending ++;
 
-            } else if (row[5].equals("Cancelled")) {
+            } else if (row[6].equals("Cancelled")) {
                 cancelled ++;
 
             }
@@ -241,9 +243,9 @@ public class ReportHandler {
     }
     
     //rating overview
-    public static void ratingOverviewBarChart(JPanel pn_rating_overview_chart) throws IOException {
+    public static void ratingOverviewPieChart(JPanel pn_rating_overview_chart) throws IOException {
         ArrayList<String[]> data = FileManager.readFile(FilePath.FEEDBACK.get());
-            
+
         int rating1 = 0;
         int rating2 = 0;
         int rating3 = 0;
@@ -265,15 +267,179 @@ public class ReportHandler {
         }
 
         ChartHandler.createChart(
-            pn_rating_overview_chart,
-            null,
-            "Rating",
-            "Number of Patients",
-            new String[]{"1 star", "2 star", "3 star", "4 star", "5 star"},
-            new int[]{rating1, rating2, rating3, rating4, rating5},
-            null,
-            new Color[]{new Color(0xb8a4d9), new Color(0x9b8afb), new Color(0x7c83fd), new Color(0x5b8def), new Color(0x3f72e5)},
-            null
+                pn_rating_overview_chart, 
+                new String[]{"1 star", "2 star", "3 star", "4 star", "5 star"},
+                new int[]{rating1, rating2, rating3, rating4, rating5},
+                new Color[]{new Color(0xb8a4d9), new Color(0x9b8afb), new Color(0x7c83fd), new Color(0x5b8def), new Color(0x3f72e5)},
+                "{1}"
         );
     }
+    
+    //doctor performance
+    public static void doctorPerformanceBarChart(JPanel pn_doctor_performance_chart, String currentManagerId) throws IOException {
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        ArrayList<String[]> history = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+        ArrayList<String[]> feedbacks = FileManager.readFile(FilePath.FEEDBACK.get());
+        ArrayList<String[]> attendances = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+        ArrayList<String[]> doctorManaged = new ArrayList<>();
+        ArrayList<String[]> patients = new ArrayList<>();
+        
+        for (String[] user : users) {
+            if (user[1].equals("Patient")) {
+                patients.add(user);
+            }
+        }
+        for (String[] doctor : doctors) {
+            if (doctor[5].equals(currentManagerId) && !doctor[2].equals("-")) {
+                doctorManaged.add(doctor);
+            }
+        }
+        
+        double[] patientsSeenPercentage = new double[doctorManaged.size()];
+        double[] avgRatingPercentage = new double[doctorManaged.size()];
+        double[] avgAttendancePercentage = new double[doctorManaged.size()];
+        String[] doctorNames = new String[doctorManaged.size()];
+
+        for (int i = 0; i < doctorManaged.size(); i++) {
+            String[] doctor = doctorManaged.get(i);
+            String doctorId = doctor[0];
+            String doctorName = doctor[1];
+            doctorNames[i] = doctorId + " - " + doctorName;
+            
+            //PATIENT SEEN
+            ArrayList<String> patientSeen = new ArrayList<>();
+            for (String[] his : history) {
+                String patientId = his[2];
+                String historyDoctorId = his[1];
+                if (historyDoctorId.equals(doctorId)) {
+                    if (!patientSeen.contains(patientId)) {
+                        patientSeen.add(patientId);
+                    }
+                }
+            }            
+            double patientSeenPercentage = 0;
+            if (!patients.isEmpty()) {
+                patientSeenPercentage = ((double)patientSeen.size() / patients.size()) * 100;
+            }
+            patientsSeenPercentage[i] = patientSeenPercentage;
+            
+            //AVERAGE RATING
+            int ratingCount = 0;
+            double totalRating = 0;
+            for (String[] feedback : feedbacks) {
+                if (feedback[4].equals(doctorId)) {
+                    totalRating += Double.parseDouble(feedback[5]);
+                    ratingCount++;
+                }
+            }
+            double ratingPercentage = 0;
+            if (ratingCount > 0) {
+                double avgRating = totalRating / ratingCount;
+                ratingPercentage = (avgRating / 5.0) * 100;
+            }
+            avgRatingPercentage[i] = ratingPercentage;
+            
+            
+            //AVERAGE ATTENDANCE
+            double totalShift = 0;
+            int totalAttendance = 0;
+            for (String[] attendance : attendances) {
+                if (attendance[3].equals(doctorId)) {
+                    totalShift++;
+                    if (!attendance[1].equals("Leave")) {
+                        totalAttendance++;
+                    }
+                }
+            }
+            double attendancePercentage = 0;
+            if (totalShift > 0) {
+                attendancePercentage = (totalAttendance / totalShift) * 100;
+            }            
+            avgAttendancePercentage[i] = attendancePercentage;
+        }
+        
+        double[][] performance = {patientsSeenPercentage, avgRatingPercentage, avgAttendancePercentage};
+        String[] seriesNames = {"Patients Seen", "Average Rating", "Average Attendance"};
+        Color[] colors = {new Color(0x76A5AF), new Color(0x8E7DBE), new Color(0xE6A57E)};
+        
+        ChartHandler.createChart(
+            pn_doctor_performance_chart, 
+            null, 
+            "Doctor", 
+            "Percentage (%)", 
+            doctorNames, 
+            performance, 
+            seriesNames, 
+            colors, 
+            new Dimension(708, 260));
+    }
+    
+    //monthly patient visit
+    public static void monthlyPatientVisitLineChart(JPanel pn_monthly_patient_visit_chart) throws IOException {
+        ArrayList<String[]> data = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+        
+        int[] monthlyVisit = new int[12];
+        for(String[] row : data) {
+            LocalDate date = LocalDate.parse(row[3].split(" ")[0], DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+            if (date.getYear() == LocalDate.now().getYear()) {
+                int month = date.getMonthValue();
+                monthlyVisit[month - 1]++;
+            }
+        }
+        
+        ChartHandler.createChart(
+            pn_monthly_patient_visit_chart, 
+            null, 
+            "Months", 
+            "Patient Count", 
+            new String[] {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"}, 
+            monthlyVisit,
+            (double[][]) null,  //casting to avoid ambiguous
+            (String[])null,
+            new Dimension(708, 234)
+        );
+    }
+    
+    //patient distribution
+    public static void patientDistributionBarChart(JPanel pn_patient_distribution_chart) throws IOException {
+        ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+        ArrayList<String[]> medicalHistory = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        
+        String[] departmentNames = new String[departments.size()];
+        int[] patientCount = new int[departments.size()];
+        
+        //get all department names
+        for (int i = 0; i < departments.size(); i++) {
+            departmentNames[i] = departments.get(i)[1];
+        }
+        
+        for (int i = 0; i < departments.size(); i++) {
+            HashSet<String> patients = new HashSet<>();
+            for(String[] history : medicalHistory) {
+                for (String[] doctor : doctors) {
+                    if (doctor[0].equals(history[1]) && doctor[2].equals(departments.get(i)[0])) {
+                        patients.add(history[2]);
+                        break;
+                    }
+                }
+            }
+            patientCount[i] = patients.size();
+        }
+
+        ChartHandler.createChart(
+            pn_patient_distribution_chart,
+            null,
+            "Departments",
+            "Number of Patients",
+            departmentNames,
+            patientCount,
+            null,
+            new Color[]{new Color(0x3F7D5A), new Color(0x76558F), new Color(0xB55454), new Color(0x2F6690), new Color(0xC77B30)},
+            new Dimension(708, 270)
+        );
+    }
+    
+    
 }

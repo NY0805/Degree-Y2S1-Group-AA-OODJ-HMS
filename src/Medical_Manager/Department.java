@@ -24,6 +24,7 @@ public class Department {
     private String[] originalData;
     
     //constructor
+    public Department() {};
     public Department(String id, String dptName, String dptDesc, String HOD, String location, String operatingHours, String dptStatus) {
         this.id = id;
         this.departmentName = dptName;
@@ -80,6 +81,29 @@ public class Department {
         return totalDoctors;
     }
     
+    public ArrayList<String[]> getDoctorsWithoutDepartement(String currentManagerId) throws IOException {
+        ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        ArrayList<String[]> assignments = FileManager.readFile(FilePath.ASSIGNMENT.get());
+        ArrayList<String[]> doctors = new ArrayList<>();
+        
+        for(String[] assign : assignments) {
+            for (String[] doctor : doctorList) {
+                if (assign[1].equals(doctor[0]) && doctor[5].equals(currentManagerId)) {
+                    for (String[] user : users ) {
+                        if (doctor[0].equals(user[0]) && !user[9].equals("Inactive") && doctor[2].equals("-")) {
+                            doctors.add(doctor);
+                            break;
+                        }
+                    }
+                }
+                
+            }
+        }
+            
+        return doctors;
+    }
+    
     public String[] getOriginalData() {
         if (originalData == null) {
             return null;
@@ -96,6 +120,10 @@ public class Department {
     }
     
     //setter
+    public void setTotalDoctor(ArrayList<String[]> doctorList) {
+        this.totalDoctors = doctorList.size();
+    }
+    
     public void setDepartmentName(String departmentName) {
         this.departmentName = departmentName;
     }
@@ -150,7 +178,7 @@ public class Department {
             combobox.addItem("All Department");
             
             for (String[] row : departments) {
-                if (doctorDepartment.contains(row[1])) {
+                if (doctorDepartment.contains(row[0])) {
                     itemList.add(row[1]);
                 }
             }
@@ -160,7 +188,7 @@ public class Department {
         }
     }
     
-    public void filterDptDoctorComboBox(JComboBox cb_HOD, String departmentName) throws IOException {
+    public void filterDptDoctorComboBox(JComboBox cb_HOD, String departmentId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         
@@ -172,14 +200,12 @@ public class Department {
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
-                    if (user[0].equals(doctorRow[0]) && doctorRow[2].equals(departmentName) && !doctorRow[2].trim().equals("-")) {
+                    if (user[0].equals(doctorRow[0]) && doctorRow[2].equals(departmentId) && !doctorRow[2].trim().equals("-")) {
                         doctors.add(doctorRow[1]);
                     }
                 }
             }
         }
-        
-        
         for (String doctor : doctors) {
             cb_HOD.addItem(doctor);
         }

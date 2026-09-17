@@ -38,12 +38,12 @@ public class ShiftExporter extends Exporter {
             ArrayList<String> managedDoctors = new ArrayList<>();
             for (String[] doc : doctors) {
                 if (doc[5].equals(currentManagerId)) {
-                    managedDoctors.add(doc[1]);
+                    managedDoctors.add(doc[0]);
                 }
             }
             
             for (String[] shift : shifts) {
-                LocalDate shiftDate = LocalDate.parse(shift[5], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
+                LocalDate shiftDate = LocalDate.parse(shift[6], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
                 if (shiftDate.isBefore(startDate) || shiftDate.isAfter(endDate)) {
                     continue;
                 }
@@ -53,7 +53,7 @@ public class ShiftExporter extends Exporter {
                 if (!department.equals("All Department") && !shift[2].equals(department)) {
                     continue;
                 }
-                if (!doctor.equals("All Doctor") && !shift[3].equals(doctor)) {
+                if (!doctor.equals("All Doctor") && !shift[4].equals(doctor)) {
                     continue;
                 }
                 if (!shiftType.equals("All Shift Type") && !shift[1].equals(shiftType)) {
@@ -89,27 +89,27 @@ public class ShiftExporter extends Exporter {
         try {
             ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
             ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
-            ArrayList<String> managedDoctors = new ArrayList<>();
+            ArrayList<String> managedDoctorId = new ArrayList<>();
             for (String[] doc : doctors) {
                 if (doc[5].equals(currentManagerId)) {
-                    managedDoctors.add(doc[1]);
+                    managedDoctorId.add(doc[0]);
                 }
             }
             
             int rowNumber = 0;
             
             for (String[] shift : shifts) {
-                LocalDate shiftDate = LocalDate.parse(shift[5], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
+                LocalDate shiftDate = LocalDate.parse(shift[6], DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
                 if (shiftDate.isBefore(startDate) || shiftDate.isAfter(endDate)) {
                     continue;
                 }
-                if (!managedDoctors.contains(shift[3])) {
+                if (!managedDoctorId.contains(shift[3])) {
                     continue;
                 }
                 if (!department.equals("All Department") && !shift[2].equals(department)) {
                     continue;
                 }
-                if (!doctor.equals("All Doctor") && !shift[3].equals(doctor)) {
+                if (!doctor.equals("All Doctor") && !shift[4].equals(doctor)) {
                     continue;
                 }
                 if (!shiftType.equals("All Shift Type") && !shift[1].equals(shiftType)) {
@@ -119,7 +119,7 @@ public class ShiftExporter extends Exporter {
                 //i % 2 == 0 is to check current row is odd or even
                 DeviceRgb rowColor = rowNumber % 2 == 0 ? new DeviceRgb(245, 248, 247) : new DeviceRgb(230, 240, 236);
 
-                String[] values = {shift[0], shift[3], shift[2], shift[1], shift[5], shift[4]};
+                String[] values = {shift[0], shift[1], shift[2], shift[4], shift[6], shift[5]};
                 for (String value : values) {
                     table.addCell(new Cell()           //create new cell
                         .add(new Paragraph(value))     //put text inside the cell

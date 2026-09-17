@@ -132,16 +132,20 @@ public class Checkup {
             checkupDesc,
             checkupCategory,
             String.join(", ", checkupAssessment),
-            String.valueOf(checkupFee),
+            String.format("%.2f", checkupFee),
             String.valueOf(checkupDuration),
             checkupStatus
         };
     }
     
-    public void retrieveAssessment() throws IOException {
+    public boolean retrieveAssessment() throws IOException {
         panel.removeAll();
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());
 
+        if (dataList.size() == 0) {
+            return false;
+        }
+        
         for (String[] assessment : dataList) {
             if ("Active".equals(assessment[5])) {
                 double fee = Double.parseDouble(assessment[3]);
@@ -163,6 +167,7 @@ public class Checkup {
         }
         panel.repaint();
         panel.revalidate();
+        return true;
     }
     
     public void calculateTotalFeeTotalDuration() {

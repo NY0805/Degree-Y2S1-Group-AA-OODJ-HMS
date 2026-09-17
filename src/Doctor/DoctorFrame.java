@@ -18,12 +18,10 @@ import util.TableLoader;
 import java.io.IOException;
 import javax.swing.ImageIcon;
 import handler.LeaveRequestHandler;
-import java.util.ArrayList;
 import handler.DoctorAvailabilityHandler;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import Medical_Manager.ShiftRoster;
-import Patient.Patient;
 import handler.ProfileHandler;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
@@ -31,7 +29,6 @@ import java.io.File;
 import java.time.LocalDateTime;
 import java.util.List;
 import javax.swing.JLabel;
-import util.FileManager;
 import model.LabReport;
 
 /**

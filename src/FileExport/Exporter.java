@@ -81,6 +81,7 @@ public class Exporter {
         return true;
     }
     
+    //add chart to pdf
     protected void addPanelToPdf(String title, JPanel chartPanel) throws IOException {
         chartPanel.setSize(chartPanel.getPreferredSize());
         chartPanel.doLayout();

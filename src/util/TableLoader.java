@@ -12,7 +12,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Locale;
-import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import model.FilePath;
@@ -57,21 +56,21 @@ public class TableLoader {
     }
     
     //DEPARTMENT modify_dialog doctor list
-    public void loadDoctorToTable(String department, int... selectedColumns) throws IOException {  //userRole can be null
-        ArrayList<String[]> dataList = readFile(filepath);
+    public void loadDoctorToTable(String departmentId, int... selectedColumns) throws IOException { 
+        ArrayList<String[]> userList = readFile(filepath);
         ArrayList<String[]> doctorList = readFile(FilePath.DOCTOR.get());
         
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0);
         
         for (String[] doctor : doctorList) {
-            if (doctor[2].equalsIgnoreCase(department)) {
-                for (String[] row : dataList) {                    
-                    if (doctor[0].equals(row[0])) {
+            if (doctor[2].equalsIgnoreCase(departmentId)) {
+                for (String[] user : userList) {                    
+                    if (doctor[0].equals(user[0])) {
                         String[] selectedRow = new String[selectedColumns.length];
                         for (int i = 0; i < selectedColumns.length; i++) {
-                            if (selectedColumns[i] < row.length) {
-                                selectedRow[i] = row[selectedColumns[i]];
+                            if (selectedColumns[i] < user.length) {
+                                selectedRow[i] = user[selectedColumns[i]];
                             }
                         }
                         model.addRow(selectedRow);
@@ -104,11 +103,11 @@ public class TableLoader {
 
             for (String[] shift : shiftRosterList) {
                 //load only current managed doctor shift
-                String employee = shift[3];
+                String employee = shift[4];
                 if (!doctorAssigned.contains(employee)) {
                     continue;
                 }                
-                LocalDate scheduleDate = LocalDate.parse(shift[5], dateFormatter);
+                LocalDate scheduleDate = LocalDate.parse(shift[6], dateFormatter);
                 
                 //adjust the  day of week start based on schedule date
                 //if schedule date is Sunday itself, weekstart set to that date, else. set find the Sunday that contain the schedule date
@@ -141,13 +140,13 @@ public class TableLoader {
         
         for (String[] shift : shiftRosterList) {
             
-            String employee = shift[3];
+            String employee = shift[4];
 
             if (!doctorAssigned.contains(employee)) {
                 continue;
             }
         
-            LocalDate scheduleDate = LocalDate.parse(shift[5], dateFormatter);
+            LocalDate scheduleDate = LocalDate.parse(shift[6], dateFormatter);
             
             //skip records outside the selected week
             if (scheduleDate.isBefore(currentWeekStart) || scheduleDate.isAfter(currentWeekEnd)) {
@@ -157,12 +156,12 @@ public class TableLoader {
             String id = shift[0];
             String department = shift[2];
             String hours;
-            if (shift[4].equals("-")) {
+            if (shift[5].equals("-")) {
                 hours = "LEAVE";
             } else {
-                hours = shift[4];
+                hours = shift[5];
             }
-            String day = shift[5].split(", ")[1].trim();
+            String day = shift[6].split(", ")[1].trim();
 
             int row = -1;  //no row found
             for (int i = 0; i < model.getRowCount(); i++) {

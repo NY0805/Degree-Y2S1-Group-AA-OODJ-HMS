@@ -5,7 +5,6 @@
 package util;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.regex.Pattern;
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
@@ -62,13 +61,12 @@ public class FilterFunction {
 
         updateFilter(tableSorter);
     }
-    
+        
     //can filter within search or search within filter (combine search and filter)
     //no need call this function
     public void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
 
-        ArrayList<RowFilter<DefaultTableModel, Object>> filters =
-                new ArrayList<>();
+        ArrayList<RowFilter<DefaultTableModel, Object>> filters = new ArrayList<>();
 
         if (searchFilter != null) {
             filters.add(searchFilter);
@@ -80,7 +78,6 @@ public class FilterFunction {
             filters.add(comboFilter2);
         }
         
-
         if (filters.isEmpty()) {
             tableSorter.setRowFilter(null);
         } else if (filters.size() == 1) {
@@ -88,20 +85,6 @@ public class FilterFunction {
         } else {
             tableSorter.setRowFilter(RowFilter.andFilter(filters));
         }
-        
-        
-//        if (searchFilter != null && comboFilter != null) {
-//            tableSorter.setRowFilter(RowFilter.andFilter(Arrays.asList(comboFilter, searchFilter)));
-//
-//        } else if (searchFilter != null) {
-//            tableSorter.setRowFilter(searchFilter);
-//
-//        } else if (comboFilter != null) {
-//            tableSorter.setRowFilter(comboFilter);
-//
-//        } else {
-//            tableSorter.setRowFilter(null);
-//        }
         
     }
 }
