@@ -30,8 +30,8 @@ public class TableLoader {
         this.table = tableToLoad;
     }
     
-    // int... selectedCOlumns = int[] selectedColumns
-    // int... can directly write integer as parameters, while int[] need to declare new int[]
+    //int... selectedCOlumns = int[] selectedColumns
+    //int... can directly write integer as parameters, while int[] need to declare new int[]
     //GENERAL
     public void loadDataToTable(String userRole, int... selectedColumns) throws IOException {  //userRole can be null
         ArrayList<String[]> dataList = readFile(filepath);

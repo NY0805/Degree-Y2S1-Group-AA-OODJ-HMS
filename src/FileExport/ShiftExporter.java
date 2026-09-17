@@ -67,7 +67,7 @@ public class ShiftExporter extends Exporter {
         return false;
     }
     
-    public void createShiftPdf(String currentManagerId, String shiftType, String doctor, String department, LocalDate startDate, LocalDate endDate) {
+    public void exportShiftPdf(String currentManagerId, String shiftType, String doctor, String department, LocalDate startDate, LocalDate endDate) {
         addTitle("Shift Roster");
         
         Table table = new Table(6);

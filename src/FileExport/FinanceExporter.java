@@ -24,7 +24,7 @@ public class FinanceExporter extends Exporter {
         super(filename);
     }
 
-    public void createFinancePdf(String title) throws Exception {
+    public void exportFinancePdf(String title) throws Exception {
         addTitle(title);
 
         Paragraph totals = new Paragraph(

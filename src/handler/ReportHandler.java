@@ -4,6 +4,7 @@
  */
 package handler;
 
+import util.ChartCreator;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.io.IOException;
@@ -147,7 +148,7 @@ public class ReportHandler {
             colors = new Color[] {new Color(0x2a9d8f), new Color(0xe76f51), new Color(0xe9c46a), new Color(0x264653), new Color(0xf4a261), new Color(0x8ab17d)};
         }
         
-        ChartHandler.createChart(pn_summary_chart, null, title, "Amount (RM)", categories, null, values, colors, new Dimension(711, 350));
+        ChartCreator.createChart(pn_summary_chart, null, title, "Amount (RM)", categories, null, values, colors, new Dimension(711, 350));
     }
     
     //monthly revenue trend chart
@@ -193,7 +194,7 @@ public class ReportHandler {
             }
         }
         
-        ChartHandler.createChart(
+        ChartCreator.createChart(
             pn_monthly_revenue_trend_chart, 
             null, 
             "Months", 
@@ -229,7 +230,7 @@ public class ReportHandler {
             }
         }
 
-        ChartHandler.createChart(
+        ChartCreator.createChart(
             pn_appointment_status_chart,
             null,
             "Appointment Status",
@@ -266,7 +267,7 @@ public class ReportHandler {
             }
         }
 
-        ChartHandler.createChart(
+        ChartCreator.createChart(
                 pn_rating_overview_chart, 
                 new String[]{"1 star", "2 star", "3 star", "4 star", "5 star"},
                 new int[]{rating1, rating2, rating3, rating4, rating5},
@@ -363,7 +364,7 @@ public class ReportHandler {
         String[] seriesNames = {"Patients Seen", "Average Rating", "Average Attendance"};
         Color[] colors = {new Color(0x76A5AF), new Color(0x8E7DBE), new Color(0xE6A57E)};
         
-        ChartHandler.createChart(
+        ChartCreator.createChart(
             pn_doctor_performance_chart, 
             null, 
             "Doctor", 
@@ -388,7 +389,7 @@ public class ReportHandler {
             }
         }
         
-        ChartHandler.createChart(
+        ChartCreator.createChart(
             pn_monthly_patient_visit_chart, 
             null, 
             "Months", 
@@ -428,7 +429,7 @@ public class ReportHandler {
             patientCount[i] = patients.size();
         }
 
-        ChartHandler.createChart(
+        ChartCreator.createChart(
             pn_patient_distribution_chart,
             null,
             "Departments",

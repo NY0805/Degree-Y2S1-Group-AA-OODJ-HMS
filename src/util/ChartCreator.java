@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package handler;
+package util;
 
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
@@ -34,7 +34,7 @@ import org.jfree.data.general.DefaultPieDataset;
  *
  * @author user
  */
-public class ChartHandler {
+public class ChartCreator {
     
     //pie chart
     public static void createChart(JPanel panel, String[] labels, int[] valuesForEachSlice, Color[] colorForSlices, String displayStyle) {

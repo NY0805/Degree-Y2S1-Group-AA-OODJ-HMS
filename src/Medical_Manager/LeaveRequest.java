@@ -4,7 +4,7 @@
  */
 package Medical_Manager;
 
-import handler.ChartHandler;
+import util.ChartCreator;
 import java.awt.Color;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -162,7 +162,7 @@ public class LeaveRequest {
                 }
             }
 
-            ChartHandler.createChart(
+            ChartCreator.createChart(
                     pn_request_status_chart, 
                     new String[]{"Approved", "Rejected", "Pending"},
                     new int[]{approve, reject, pending},
@@ -199,7 +199,7 @@ public class LeaveRequest {
                 }
             }
             
-            ChartHandler.createChart(
+            ChartCreator.createChart(
                     pn_request_type_chart,
                     null,
                     "Request Type",
