@@ -15,7 +15,7 @@ Days: 3
 Status: Pending
 --------------------------------------------------
 Request ID: LR456
-Applicant:  Ben 
+Applicant: Ben
 Leave Type: Maternity
 Request Date: 2/3/2026
 Description: cccccc
@@ -29,4 +29,12 @@ Request Date: 2/3/2026
 Description: cccccc
 Days: 3
 Status: Approved
+--------------------------------------------------
+Request ID: LR461
+Applicant: SARAH LIM
+Leave Type: Unpaid
+Request Date: 17/09/2026
+Description: Family trip to Singapore with parents
+Days: 5
+Status: Pending
 --------------------------------------------------
