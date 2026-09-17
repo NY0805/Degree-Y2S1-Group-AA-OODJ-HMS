@@ -20,7 +20,6 @@ public class FilterFunction {
     private RowFilter<DefaultTableModel, Object> searchFilter;
     private RowFilter<DefaultTableModel, Object> comboFilter1;
     private RowFilter<DefaultTableModel, Object> comboFilter2;
-    //private RowFilter<DefaultTableModel, Object> dateFilter;
 
     //search bar function
     public void setSearchFilter(JTextField searchTextField, TableRowSorter<DefaultTableModel> tableSorter) {
@@ -62,41 +61,12 @@ public class FilterFunction {
 
         updateFilter(tableSorter);
     }
-    
-//    public void setDateFilter(JDateChooser startDate,JDateChooser endDate, TableRowSorter<DefaultTableModel> tableSorter, int tableColumnToFilter) {
-//        Date start = startDate.getDate();
-//        Date end = endDate.getDate();
-//
-//        if (start == null || end == null) {
-//            dateFilter = null;
-//        } else {
-//            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-//
-//            dateFilter = new RowFilter<DefaultTableModel, Object>() {
-//                @Override
-//                public boolean include(Entry<? extends DefaultTableModel, ? extends Object> entry) {
-//
-//                    try {
-//                        Date tableDate = sdf.parse(entry.getStringValue(tableColumnToFilter));
-//
-//                        return !tableDate.before(start) && !tableDate.after(end);
-//
-//                    } catch (ParseException e) {
-//                        return false;
-//                    }
-//                }
-//            };
-//        }
-//
-//        updateFilter(tableSorter);
-//    }
-    
+        
     //can filter within search or search within filter (combine search and filter)
     //no need call this function
     public void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
 
-        ArrayList<RowFilter<DefaultTableModel, Object>> filters =
-                new ArrayList<>();
+        ArrayList<RowFilter<DefaultTableModel, Object>> filters = new ArrayList<>();
 
         if (searchFilter != null) {
             filters.add(searchFilter);
@@ -107,10 +77,7 @@ public class FilterFunction {
         if (comboFilter2 != null) {
             filters.add(comboFilter2);
         }
-//        if (dateFilter != null) {
-//            filters.add(dateFilter);
-//        }
-
+        
         if (filters.isEmpty()) {
             tableSorter.setRowFilter(null);
         } else if (filters.size() == 1) {

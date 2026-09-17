@@ -6755,7 +6755,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             if (!reportExporter.createPdf()) {
                 return;
             };
-            reportExporter.createRevenueExpensesPdf(checkbox_transaction_records, checkbox_revenue_summary, checkbox_monthly_revenue_trend, pn_summary_chart, pn_monthly_revenue_trend_chart);
+            reportExporter.createRevenueExpensesPdf(checkbox_transaction_records, checkbox_revenue_summary, 
+                    checkbox_monthly_revenue_trend, pn_summary_chart, pn_monthly_revenue_trend_chart);
             
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
