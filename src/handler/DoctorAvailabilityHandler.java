@@ -4,7 +4,7 @@
  */
 package handler;
 
-import Medical_Manager.ShiftRoster;
+import model.ShiftRoster;
 import Doctor.SlotAvailability;
 import model.FilePath;
 import java.io.IOException;

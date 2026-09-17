@@ -4,6 +4,11 @@
  */
 package Medical_Manager;
 
+import model.ShiftRoster;
+import model.LeaveRequest;
+import model.Department;
+import model.Checkup;
+import model.Assessment;
 import Doctor.Doctor;
 import FileExport.ReportExporter;
 import handler.ReportHandler;

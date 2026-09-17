@@ -20,7 +20,7 @@ import javax.swing.ImageIcon;
 import handler.DoctorAvailabilityHandler;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import Medical_Manager.ShiftRoster;
+import model.ShiftRoster;
 import handler.ProfileHandler;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;

@@ -4,7 +4,7 @@
  */
 package util;
 
-import Medical_Manager.ShiftRoster;
+import model.ShiftRoster;
 import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
