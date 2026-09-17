@@ -7,6 +7,8 @@ package Medical_Manager;
 import util.ChartCreator;
 import java.awt.Color;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JComboBox;
@@ -18,6 +20,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
+import util.IdGenerator;
 
 /**
  *
@@ -204,5 +207,31 @@ public class LeaveRequest {
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
+    }
+    
+    public static void submitRequest(String doctorName, String leaveType, String description, int days, String status) throws IOException {
+        String requestId = IdGenerator.generateId("leave_request");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String requestDate = LocalDate.now().format(formatter);
+
+        String[] requestData = {
+                requestId,
+                doctorName,
+                leaveType,
+                requestDate,
+                description,
+                String.valueOf(days),
+                "Pending"
+        };
+
+        FileManager.updateData(
+                false,
+                null,
+                headers,
+                requestData,
+                FilePath.LEAVE_REQUEST.get(),
+                null,
+                "Leave request submitted successfully!"
+        );
     }
 }

@@ -1063,7 +1063,7 @@
                 <DimensionLayout dim="1">
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" alignment="1" attributes="0">
-                          <EmptySpace pref="21" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
                           <Component id="jLabel31" min="-2" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="jScrollPane2" min="-2" pref="140" max="-2" attributes="0"/>
@@ -1774,7 +1774,7 @@
                                   <Component id="jScrollPane8" alignment="0" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace pref="23" max="32767" attributes="0"/>
-                              <Group type="103" groupAlignment="3" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="btnSubmit" alignment="1" min="-2" max="-2" attributes="0"/>
                                   <Component id="btnClear" alignment="1" min="-2" max="-2" attributes="0"/>
                               </Group>
@@ -2176,10 +2176,7 @@
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Group type="102" attributes="0">
-                                                          <Component id="lblDoctorId" min="-2" max="-2" attributes="0"/>
-                                                          <EmptySpace max="32767" attributes="0"/>
-                                                      </Group>
+                                                      <Component id="lblDoctorId" min="-2" max="-2" attributes="0"/>
                                                       <Component id="cbLeaveType" alignment="0" max="32767" attributes="0"/>
                                                       <Group type="102" attributes="0">
                                                           <Component id="txtDays" min="-2" pref="81" max="-2" attributes="0"/>
