@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -123,12 +125,20 @@ public abstract class User {
     }
     
     private boolean setPassword(String password){
-        if(!Validator.validatePassword(password)){
+        if(password == null || password.trim().isEmpty()){
             return false;
-        }else{
+        }
+        
+        if(password.length() == 64){   //check whether password hashed or not
             this.password = password;
             return true;
         }
+        
+        if(!Validator.validatePassword(password)){
+            return false;
+        }
+        this.password = User.hashPassword(password);
+        return true;
     }
          
     public void setPhoneNum(String phoneNum){
@@ -152,6 +162,11 @@ public abstract class User {
     }
             
     public boolean changePassword(String oldPassword, String newPassword){
+        
+        if (newPassword == null || newPassword.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(null, "New password cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
         if(!verifyPassword(oldPassword)){
             JOptionPane.showMessageDialog(null, "Current password is incorrect.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
@@ -165,8 +180,26 @@ public abstract class User {
         return true;
     }
     
-    public boolean verifyPassword(String attempt){
-        return (attempt != null && this.password != null && attempt.equals(this.password));
+    public boolean verifyPassword(String password){
+        
+        return this.password.equals(User.hashPassword(password));
     }
     
+    public static String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");  //get SHA-256 hashing algorithm
+            byte[] hash = md.digest(password.getBytes());             //convert password into bytes and hash
+
+            StringBuilder result = new StringBuilder();               //to store the hashed password in readable String
+
+            for (byte b : hash) {
+                result.append(String.format("%02x", b));              //%02x: hexadeximal value with at leatst 2 chars, and add 0 if neccesary
+            }
+
+            return result.toString();
+
+        } catch (NoSuchAlgorithmException e) {
+            return null;
+        }
+    }
 }

@@ -21,17 +21,17 @@ Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
-Department: -
+Department: DP798
 Biography: -
 Qualifications: -
-Manager ID: -
+Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT035
 Name: JASON LEE
-Department: -
+Department: DP798
 Biography: -
 Qualifications: -
-Manager ID: -
+Manager ID: MA002
 --------------------------------------------------
 Doctor ID: DT036
 Name: BEAN

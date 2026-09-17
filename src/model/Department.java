@@ -116,7 +116,11 @@ public class Department {
         return dptTableSorter;
     }
     
-    //setter    
+    //setter
+    public void setTotalDoctor(int totalDoctor) {
+        this.totalDoctors = totalDoctor;
+    }
+    
     public void setOriginalData(String[] data) {
         if (data != null) {
              this.id = data[0];
@@ -168,7 +172,7 @@ public class Department {
         }
     }
     
-    public void filterDptDoctorComboBox(JComboBox cb_HOD, String departmentId) throws IOException {
+    public void filterDptDoctorComboBox(JComboBox cb_HOD, String departmentId, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         
@@ -180,7 +184,8 @@ public class Department {
         for (String[] user : userList) {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
-                    if (user[0].equals(doctorRow[0]) && doctorRow[2].equals(departmentId) && !doctorRow[2].trim().equals("-")) {
+                    if (user[0].equals(doctorRow[0]) && doctorRow[2].equals(departmentId) && 
+                            doctorRow[5].equals(currentManagerId) && !doctorRow[2].trim().equals("-")) {
                         doctors.add(doctorRow[1]);
                     }
                 }

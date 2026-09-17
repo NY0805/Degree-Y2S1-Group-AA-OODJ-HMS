@@ -188,10 +188,10 @@ Gender: MALE
 Date of Birth: 1997-08-03
 Email: benjaminchua@gmail.com
 Phone Number: +60123456789
-Password: Benjamin$0803
+Password: 1392cf9a95b92727c01a24cc0818580204ce152c106353721dd31e5c115cd2dc
 Status: Active
-Last Login: 12/09/2026, 01:12:26 pm
-Last Password Change: -
+Last Login: 18/09/2026, 07:29:25 am
+Last Password Change: 18/09/2026, 07:29:13 am
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
 User ID: MA002
@@ -246,7 +246,7 @@ Email: chocolate@gmail.com
 Phone Number: +60123456789
 Password: Chocolate@123
 Status: Active
-Last Login: 08/09/2026, 10:31:09 am
+Last Login: 18/09/2026, 06:18:22 am
 Last Password Change: -
 Account Created At: 07/09/2026, 10:26:11 pm
 --------------------------------------------------

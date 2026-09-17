@@ -535,7 +535,7 @@ public class login_page extends javax.swing.JFrame {
         String email = tf_l_email.getText();
         String password = new String(tf_l_pwd.getPassword());
         String empId = tf_l_empid.getText();        
-        
+
         if (!Validator.validatePassword(password)) {
             return;
         }

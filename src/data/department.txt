@@ -1,10 +1,10 @@
 Department ID: DP798
 Department Name: Cardiology
 Description: Provides diagnosis and treatment for heart and cardiovascular conditions.
-H.O.D: SARAH LIM
+H.O.D: -
 Location: Block A, Level 3
 Operating Hours: 08:00 - 17:00
-No. of Doctors: 1
+No. of Doctors: 2
 Status: Active
 --------------------------------------------------
 Department ID: DP326

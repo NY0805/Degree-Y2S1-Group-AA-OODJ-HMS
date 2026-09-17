@@ -31,7 +31,7 @@ public class LoginHandler {
                 String storedPassword = user[8];
                 String status = user[9];
                 
-                if(role.equals("Patient") && storedEmail.equals(email.trim()) && storedPassword.equals(password) && status.equals("Active")){
+                if(role.equals("Patient") && storedEmail.equals(email.trim()) && storedPassword.equals(User.hashPassword(password)) && status.equals("Active")){
                     return user[0];
                 }
             }
@@ -51,7 +51,7 @@ public class LoginHandler {
                 String storedPassword = user[8];
                 String status = user[9];
                 
-                if(!role.equals("Patient") && storedId.equals(userId.trim()) && storedPassword.equals(password) && status.equals("Active")){
+                if(!role.equals("Patient") && storedId.equals(userId.trim()) && storedPassword.equals(User.hashPassword(password)) && status.equals("Active")){
                     return user[0];
                 }
             }

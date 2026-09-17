@@ -56,7 +56,7 @@ public class TableLoader {
     }
     
     //DEPARTMENT modify_dialog doctor list
-    public void loadDoctorToTable(String departmentId, int... selectedColumns) throws IOException { 
+    public void loadDoctorToTable(String departmentId, String currentManagerId, int... selectedColumns) throws IOException { 
         ArrayList<String[]> userList = readFile(filepath);
         ArrayList<String[]> doctorList = readFile(FilePath.DOCTOR.get());
         
@@ -66,7 +66,7 @@ public class TableLoader {
         for (String[] doctor : doctorList) {
             if (doctor[2].equalsIgnoreCase(departmentId)) {
                 for (String[] user : userList) {                    
-                    if (doctor[0].equals(user[0])) {
+                    if (doctor[0].equals(user[0]) && doctor[5].equals(currentManagerId)) {
                         String[] selectedRow = new String[selectedColumns.length];
                         for (int i = 0; i < selectedColumns.length; i++) {
                             if (selectedColumns[i] < user.length) {

@@ -26,3 +26,24 @@ Address: -
 Blood Type: 
 Allergies: 
 --------------------------------------------------
+Patient ID: PA648
+Name: lim xin ying
+Emergency Number: -
+Address: 35, jalan utama jaya, taman utama jaya, 57000 Puchong, Selangor
+Blood Type: -
+Allergies: -
+--------------------------------------------------
+Patient ID: PA840
+Name: aaa
+Emergency Number: -
+Address: -
+Blood Type: -
+Allergies: -
+--------------------------------------------------
+Patient ID: PA780
+Name: aaa
+Emergency Number: -
+Address: -
+Blood Type: -
+Allergies: -
+--------------------------------------------------

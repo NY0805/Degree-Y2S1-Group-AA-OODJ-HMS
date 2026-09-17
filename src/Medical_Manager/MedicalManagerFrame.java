@@ -88,7 +88,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         //initialize design of toggle button in report panel
         btn_toggle_revenue.setUI(new javax.swing.plaf.basic.BasicButtonUI());
-        btn_toggle_expenses.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        btn_toggle_expenses.setUI(new javax.swing.plaf.basic.BasicButtonUI());       
         
         setProfileEditMode(false);
         selectTableRowToDisplay();
@@ -205,6 +205,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 int row = table_dpt_doctor_list.rowAtPoint(e.getPoint());
                 int column = table_dpt_doctor_list.columnAtPoint(e.getPoint());
 
+                if (row != -1) {
+                    btn_remove_department_doctor.setEnabled(true);
+                } 
+                
                 if (row >= 0 && column == 2) {
                     String email = table_dpt_doctor_list.getValueAt(row, column).toString();
 
@@ -225,7 +229,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 }
             }
         });
-
+        
         updatePanelInfo();
     }
     
@@ -332,7 +336,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             if (departmentDisplay != null) {                                
                                 departmentObj.setOriginalData(departmentDisplay);
                                 
-                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptId());
+                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptId(), currentManagerId);
                                 selectedDepartmentId = departmentObj.getDptId();
                                 lb_total_doctor.setText(departmentObj.getTotalDoctor() + " Doctor(s)");
                                 dpt_name_title.setText(departmentObj.getDptName());
@@ -351,13 +355,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                     radio_dpt_inactive1.setSelected(true);
                                 }
                                 
-                                lb_add_doctor_department.setText("Select doctor(s) for " + departmentObj.getDptName());
+                                lb_add_doctor_department.setText("Add doctor(s) for " + departmentObj.getDptName());
 
                                 TableLoader dptDoctorTable = new TableLoader("src/data/users.txt", table_dpt_doctor_list);
-                                dptDoctorTable.loadDoctorToTable(departmentObj.getDptId(), 0, 2, 6, 7);
-
+                                dptDoctorTable.loadDoctorToTable(departmentObj.getDptId(), currentManagerId, 0, 2, 6, 7);
+                                loadDoctorsToAddIntoDepartment();
                                 modify_department_dialog.pack();
                                 modify_department_dialog.setVisible(true);
+                                
                             }
                         } catch (IOException | ParseException ex) {
                             System.out.println("Error: " + ex.getMessage());
@@ -643,13 +648,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         //update total department - Department tab
         lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
 
-        //update total doctor - Department tab
+        //update total doctor card - Department tab
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
         int totalDoctors = 0;
         for (int i = 0; i < doctors.size(); i++) {
             totalDoctors += 1;
         }
-        lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));    
+        lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));
         
         //update doctor's department based on doctor selection - Add Shift Dialog
         cb_add_shift_doctor_assigned.addActionListener(e -> {
@@ -749,6 +754,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 dpt_search.setText("");
                 cb_select_dpt_location.setSelectedIndex(0);
                 table_dpt_list_scrollpane.getVerticalScrollBar().setValue(0);
+                dpt_modify_pane.getVerticalScrollBar().setValue(0);
+                btn_remove_department_doctor.setEnabled(false);
                 
             }
             case "shift" -> {
@@ -847,7 +854,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
 
             pn_add_doctor_checkbox.revalidate();
-            pn_add_doctor_checkbox.repaint();
+            pn_add_doctor_checkbox.repaint();  
+            
+            btn_add_department_doctor.setEnabled(pn_add_doctor_checkbox.getComponentCount() > 0);
 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
@@ -929,6 +938,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_total_doctor = new javax.swing.JLabel();
         btn_delete_dpt = new javax.swing.JButton();
         btn_add_department_doctor = new javax.swing.JButton();
+        btn_remove_department_doctor = new javax.swing.JButton();
         add_checkup_dialog = new javax.swing.JDialog();
         checkup_add_pane = new javax.swing.JScrollPane();
         checkup_details = new javax.swing.JPanel();
@@ -1663,6 +1673,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         table_dpt_doctor_list.setGridColor(new java.awt.Color(203, 203, 203));
         table_dpt_doctor_list.setRowHeight(25);
         table_dpt_doctor_list.setSelectionBackground(new java.awt.Color(195, 229, 221));
+        table_dpt_doctor_list.setSelectionForeground(new java.awt.Color(0, 0, 0));
         table_dpt_doctor_list.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         shift_table_container1.setViewportView(table_dpt_doctor_list);
         if (table_dpt_doctor_list.getColumnModel().getColumnCount() > 0) {
@@ -1830,6 +1841,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_add_department_doctor.setText("Add Doctor");
         btn_add_department_doctor.addActionListener(this::btn_add_department_doctorActionPerformed);
 
+        btn_remove_department_doctor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btn_remove_department_doctor.setText("Remove Doctor");
+        btn_remove_department_doctor.setEnabled(false);
+        btn_remove_department_doctor.addActionListener(this::btn_remove_department_doctorActionPerformed);
+
         javax.swing.GroupLayout department_details1Layout = new javax.swing.GroupLayout(department_details1);
         department_details1.setLayout(department_details1Layout);
         department_details1Layout.setHorizontalGroup(
@@ -1852,7 +1868,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             .addComponent(dpt_name_title, javax.swing.GroupLayout.PREFERRED_SIZE, 364, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(lb_total_doctor, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(btn_add_department_doctor, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(department_details1Layout.createSequentialGroup()
+                        .addComponent(btn_remove_department_doctor)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btn_add_department_doctor, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(29, Short.MAX_VALUE))
         );
         department_details1Layout.setVerticalGroup(
@@ -1876,7 +1895,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(shift_table_container1, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(btn_add_department_doctor, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(department_details1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_add_department_doctor, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_remove_department_doctor, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(41, Short.MAX_VALUE))
         );
 
@@ -5804,7 +5825,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_back_modify_dpt_departmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_modify_dpt_departmentActionPerformed
         modify_department_dialog.dispose();
-        radio_dpt_active.setSelected(true);        
+        radio_dpt_active.setSelected(true);
+        btn_remove_department_doctor.setEnabled(false);
+        table_dpt_list_scrollpane.getVerticalScrollBar().setValue(0);
+        dpt_modify_pane.getVerticalScrollBar().setValue(0);
+        
     }//GEN-LAST:event_btn_back_modify_dpt_departmentActionPerformed
 
     private void btn_save_modify_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_dptActionPerformed
@@ -5856,6 +5881,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), departmentData, FilePath.DEPARTMENT.get(), "Department updated successfully!", null);
             modify_department_dialog.dispose();
+            btn_remove_department_doctor.setEnabled(false);
             
             //reload table
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
@@ -6817,28 +6843,67 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 if (department[0].equals(selectedDepartmentId)) {
                     int doctorCount = 0;
                     for (String[] doctor : doctors) {
-                        if (doctor[2].equals(selectedDepartmentId)) {
+                        if (doctor[2].equals(selectedDepartmentId) && doctor[5].equals(currentManagerId)) {
                             doctorCount++;
                         }
                     }
                     department[6] = String.valueOf(doctorCount);
-                    
+
+                    lb_total_doctor.setText(String.valueOf(department[6]) + " Doctor(s)");
                     FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), department, FilePath.DEPARTMENT.get(), "Doctor(s) successfully added to department.", null);
                     break;
                 }
             }
             
             TableLoader dptDoctorTable = new TableLoader(FilePath.USER.get(), table_dpt_doctor_list);
-            dptDoctorTable.loadDoctorToTable(selectedDepartmentId, 0, 2, 6, 7);
+            dptDoctorTable.loadDoctorToTable(selectedDepartmentId, currentManagerId, 0, 2, 6, 7);
             TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
             departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);
-            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId);
-            
+            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
             add_doctor_to_department_dialog.dispose();
+            loadDoctorsToAddIntoDepartment();
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }//GEN-LAST:event_btn_confirm_add_doctorActionPerformed
+
+    private void btn_remove_department_doctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_remove_department_doctorActionPerformed
+        try {
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+            int selectedDoctorRow = table_dpt_doctor_list.getSelectedRow();
+            String selectedDoctorId = table_dpt_doctor_list.getValueAt(selectedDoctorRow, 0).toString();
+            for (String[] doctor : doctors) {
+                if (doctor[0].equals(selectedDoctorId)) {
+                    doctor[2] = "-";                    
+                    
+                    FileManager.updateData(true, selectedDoctorId, Doctor.getDoctorHeader(), doctor, 
+                            FilePath.DOCTOR.get(), doctor[1] + " successfully remove from " + departmentObj.getDptName(), null);
+                    break;
+                }
+            }
+            for (String[] department : departments) {
+                if (department[0].equals(selectedDepartmentId)) {
+                    department[6] = String.valueOf(Integer.parseInt(department[6]) - 1);
+                    
+                    lb_total_doctor.setText(String.valueOf(department[6]) + " Doctor(s)");
+                    FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), department, FilePath.DEPARTMENT.get(), null, null);
+                    break;
+                }
+            }
+            
+            TableLoader dptDoctorTable = new TableLoader(FilePath.USER.get(), table_dpt_doctor_list);
+            dptDoctorTable.loadDoctorToTable(selectedDepartmentId, currentManagerId, 0, 2, 6, 7);
+            TableLoader departmentTableLoader = new TableLoader(FilePath.DEPARTMENT.get(), table_department_list);
+            departmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5, 6, 7);            
+            btn_remove_department_doctor.setEnabled(false);
+            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
+            loadDoctorsToAddIntoDepartment();
+            
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btn_remove_department_doctorActionPerformed
 
     /**
      * @param args the command line arguments
@@ -6920,6 +6985,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JButton btn_export_hospital_metrics;
     private javax.swing.JButton btn_export_shift;
     private javax.swing.JButton btn_export_transaction;
+    private javax.swing.JButton btn_remove_department_doctor;
     private javax.swing.JButton btn_save_add_assessment;
     private javax.swing.JButton btn_save_add_checkup2;
     private javax.swing.JButton btn_save_add_dpt;

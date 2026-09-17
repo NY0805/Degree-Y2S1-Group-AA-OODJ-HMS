@@ -9,7 +9,6 @@ import Patient.Patient;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import model.Admin;
 import model.FilePath;
@@ -68,6 +67,7 @@ public class RegisterHandler {
 
         String type = role.toLowerCase().replace(" ", "_");
         String userId;
+        password = User.hashPassword(password);
 
         do {
             userId = IdGenerator.generateId(type);
