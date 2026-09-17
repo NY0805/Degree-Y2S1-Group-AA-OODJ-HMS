@@ -33,7 +33,6 @@ public class ShiftRoster {
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> shiftTableSorter;        
     private JLabel weekChooser;
-    private String[] originalData;
 
     //constructor
     public ShiftRoster(String id, String shiftType, String shiftDepartment, String shiftDoctorId, String shiftDoctorAssigned, String shiftHours, String shiftScheduleDate) {
@@ -92,7 +91,7 @@ public class ShiftRoster {
         return shiftHours;
     }
     
-    public String shiftScheduleDate() {
+    public String getShiftScheduleDate() {
         return shiftScheduleDate;
     }
     
@@ -100,33 +99,22 @@ public class ShiftRoster {
         return weekChooser;
     }
     
-    public String[] getOriginalData() {
-        if (originalData == null) {
-            return null;
-        }
-        return originalData.clone();
+    public String[] getData() {
+        return new String[] {this.getShiftId(), this.getShiftType(), this.getShiftDepartment(), 
+            this.getShiftDoctorId(), this.getShiftDoctorAssigned(), this.getshiftHours(), this.getShiftScheduleDate()};
     }
         
     //setter
     public void setOriginalData(String[] data) {
-        if (data == null) {
-            originalData = null;
-        } else {
-             originalData = data.clone();
+        if (data != null) {
+             this.id = data[0];
+             this.shiftType = data[1];
+             this.shiftDepartment =  data[2];
+             this.shiftDoctorId = data[3];
+             this.shiftDoctorAssigned = data[4];
+             this.shiftHours = data[5];
+             this.shiftScheduleDate = data[6];
         }
-    }
-    
-    //methods
-    public String[] shiftArrayList() {
-        return new String[] {
-            id,
-            shiftType,
-            shiftDepartment,
-            shiftDoctorId,
-            shiftDoctorAssigned,
-            shiftHours,
-            shiftScheduleDate
-        };
     }
     
     public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table, String currentManagerId) {

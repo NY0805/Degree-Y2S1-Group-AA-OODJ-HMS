@@ -60,7 +60,7 @@ public class IdGenerator {
                 return String.format("MH%03d", randomID);
             }
             case "lab_request": {
-                return String.format("LR%03d", randomID);
+                return String.format("LT%03d", randomID);
             }
             case "report_result": {
                 return String.format("RR%03d", randomID);

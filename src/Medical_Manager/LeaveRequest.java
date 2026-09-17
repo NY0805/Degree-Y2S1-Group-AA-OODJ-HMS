@@ -91,19 +91,10 @@ public class LeaveRequest {
         return status;
     }
     
-    //methods
-    public String[] leaveRequestArrayList() {
-        return new String[] {
-            id,
-            applicant,
-            leaveType,
-            requestDate,
-            description,
-            String.valueOf(days),
-            status
-        };
+    public String[] getData() {
+        return new String[] {this.getLeaveId(), this.getApplicant(), this.getLeaveType(), 
+            this.getRequestDate(), this.getDescription(), String.valueOf(this.getDays()), this.getStatus()};
     }
-
     
     private int statusOrder(String status) {        
         switch (status) {

@@ -18,10 +18,10 @@ public class LabReport {
     private static final String labRequestFile = FilePath.LAB_REQUEST.get();    
     
     public static void saveLabRequest(String patientId, String doctorId, String reportType, String priority, String remarks) throws IOException{
-        String requestId = IdGenerator.generateId("lab_request");
+        String labRequestId = IdGenerator.generateId("lab_request");
         
         String [] requestData = {
-            requestId,
+            labRequestId,
             patientId,
             doctorId,
             reportType,
@@ -29,6 +29,6 @@ public class LabReport {
             remarks
         };
         
-        FileManager.updateData(false, requestId, requestHeader, requestData, labRequestFile, null, null);
+        FileManager.updateData(false, labRequestId, requestHeader, requestData, labRequestFile, null, null);
     }
 }

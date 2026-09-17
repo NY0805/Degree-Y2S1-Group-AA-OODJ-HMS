@@ -21,7 +21,6 @@ public class Department {
     private JTable departmentTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> dptTableSorter;
-    private String[] originalData;
     
     //constructor
     public Department() {};
@@ -104,11 +103,9 @@ public class Department {
         return doctors;
     }
     
-    public String[] getOriginalData() {
-        if (originalData == null) {
-            return null;
-        }
-        return originalData.clone();
+    public String[] getData() {
+        return new String[] {this.getDptId(), this.getDptName(), this.getDptDesc(), this.getHOD(), 
+            this.getLocation(), this.getOperatingHours(), String.valueOf(this.getTotalDoctor()), this.getdptStatus()};
     }
     
     public JTable getDepartmentTable() {
@@ -119,35 +116,18 @@ public class Department {
         return dptTableSorter;
     }
     
-    //setter
-    public void setTotalDoctor(ArrayList<String[]> doctorList) {
-        this.totalDoctors = doctorList.size();
-    }
-    
-    public void setDepartmentName(String departmentName) {
-        this.departmentName = departmentName;
-    }
-    
+    //setter    
     public void setOriginalData(String[] data) {
-        if (data == null) {
-            originalData = null;
-        } else {
-             originalData = data.clone();
+        if (data != null) {
+             this.id = data[0];
+             this.departmentName = data[1];
+             this.departmentDesc =  data[2];
+             this.headOfDepartment = data[3];
+             this.location = data[4];
+             this.operatingHours = data[5];
+             this.totalDoctors = Integer.parseInt(data[6]);
+             this.departmentStatus = data[7];
         }
-    }
-    
-    //methods
-    public String[] dptArrayList() {
-        return new String[] {
-            id,
-            departmentName,
-            departmentDesc,
-            headOfDepartment,
-            location,
-            operatingHours,
-            String.valueOf(totalDoctors),
-            departmentStatus
-        };
     }
 
     public void filterDptComboBox(JComboBox combobox, String obj, String currentManagerId) throws IOException {

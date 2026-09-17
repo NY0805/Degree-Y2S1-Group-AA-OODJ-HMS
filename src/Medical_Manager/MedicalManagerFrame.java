@@ -324,33 +324,32 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             SearchFunction selectedDepartment = new SearchFunction(FilePath.DEPARTMENT.get(), table_department_list);
                             String[] departmentDisplay = selectedDepartment.searchTableDataById();                        
 
-                            if (departmentDisplay != null) {
+                            if (departmentDisplay != null) {                                
                                 departmentObj.setOriginalData(departmentDisplay);
-                                departmentObj.setDepartmentName(departmentDisplay[1]);
-                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentDisplay[0]);
-
-                                selectedDepartmentId = departmentDisplay[0];
-                                lb_total_doctor.setText(departmentDisplay[6] + " Doctor(s)");
-                                dpt_name_title.setText(departmentDisplay[1]);
-                                tf_dpt_name1.setText(departmentDisplay[1]);
-                                ta_dpt_desc1.setText(departmentDisplay[2]);
-                                cb_HOD1.setSelectedItem(departmentDisplay[3]);
-                                String[] location = departmentDisplay[4].split(", ");
+                                
+                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptId());
+                                selectedDepartmentId = departmentObj.getDptId();
+                                lb_total_doctor.setText(departmentObj.getTotalDoctor() + " Doctor(s)");
+                                dpt_name_title.setText(departmentObj.getDptName());
+                                tf_dpt_name1.setText(departmentObj.getDptName());
+                                ta_dpt_desc1.setText(departmentObj.getDptDesc());
+                                cb_HOD1.setSelectedItem(departmentObj.getHOD());
+                                String[] location = departmentObj.getLocation().split(", ");
                                 cb_location_block1.setSelectedItem(location[0]);
                                 cb_location_level1.setSelectedItem(location[1]);                            
-                                String[] time = departmentDisplay[5].split(" - ");
+                                String[] time = departmentObj.getOperatingHours().split(" - ");
                                 spinner_start_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[0]));
                                 spinner_end_hour1.setValue(new SimpleDateFormat("HH:mm").parse(time[1]));
-                                if (departmentDisplay[7].equals("Active")) {
+                                if (departmentObj.getdptStatus().equals("Active")) {
                                     radio_dpt_active1.setSelected(true);
-                                } else if (departmentDisplay[7].equals("Inactive")) {
+                                } else if (departmentObj.getdptStatus().equals("Inactive")) {
                                     radio_dpt_inactive1.setSelected(true);
                                 }
                                 
-                                lb_add_doctor_department.setText("Select doctor(s) for " + departmentDisplay[1]);
+                                lb_add_doctor_department.setText("Select doctor(s) for " + departmentObj.getDptName());
 
                                 TableLoader dptDoctorTable = new TableLoader("src/data/users.txt", table_dpt_doctor_list);
-                                dptDoctorTable.loadDoctorToTable(departmentDisplay[0], 0, 2, 6, 7);
+                                dptDoctorTable.loadDoctorToTable(departmentObj.getDptId(), 0, 2, 6, 7);
 
                                 modify_department_dialog.pack();
                                 modify_department_dialog.setVisible(true);
@@ -380,14 +379,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         if (shift != null) {
                             shiftRosterObj.setOriginalData(shift);
 
-                            selectedShiftId = shift[0];
-                            cb_shift_type1.setSelectedItem(shift[1]);
-                            lb_working_hour1.setText(shift[5]);
+                            selectedShiftId = shiftRosterObj.getShiftId();
+                            cb_shift_type1.setSelectedItem(shiftRosterObj.getShiftType());
+                            lb_working_hour1.setText(shiftRosterObj.getshiftHours());
                             SimpleDateFormat scheduleDateFormat = new SimpleDateFormat("dd/MM/yyyy, EEEE");
-                            Date scheduleDate = scheduleDateFormat.parse(shift[6]);                        
+                            Date scheduleDate = scheduleDateFormat.parse(shiftRosterObj.getShiftScheduleDate());                        
                             spinner_shift_schedule_date1.setValue(scheduleDate);
-                            lb_modify_shift_department.setText(shift[2]);
-                            cb_modify_shift_doctor_assigned.setSelectedItem(shift[3] + " - " + shift[4]);        
+                            lb_modify_shift_department.setText(shiftRosterObj.getShiftDepartment());
+                            cb_modify_shift_doctor_assigned.setSelectedItem(shiftRosterObj.getShiftDoctorId() + " - " + shiftRosterObj.getShiftDoctorAssigned());        
 
                             modify_shift_pane.setVisible(true);
                         }
@@ -410,12 +409,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             if (checkup != null) {
                                 checkupObj.setOriginalData(checkup);
 
-                                selectedCheckupId = checkup[0];
-                                tf_checkup_name1.setText(checkup[1]);
-                                ta_checkup_desc1.setText(checkup[2]);
-                                cb_checkup_category1.setSelectedItem(checkup[3]);
-
-
+                                selectedCheckupId = checkupObj.getCheckupId();
+                                tf_checkup_name1.setText(checkupObj.getCheckupName());
+                                ta_checkup_desc1.setText(checkupObj.getCheckupDesc());
+                                cb_checkup_category1.setSelectedItem(checkupObj.getCheckupCategory());
 
                                 Checkup checkupToModify = new Checkup(ass_grid1, lb_checkup_fee1, lb_checkup_duration1);
                                 try {
@@ -424,7 +421,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                     System.out.println("Error: " + ex.getMessage());
                                 }
 
-                                String[] selectedAssessments = checkup[4].split(", ");
+                                ArrayList<String> selectedAssessments = checkupObj.getCheckupAssessment();
                                 for (Component chkboxContainer : ass_grid1.getComponents()) {
                                     if (chkboxContainer instanceof JPanel checkboxPanel) {
                                         for (Component chkbox : checkboxPanel.getComponents()) {
@@ -440,7 +437,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                     }
                                 }
 
-                                if (checkup[7].equals("Active")) {
+                                if (checkupObj.getcheckupStatus().equals("Active")) {
                                     radio_modify_checkup_active.setSelected(true);
                                 } else {
                                     radio_modify_checkup_inactive.setSelected(true);
@@ -472,12 +469,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             if (assessment != null) {
                                 assessmentObj.setOriginalData(assessment);
 
-                                selectedAssessmentId = assessment[0];
-                                tf_ass_name1.setText(assessment[1]);
-                                ta_ass_desc1.setText(assessment[2]);
-                                spinner_ass_fee1.setValue(Double.parseDouble(assessment[3]));
-                                spinner_ass_duration1.setValue(Integer.parseInt(assessment[4]));
-                                if (assessment[5].equals("Active")) {
+                                selectedAssessmentId = assessmentObj.getAssId();
+                                tf_ass_name1.setText(assessmentObj.getAssName());
+                                ta_ass_desc1.setText(assessmentObj.getAssDesc());
+                                spinner_ass_fee1.setValue(assessmentObj.getAssFee());
+                                spinner_ass_duration1.setValue(assessmentObj.getAssDuration());
+                                if (assessmentObj.getAssStatus().equals("Active")) {
                                     radio_ass_status_active1.setSelected(true);
                                 } else {
                                     radio_ass_status_inactive1.setSelected(true);
@@ -5779,8 +5776,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            Department department = new Department(departmentId, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus);         
-            FileManager.updateData(false, department.getDptId(), department.getDepartmentHeader(), department.dptArrayList(), FilePath.DEPARTMENT.get(), null, "Department created successfully!");
+            Department department = new Department(departmentId, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus);
+            
+            FileManager.updateData(false, department.getDptId(), department.getDepartmentHeader(), department.getData(), FilePath.DEPARTMENT.get(), null, "Department created successfully!");
             add_department_dialog.dispose();
             
             //clear all input
@@ -5815,7 +5813,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String departmentStatus = radio_dpt_active1.isSelected() ? radio_dpt_active1.getText() : radio_dpt_inactive1.getText();
 
         try {
-            if (!Validator.validateHOD(headOfDepartment, departmentObj.getOriginalData()[0])) {
+            if (!Validator.validateHOD(headOfDepartment, departmentObj.getData()[0])) {
                 return;
             }
         } catch (IOException e) {
@@ -5826,7 +5824,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             headOfDepartment = "-";
         }
         
-        String[] originalData = departmentObj.getOriginalData();
+        String[] originalData = departmentObj.getData();
         String[] departmentData = {selectedDepartmentId, departmentName, departmentDesc, headOfDepartment, 
             location, operatingHours, lb_total_doctor.getText().replaceAll("\\D+", ""), departmentStatus};        
         //if data is not modified, don't save
@@ -5890,7 +5888,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }           
             
             ShiftRoster shiftRoster = new ShiftRoster(shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate);            
-            FileManager.updateData(false, shiftRoster.getShiftId(), shiftRoster.getShiftHeader(), shiftRoster.shiftArrayList(), FilePath.SHIFT_ROSTER.get(), null, "Shift created successfully!");
+            FileManager.updateData(false, shiftRoster.getShiftId(), shiftRoster.getShiftHeader(), shiftRoster.getData(), FilePath.SHIFT_ROSTER.get(), null, "Shift created successfully!");
             add_shift_dialog.dispose();
             
             //clear all input
@@ -5978,7 +5976,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
             
             Assessment assessment = new Assessment(assessmentId, assessmentName, assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus);
-            FileManager.updateData(false, assessmentId, assessment.getAssessmentHeader(), assessment.assessmentArrayList(), FilePath.ASSESSMENT.get(), null, "Assessment created successfully!");
+            FileManager.updateData(false, assessmentId, assessment.getAssessmentHeader(), assessment.getData(), FilePath.ASSESSMENT.get(), null, "Assessment created successfully!");
             add_assessment_dialog.dispose();
             
             //clear all input
@@ -6020,7 +6018,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
         
-        String[] originalData = assessmentObj.getOriginalData();
+        String[] originalData = assessmentObj.getData();
         String[] assessmentData = {selectedAssessmentId, assName, assDesc, assFee, assDuration, assStatus};        
         //if data is not modified, don't save
         if (Arrays.equals(originalData, assessmentData)) {
@@ -6094,7 +6092,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
             
             Checkup checkup = new Checkup(checkupId, checkupName, checkupDesc, checkupCategory, assessmentArray, checkupFee, checkupDuration, checkupStatus);
-            FileManager.updateData(false, checkupId, checkup.getCheckupHeader(), checkup.checkupArrayList(), FilePath.CHECKUP.get(), null, "Checkup created successfully!");
+            FileManager.updateData(false, checkupId, checkup.getCheckupHeader(), checkup.getData(), FilePath.CHECKUP.get(), null, "Checkup created successfully!");
             add_checkup_dialog.dispose();
             
             //clear all input
@@ -6139,7 +6137,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             checkupStatus = "Inactive";
         }
         
-        String[] originalData = checkupObj.getOriginalData();
+        String[] originalData = checkupObj.getData();
         String[] checkupData = {selectedCheckupId, checkupName, checkupDesc, 
             checkupCategory, checkupAssessment, checkupFee, checkupDuration, checkupStatus};
                 
@@ -6204,7 +6202,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         
         try {
             leave_approval_dialog.dispose();
-            FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), leaveRequestObj.leaveRequestArrayList(), FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);  
+            FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), leaveRequestObj.getData(), FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);  
                                     
             //reload table
             TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
@@ -6369,7 +6367,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftDoctorAssigned = cb_modify_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date1.getValue());
         
-        String[] originalData = shiftRosterObj.getOriginalData();
+        String[] originalData = shiftRosterObj.getData();
         String[] shiftData = {selectedShiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHour, shiftScheduleDate};
         //if data is not modified, don't save
         if (Arrays.equals(originalData, shiftData)) {

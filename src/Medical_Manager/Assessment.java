@@ -26,7 +26,6 @@ public class Assessment {
     private TableRowSorter<DefaultTableModel> assessmentTableSorter;    
     private static final String[] headers = {"Assessment ID", "Assessment Name", "Description", "Assessment Fee (RM)", 
         "Assessment Duration (minutes)", "Status"};
-    private String[] originalData;
     
     //constructor    
     public Assessment(String id, String assName, String assDesc, double assFee, int assDuration, String assStatus) {
@@ -71,44 +70,33 @@ public class Assessment {
         return assessmentDesc;
     }
     
-//    public String getAssStatus() {
-//        return assessmentStatus;
-//    }
+    public String getAssStatus() {
+        return assessmentStatus;
+    }
     
-//    public double getAssFee() {
-//        return assessmentFee;
-//    }
+    public double getAssFee() {
+        return assessmentFee;
+    }
     
     public int getAssDuration() {
         return assessmentDuration;
     }
     
-    public String[] getOriginalData() {
-        if (originalData == null) {
-            return null;
-        }
-        return originalData.clone();
+    public String[] getData() {
+        return new String[] {this.getAssId(), this.getAssName(), this.getAssDesc(), 
+            String.valueOf(this.getAssFee()), String.valueOf(this.getAssDuration()), this.getAssStatus()};
     }
     
     //setter
     public void setOriginalData(String[] data) {
-        if (data == null) {
-            originalData = null;
-        } else {
-             originalData = data.clone();
+        if (data != null) {
+             this.id = data[0];
+             this.assessmentName = data[1];
+             this.assessmentDesc =  data[2];
+             this.assessmentFee = Double.parseDouble(data[3]);
+             this.assessmentDuration = Integer.parseInt(data[4]);
+             this.assessmentStatus = data[5];
         }
-    }
-    
-    //methods
-    public String[] assessmentArrayList() {
-        return new String[] {
-            id,
-            assessmentName,
-            assessmentDesc,
-            String.format("%.2f", assessmentFee),
-            String.valueOf(assessmentDuration),
-            assessmentStatus
-        };
     }
     
     public void filterAssComboBox(JComboBox cb_assessment) throws IOException {

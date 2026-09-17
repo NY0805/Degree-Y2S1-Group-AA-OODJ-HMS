@@ -34,7 +34,6 @@ public class Checkup {
     private TableRowSorter<DefaultTableModel> checkupTableSorter;    
     private static final String[] headers = {"Checkup ID", "Checkup Name", "Description", "Checkup Category", 
         "Assessment(s)", "Checkup Fee (RM)", "Checkup Duration (minutes)", "Status"};
-    private String[] originalData;
     
     //constructor
     public Checkup(String id, String checkupName, String checkupDesc, String checkupCategory, ArrayList<String> checkupAssessment, 
@@ -108,36 +107,22 @@ public class Checkup {
         return checkupAssessment;
     }
     
-    public String[] getOriginalData() {
-        if (originalData == null) {
-            return null;
-        }
-        return originalData.clone();
+    public String[] getData() {
+        return new String[] {this.getCheckupId(), this.getCheckupName(), this.getCheckupDesc(), 
+            this.getCheckupCategory(), this.getcheckupStatus()};
     }
     
     //setter
     public void setOriginalData(String[] data) {
-        if (data == null) {
-            originalData = null;
-        } else {
-             originalData = data.clone();
+        if (data != null) {
+             this.id = data[0];
+             this.checkupName = data[1];
+             this.checkupDesc =  data[2];
+             this.checkupCategory = data[3];
+             this.checkupStatus = data[4];
         }
     }
-    
-    //methods
-    public String[] checkupArrayList() {
-        return new String[] {
-            id,
-            checkupName,
-            checkupDesc,
-            checkupCategory,
-            String.join(", ", checkupAssessment),
-            String.format("%.2f", checkupFee),
-            String.valueOf(checkupDuration),
-            checkupStatus
-        };
-    }
-    
+        
     public boolean retrieveAssessment() throws IOException {
         panel.removeAll();
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());

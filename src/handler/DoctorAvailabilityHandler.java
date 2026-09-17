@@ -78,7 +78,7 @@ public class DoctorAvailabilityHandler {
                 shift.getShiftDoctorAssigned(),
                 shift.getShiftDepartment(),
                 slotTime,
-                shift.shiftScheduleDate(),
+                shift.getShiftScheduleDate(),
                 String.valueOf(intervalMinutes),
                 "Available"
             );
@@ -146,7 +146,7 @@ public class DoctorAvailabilityHandler {
 
     for (String[] row : existing) {
         if (row[1].equals(shift.getShiftDoctorAssigned()) && 
-            row[4].equals(shift.shiftScheduleDate())) {
+            row[4].equals(shift.getShiftScheduleDate())) {
             return true;
         }
     }
