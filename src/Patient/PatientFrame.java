@@ -11,22 +11,15 @@ import handler.FeedbackHandler;
 import handler.LoginHandler;
 import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
-import handler.ProfileHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import javax.swing.GroupLayout;
-import javax.swing.ImageIcon;
-import javax.swing.JFileChooser;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
@@ -34,10 +27,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import javax.swing.table.DefaultTableModel;
-import model.FilePath;
 import model.MedicalHistory;
-import model.User;
-import util.FileManager;
 
 /**
  *
@@ -2963,27 +2953,20 @@ public class PatientFrame extends javax.swing.JFrame {
     private void btnSavePasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSavePasswordActionPerformed
         String oldPassword = new String(txtOldPassword.getPassword());
         String newPassword = new String(txtNewPassword.getPassword());
-        boolean changePassword = currentPatient.changePassword(oldPassword, newPassword);
-        if (!changePassword) {
-            return;
-        }
-        try {
-            ArrayList<String[]> managers = FileManager.readFile(FilePath.USER.get());
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentPatientId)) {
-                    manager[8] = currentPatient.getPassword();
-                    manager[11] = currentPatient.getLastPwdChange();
-                    FileManager.updateData(true, currentPatientId, Patient.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
-                    break;
-                }
+        
+        try{
+            boolean changed = PatientProfile.changePassword(currentPatientId, oldPassword, newPassword);
+            if(!changed){
+                return;
             }
+            
+            JOptionPane.showMessageDialog(this, "Password changed successfully.");
             ChangePwDialog.dispose();
-            loadProfile();
-
             txtOldPassword.setText("");
             txtNewPassword.setText("");
-        } catch (IOException ex) {
-            System.out.println("Error: " + ex.getMessage());
+            loadProfile();
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
 
     }//GEN-LAST:event_btnSavePasswordActionPerformed
@@ -3025,7 +3008,7 @@ public class PatientFrame extends javax.swing.JFrame {
         //</editor-fold>
         FlatLightLaf.setup();
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PatientFrame("PA369").setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new login_page().setVisible(true));
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

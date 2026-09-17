@@ -234,4 +234,31 @@ public class PatientProfile {
         
         return true;
     }
+    
+    
+    public static boolean changePassword(String patientId, String oldPassword, String newPassword) throws IOException{
+        Patient patient = getPatientData(patientId);
+        
+        if(patient == null){
+            throw new IOException("Patient record not found,");
+        }
+        
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        for(String[] user : users){
+            if(user.length >= 13 && user[0].equals(patientId) && user[1].equals("Patient")){
+                if(!patient.changePassword(oldPassword, newPassword)){
+                    return false;
+                }
+                
+                user[8] = patient.getPassword();
+                user[11] = patient.getLastPwdChange();
+                
+                FileManager.updateData(true, patientId, Patient.getUserHeader(), user, FilePath.USER.get(),null, null);
+                
+                return true;
+            }
+        }
+        
+        throw new IOException("User record not found");
+    }
 }
