@@ -29,7 +29,7 @@ public class ReportExporter extends Exporter {
         super(filename);
     }
     
-    public void createRevenueExpensesPdf(JCheckBox checkTransactionList, JCheckBox checkRevenueSummary, JCheckBox checkRevenueTrend,
+    public void exportRevenueExpensesPdf(JCheckBox checkTransactionList, JCheckBox checkRevenueSummary, JCheckBox checkRevenueTrend,
             JPanel revenueSummary, JPanel revenueTrend) throws Exception {
         
         addTitle("Financial Report Overview");
@@ -86,7 +86,7 @@ public class ReportExporter extends Exporter {
         
     }
     
-    public void createHospitalMetricsPdf(JLabel todayPatient, JLabel todayAppointment, JPanel monthlyPatinetVisit, JPanel ratingOverview,
+    public void exportHospitalMetricsPdf(JLabel todayPatient, JLabel todayAppointment, JPanel monthlyPatinetVisit, JPanel ratingOverview,
             JPanel appointmentStatus, JPanel doctorPerformance, JPanel patientDistribution) throws Exception {
         addTitle("Hospital Metrics Overview");
         

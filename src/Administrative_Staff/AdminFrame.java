@@ -159,7 +159,7 @@ public class AdminFrame extends javax.swing.JFrame {
             FinanceExporter financeExporter = new FinanceExporter("Hospital finance Report.pdf");
             
             financeExporter.createPdf();
-            financeExporter.createFinancePdf("Hospital Finance Report");
+            financeExporter.exportFinancePdf("Hospital Finance Report");
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Could not export report: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }

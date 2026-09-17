@@ -6671,7 +6671,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             if(!shiftExporter.createPdf()) {
                 return;
             };
-            shiftExporter.createShiftPdf(currentManagerId, shiftType, doctor, department, startDate, endDate);
+            shiftExporter.exportShiftPdf(currentManagerId, shiftType, doctor, department, startDate, endDate);
             
             export_shift_dialog.dispose();
             resetToDefaultSettings("export_shift");
@@ -6755,7 +6755,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             if (!reportExporter.createPdf()) {
                 return;
             };
-            reportExporter.createRevenueExpensesPdf(checkbox_transaction_records, checkbox_revenue_summary, 
+            reportExporter.exportRevenueExpensesPdf(checkbox_transaction_records, checkbox_revenue_summary, 
                     checkbox_monthly_revenue_trend, pn_summary_chart, pn_monthly_revenue_trend_chart);
             
         } catch (Exception e) {
@@ -6771,7 +6771,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             if (!reportExporter.createPdf()) {
                 return;
             };
-            reportExporter.createHospitalMetricsPdf(lb_today_patients, lb_today_appointment, pn_monthly_patient_visit_chart,
+            reportExporter.exportHospitalMetricsPdf(lb_today_patients, lb_today_appointment, pn_monthly_patient_visit_chart,
                     pn_rating_overview_chart, pn_appointment_status_chart, pn_doctor_performance_chart, pn_patient_distribution_chart);
             
         } catch (Exception e) {
