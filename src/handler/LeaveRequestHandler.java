@@ -35,7 +35,7 @@ public class LeaveRequestHandler {
             false,
             null,
             request.getRequestHeader(),
-            request.leaveRequestArrayList(),
+            request.getData(),
             FilePath.LEAVE_REQUEST.get(),
             null,
             "Leave request submitted successfully!"
