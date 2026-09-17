@@ -4,9 +4,9 @@
  */
 package handler;
 
-import Medical_Manager.LeaveRequest;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import model.FilePath;
 import util.FileManager;
 import util.IdGenerator;
@@ -16,27 +16,30 @@ import util.IdGenerator;
  */
 public class LeaveRequestHandler {
 
-    public static void submitRequest(String doctorName, String leaveType, String description, int days) throws IOException {
+    private static final String[] headers = {"Request ID", "Applicant", "Leave Type", "Request Date", "Description", "Days", "Status"};
+    private static final String leaveRequestFile = FilePath.LEAVE_REQUEST.get();   
+    
+    public static void submitRequest(String doctorName, String leaveType, String description, int days, String status) throws IOException {
+    String requestId = IdGenerator.generateId("leave_request");
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    String requestDate = LocalDate.now().format(formatter);
 
-    String requestId = IdGenerator.generateId("leaveType");
-    String requestDate = LocalDate.now().toString();
-
-    LeaveRequest request = new LeaveRequest(
+    String[] requestData = {
             requestId,
             doctorName,
             leaveType,
             requestDate,
             description,
-            days,
+            String.valueOf(days),
             "Pending"
-    );
+    };
 
     FileManager.updateData(
             false,
             null,
-            request.getRequestHeader(),
-            request.leaveRequestArrayList(),
-            FilePath.LEAVE_REQUEST.get(),
+            headers,
+            requestData,
+            leaveRequestFile,
             null,
             "Leave request submitted successfully!"
     );
