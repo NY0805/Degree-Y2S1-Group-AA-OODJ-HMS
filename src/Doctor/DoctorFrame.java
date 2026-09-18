@@ -31,6 +31,7 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import model.LabReport;
+import model.LeaveRequest;
 
 /**
  *
@@ -272,11 +273,11 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         try {
             List<ShiftRoster> allShifts = slotHandler.loadAllShifts();
-            String doctorId = currentDoctorId;
+            String doctorId = currentDoctor.getName();
             ShiftRoster selectedShift = null;
 
             for (ShiftRoster shift : allShifts) {
-                if (shift.getShiftDoctorAssigned().equals(doctorId) &&
+                if (shift.getShiftDoctorAssigned().equals(currentDoctor.getName()) &&
                     shift.getShiftId().equals(selectedShiftId)) {
                     selectedShift = shift;
                     break;
@@ -1627,6 +1628,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         Leave_Request.setBackground(new java.awt.Color(202, 219, 231));
 
         jTabbedPane1.setForeground(new java.awt.Color(13, 59, 102));
+        jTabbedPane1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTabbedPane1MouseClicked(evt);
+            }
+        });
 
         jButton5.setText("Submit");
         jButton5.addActionListener(this::jButton5ActionPerformed);
@@ -1742,18 +1748,25 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         tableRequestLeave.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Request ID", "Request Date", "Request Type", "Days", "Status"
+                "Request ID", "Request Date", "Request Type", "Days", "Description", "Status"
             }
         ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+            Class[] types = new Class [] {
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.String.class, java.lang.Object.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
@@ -2329,14 +2342,13 @@ public class DoctorFrame extends javax.swing.JFrame {
                 currentDoctor.getUserId() + " - " + currentDoctor.getName(),
                 leaveType,
                 description,
-                days,
-                "Pending"
+                days
            );
            
             loadLeaveRequest();
             clearAllFields();
             TableLoader leaveRequestTableLoader = new TableLoader (FilePath.LEAVE_REQUEST.get(), tableRequestLeave);
-            leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 6);
+            leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 4, 6);
 
        } catch (NumberFormatException ex) {
 
@@ -2459,7 +2471,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cbShiftSelectionActionPerformed
 
     private void btnGenerateSlotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateSlotActionPerformed
-        // TODO add your handling code here:
+        generateSlots();
     }//GEN-LAST:event_btnGenerateSlotActionPerformed
 
     private void rbUrgentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbUrgentActionPerformed
@@ -2492,6 +2504,15 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_btnSubmitActionPerformed
+
+    private void jTabbedPane1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabbedPane1MouseClicked
+            TableLoader leaveRequestTableLoader = new TableLoader (FilePath.LEAVE_REQUEST.get(), tableRequestLeave);
+        try { 
+            leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 4, 6);
+        } catch (IOException ex) {
+            System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }//GEN-LAST:event_jTabbedPane1MouseClicked
 
     /**
      * @param args the command line arguments
