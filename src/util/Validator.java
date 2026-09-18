@@ -149,24 +149,7 @@ public class Validator {
         }else{
             return true;
         }
-    }
-    
-    // Check whether email already exists before registration
-    public static boolean emailExists(String email) throws IOException{
-    
-        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
-        
-        for (String[] user : users){
-            
-            String storedEmail = user[6];
-            
-            if(storedEmail.equals(email.trim())){
-                return true;
-            }
-        }
-        
-        return false;
-    }
+    } 
     
     public static boolean validateStartEndTime(String startTime, String endTime) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
@@ -274,6 +257,23 @@ public class Validator {
         return false;
     }
     
+    public static boolean emailExists(String email) throws IOException{
+    
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        
+        for (String[] user : users){
+            
+            String storedEmail = user[6];
+            
+            if(storedEmail.equals(email.trim())){
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    //check duplicate
     
     
 }
