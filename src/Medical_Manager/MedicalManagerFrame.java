@@ -519,7 +519,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                     border.setTitle(" " + request[1] + " ");                            
                                     lb_leave_type.setText(request[2]);
                                     lb_request_date.setText(request[3]);
-                                    lb_leave_desc.setText(request[4]);
+                                    ta_leave_desc.setText(request[4]);
                                     lb_days.setText(request[5]);
 
                                     if (request[6].equals("Approved")) {
@@ -997,10 +997,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_request_date = new javax.swing.JLabel();
         lb_leave_type = new javax.swing.JLabel();
         lb_days = new javax.swing.JLabel();
-        lb_leave_desc = new javax.swing.JLabel();
         lb_status = new javax.swing.JLabel();
         radio_leave_approve = new javax.swing.JRadioButton();
         radio_leave_reject = new javax.swing.JRadioButton();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        ta_leave_desc = new javax.swing.JTextArea();
+        lb_leave_desc = new javax.swing.JLabel();
         change_password_dialog = new javax.swing.JDialog();
         jPanel25 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
@@ -2395,10 +2397,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_days.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lb_days.setForeground(new java.awt.Color(0, 0, 0));
 
-        lb_leave_desc.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        lb_leave_desc.setForeground(new java.awt.Color(0, 0, 0));
-        lb_leave_desc.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-
         lb_status.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lb_status.setForeground(new java.awt.Color(31, 78, 121));
         lb_status.setText("Status:");
@@ -2413,6 +2411,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         radio_leave_reject.setForeground(new java.awt.Color(0, 0, 0));
         radio_leave_reject.setText("Reject");
 
+        jScrollPane4.setBorder(null);
+        jScrollPane4.setHorizontalScrollBar(null);
+
+        ta_leave_desc.setBackground(new java.awt.Color(235, 243, 248));
+        ta_leave_desc.setColumns(20);
+        ta_leave_desc.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        ta_leave_desc.setLineWrap(true);
+        ta_leave_desc.setRows(1);
+        ta_leave_desc.setWrapStyleWord(true);
+        ta_leave_desc.setBorder(null);
+        jScrollPane4.setViewportView(ta_leave_desc);
+
         javax.swing.GroupLayout pn_request_detailsLayout = new javax.swing.GroupLayout(pn_request_details);
         pn_request_details.setLayout(pn_request_detailsLayout);
         pn_request_detailsLayout.setHorizontalGroup(
@@ -2426,16 +2436,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addComponent(lb_dpt_name4, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lb_dpt_name5, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(pn_request_detailsLayout.createSequentialGroup()
                         .addComponent(radio_leave_approve)
                         .addGap(61, 61, 61)
                         .addComponent(radio_leave_reject))
-                    .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(lb_days, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 328, Short.MAX_VALUE)
-                        .addComponent(lb_leave_type, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lb_request_date, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lb_leave_desc, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(lb_days, javax.swing.GroupLayout.DEFAULT_SIZE, 328, Short.MAX_VALUE)
+                    .addComponent(lb_leave_type, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lb_request_date, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane4))
                 .addContainerGap(23, Short.MAX_VALUE))
         );
         pn_request_detailsLayout.setVerticalGroup(
@@ -2452,8 +2461,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lb_dpt_name4)
-                    .addComponent(lb_leave_desc, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(7, 7, 7)
                 .addGroup(pn_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(lb_operating_hours2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lb_days, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -2465,18 +2474,26 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addContainerGap(27, Short.MAX_VALUE))
         );
 
+        lb_leave_desc.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lb_leave_desc.setForeground(new java.awt.Color(0, 0, 0));
+        lb_leave_desc.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+
         javax.swing.GroupLayout leave_request_detailsLayout = new javax.swing.GroupLayout(leave_request_details);
         leave_request_details.setLayout(leave_request_detailsLayout);
         leave_request_detailsLayout.setHorizontalGroup(
             leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(leave_request_detailsLayout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(leave_request_detailsLayout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addComponent(pn_request_details, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(leave_request_detailsLayout.createSequentialGroup()
+                        .addGap(271, 271, 271)
+                        .addComponent(lb_leave_desc, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btn_save_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(btn_back_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(pn_request_details, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btn_back_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(22, Short.MAX_VALUE))
         );
         leave_request_detailsLayout.setVerticalGroup(
@@ -2485,10 +2502,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(15, 15, 15)
                 .addComponent(pn_request_details, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btn_back_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_save_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addGroup(leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lb_leave_desc, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(leave_request_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btn_back_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_save_leave_approval, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(9, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout leave_approval_dialogLayout = new javax.swing.GroupLayout(leave_approval_dialog.getContentPane());
@@ -6217,7 +6236,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String applicantName = border.getTitle();
         String leaveType = lb_leave_type.getText();
         String requestDate = lb_request_date.getText();
-        String leaveDesc = lb_leave_desc.getText();
+        String leaveDesc = ta_leave_desc.getText();
         int days = Integer.parseInt(lb_days.getText());
 
         String requestStatus = null;
@@ -6227,21 +6246,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             requestStatus = "Rejected";
         } else {
             return;
-        }
-        
-        
-        //LeaveRequest request = new LeaveRequest(selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus);
-        
+        }        
+                
         try {
             ArrayList<String[]> requests = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
             for (String[] request : requests) {
                 if (request[0].equals(selectedRequestId)) {
                     request[6] = requestStatus;
                     
-                    FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), request, FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);
-//                    DoctorFrame doctorFrame = new DoctorFrame(request[1].split(" - ")[0]);
-//                    TableLoader leaveRequestTableLoader = new TableLoader (FilePath.LEAVE_REQUEST.get(), doctorFrame.getTablerequestLeave());
-//                    leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 6);
+                    FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), request, FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);                    
                     break;
                 }
             }
@@ -7181,6 +7194,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane18;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane7;
     private javax.swing.JScrollPane jScrollPane9;
     private javax.swing.JSeparator jSeparator1;
@@ -7319,6 +7333,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private javax.swing.JTextArea ta_checkup_desc1;
     private javax.swing.JTextArea ta_dpt_desc;
     private javax.swing.JTextArea ta_dpt_desc1;
+    private javax.swing.JTextArea ta_leave_desc;
     private javax.swing.JPanel tab_assessment;
     private javax.swing.JPanel tab_checkup;
     private javax.swing.JTable table_ass_list;
