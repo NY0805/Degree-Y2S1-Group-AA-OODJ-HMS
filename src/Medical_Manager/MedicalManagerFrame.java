@@ -6229,12 +6229,24 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             return;
         }
         
-        LeaveRequest request = new LeaveRequest(selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus);
+        
+        //LeaveRequest request = new LeaveRequest(selectedRequestId, applicantName, leaveType, requestDate, leaveDesc, days, requestStatus);
         
         try {
+            ArrayList<String[]> requests = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
+            for (String[] request : requests) {
+                if (request[0].equals(selectedRequestId)) {
+                    request[6] = requestStatus;
+                    
+                    FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), request, FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);
+//                    DoctorFrame doctorFrame = new DoctorFrame(request[1].split(" - ")[0]);
+//                    TableLoader leaveRequestTableLoader = new TableLoader (FilePath.LEAVE_REQUEST.get(), doctorFrame.getTablerequestLeave());
+//                    leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 6);
+                    break;
+                }
+            }
             leave_approval_dialog.dispose();
-            FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), leaveRequestObj.getData(), FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);  
-                                    
+            
             //reload table
             TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
             leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);

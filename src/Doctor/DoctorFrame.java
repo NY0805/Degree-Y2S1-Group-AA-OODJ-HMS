@@ -29,6 +29,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import javax.swing.JLabel;
+import javax.swing.JTable;
 import model.LabReport;
 
 /**
@@ -362,7 +363,9 @@ public class DoctorFrame extends javax.swing.JFrame {
     
 }
 
-    
+    public JTable getTablerequestLeave() {
+        return tableRequestLeave;
+    }
         
 
     /**
@@ -2322,7 +2325,7 @@ public class DoctorFrame extends javax.swing.JFrame {
            int days = Integer.parseInt(txtDays.getText().trim());
 
            LeaveRequest.submitRequest(
-                currentDoctor.getName(),
+                currentDoctor.getUserId() + " - " + currentDoctor.getName(),
                 leaveType,
                 description,
                 days,
@@ -2332,7 +2335,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             loadLeaveRequest();
             clearAllFields();
             TableLoader leaveRequestTableLoader = new TableLoader (FilePath.LEAVE_REQUEST.get(), tableRequestLeave);
-            leaveRequestTableLoader.loadDataToTable(currentDoctor.getName(), 0, 3, 2, 5, 6);
+            leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 6);
 
        } catch (NumberFormatException ex) {
 

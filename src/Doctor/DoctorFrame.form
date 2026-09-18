@@ -2176,13 +2176,15 @@
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Group type="102" attributes="0">
                                                   <Group type="103" groupAlignment="0" attributes="0">
-                                                      <Component id="lblDoctorId" min="-2" max="-2" attributes="0"/>
                                                       <Component id="cbLeaveType" alignment="0" max="32767" attributes="0"/>
+                                                      <Component id="lblDoctorName" max="32767" attributes="0"/>
                                                       <Group type="102" attributes="0">
-                                                          <Component id="txtDays" min="-2" pref="81" max="-2" attributes="0"/>
+                                                          <Group type="103" groupAlignment="0" attributes="0">
+                                                              <Component id="lblDoctorId" min="-2" max="-2" attributes="0"/>
+                                                              <Component id="txtDays" min="-2" pref="81" max="-2" attributes="0"/>
+                                                          </Group>
                                                           <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                                       </Group>
-                                                      <Component id="lblDoctorName" max="32767" attributes="0"/>
                                                   </Group>
                                                   <EmptySpace min="-2" pref="299" max="-2" attributes="0"/>
                                               </Group>
