@@ -2707,3 +2707,12 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JTextArea txtNotes;
     // End of variables declaration//GEN-END:variables
 }
+
+
+
+
+
+
+
+
+
