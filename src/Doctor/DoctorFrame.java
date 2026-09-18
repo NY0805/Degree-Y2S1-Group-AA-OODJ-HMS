@@ -510,6 +510,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         jPanel3 = new javax.swing.JPanel();
         jscrollpane = new javax.swing.JScrollPane();
         tableRequestLeave = new javax.swing.JTable();
+        jButton2 = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         Profile = new javax.swing.JScrollPane();
         jPanel5 = new javax.swing.JPanel();
@@ -1774,6 +1775,17 @@ public class DoctorFrame extends javax.swing.JFrame {
         });
         tableRequestLeave.getTableHeader().setReorderingAllowed(false);
         jscrollpane.setViewportView(tableRequestLeave);
+        if (tableRequestLeave.getColumnModel().getColumnCount() > 0) {
+            tableRequestLeave.getColumnModel().getColumn(0).setMaxWidth(100);
+            tableRequestLeave.getColumnModel().getColumn(1).setPreferredWidth(20);
+            tableRequestLeave.getColumnModel().getColumn(2).setPreferredWidth(20);
+            tableRequestLeave.getColumnModel().getColumn(3).setMaxWidth(60);
+            tableRequestLeave.getColumnModel().getColumn(4).setPreferredWidth(80);
+            tableRequestLeave.getColumnModel().getColumn(5).setMaxWidth(150);
+        }
+
+        jButton2.setText("View Details");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -1781,7 +1793,9 @@ public class DoctorFrame extends javax.swing.JFrame {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addComponent(jscrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 657, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jButton2)
+                    .addComponent(jscrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 657, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(32, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -1789,7 +1803,9 @@ public class DoctorFrame extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addComponent(jscrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(62, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton2)
+                .addContainerGap(23, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Past Request", jPanel3);
@@ -2514,6 +2530,10 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jTabbedPane1MouseClicked
 
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -2568,6 +2588,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cbShiftSelection;
     private javax.swing.JComboBox<String> cbSlotDuration;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton5;
     private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JLabel jLabel1;
