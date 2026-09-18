@@ -5,13 +5,10 @@
 package model;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
-import model.FilePath;
-import util.FileManager;
 
 /**
  *
@@ -106,20 +103,5 @@ public class Assessment {
         cb_assessment.addItem("All Status"); //default  selection
         cb_assessment.addItem("Active");
         cb_assessment.addItem("Inactive");
-    }
-    
-    public boolean checkDuplicateAssName(String assId, String assName) throws IOException {
-        ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());
-
-        for (String[] row : dataList) {
-            if (assId != null && row[0].equals(assId)) {
-                continue;
-            }
-            if (row[1].equalsIgnoreCase(assName)) {
-                    return true;
-            }
-        }
-
-        return false;
     }
 }

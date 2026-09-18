@@ -4,7 +4,7 @@
  */
 package handler;
 
-import Doctor.SlotAvailability;
+import model.SlotAvailability;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -129,7 +129,6 @@ public class AppointmentHandler {
         return availableSlots;
     }
             
-    
     public static boolean bookAppointment(String slotId, String patientId) throws IOException{
         String[] slot = getSlotById(slotId);
         if(slot == null || slot.length < 7){

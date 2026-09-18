@@ -295,6 +295,59 @@ public class Validator {
     }
     
     //check duplicate
+    public static boolean checkDuplicateDptName(String departmentId, String departmentName) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
+
+        for (String[] row : dataList) {
+            if (departmentId != null && row[0].equals(departmentId)) {
+                continue;
+            }            
+            if (row[1].equalsIgnoreCase(departmentName)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
     
+    public static boolean checkDuplicateAssName(String assId, String assName) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());
+        for (String[] row : dataList) {
+            if (assId != null && row[0].equals(assId)) {
+                continue;
+            }
+            if (row[1].equalsIgnoreCase(assName)) {
+                return true;
+            }
+        }
+        return false;
+    }
     
+    public static boolean checkDuplicateCheckupName(String checkupId, String checkupName) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.CHECKUP.get());
+
+        for (String[] row : dataList) {
+            if (checkupId != null && row[0].equals(checkupId)) {
+                continue;
+            }
+            if (row[1].equalsIgnoreCase(checkupName)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    
+    public static boolean checkDuplicateShift(String[] shiftData) throws IOException {
+        ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+
+        for (String[] row : dataList) {
+            if (row[1].equals(shiftData[1]) && row[2].equals(shiftData[2]) && 
+                    row[3].equals(shiftData[3]) && row[4].equals(shiftData[4]) && row[5].equals(shiftData[5])) {                
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

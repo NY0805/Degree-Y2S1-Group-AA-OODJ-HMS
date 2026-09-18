@@ -4,6 +4,9 @@
  */
 package Doctor;
 
+import model.VitalSign;
+import model.SlotAvailability;
+import model.Appointment;
 import Main.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.LoginHandler;

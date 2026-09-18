@@ -5,7 +5,7 @@
 package handler;
 
 import model.ShiftRoster;
-import Doctor.SlotAvailability;
+import model.SlotAvailability;
 import model.FilePath;
 import java.io.IOException;
 import java.time.LocalTime;

@@ -5817,7 +5817,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String operatingHours = hourStart + " - " + hourEnd;
         
         try {
-            if (departmentObj.checkDuplicateDptName(null, departmentName)) {
+            if (Validator.checkDuplicateDptName(null, departmentName)) {
                 JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -5893,7 +5893,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }
         
         try {
-            if (departmentObj.checkDuplicateDptName(selectedDepartmentId, departmentName)) {
+            if (Validator.checkDuplicateDptName(selectedDepartmentId, departmentName)) {
                 JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -5932,7 +5932,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String[] shiftData = {shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate}; 
         
         try {        
-            if (shiftRosterObj.checkDuplicateShift(shiftData)) {
+            if (Validator.checkDuplicateShift(shiftData)) {
                 JOptionPane.showMessageDialog(null, shiftDoctorAssigned + " is currently unavailable for this shift. Please select another time.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }           
@@ -6020,7 +6020,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }     
         
         try {
-            if (assessmentObj.checkDuplicateAssName(null, assessmentName)) {
+            if (Validator.checkDuplicateAssName(null, assessmentName)) {
                 JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -6079,7 +6079,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }
         
         try {            
-            if (assessmentObj.checkDuplicateAssName(selectedAssessmentId, assName)) {
+            if (Validator.checkDuplicateAssName(selectedAssessmentId, assName)) {
                 JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -6117,7 +6117,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }            
         }        
         
-        //String checkupAssessment = String.join(", ", assessmentArray);
         double checkupFee = Double.parseDouble(lb_checkup_fee.getText());
         int checkupDuration = Integer.parseInt(lb_checkup_duration.getText());
         String checkupStatus = null;
@@ -6136,7 +6135,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }
         
         try {            
-            if (checkupObj.checkDuplicateCheckupName(null, checkupName)) {
+            if (Validator.checkDuplicateCheckupName(null, checkupName)) {
                 JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -6204,7 +6203,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }        
         
         try {
-            if (checkupObj.checkDuplicateCheckupName(selectedCheckupId, checkupName)) {
+            if (Validator.checkDuplicateCheckupName(selectedCheckupId, checkupName)) {
                 JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -6435,7 +6434,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }
         
         try {          
-            if (shiftRosterObj.checkDuplicateShift(shiftData)) {
+            if (Validator.checkDuplicateShift(shiftData)) {
                 JOptionPane.showMessageDialog(null, shiftDoctorAssigned + " is currently unavailable for this shift. Please select another time.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;
             }

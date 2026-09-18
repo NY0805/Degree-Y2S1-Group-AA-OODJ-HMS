@@ -186,17 +186,4 @@ public class ShiftRoster {
             cb_add_shift_doctor_assigned.addItem(doctor);
         }
     }
-    
-    public boolean checkDuplicateShift(String[] shiftData) throws IOException {
-        ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
-
-        for (String[] row : dataList) {
-            if (row[1].equals(shiftData[1]) && row[2].equals(shiftData[2]) && 
-                    row[3].equals(shiftData[3]) && row[4].equals(shiftData[4]) && row[5].equals(shiftData[5])) {                
-                return true;
-            }
-        }
-
-        return false;
-    }
 }

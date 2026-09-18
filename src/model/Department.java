@@ -195,19 +195,4 @@ public class Department {
             cb_HOD.addItem(doctor);
         }
     }
-    
-    public boolean checkDuplicateDptName(String departmentId, String departmentName) throws IOException {
-        ArrayList<String[]> dataList = FileManager.readFile(FilePath.DEPARTMENT.get());
-
-        for (String[] row : dataList) {
-            if (departmentId != null && row[0].equals(departmentId)) {
-                continue;
-            }            
-            if (row[1].equalsIgnoreCase(departmentName)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
 }
