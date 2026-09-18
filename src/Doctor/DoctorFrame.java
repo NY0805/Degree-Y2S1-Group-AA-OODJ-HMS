@@ -759,7 +759,6 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tableAppointmentList.setColumnSelectionAllowed(true);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.getTableHeader().setReorderingAllowed(false);
         tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -768,7 +767,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         });
         jScrollPane3.setViewportView(tableAppointmentList);
-        tableAppointmentList.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        tableAppointmentList.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         if (tableAppointmentList.getColumnModel().getColumnCount() > 0) {
             tableAppointmentList.getColumnModel().getColumn(6).setCellEditor(new DefaultCellEditor(new javax.swing.JComboBox<>(new String[]{"Pending","Completed","Cancelled"})));
         }
