@@ -15,21 +15,21 @@ import util.FileManager;
  */
 public class SlotAvailability {
     private String slotId;
-    private String doctorId;
+    private String doctorName;
     private String department;
     private String slotTime;
     private String scheduleDate;
     private String duration;
     private String status;
 
-    public static final String[] HEADERS = {"Slot ID", "Doctor ID", "Department", "Slot Time", "Schedule Date", "Duration", "Status"};
+    public static final String[] HEADERS = {"Slot ID", "Doctor Name", "Department", "Slot Time", "Schedule Date", "Duration", "Status"};
 
     public SlotAvailability() {}
 
-    public SlotAvailability(String slotId, String doctorId, String department,
+    public SlotAvailability(String slotId, String doctorName, String department,
                              String slotTime, String scheduleDate, String duration, String status) {
         this.slotId = slotId;
-        this.doctorId = doctorId;
+        this.doctorName = doctorName;
         this.department = department;
         this.slotTime = slotTime;
         this.scheduleDate = scheduleDate;
@@ -41,8 +41,8 @@ public class SlotAvailability {
     public String getSlotId() { return slotId; }
     public void setSlotId(String slotId) { this.slotId = slotId; }
 
-    public String getDoctorId() { return doctorId; }
-    public void setDoctorId(String doctorId) { this.doctorId = doctorId; }
+    public String getDoctorId() { return doctorName; }
+    public void setDoctorId(String doctorId) { this.doctorName = doctorId; }
 
     public String getDepartment() { return department; }
     public void setDepartment(String department) { this.department = department; }
@@ -66,7 +66,7 @@ public class SlotAvailability {
     }
 
     public String[] toArray() {
-        return new String[]{ slotId, doctorId, department, slotTime, scheduleDate, duration, status };
+        return new String[]{ slotId, doctorName, department, slotTime, scheduleDate, duration, status };
     }
 
     @Override
