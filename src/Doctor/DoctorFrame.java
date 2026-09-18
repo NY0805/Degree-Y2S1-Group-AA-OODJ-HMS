@@ -272,11 +272,11 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         try {
             List<ShiftRoster> allShifts = slotHandler.loadAllShifts();
-            String doctorName = currentDoctor.getName();
+            String doctorId = currentDoctorId;
             ShiftRoster selectedShift = null;
 
             for (ShiftRoster shift : allShifts) {
-                if (shift.getShiftDoctorAssigned().equals(doctorName) &&
+                if (shift.getShiftDoctorAssigned().equals(doctorId) &&
                     shift.getShiftId().equals(selectedShiftId)) {
                     selectedShift = shift;
                     break;
@@ -1688,12 +1688,13 @@ public class DoctorFrame extends javax.swing.JFrame {
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel4Layout.createSequentialGroup()
                                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblDoctorId)
                                     .addComponent(cbLeaveType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(lblDoctorName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addGroup(jPanel4Layout.createSequentialGroup()
-                                        .addComponent(txtDays, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(0, 0, Short.MAX_VALUE))
-                                    .addComponent(lblDoctorName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblDoctorId)
+                                            .addComponent(txtDays, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(0, 0, Short.MAX_VALUE)))
                                 .addGap(299, 299, 299))
                             .addGroup(jPanel4Layout.createSequentialGroup()
                                 .addComponent(lblRequestDate, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
