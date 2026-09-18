@@ -2,12 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package Doctor;
+package GUI;
 
+import model.Doctor;
 import model.VitalSign;
 import model.SlotAvailability;
 import model.Appointment;
-import Main.login_page;
+import GUI.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.LoginHandler;
 import handler.NavigationHandler;

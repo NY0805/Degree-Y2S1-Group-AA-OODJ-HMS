@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package Administrative_Staff;
+package GUI;
 
 import FileExport.Exporter;
 import FileExport.FinanceExporter;
@@ -756,7 +756,7 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGap(6, 6, 6)
                         .addComponent(ActiveDoctorsValueLbl))
                     .addComponent(ActiveDoctorsLbl))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -899,7 +899,7 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGap(6, 6, 6)
                         .addComponent(ExpensesValueLbl))
                     .addComponent(ActiveDoctorsLbl2))
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
         jPanel18Layout.setVerticalGroup(
             jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1690,7 +1690,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel32)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(ConsultationFeeTF, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         jPanel12Layout.setVerticalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2373,7 +2373,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private void lb_logout2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logout2MouseClicked
         int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Logout", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
-            Main.login_page login = new Main.login_page();
+            GUI.login_page login = new GUI.login_page();
             login.setVisible(true);
             this.dispose();
         }

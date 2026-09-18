@@ -4,10 +4,10 @@
  */
 package handler;
 
-import Doctor.Doctor;
-import Medical_Manager.MedicalManager;
-import Patient.Patient;
-import static Patient.PatientProfile.prefillAddress;
+import model.Doctor;
+import model.MedicalManager;
+import model.Patient;
+import static model.PatientProfile.prefillAddress;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

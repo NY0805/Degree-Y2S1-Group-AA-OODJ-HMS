@@ -3,9 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package handler;
-import Doctor.Doctor;
-import Medical_Manager.MedicalManager;
-import Patient.Patient;
+import model.Doctor;
+import model.MedicalManager;
+import model.Patient;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

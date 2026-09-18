@@ -47,7 +47,7 @@
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Container class="Main.loginBackgroundPanel" name="loginBackgroundPanel">
+    <Container class="GUI.loginBackgroundPanel" name="loginBackgroundPanel">
       <Properties>
         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
           <Dimension value="[950, 550]"/>

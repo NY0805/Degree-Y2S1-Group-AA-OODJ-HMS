@@ -2,12 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package Main;
+package GUI;
 
-import Administrative_Staff.AdminFrame;
-import Doctor.DoctorFrame;
-import Medical_Manager.MedicalManagerFrame;
-import Patient.PatientFrame;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.LoginHandler;
 import handler.RegisterHandler;
@@ -100,7 +96,7 @@ public class login_page extends javax.swing.JFrame {
     private void initComponents() {
 
         role_selection = new javax.swing.ButtonGroup();
-        loginBackgroundPanel = new Main.loginBackgroundPanel();
+        loginBackgroundPanel = new GUI.loginBackgroundPanel();
         tp_login_register = new javax.swing.JTabbedPane();
         pn_login = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
@@ -727,7 +723,7 @@ public class login_page extends javax.swing.JFrame {
     private javax.swing.JLabel lb_register_pwd_icon;
     private javax.swing.JLabel lb_title_hms;
     private javax.swing.JLabel lb_welcome;
-    private Main.loginBackgroundPanel loginBackgroundPanel;
+    private GUI.loginBackgroundPanel loginBackgroundPanel;
     private javax.swing.JScrollPane pn_login;
     private javax.swing.JScrollPane pn_register;
     private javax.swing.ButtonGroup role_selection;

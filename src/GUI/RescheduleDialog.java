@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-package Patient;
+package GUI;
 
 import handler.AppointmentHandler;
 import java.io.IOException;
@@ -93,7 +93,6 @@ public class RescheduleDialog extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Reschedule Appointment");
         setModal(true);
-        setPreferredSize(new java.awt.Dimension(700, 450));
         setResizable(false);
 
         pnlReschedule.setBackground(new java.awt.Color(255, 255, 255));

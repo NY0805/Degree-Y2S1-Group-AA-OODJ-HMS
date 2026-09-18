@@ -2,18 +2,19 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package Medical_Manager;
+package GUI;
 
+import model.MedicalManager;
 import model.ShiftRoster;
 import handler.LeaveRequestHandler;
 import model.Department;
 import model.Checkup;
 import model.Assessment;
-import Doctor.Doctor;
+import model.Doctor;
 import FileExport.ReportExporter;
 import handler.ReportHandler;
 import FileExport.ShiftExporter;
-import Main.login_page;
+import GUI.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.*;
 import java.awt.*;
