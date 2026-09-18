@@ -5,7 +5,7 @@
 package Medical_Manager;
 
 import model.ShiftRoster;
-import model.LeaveRequest;
+import handler.LeaveRequestHandler;
 import model.Department;
 import model.Checkup;
 import model.Assessment;
@@ -56,7 +56,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private ShiftRoster shiftRosterObj;
     private Checkup checkupObj;
     private Assessment assessmentObj;
-    private LeaveRequest leaveRequestObj;
+    private LeaveRequestHandler leaveRequestObj;
     private ReportHandler reportHandler;
     private FilterFunction departmentFilter;
     private FilterFunction shiftRosterFilter;
@@ -103,7 +103,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         shiftRosterObj = new ShiftRoster(table_shift_roster, lb_shift_week);
         checkupObj = new Checkup(table_checkup_list);
         assessmentObj = new Assessment(table_ass_list);
-        leaveRequestObj = new LeaveRequest(table_leave_request_list);
+        leaveRequestObj = new LeaveRequestHandler(table_leave_request_list);
         reportHandler = new ReportHandler(table_transaction_list);
         
         departmentFilter = new FilterFunction();
@@ -174,8 +174,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         department_overview.requestFocusInWindow();
         
         //initial load of chart
-        LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
-        LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
+        LeaveRequestHandler.leaveRequestStatusPieChart(pn_request_status_chart);
+        LeaveRequestHandler.leaveRequestTypeBarChart(pn_request_type_chart);
         ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
         ReportHandler.monthlyRevenueTrendLineChart(pn_monthly_revenue_trend_chart);
         ReportHandler.monthlyPatientVisitLineChart(pn_monthly_patient_visit_chart);

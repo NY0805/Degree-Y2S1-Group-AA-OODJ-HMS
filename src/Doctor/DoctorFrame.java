@@ -32,7 +32,7 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import model.LabReport;
-import model.LeaveRequest;
+import handler.LeaveRequestHandler;
 import util.Validator;
 
 /**
@@ -2396,7 +2396,7 @@ public class DoctorFrame extends javax.swing.JFrame {
            String description = taDescription.getText().trim();
            int days = Integer.parseInt(txtDays.getText().trim());
 
-           LeaveRequest.submitRequest(
+           LeaveRequestHandler.submitRequest(
                 currentDoctor.getUserId() + " - " + currentDoctor.getName(),
                 leaveType,
                 description,
