@@ -6,3 +6,19 @@ Description:
 Days: 1
 Status: Approved
 --------------------------------------------------
+Request ID: LR358
+Applicant: DT031 - SARAH LIM
+Leave Type: Medical
+Request Date: 18/09/2026
+Description: I have a scheduled medical appointment and require one day of rest after the treatment.
+Days: 1
+Status: Pending
+--------------------------------------------------
+Request ID: LR003
+Applicant: DT031 - SARAH LIM
+Leave Type: Annual
+Request Date: 18/09/2026
+Description: Family vacation planned in advance.
+Days: 5
+Status: Approved
+--------------------------------------------------
