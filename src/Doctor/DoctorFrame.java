@@ -22,6 +22,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
 import handler.ProfileHandler;
+import java.awt.Color;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.io.File;
@@ -32,6 +33,7 @@ import javax.swing.JLabel;
 import javax.swing.JTable;
 import model.LabReport;
 import model.LeaveRequest;
+import util.Validator;
 
 /**
  *
@@ -106,9 +108,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         // Populate combo boxes
         loadDoctorShift();
-        loadSlotDurations();
         displayProfile();
         loadLeaveRequest();
+        
+        
+        setEditMode(false);
     }
     
     //methods
@@ -163,6 +167,26 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         }
        
+    }
+    
+    private void setEditMode (boolean editing){
+        Color editableColor = Color.WHITE;
+        Color viewColor = new Color(228,238,245);
+        
+        Color bg = editing ? editableColor : viewColor;
+        
+        tfEmail.setBackground(bg);
+        tfPhoneNum.setBackground(bg);
+        ta_biography.setBackground(bg);
+                
+        
+        tfEmail.setFocusable(editing);
+        tfPhoneNum.setFocusable(editing);
+        ta_biography.setFocusable(editing);
+        
+        tfEmail.setEditable(editing);
+        tfPhoneNum.setEditable(editing);
+        ta_biography.setEditable(editing);
     }
     
     private void loadLeaveRequest()throws IOException{
@@ -251,12 +275,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error parsing shift time: " + ex.getMessage());
         }
-    }
-
-    private void loadSlotDurations() {
-        cbSlotDuration.removeAllItems();
-        cbSlotDuration.addItem("15");
-        cbSlotDuration.addItem("30");
     }
 
     private void generateSlots() {
@@ -741,7 +759,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tableAppointmentList.setColumnSelectionAllowed(true);
+        tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.getTableHeader().setReorderingAllowed(false);
         tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -749,7 +767,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         });
         jScrollPane3.setViewportView(tableAppointmentList);
-        tableAppointmentList.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        tableAppointmentList.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         if (tableAppointmentList.getColumnModel().getColumnCount() > 0) {
             tableAppointmentList.getColumnModel().getColumn(6).setCellEditor(new DefaultCellEditor(new javax.swing.JComboBox<>(new String[]{"Pending","Completed","Cancelled"})));
         }
@@ -1837,8 +1855,10 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         card_layout_container.add(Leave_Request, "Leave Request");
 
+        Profile.setPreferredSize(new java.awt.Dimension(791, 950));
+
         jPanel5.setBackground(new java.awt.Color(202, 219, 231));
-        jPanel5.setPreferredSize(new java.awt.Dimension(785, 931));
+        jPanel5.setPreferredSize(new java.awt.Dimension(785, 950));
 
         jLabel46.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
         jLabel46.setForeground(new java.awt.Color(31, 78, 121));
@@ -1869,6 +1889,11 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         jLabel36.setForeground(new java.awt.Color(0, 102, 153));
         jLabel36.setText("Change Password");
+        jLabel36.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel36MouseClicked(evt);
+            }
+        });
 
         btn_edit_profile.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_edit_profile.setForeground(new java.awt.Color(0, 102, 153));
@@ -1877,6 +1902,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         btn_edit_profile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btn_edit_profile.setFocusPainted(false);
         btn_edit_profile.setPreferredSize(new java.awt.Dimension(130, 31));
+        btn_edit_profile.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_edit_profileMouseClicked(evt);
+            }
+        });
         btn_edit_profile.addActionListener(this::btn_edit_profileActionPerformed);
 
         jPanel29.setBackground(new java.awt.Color(202, 219, 231));
@@ -1913,6 +1943,12 @@ public class DoctorFrame extends javax.swing.JFrame {
         tfEmail.setBackground(new java.awt.Color(228, 238, 245));
         tfEmail.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tfEmail.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
+        tfEmail.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                tfEmailFocusLost(evt);
+            }
+        });
+        tfEmail.addActionListener(this::tfEmailActionPerformed);
 
         jLabel93.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel93.setForeground(new java.awt.Color(31, 78, 121));
@@ -1921,6 +1957,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         tfPhoneNum.setBackground(new java.awt.Color(228, 238, 245));
         tfPhoneNum.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tfPhoneNum.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
+        tfPhoneNum.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                tfPhoneNumFocusLost(evt);
+            }
+        });
 
         jLabel94.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jLabel94.setForeground(new java.awt.Color(31, 78, 121));
@@ -1939,7 +1980,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         cbShiftSelection.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cbShiftSelection.addActionListener(this::cbShiftSelectionActionPerformed);
 
-        cbSlotDuration.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cbSlotDuration.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "15", "30" }));
+        cbSlotDuration.addActionListener(this::cbSlotDurationActionPerformed);
 
         btnGenerateSlot.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnGenerateSlot.setForeground(new java.awt.Color(0, 102, 153));
@@ -2237,7 +2279,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         Profile.setViewportView(jPanel5);
@@ -2475,15 +2517,15 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jLabel15MouseClicked
 
     private void btn_edit_profileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_edit_profileActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_btn_edit_profileActionPerformed
 
     private void btn_save_profileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_profileActionPerformed
-        // TODO add your handling code here:
+        setEditMode(false);
     }//GEN-LAST:event_btn_save_profileActionPerformed
 
     private void cbShiftSelectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbShiftSelectionActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_cbShiftSelectionActionPerformed
 
     private void btnGenerateSlotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateSlotActionPerformed
@@ -2533,6 +2575,60 @@ public class DoctorFrame extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void cbSlotDurationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbSlotDurationActionPerformed
+        cbSlotDuration.removeAllItems();
+        cbSlotDuration.addItem("15");
+        cbSlotDuration.addItem("30");
+    }//GEN-LAST:event_cbSlotDurationActionPerformed
+
+    private void tfEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfEmailActionPerformed
+
+    }//GEN-LAST:event_tfEmailActionPerformed
+
+    private void tfEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_tfEmailFocusLost
+        String email = tfEmail.getText().trim();
+        
+        try {
+            if(!email.isEmpty() && !Validator.validateEmail(email) && !Validator.emailExists(email)){
+                tfEmail.setBackground(java.awt.Color.PINK);
+            }else{
+                return;
+            }
+        } catch (IOException ex) {
+            System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }//GEN-LAST:event_tfEmailFocusLost
+
+    private void tfPhoneNumFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_tfPhoneNumFocusLost
+        String phoneNum = tfPhoneNum.getText().trim();
+        
+        if(!phoneNum.isEmpty() && !Validator.validatePhoneNum(phoneNum)){
+            tfPhoneNum.setBackground(java.awt.Color.PINK);
+        }else{
+            return;
+        }
+    }//GEN-LAST:event_tfPhoneNumFocusLost
+
+    private void jLabel36MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel36MouseClicked
+
+    }//GEN-LAST:event_jLabel36MouseClicked
+
+    private void btn_edit_profileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_edit_profileMouseClicked
+        setEditMode(true);
+        
+        if(evt.getClickCount() == 2){
+            int choice = JOptionPane.showConfirmDialog(this, "Discard all unsaved changes?", "Confirm Cancel", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+                if(choice == JOptionPane.YES_OPTION){
+                try {
+                    displayProfile();
+                    setEditMode(false);
+                } catch (IOException ex) {
+                    System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                }
+                }  
+        }
+    }//GEN-LAST:event_btn_edit_profileMouseClicked
 
     /**
      * @param args the command line arguments

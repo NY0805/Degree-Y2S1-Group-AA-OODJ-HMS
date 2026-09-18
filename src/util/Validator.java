@@ -191,7 +191,7 @@ public class Validator {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate date = LocalDate.parse(scheduleDate.split(", ")[0], formatter);
         if (date.isBefore(LocalDate.now())) {
-            JOptionPane.showMessageDialog(null, "Syou cannot schedule a shift for the previous date.", "Failed", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "You cannot schedule a shift for the previous date.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }
         return true;
@@ -223,6 +223,27 @@ public class Validator {
         }
         return true;
     }
+    
+    //    public static boolean validateSystolic(String systolic)throws IOException{
+//
+//    }
+//    
+//    public static boolean validateDiastolic(String diastolic)throws IOException{
+//        
+//    }
+//    
+//    public static boolean validateTemperature(String temperature)throws IOException{
+//        
+//    }
+//    
+//    public static boolean validateHeartRate(String heartRate)throws IOException{
+//        
+//    }
+//    
+//    public static boolean validateLeaveDays(int days)throws IOException{
+//        
+//    }
+//    
     
     // Check existence
     public static boolean icExists(String icNum) throws IOException{
