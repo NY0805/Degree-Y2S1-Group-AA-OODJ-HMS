@@ -306,3 +306,17 @@ Last Login: -
 Last Password Change: -
 Account Created At: 16/09/2026, 03:12:06 pm
 --------------------------------------------------
+User ID: PA566
+Role: Patient
+Name: BAE JOOHYUN
+IC Number: 910329-10-1430
+Gender: FEMALE
+Date of Birth: 1991-03-29
+Email: irene@gmail.com
+Phone Number: +60112345678
+Password: 22826b45a77251f313bf3e2e2f7bab112d2434e1dfa5caeb44b4d5fa918bdfce
+Status: Active
+Last Login: 18/09/2026, 09:39:15 pm
+Last Password Change: -
+Account Created At: 18/09/2026, 02:30:26 pm
+--------------------------------------------------

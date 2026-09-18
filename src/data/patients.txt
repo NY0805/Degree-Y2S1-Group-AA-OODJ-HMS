@@ -47,3 +47,10 @@ Address: -
 Blood Type: -
 Allergies: -
 --------------------------------------------------
+Patient ID: PA566
+Name: bae joohyun
+Emergency Number: +60118765432
+Address: 123, Jalan 456, Taman 789, 41200 Klang, Selangor.
+Blood Type: -
+Allergies: -
+--------------------------------------------------
