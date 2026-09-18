@@ -209,10 +209,11 @@ public class LeaveRequest {
         }
     }
     
-    public static void submitRequest(String doctorName, String leaveType, String description, int days, String status) throws IOException {
+    public static void submitRequest(String doctorName, String leaveType, String description, int days) throws IOException {
         String requestId = IdGenerator.generateId("leave_request");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String requestDate = LocalDate.now().format(formatter);
+        String status = "Pending";
 
         String[] requestData = {
                 requestId,
