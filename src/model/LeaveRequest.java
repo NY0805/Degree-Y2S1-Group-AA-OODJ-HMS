@@ -221,7 +221,7 @@ public class LeaveRequest {
                 requestDate,
                 description,
                 String.valueOf(days),
-                "Pending"
+                status
         };
 
         FileManager.updateData(
