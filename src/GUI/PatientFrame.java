@@ -104,7 +104,13 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void configureAppointmentDateSpinner(){
-        Date today = new Date();
+        Calendar todayCalendar = Calendar.getInstance();
+        
+        todayCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        todayCalendar.set(Calendar.MINUTE, 0);
+        todayCalendar.set(Calendar.SECOND, 0);
+        todayCalendar.set(Calendar.MILLISECOND, 0);
+        Date today = todayCalendar.getTime();
         
         SpinnerDateModel dateModel = new SpinnerDateModel(today, today, null, Calendar.DAY_OF_MONTH);
         
@@ -2703,10 +2709,6 @@ public class PatientFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Please select a doctor.");
             return;
         }
-        
-        Date selectedDate = (Date) spnAppointmentDate.getValue();
-        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
-        String formattedDate = formatter.format(selectedDate);
  
         //manual input
         try{
@@ -2715,6 +2717,11 @@ public class PatientFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Please enter a valid date.");
             return;
         }
+        
+                
+        Date selectedDate = (Date) spnAppointmentDate.getValue();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        String formattedDate = formatter.format(selectedDate);
         
         try{
             ArrayList<String[]> slots = AppointmentHandler.searchAvailableSlots(selectedSpeciality, selectedDoctor, formattedDate);
