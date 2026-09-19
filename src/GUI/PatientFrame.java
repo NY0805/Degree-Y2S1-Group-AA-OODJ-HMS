@@ -4,7 +4,7 @@
  */
 package GUI;
 
-import model.PatientProfile;
+import handler.PatientProfileHandler;
 import model.Patient;
 import GUI.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
@@ -138,10 +138,11 @@ public class PatientFrame extends javax.swing.JFrame {
             txtEmergencyNum.setText(currentPatient.getEmergencyNum());
 
             // Medical Information
-            if(currentPatient.getBloodType().isEmpty()){
+            String storedBloodType = currentPatient.getBloodType();
+            if(storedBloodType == null || storedBloodType.trim().isEmpty() || storedBloodType.trim().equals("-")){
                 cmbBloodType.setSelectedIndex(0);
             }else{
-                cmbBloodType.setSelectedItem(currentPatient.getBloodType());
+                cmbBloodType.setSelectedItem(storedBloodType);
             }
 
             if(currentPatient.getAllergies() == null || currentPatient.getAllergies().trim().isEmpty()){
@@ -172,7 +173,7 @@ public class PatientFrame extends javax.swing.JFrame {
         txtEmail.setFocusable(editing);
         txtPhoneNum.setFocusable(editing);
         txtEmergencyNum.setFocusable(editing);
-        cmbBloodType.setFocusable(editing);
+        cmbBloodType.setEnabled(editing);
         txtAllergies.setFocusable(editing);
         txtStreet.setFocusable(editing);
         txtPostcode.setFocusable(editing);
@@ -185,7 +186,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadProfileCompletion(){
         try{
-            int percentage = PatientProfile.getProfileCompletion(currentPatientId);
+            int percentage = PatientProfileHandler.getProfileCompletion(currentPatientId);
             progressProfile.setValue(percentage);
             progressProfile.setString(percentage + "% Complete");
             
@@ -2492,12 +2493,18 @@ public class PatientFrame extends javax.swing.JFrame {
         String city = txtCity.getText();
         String state = txtState.getText();
         
-        String bloodType = cmbBloodType.getSelectedItem().toString();
+        String bloodType;
+        if(cmbBloodType.getSelectedIndex() == 0){
+            bloodType = "-";
+        }else{
+            bloodType = cmbBloodType.getSelectedItem().toString();
+        }
         String allergies = txtAllergies.getText();
         
         try{
-            PatientProfile.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
+            PatientProfileHandler.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
             loadProfile();
+            loadProfileCompletion();
             setEditMode(false);
             
         }catch(IOException e){
@@ -2951,7 +2958,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String newPassword = new String(txtNewPassword.getPassword());
         
         try{
-            boolean changed = PatientProfile.changePassword(currentPatientId, oldPassword, newPassword);
+            boolean changed = PatientProfileHandler.changePassword(currentPatientId, oldPassword, newPassword);
             if(!changed){
                 return;
             }

@@ -175,41 +175,41 @@ public class PatientProfileHandler {
         int completedData = 0;
         int totalData = 10;
         
-        if(hasValue(patient.getName())){
+        if(hasRequiredValue(patient.getName())){
             completedData++;
         }
         
-        if(hasValue(patient.getEmail())){
+        if(hasRequiredValue(patient.getEmail())){
             completedData++;
         }
         
-        if(hasValue(patient.getPhoneNum())){
+        if(hasRequiredValue(patient.getPhoneNum())){
             completedData++;
         }
         
-        if(hasValue(patient.getEmergencyNum())){
+        if(hasRequiredValue(patient.getEmergencyNum())){
             completedData++;
         }
         
         if(patient.getAddress() != null){
-            if(hasValue(patient.getAddress().getStreet())){
+            if(hasRequiredValue(patient.getAddress().getStreet())){
                 completedData++;
             }
             
-            if(hasValue(patient.getAddress().getPostcode())){
+            if(hasRequiredValue(patient.getAddress().getPostcode())){
                 completedData++;
             }
             
-            if(hasValue(patient.getAddress().getCity())){
+            if(hasRequiredValue(patient.getAddress().getCity())){
                 completedData++;
             }
             
-            if(hasValue(patient.getAddress().getState())){
+            if(hasRequiredValue(patient.getAddress().getState())){
                 completedData++;
             }
         }
         
-        if(hasValue(patient.getBloodType())){
+        if(hasRequiredValue(patient.getBloodType())){
             completedData++;
         }
         
@@ -222,16 +222,11 @@ public class PatientProfileHandler {
     }
     
     private static boolean hasValue(String value){
-        
-        if(value == null){
-            return false;
-        }
-        
-        if(value.trim().isEmpty()){
-            return false;
-        }
-        
-        return true;
+        return value != null && !value.trim().isEmpty();
+    }
+    
+    private static boolean hasRequiredValue(String value)   {
+        return value != null && !value.trim().isEmpty() && !value.trim().equals("-");
     }
     
     

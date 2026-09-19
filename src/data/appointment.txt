@@ -60,7 +60,7 @@ Patient ID: PA566
 Patient Name: BAE JOOHYUN
 Start Time: 08:00 PM
 End Time: 08:15 PM
-Status: Pending
+Status: Cancelled
 --------------------------------------------------
 Slot ID: SL022
 Date: 2026-09-21
@@ -68,5 +68,5 @@ Patient ID: PA566
 Patient Name: BAE JOOHYUN
 Start Time: 07:15 PM
 End Time: 07:30 PM
-Status: Pending
+Status: Cancelled
 --------------------------------------------------
