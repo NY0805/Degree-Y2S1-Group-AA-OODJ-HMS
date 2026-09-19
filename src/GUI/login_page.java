@@ -65,8 +65,8 @@ public class login_page extends javax.swing.JFrame {
             tf_l_email.setVisible(false);
             lb_no_acc_statement.setVisible(false);
             lb_register_link.setVisible(false);
-            
         }
+        clearTextField();
     }
     
     private void clearTextField() {
@@ -551,8 +551,14 @@ public class login_page extends javax.swing.JFrame {
                     PatientFrame patientFrame = new PatientFrame(patientId);
                     patientFrame.setVisible(true);
                     dispose();
-                }else{
+                } else if (patientId.equals("Invalid password")) {
                     JOptionPane.showMessageDialog(this, "Invalid email or password. Please try again.");
+                    tf_l_email.setText("");
+                    tf_l_pwd.setText("");
+                    tf_l_email.requestFocus();
+                } else {
+                    JOptionPane.showMessageDialog(this, "User is not registered. Please register.");
+                    tp_login_register.setSelectedComponent(pn_register);
                     tf_l_email.setText("");
                     tf_l_pwd.setText("");
                     tf_l_email.requestFocus();

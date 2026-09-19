@@ -33,6 +33,8 @@ public class LoginHandler {
                 
                 if(role.equals("Patient") && storedEmail.equals(email.trim()) && storedPassword.equals(User.hashPassword(password)) && status.equals("Active")){
                     return user[0];
+                } else if (role.equals("Patient") && storedEmail.equals(email.trim()) && !storedPassword.equals(User.hashPassword(password)) && status.equals("Active")) {
+                    return "Invalid password";
                 }
             }
         }

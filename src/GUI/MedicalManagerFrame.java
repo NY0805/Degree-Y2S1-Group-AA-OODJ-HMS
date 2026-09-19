@@ -354,8 +354,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                     radio_dpt_active1.setSelected(true);
                                 } else if (departmentObj.getdptStatus().equals("Inactive")) {
                                     radio_dpt_inactive1.setSelected(true);
-                                }
-                                
+                                }                                
                                 lb_add_doctor_department.setText("Add doctor(s) for " + departmentObj.getDptName());
 
                                 TableLoader dptDoctorTable = new TableLoader("src/data/users.txt", table_dpt_doctor_list);
