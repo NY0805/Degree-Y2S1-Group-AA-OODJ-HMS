@@ -54,3 +54,9 @@ Biography: -
 Qualifications: -
 Manager ID: -
 --------------------------------------------------
+Doctor ID: DT038
+Name: JACKY CHEN
+Department: -
+Biography: -
+Qualifications: -
+--------------------------------------------------

@@ -236,3 +236,17 @@ Last Login: 18/09/2026, 09:39:15 pm
 Last Password Change: -
 Account Created At: 18/09/2026, 02:30:26 pm
 --------------------------------------------------
+User ID: DT038
+Role: Doctor
+Name: JACKY CHEN
+IC Number: 570321-07-8979
+Gender: MALE
+Date of Birth: 1957-03-21
+Email: jackychen@gmail.com
+Phone Number: +60128979803
+Password: b621fca05a343a8a245c6f305ed3ebd6937b17c3fc9ca615ba7aed0906f81d02
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 19/09/2026, 12:07:32 pm
+--------------------------------------------------

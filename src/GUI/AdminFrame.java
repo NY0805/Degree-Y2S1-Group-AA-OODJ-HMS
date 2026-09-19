@@ -4,7 +4,6 @@
  */
 package GUI;
 
-import FileExport.Exporter;
 import FileExport.FinanceExporter;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.AdminHandler;
@@ -16,12 +15,8 @@ import util.Validator;
 import java.awt.CardLayout;
 import model.*;
 import javax.swing.ImageIcon;
-import java.awt.BorderLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 import javax.swing.*;
 import javax.swing.table.TableRowSorter;
 import javax.swing.table.DefaultTableModel;
@@ -2281,7 +2276,7 @@ public class AdminFrame extends javax.swing.JFrame {
         
         boolean registerUser;
         try {
-            registerUser = RegisterHandler.registerUser(name, icNum, role, phone, email, password, "-", "-");
+            registerUser = RegisterHandler.registerUser(name, icNum, role, phone, email, password, "", "");
             if (registerUser) {
                 clearUserForm();
                 loadUsersTable();
