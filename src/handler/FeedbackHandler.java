@@ -17,7 +17,7 @@ import java.time.format.DateTimeFormatter;
 
 public class FeedbackHandler {
 
-    private static final String[] feedbackHeader = {"Feedback ID", "Feedback Type", "Patient ID", "Appointment ID", "Doctor ID", "Rating", "Comment", "Submit Time"};
+    private static final String[] feedbackHeader = {"Feedback ID", "Feedback Type", "Patient ID", "Appointment ID", "Doctor Name", "Rating", "Comment", "Submit Time"};
     
     public static boolean submitFeedback(String feedbackType, String patientId, String appointmentId, String targetId, int rating, String comment) throws IOException{
         
@@ -82,7 +82,7 @@ public class FeedbackHandler {
         ArrayList<String[]> completedAppointments = new ArrayList<>();
         
         for(String[] appointment : appointments){
-            if (appointment.length >= 8){
+            if (appointment.length >= 7){
                 String appointmentId = appointment[0];
                 String storedPatientId = appointment[2];
                 String status = appointment[6];
@@ -101,7 +101,7 @@ public class FeedbackHandler {
     public static String[] getAppointmentById(String appointmentId) throws IOException{
         ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
         for(String[] appointment : appointments){
-            if(appointment.length >= 8 && appointment[0].equals(appointmentId)){
+            if(appointment.length >= 7 && appointment[0].equals(appointmentId)){
                 return appointment;
             }
         }
@@ -122,13 +122,17 @@ public class FeedbackHandler {
     
     public static boolean submitDoctorFeedback(String patientId, String appointmentId, int rating, String comment) throws IOException{
         String[] appointment = getAppointmentById(appointmentId);
-        if(appointment == null || appointment.length < 8){
+        if(appointment == null || appointment.length < 7){
             return false;
         }
         
         String storedPatientId = appointment[2];
         String status = appointment[6];
-        String doctorId = appointment[7];
+        String doctorName = getDoctorNameByAppointment(appointmentId);
+        if(doctorName == null){
+            return false;
+        }
+        
         if(!storedPatientId.equals(patientId)){
             return false;
         }
@@ -141,7 +145,7 @@ public class FeedbackHandler {
             return false;
         }
         
-        return submitFeedback("Doctor", patientId, appointmentId, doctorId, rating, comment);
+        return submitFeedback("Doctor", patientId, appointmentId, doctorName, rating, comment);
     }
     
     private static boolean feedbackAlreadySubmitted(String feedbackType, String patientId, String appointmentId) throws IOException{
@@ -167,7 +171,7 @@ public class FeedbackHandler {
         ArrayList<String[]> completedVisits = new ArrayList<>();
         
         for(String[] appointment : appointments){
-            if(appointment.length >= 8){
+            if(appointment.length >= 7){
                 String appointmentId = appointment[0];
                 String storedPatientId = appointment[2];
                 String status = appointment[6];
@@ -184,7 +188,7 @@ public class FeedbackHandler {
     
     public static boolean submitClinicVisitFeedback(String patientId, String appointmentId, int rating, String comment)throws IOException{
         String[] appointment = getAppointmentById(appointmentId);
-        if(appointment == null || appointment.length < 8){
+        if(appointment == null || appointment.length < 7){
             return false;
         }
         
@@ -209,7 +213,7 @@ public class FeedbackHandler {
         ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
         int pendingCount = 0;
         for(String[] appointment : appointments){
-            if(appointment.length >= 8){
+            if(appointment.length >= 7){
                 String appointmentId = appointment[0];
                 String storedPatientId = appointment[2];
                 String status = appointment[6];
@@ -227,5 +231,23 @@ public class FeedbackHandler {
         }
         
         return pendingCount;
+    }
+    
+    public static String getDoctorNameByAppointment(String appointmentId) throws IOException{
+        String[] appointment = getAppointmentById(appointmentId);
+        if(appointment == null || appointment.length < 7){
+            return null;
+        }
+        
+        String slotId = appointment[0];
+        
+        ArrayList<String[]> slots = FileManager.readFile(FilePath.SLOT_AVAILABILITY.get());
+        for(String[] slot : slots){
+            if(slot.length >= 7 && slot[0].equals(slotId)){
+                return slot[1];
+            }
+        }
+        
+        return null;
     }
 }

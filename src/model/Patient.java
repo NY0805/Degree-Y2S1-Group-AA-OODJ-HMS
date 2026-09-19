@@ -4,11 +4,7 @@
  */
 package model;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
-import model.Address;
-import model.User;
 import util.TextFormatter;
 import util.Validator;
 

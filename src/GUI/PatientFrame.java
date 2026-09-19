@@ -168,16 +168,16 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void setEditMode(boolean editing){
-        txtName.setEditable(editing);
-        txtEmail.setEditable(editing);
-        txtPhoneNum.setEditable(editing);
-        txtEmergencyNum.setEditable(editing);
-        cmbBloodType.setEnabled(editing);
-        txtAllergies.setEditable(editing);
-        txtStreet.setEditable(editing);
-        txtPostcode.setEditable(editing);
-        txtCity.setEditable(editing);
-        txtState.setEditable(editing);
+        txtName.setFocusable(editing);
+        txtEmail.setFocusable(editing);
+        txtPhoneNum.setFocusable(editing);
+        txtEmergencyNum.setFocusable(editing);
+        cmbBloodType.setFocusable(editing);
+        txtAllergies.setFocusable(editing);
+        txtStreet.setFocusable(editing);
+        txtPostcode.setFocusable(editing);
+        txtCity.setFocusable(editing);
+        txtState.setFocusable(editing);
         btnEdit.setEnabled(!editing);
         btnSave.setEnabled(editing);
         btnCancelChanges.setEnabled(editing);
@@ -2528,6 +2528,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Appointment booked successfully");
                 loadAllAvailableSlots();
                 loadPatientAppointments();
+                loadUpcomingAppointment();
             }else{
                 JOptionPane.showMessageDialog(this, "This selected slot is no longer available.");
             }
@@ -2551,21 +2552,12 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
         try{
-            String[] appointment = FeedbackHandler.getAppointmentById(selectedAppointment);
-            if(appointment == null){
-                lblDoctorFeedback.setText("-");
-                return;
-            }
-            
-            String doctorId = appointment[7];
-            String doctorName = FeedbackHandler.getDoctorNameById(doctorId);
-            
+            String doctorName = FeedbackHandler.getDoctorNameByAppointment(selectedAppointment);
             if(doctorName == null){
-                lblDoctorFeedback.setText("Unavailable.");
+                lblDoctorFeedback.setText("Unavailable");
             }else{
                 lblDoctorFeedback.setText("DR. " + doctorName);
             }
-            
         }catch(IOException e){
             JOptionPane.showMessageDialog(this,"Unable to load doctor.", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -2632,7 +2624,7 @@ public class PatientFrame extends javax.swing.JFrame {
         try{
             String[] appointment = FeedbackHandler.getAppointmentById(appointmentId);
             
-            if(appointment == null || appointment.length <8){
+            if(appointment == null || appointment.length <7){
                 lblClinic.setText("Visit details unavailable.");
                 return;
             }
@@ -2751,6 +2743,7 @@ public class PatientFrame extends javax.swing.JFrame {
        if(dialog.isRescheduled()){
            loadAllAvailableSlots();
            loadPatientAppointments();
+           loadUpcomingAppointment();
        }
     }//GEN-LAST:event_btnRescheduleActionPerformed
 
@@ -2795,6 +2788,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Appointment cancelled successfully.");
                 loadPatientAppointments();
                 loadAllAvailableSlots();
+                loadUpcomingAppointment();
             }else{
                 JOptionPane.showMessageDialog(this, "Unable to cancel this appointment.");
             }

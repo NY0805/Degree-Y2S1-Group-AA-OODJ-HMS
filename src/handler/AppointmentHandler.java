@@ -100,7 +100,7 @@ public class AppointmentHandler {
                     continue;
                 }
             }
-            
+                        
             String storedDate = slot[4].split(",")[0].trim();
             LocalDate slotDate;
             
@@ -184,7 +184,7 @@ public class AppointmentHandler {
         FileManager.updateData(appointmentExists, slotId, appointmentHeader, appointmentData, FilePath.APPOINTMENT.get(), null, null);
         String[] updatedSlot = slot.clone();
         updatedSlot[6] = "Booked";
-        FileManager.updateData(false, slotId, SlotAvailability.HEADERS, updatedSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
+        FileManager.updateData(true, slotId, SlotAvailability.HEADERS, updatedSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
         
         return true;
     }
@@ -349,11 +349,6 @@ public class AppointmentHandler {
     
     private static String[] getAppointmentById(String slotId) throws IOException{
         SearchFunction search = new SearchFunction(FilePath.APPOINTMENT.get(), slotId);
-        return search.searchDataById();
-    }
-    
-    private static String[] getDoctorById(String doctorId) throws IOException{
-        SearchFunction search = new SearchFunction(FilePath.DOCTOR.get(), doctorId);
         return search.searchDataById();
     }
     
