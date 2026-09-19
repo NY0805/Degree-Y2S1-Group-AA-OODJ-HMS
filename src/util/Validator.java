@@ -223,7 +223,7 @@ public class Validator {
         }
         return true;
     }
-    
+
     //    public static boolean validateSystolic(String systolic)throws IOException{
 //
 //    }

@@ -3,16 +3,14 @@ Department Name: Cardiology
 Description: Provides diagnosis and treatment for heart and cardiovascular conditions.
 H.O.D: -
 Location: Block A, Level 3
-Operating Hours: 08:00 - 17:00
-No. of Doctors: 2
+No. of Doctors: 0
 Status: Active
 --------------------------------------------------
 Department ID: DP326
 Department Name: Dermatology
 Description: Provides diagnosis and treatment for skin, hair, and nail conditions.
 H.O.D: -
-Location: Block A, Level 4
-Operating Hours: 08:00 - 17:00
+Location: Block A, Level 3
 No. of Doctors: 1
 Status: Active
 --------------------------------------------------
@@ -20,17 +18,15 @@ Department ID: DP797
 Department Name: Emergency Department
 Description: Provides immediate medical care for serious and emergency conditions.
 H.O.D: -
-Location: Block A, Level 5
-Operating Hours: 00:00 - 23:59
+Location: Block A, Level 3
 No. of Doctors: 1
-Status: Active
+Status: Inactive
 --------------------------------------------------
 Department ID: DP010
 Department Name: Neurology
 Description: Provides diagnosis and treatment for disorders of the brain, nerves, and nervous system.
 H.O.D: -
 Location: Block A, Level 6
-Operating Hours: 08:00 - 17:00
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------
@@ -39,7 +35,6 @@ Department Name: Obstetrics And Gynecology
 Description: Provides healthcare services for pregnancy, childbirth, and women’s reproductive health.
 H.O.D: -
 Location: Block B, Level 3
-Operating Hours: 08:00 - 17:00
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------
@@ -48,7 +43,6 @@ Department Name: Oncology
 Description: Provides diagnosis, treatment, and follow-up care for cancer patients.
 H.O.D: -
 Location: Block B, Level 4
-Operating Hours: 08:00 - 17:00
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------
@@ -57,16 +51,6 @@ Department Name: Ophthalmology
 Description: Provides medical and surgical care for eye and vision conditions.
 H.O.D: -
 Location: Block B, Level 5
-Operating Hours: 08:00 - 17:00
-No. of Doctors: 0
-Status: Active
---------------------------------------------------
-Department ID: DP494
-Department Name: Orthopedics
-Description: Provides treatment for conditions affecting bones, joints, muscles, and movement.
-H.O.D: -
-Location: Block B, Level 6
-Operating Hours: 08:00 - 17:00
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------
@@ -75,7 +59,6 @@ Department Name: Otolaryngology
 Description: Provides treatment for ear, nose, throat, and related head and neck conditions.
 H.O.D: -
 Location: Block C, Level 3
-Operating Hours: 08:00 - 17:00
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------
@@ -84,7 +67,6 @@ Department Name: Physiotherapy
 Description: Provides rehabilitation and exercises to improve movement, strength, and physical function
 H.O.D: -
 Location: Block C, Level 4
-Operating Hours: 08:00 - 17:00
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------
@@ -93,7 +75,14 @@ Department Name: Psychiatry
 Description: Provides assessment and treatment for mental health and behavioral conditions.
 H.O.D: -
 Location: Block C, Level 5
-Operating Hours: 08:00 - 17:00
+No. of Doctors: 0
+Status: Active
+--------------------------------------------------
+Department ID: DP503
+Department Name: Orthopedics
+Description: Provides treatment for conditions affecting bones, joints, muscles, and movements.
+H.O.D: -
+Location: Block A, Level 3
 No. of Doctors: 0
 Status: Active
 --------------------------------------------------

@@ -14,23 +14,21 @@ import model.FilePath;
 import util.FileManager;
 
 public class Department {
-    private String id, departmentName, departmentDesc, headOfDepartment, location, operatingHours, departmentStatus;
+    private String id, departmentName, departmentDesc, headOfDepartment, location, departmentStatus;
     private int totalDoctors;
-    private static final String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", 
-        "Operating Hours", "No. of Doctors", "Status"};
+    private static final String[] headers = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "No. of Doctors", "Status"};
     private JTable departmentTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> dptTableSorter;
     
     //constructor
     public Department() {};
-    public Department(String id, String dptName, String dptDesc, String HOD, String location, String operatingHours, String dptStatus) {
+    public Department(String id, String dptName, String dptDesc, String HOD, String location, String dptStatus) {
         this.id = id;
         this.departmentName = dptName;
         this.departmentDesc = dptDesc;
         this.headOfDepartment = HOD;
         this.location = location;
-        this.operatingHours = operatingHours;
         this.totalDoctors = 0;
         this.departmentStatus = dptStatus;
     }
@@ -68,10 +66,6 @@ public class Department {
         return location;
     }
     
-    public String getOperatingHours() {
-        return operatingHours;
-    }
-    
     public String getdptStatus() {
         return departmentStatus;
     }
@@ -105,7 +99,7 @@ public class Department {
     
     public String[] getData() {
         return new String[] {this.getDptId(), this.getDptName(), this.getDptDesc(), this.getHOD(), 
-            this.getLocation(), this.getOperatingHours(), String.valueOf(this.getTotalDoctor()), this.getdptStatus()};
+            this.getLocation(), String.valueOf(this.getTotalDoctor()), this.getdptStatus()};
     }
     
     public JTable getDepartmentTable() {
@@ -128,9 +122,8 @@ public class Department {
              this.departmentDesc =  data[2];
              this.headOfDepartment = data[3];
              this.location = data[4];
-             this.operatingHours = data[5];
-             this.totalDoctors = Integer.parseInt(data[6]);
-             this.departmentStatus = data[7];
+             this.totalDoctors = Integer.parseInt(data[5]);
+             this.departmentStatus = data[6];
         }
     }
 
