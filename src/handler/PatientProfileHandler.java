@@ -4,12 +4,9 @@
  */
 package handler;
 
-import model.Patient;
 import java.io.IOException;
 import java.util.ArrayList;
 import model.Address;
-import model.Address;
-import model.FilePath;
 import model.FilePath;
 import model.Patient;
 import util.FileManager;
