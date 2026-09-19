@@ -7,7 +7,7 @@ package handler;
 import model.Doctor;
 import model.MedicalManager;
 import model.Patient;
-import static model.PatientProfile.prefillAddress;
+import static handler.PatientProfileHandler.prefillAddress;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
