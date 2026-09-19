@@ -28,13 +28,32 @@ public class AppointmentHandler {
     
     public static ArrayList<String> getSpecialities() throws IOException{
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
-        ArrayList<String> specialities = new ArrayList<>();
+        ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+        ArrayList<String> specialities = new ArrayList();
         
         for(String[] doctor : doctors){
-            if(doctor.length >= 3){
-                String speciality = doctor[2].trim();
-                if(!speciality.isEmpty() && !speciality.equals("-") && !specialities.contains(speciality)){
-                    specialities.add(speciality);
+            if(doctor.length < 3){
+                continue;
+            }
+            
+            String departmentId = doctor[2];
+            if(departmentId.equals("-")){
+                continue;
+            }
+            
+            for(String[] department : departments){
+                if(department.length < 2){
+                    continue;
+                }
+                
+                if(department[0].equals(departmentId)){
+                    String departmentName = department[1];
+                    
+                    if(!specialities.contains(departmentName)){
+                        specialities.add(departmentName);
+                    }
+                    
+                    break;
                 }
             }
         }
@@ -44,15 +63,25 @@ public class AppointmentHandler {
     
     public static ArrayList<String[]> getDoctorsBySpeciality(String speciality) throws IOException{
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
         ArrayList<String[]> matchingDoctors = new ArrayList<>();
         
+        String selectedDepartmentId = null;
+        
+        for(String[] department : departments){
+            if(department.length >= 2 && department[1].equals(speciality)){
+                selectedDepartmentId = department[0];
+                break;
+            }
+        }
+        
+        if(selectedDepartmentId == null){
+            return matchingDoctors;
+        }
+        
         for(String[] doctor : doctors){
-            if(doctor.length >= 3){
-                String doctorSpeciality = doctor[2];
-                
-                if(doctorSpeciality.equalsIgnoreCase(speciality)){
-                    matchingDoctors.add(doctor);
-                }
+            if(doctor.length >= 3 && doctor[2].equals(selectedDepartmentId)){
+                 matchingDoctors.add(doctor);
             }
         }
         
