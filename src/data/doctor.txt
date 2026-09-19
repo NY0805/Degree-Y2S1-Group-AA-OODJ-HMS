@@ -1,6 +1,6 @@
 Doctor ID: DT031
 Name: SARAH LIM
-Department: -
+Department: DP798
 Biography: -
 Qualifications: -
 Manager ID: MA001
@@ -21,7 +21,7 @@ Manager ID: -
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
-Department: -
+Department: DP798
 Biography: -
 Qualifications: -
 Manager ID: MA001

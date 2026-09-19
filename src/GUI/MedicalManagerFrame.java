@@ -5986,7 +5986,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         add_assessment_dialog.pack();
         add_assessment_dialog.setVisible(true);
         radio_ass_status_active.setSelected(true);
-        add_assessment_dialog.setVisible(true);
         
     }//GEN-LAST:event_btn_create_assessmentActionPerformed
 
