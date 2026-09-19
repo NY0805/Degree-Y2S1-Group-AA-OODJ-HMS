@@ -18,3 +18,8 @@ Name: SOPHEA YEOH
 Biography: -
 Qualifications: -
 --------------------------------------------------
+Manager ID: MA038
+Name: JACKY CHEN
+Biography: -
+Qualifications: -
+--------------------------------------------------

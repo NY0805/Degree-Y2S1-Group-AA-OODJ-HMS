@@ -236,8 +236,8 @@ Last Login: 18/09/2026, 09:39:15 pm
 Last Password Change: -
 Account Created At: 18/09/2026, 02:30:26 pm
 --------------------------------------------------
-User ID: DT038
-Role: Doctor
+User ID: MA038
+Role: Medical Manager
 Name: JACKY CHEN
 IC Number: 570321-07-8979
 Gender: MALE
