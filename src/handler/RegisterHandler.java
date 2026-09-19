@@ -51,6 +51,8 @@ public class RegisterHandler {
         
         if (emergencyNum == null || emergencyNum.trim().isEmpty()) {
             emergencyNum = "-";
+        } else if (!Validator.validatePhoneNum(emergencyNum)) {
+            return false;
         } else {
             emergencyNum = TextFormatter.finalPhoneNum(emergencyNum);
         }

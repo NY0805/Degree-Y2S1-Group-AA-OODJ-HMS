@@ -6,9 +6,9 @@ Gender: MALE
 Date of Birth: 1971-12-13
 Email: jyp@gmail.com
 Phone Number: +60123456789
-Password: P@ssw0rd123
+Password: 231ecc7d178da5f22983bc579599396d6c139a457987ae1ee0026d88432d6a72
 Status: Active
-Last Login: 17/09/2026, 04:56:12 PM
+Last Login: 19/09/2026, 10:16:01 am
 Last Password Change: 17/09/2026, 02:00:18 am
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -20,7 +20,7 @@ Gender: FEMALE
 Date of Birth: 1990-01-01
 Email: emily@gmail.com
 Phone Number: +60123456733
-Password: Emilychen@123
+Password: 8c5ade29da65f31f57e70f964be6ebf1834a5aa29141683d38e22f2b73b72c82
 Status: Active
 Last Login: 14/09/2026, 03:43:56 PM
 Last Password Change: 13/09/2026, 07:00:45 PM
@@ -34,49 +34,7 @@ Gender: MALE
 Date of Birth: 1952-06-18
 Email: smlee@gmail.com
 Phone Number: +60122223344
-Password: S00M@n123
-Status: Active
-Last Login: -
-Last Password Change: -
-Account Created At: 07/09/2026, 09:35:31 pm
---------------------------------------------------
-User ID: PA427
-Role: Patient
-Name: SPONGEBOB
-IC Number: 990630-14-6543
-Gender: MALE
-Date of Birth: 1999-06-30
-Email: fsfs@gmail.com
-Phone Number: +60123456789
-Password: Qwer123##
-Status: Active
-Last Login: -
-Last Password Change: -
-Account Created At: 07/09/2026, 09:35:31 pm
---------------------------------------------------
-User ID: PA448
-Role: Patient
-Name: SQUAREPANTS
-IC Number: 970803-07-5891
-Gender: MALE
-Date of Birth: 1997-08-03
-Email: (Keep secret)
-Phone Number: squarepants@gmail.com
-Password: Qwer123##
-Status: Active
-Last Login: -
-Last Password Change: -
-Account Created At: 07/09/2026, 09:35:31 pm
---------------------------------------------------
-User ID: PA998
-Role: Patient
-Name: MINNIE MOUSE
-IC Number: 281128-10-2222
-Gender: FEMALE
-Date of Birth: 1928-11-28
-Email: minniemouse@gmail.com
-Phone Number: +60112223333
-Password: P@ssw0rd
+Password: fac3084286cf29ff99766ae5785405398c60997e60e79ded9f539a77badd4283
 Status: Active
 Last Login: -
 Last Password Change: -
@@ -222,34 +180,6 @@ Last Login: 12/09/2026, 01:18:19 pm
 Last Password Change: 08/09/2026, 11:00:01 pm
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
-User ID: PA122
-Role: Patient
-Name: TAN AH MEI
-IC Number: 700223-07-9502
-Gender: FEMALE
-Date of Birth: 1970-02-23
-Email: tanahmei@gmail.com
-Phone Number: +60123456789
-Password: Ajnow@123
-Status: Active
-Last Login: -
-Last Password Change: -
-Account Created At: 07/09/2026, 09:35:31 pm
---------------------------------------------------
-User ID: PA512
-Role: Patient
-Name: CHOCOLATEEEE
-IC Number: 020607-79-2794
-Gender: FEMALE
-Date of Birth: 2002-06-07
-Email: chocolate@gmail.com
-Phone Number: +60123456789
-Password: Chocolate@123
-Status: Active
-Last Login: 18/09/2026, 06:18:22 am
-Last Password Change: -
-Account Created At: 07/09/2026, 10:26:11 pm
---------------------------------------------------
 User ID: MA781
 Role: Medical Manager
 Name: SOPHEA YEOH
@@ -277,20 +207,6 @@ Status: Active
 Last Login: -
 Last Password Change: -
 Account Created At: 08/09/2026, 01:01:58 am
---------------------------------------------------
-User ID: DT664
-Role: Patient
-Name: TEST PATIENT 2
-IC Number: 010203-04-1234
-Gender: FEMALE
-Date of Birth: 2001-02-03
-Email: testpatient@gmail.com
-Phone Number: +60199999999
-Password: Test@1234
-Status: Inactive
-Last Login: -
-Last Password Change: -
-Account Created At: 13/09/2026, 07:32:58 PM
 --------------------------------------------------
 User ID: DT386
 Role: Doctor

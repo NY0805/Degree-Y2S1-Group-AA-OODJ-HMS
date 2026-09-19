@@ -12,41 +12,6 @@ Address: 123, Jalan ABC, Taman 456, 41200 Klang, Selangor.
 Blood Type: 
 Allergies: 
 --------------------------------------------------
-Patient ID: PA998
-Name: MINNIE MOUSE
-Emergency Number: +601233445566
-Address: 123, Jalan Mickey, Taman Disney, 41200 Klang, Selasngor.
-Blood Type: 
-Allergies: 
---------------------------------------------------
-Patient ID: PA512
-Name: CHOCOLATEEEE
-Emergency Number: -
-Address: -
-Blood Type: 
-Allergies: 
---------------------------------------------------
-Patient ID: PA648
-Name: lim xin ying
-Emergency Number: -
-Address: 35, jalan utama jaya, taman utama jaya, 57000 Puchong, Selangor
-Blood Type: -
-Allergies: -
---------------------------------------------------
-Patient ID: PA840
-Name: aaa
-Emergency Number: -
-Address: -
-Blood Type: -
-Allergies: -
---------------------------------------------------
-Patient ID: PA780
-Name: aaa
-Emergency Number: -
-Address: -
-Blood Type: -
-Allergies: -
---------------------------------------------------
 Patient ID: PA566
 Name: bae joohyun
 Emergency Number: +60118765432

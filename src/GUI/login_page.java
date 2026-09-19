@@ -532,6 +532,7 @@ public class login_page extends javax.swing.JFrame {
         String password = new String(tf_l_pwd.getPassword());
         String empId = tf_l_empid.getText();        
 
+        
         if (!Validator.validatePassword(password)) {
             return;
         }
@@ -544,29 +545,30 @@ public class login_page extends javax.swing.JFrame {
                 
                 String patientId = LoginHandler.loginPatient(email, password);
                 
-                if(patientId != null){
-                    LoginHandler.updateLastLogin(patientId);
-                    JOptionPane.showMessageDialog(this, "Login successful!");
-                    
-                    PatientFrame patientFrame = new PatientFrame(patientId);
-                    patientFrame.setVisible(true);
-                    dispose();
+                if (patientId == null) {
+                    JOptionPane.showMessageDialog(this, "User is not registered. Please register.");
+                    tp_login_register.setSelectedComponent(pn_register);
+                    tf_l_email.setText("");
+                    tf_l_pwd.setText("");
+                    tf_l_email.requestFocus();
                 } else if (patientId.equals("Invalid password")) {
                     JOptionPane.showMessageDialog(this, "Invalid email or password. Please try again.");
                     tf_l_email.setText("");
                     tf_l_pwd.setText("");
                     tf_l_email.requestFocus();
                 } else {
-                    JOptionPane.showMessageDialog(this, "User is not registered. Please register.");
-                    tp_login_register.setSelectedComponent(pn_register);
-                    tf_l_email.setText("");
-                    tf_l_pwd.setText("");
-                    tf_l_email.requestFocus();
+                    LoginHandler.updateLastLogin(patientId);
+                    JOptionPane.showMessageDialog(this, "Login successful!");
+                    
+                    PatientFrame patientFrame = new PatientFrame(patientId);
+                    patientFrame.setVisible(true);
+                    dispose();
                 }
+                
             }else if(btn_role_staff.isSelected()){
                 
                 //check input is null or not
-                if (empId == null) {
+                if (empId == null || empId.trim().isEmpty()) {
                     JOptionPane.showMessageDialog(null, "Employee ID cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
