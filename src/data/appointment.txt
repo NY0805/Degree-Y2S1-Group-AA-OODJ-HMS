@@ -54,19 +54,3 @@ Start Time: 03:30 PM
 End Time: 04:00 PM
 Status: Cancelled
 --------------------------------------------------
-Slot ID: SL025
-Date: 2026-09-21
-Patient ID: PA566
-Patient Name: BAE JOOHYUN
-Start Time: 08:00 PM
-End Time: 08:15 PM
-Status: Cancelled
---------------------------------------------------
-Slot ID: SL022
-Date: 2026-09-21
-Patient ID: PA566
-Patient Name: BAE JOOHYUN
-Start Time: 07:15 PM
-End Time: 07:30 PM
-Status: Cancelled
---------------------------------------------------
