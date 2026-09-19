@@ -121,7 +121,7 @@ public class Validator {
     } 
     
     public static boolean validateBloodType(String bloodType){
-        if(bloodType == null || bloodType.trim().isEmpty()){
+        if(bloodType == null || bloodType.trim().isEmpty() ||bloodType.trim().equals("-")){
             return true;
         }else{
             String type = bloodType.trim().toUpperCase();
