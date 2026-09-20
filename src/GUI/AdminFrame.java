@@ -2878,6 +2878,35 @@ public class AdminFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
             
+            // show admin-input extras for doctor/manager rows
+            boolean isDoctor = RoleCB.getSelectedItem().toString().equalsIgnoreCase("Doctor");
+            boolean isManager = RoleCB.getSelectedItem().toString().equalsIgnoreCase("Medical Manager");
+            txtQuals.setVisible(isDoctor || isManager);
+            jLabelQuals.setVisible(isDoctor || isManager);
+            cmbDocDept.setVisible(isDoctor);
+            jLabelDept.setVisible(isDoctor);
+            txtQuals.setText("");
+            try {
+                if (isDoctor) {
+                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
+                        if (d.length >= 6 && d[0].equals(selectedUserId)) {
+                            txtQuals.setText(d[4].equals("-") ? "" : d[4]);
+                            cmbDocDept.setSelectedItem(d[2].equals("-") ? cmbDocDept.getItemAt(0) : d[2]);
+                            break;
+                        }
+                    }
+                } else if (isManager) {
+                    for (String[] m : FileManager.readFile(FilePath.MEDICAL_MANAGER.get())) {
+                        if (m.length >= 4 && m[0].equals(selectedUserId)) {
+                            txtQuals.setText(m[3].equals("-") ? "" : m[3]);
+                            break;
+                        }
+                    }
+                }
+            } catch (IOException ex) {
+                System.err.println("Extras load failed: " + ex.getMessage());
+            }
+            
             RoleCB.setEnabled(false);
         }
     }//GEN-LAST:event_UsersTblMouseClicked
@@ -2974,6 +3003,19 @@ public class AdminFrame extends javax.swing.JFrame {
 
         if (adminHandler.updateUser(id, name, icNum, gender, dob, password, email, phone, role, status, lastLogin, lastPwdChange, accountCreated)) {
             JOptionPane.showMessageDialog(this, "User " + name + " updated successfully!");
+
+            // persist admin-editable extras for doctor/manager
+            try {
+                if (role.equalsIgnoreCase("Doctor")) {
+                    Object dept = cmbDocDept.getSelectedItem();
+                    adminHandler.updateDoctorExtras(id, dept == null ? "-" : dept.toString(), txtQuals.getText().trim());
+                } else if (role.equalsIgnoreCase("Medical Manager")) {
+                    adminHandler.updateManagerExtras(id, txtQuals.getText().trim());
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "User saved, but extras failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+
             clearUserForm();
             loadUsersTable();
             refreshDashboardMetrics();
@@ -3655,6 +3697,13 @@ public class AdminFrame extends javax.swing.JFrame {
         try {
             if (adminHandler.unassignDoctor(doctorId)) {
                 JOptionPane.showMessageDialog(this, "Doctor unassigned.");
+                // mark the latest log entry for this doctor as unassigned
+                for (String[] a : FileManager.readFile(FilePath.ASSIGNMENT.get())) {
+                    if (a.length >= 4 && a[1].equalsIgnoreCase(doctorId)) {
+                        a[2] = "-"; // no active manager
+                        FileManager.updateData(true, a[0], new String[]{"Assign ID", "Doctor ID", "Manager ID", "Date Assigned"}, a, FilePath.ASSIGNMENT.get(), null, null);
+                    }
+                }
                 loadAssignmentTable();
             } else {
                 JOptionPane.showMessageDialog(this, "Doctor has no manager assigned.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -3776,38 +3825,14 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JButton LabAddBtn;
     private javax.swing.JButton LabClearBtn;
     private javax.swing.JTextField LabDateTF;
-    private javax.swing.JTextField LabDateTF1;
-    private javax.swing.JTextField LabDateTF2;
-    private javax.swing.JTextField LabDateTF3;
-    private javax.swing.JTextField LabDateTF4;
     private javax.swing.JButton LabDeleteBtn;
     private javax.swing.JTextField LabDoctorTF;
-    private javax.swing.JTextField LabDoctorTF1;
-    private javax.swing.JTextField LabDoctorTF2;
-    private javax.swing.JTextField LabDoctorTF3;
-    private javax.swing.JTextField LabDoctorTF4;
     private javax.swing.JTextField LabIdTF;
-    private javax.swing.JTextField LabIdTF1;
-    private javax.swing.JTextField LabIdTF2;
-    private javax.swing.JTextField LabIdTF3;
-    private javax.swing.JTextField LabIdTF4;
     private javax.swing.JTextField LabPatientTF;
-    private javax.swing.JTextField LabPatientTF1;
-    private javax.swing.JTextField LabPatientTF2;
-    private javax.swing.JTextField LabPatientTF3;
-    private javax.swing.JTextField LabPatientTF4;
     private javax.swing.JTextField LabRemarkTF;
-    private javax.swing.JTextField LabRemarkTF1;
-    private javax.swing.JTextField LabRemarkTF2;
-    private javax.swing.JTextField LabRemarkTF3;
-    private javax.swing.JTextField LabRemarkTF4;
     private javax.swing.JLabel LabReportNav;
     private javax.swing.JButton LabSaveBtn;
     private javax.swing.JComboBox<String> LabStatusCB;
-    private javax.swing.JComboBox<String> LabStatusCB1;
-    private javax.swing.JComboBox<String> LabStatusCB2;
-    private javax.swing.JComboBox<String> LabStatusCB3;
-    private javax.swing.JComboBox<String> LabStatusCB4;
     private javax.swing.JLabel NewPassword;
     private javax.swing.JPasswordField NewPasswordPF;
     private javax.swing.JLabel OldPassword;
@@ -3891,34 +3916,10 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel51;
     private javax.swing.JLabel jLabel52;
     private javax.swing.JLabel jLabel53;
-    private javax.swing.JLabel jLabel54;
-    private javax.swing.JLabel jLabel55;
-    private javax.swing.JLabel jLabel56;
-    private javax.swing.JLabel jLabel57;
-    private javax.swing.JLabel jLabel58;
-    private javax.swing.JLabel jLabel59;
-    private javax.swing.JLabel jLabel60;
-    private javax.swing.JLabel jLabel61;
-    private javax.swing.JLabel jLabel62;
-    private javax.swing.JLabel jLabel63;
-    private javax.swing.JLabel jLabel64;
-    private javax.swing.JLabel jLabel65;
-    private javax.swing.JLabel jLabel66;
-    private javax.swing.JLabel jLabel67;
-    private javax.swing.JLabel jLabel68;
-    private javax.swing.JLabel jLabel69;
-    private javax.swing.JLabel jLabel70;
-    private javax.swing.JLabel jLabel71;
     private javax.swing.JLabel jLabel72;
     private javax.swing.JLabel jLabel73;
     private javax.swing.JLabel jLabel74;
     private javax.swing.JLabel jLabel75;
-    private javax.swing.JLabel jLabel76;
-    private javax.swing.JLabel jLabel77;
-    private javax.swing.JLabel jLabel78;
-    private javax.swing.JLabel jLabel79;
-    private javax.swing.JLabel jLabel80;
-    private javax.swing.JLabel jLabel81;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JLabel jLabelDept;
     private javax.swing.JLabel jLabelQuals;
@@ -3935,11 +3936,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel20;
-    private javax.swing.JPanel jPanel21;
-    private javax.swing.JPanel jPanel22;
-    private javax.swing.JPanel jPanel23;
     private javax.swing.JPanel jPanel24;
-    private javax.swing.JPanel jPanel25;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
@@ -3983,16 +3980,12 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel logout_icon2;
     private javax.swing.JPanel main_bg;
     private javax.swing.JPanel modify_shift_pane;
-    private javax.swing.JPanel modify_shift_pane1;
     private javax.swing.JPanel modify_shift_pane10;
-    private javax.swing.JPanel modify_shift_pane2;
-    private javax.swing.JPanel modify_shift_pane3;
     private javax.swing.JPanel modify_shift_pane4;
     private javax.swing.JPanel modify_shift_pane5;
     private javax.swing.JPanel modify_shift_pane6;
     private javax.swing.JPanel modify_shift_pane7;
     private javax.swing.JPanel modify_shift_pane8;
-    private javax.swing.JPanel modify_shift_pane9;
     private javax.swing.JPanel side_nav2;
     private javax.swing.JTable tblLab;
     private javax.swing.JTextField txtQuals;
