@@ -3,24 +3,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package handler;
+
+import model.Admin;
 import model.Doctor;
+import model.FilePath;
 import model.MedicalManager;
 import model.Patient;
+import model.User;
+import util.FileManager;
+import util.IdGenerator;
+import util.TextFormatter;
+import util.Validator;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
-import model.Admin;
-import model.FilePath;
-import model.User;
-import util.FileManager;
-import util.Validator;
-import util.IdGenerator;
-import util.TextFormatter;
-
 
 public class RegisterHandler {
-        
+
     public static String[] getHeader(String role) {
         if (role.equals("patient")) {
             return Patient.getPatientHeader();
@@ -33,8 +33,8 @@ public class RegisterHandler {
         }
         return null;
     }
-    
-    public static boolean registerUser(String name, String icNum, String role, String phoneNum, 
+
+    public static boolean registerUser(String name, String icNum, String role, String phoneNum,
             String email, String password, String emergencyNum, String address) throws IOException {
 
         if (!Validator.validateName(name, "Name")
@@ -48,7 +48,7 @@ public class RegisterHandler {
         if (address == null || address.trim().isEmpty()) {
             address = "-";
         }
-        
+
         if (emergencyNum == null || emergencyNum.trim().isEmpty()) {
             emergencyNum = "-";
         } else if (!Validator.validatePhoneNum(emergencyNum)) {
@@ -57,12 +57,12 @@ public class RegisterHandler {
             emergencyNum = TextFormatter.finalPhoneNum(emergencyNum);
         }
 
-        if(Validator.emailExists(email)){
+        if (Validator.emailExists(email)) {
             JOptionPane.showMessageDialog(null, "Email is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }
-        
-        if(Validator.icExists(icNum)){
+
+        if (Validator.icExists(icNum)) {
             JOptionPane.showMessageDialog(null, "IC number is already registered.", "Failed", JOptionPane.ERROR_MESSAGE);
             return false;
         }
@@ -109,7 +109,8 @@ public class RegisterHandler {
             case "DOCTOR":
                 header = getHeader("doctor");
                 file = FilePath.DOCTOR.get();
-                roleData = new String[]{userId, name.trim().toUpperCase(), "-", "-", "-"};
+                // 6 fields: Doctor ID, Name, Department, Biography, Qualifications, Manager ID ("-" until assigned)
+                roleData = new String[]{userId, name.trim().toUpperCase(), "-", "-", "-", "-"};
                 break;
 
             case "MEDICAL MANAGER":
@@ -133,5 +134,4 @@ public class RegisterHandler {
 
         return true;
     }
-    
 }
