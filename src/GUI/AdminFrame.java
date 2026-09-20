@@ -94,7 +94,7 @@ public class AdminFrame extends javax.swing.JFrame {
         setLocationRelativeTo(null);
 
         // load saved profile photo so it persists across logins
-        File savedPhoto = new File("src/images/profile_" + currentAdminId + ".jpg");
+        File savedPhoto = new File("src/images/profilePic/" + currentAdminId + ".jpg");
         if (savedPhoto.exists()) {
             ProfileHandler.uploadProfilePic(savedPhoto.getPath(), PhotoLbl);
         }
@@ -2758,7 +2758,7 @@ public class AdminFrame extends javax.swing.JFrame {
         JFileChooser chooser = new JFileChooser();
         if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
         try {
-            File dest = new File("src/images/profile_" + currentAdminId + ".jpg");
+            File dest = new File("src/images/profilePic/" + currentAdminId + ".jpg");
             java.nio.file.Files.copy(chooser.getSelectedFile().toPath(), dest.toPath(),
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             ProfileHandler.uploadProfilePic(dest.getPath(), PhotoLbl);
