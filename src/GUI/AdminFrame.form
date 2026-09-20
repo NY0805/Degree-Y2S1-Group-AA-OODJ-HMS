@@ -1379,10 +1379,10 @@
                                       <Group type="102" alignment="0" attributes="0">
                                           <EmptySpace max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="jLabel82" min="-2" max="-2" attributes="0"/>
+                                              <Component id="jLabelQuals" min="-2" max="-2" attributes="0"/>
                                               <Group type="102" attributes="0">
                                                   <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
-                                                  <Component id="jLabel33" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="jLabelDept" min="-2" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
                                           <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
@@ -1419,9 +1419,9 @@
                                               </Group>
                                               <Group type="102" alignment="0" attributes="0">
                                                   <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                                                  <Component id="jLabel82" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="jLabelQuals" min="-2" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel33" min="-2" max="-2" attributes="0"/>
+                                                  <Component id="jLabelDept" min="-2" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
                                           <EmptySpace max="32767" attributes="0"/>
@@ -1703,7 +1703,7 @@
                             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="DeleteUserBtnActionPerformed"/>
                           </Events>
                         </Component>
-                        <Component class="javax.swing.JLabel" name="jLabel82">
+                        <Component class="javax.swing.JLabel" name="jLabelQuals">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                               <Font name="Segoe UI" size="14" style="0"/>
@@ -1729,7 +1729,7 @@
                             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                           </AuxValues>
                         </Component>
-                        <Component class="javax.swing.JLabel" name="jLabel33">
+                        <Component class="javax.swing.JLabel" name="jLabelDept">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                               <Font name="Segoe UI" size="14" style="0"/>
@@ -2957,10 +2957,10 @@
                                               </Group>
                                               <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
                                               <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                                  <Component id="ContactTF1" alignment="0" pref="148" max="32767" attributes="0"/>
-                                                  <Component id="ProviderNameTF1" alignment="0" max="32767" attributes="0"/>
-                                                  <Component id="ProviderIDTF1" alignment="0" max="32767" attributes="0"/>
-                                                  <Component id="CoverageTypeTF1" max="32767" attributes="0"/>
+                                                  <Component id="ContactTF" alignment="0" pref="148" max="32767" attributes="0"/>
+                                                  <Component id="ProviderNameTF" alignment="0" max="32767" attributes="0"/>
+                                                  <Component id="ProviderIDTF" alignment="0" max="32767" attributes="0"/>
+                                                  <Component id="CoverageTypeTF" max="32767" attributes="0"/>
                                               </Group>
                                           </Group>
                                       </Group>
@@ -2974,22 +2974,22 @@
                                       <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="3" attributes="0">
                                           <Component id="jLabel75" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="ProviderIDTF1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="ProviderIDTF" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="3" attributes="0">
                                           <Component id="jLabel72" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="ProviderNameTF1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="ProviderNameTF" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="3" attributes="0">
                                           <Component id="jLabel73" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="ContactTF1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="ContactTF" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="3" attributes="0">
                                           <Component id="jLabel74" alignment="3" min="-2" max="-2" attributes="0"/>
-                                          <Component id="CoverageTypeTF1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                          <Component id="CoverageTypeTF" alignment="3" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace type="separate" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
@@ -3041,36 +3041,24 @@
                                 <Property name="text" type="java.lang.String" value="Coverage Type:"/>
                               </Properties>
                             </Component>
-                            <Component class="javax.swing.JTextField" name="ProviderIDTF1">
-                              <Properties>
-                                <Property name="text" type="java.lang.String" value="Asgn ID"/>
-                              </Properties>
+                            <Component class="javax.swing.JTextField" name="ProviderIDTF">
                               <Events>
-                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProviderIDTF1ActionPerformed"/>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProviderIDTFActionPerformed"/>
                               </Events>
                             </Component>
-                            <Component class="javax.swing.JTextField" name="ProviderNameTF1">
-                              <Properties>
-                                <Property name="text" type="java.lang.String" value="Name"/>
-                              </Properties>
+                            <Component class="javax.swing.JTextField" name="ProviderNameTF">
                               <Events>
-                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProviderNameTF1ActionPerformed"/>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProviderNameTFActionPerformed"/>
                               </Events>
                             </Component>
-                            <Component class="javax.swing.JTextField" name="ContactTF1">
-                              <Properties>
-                                <Property name="text" type="java.lang.String" value="-"/>
-                              </Properties>
+                            <Component class="javax.swing.JTextField" name="ContactTF">
                               <Events>
-                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ContactTF1ActionPerformed"/>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ContactTFActionPerformed"/>
                               </Events>
                             </Component>
-                            <Component class="javax.swing.JTextField" name="CoverageTypeTF1">
-                              <Properties>
-                                <Property name="text" type="java.lang.String" value="Name"/>
-                              </Properties>
+                            <Component class="javax.swing.JTextField" name="CoverageTypeTF">
                               <Events>
-                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CoverageTypeTF1ActionPerformed"/>
+                                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CoverageTypeTFActionPerformed"/>
                               </Events>
                             </Component>
                             <Component class="javax.swing.JButton" name="RemoveProviderBtn">
@@ -3390,7 +3378,7 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="jPanel14" alignment="0" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" pref="52" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="PhotoLbl" alignment="0" min="-2" max="-2" attributes="0"/>
                                   <Group type="102" alignment="1" attributes="0">
@@ -3399,19 +3387,19 @@
                                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
-                              <EmptySpace min="-2" pref="28" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="lblWelcome7" min="-2" max="-2" attributes="0"/>
                                   <Component id="lblWelcome5" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblWelcome7" min="-2" max="-2" attributes="0"/>
                                   <Group type="102" attributes="0">
                                       <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="AdminChangePasswordBtn" min="-2" max="-2" attributes="0"/>
-                                          <Component id="modify_shift_pane10" min="-2" pref="560" max="-2" attributes="0"/>
+                                          <Component id="AdminChangePasswordBtn" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          <Component id="modify_shift_pane10" alignment="0" min="-2" pref="560" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
-                              <EmptySpace pref="1020" max="32767" attributes="0"/>
+                              <EmptySpace pref="1039" max="32767" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
@@ -3809,7 +3797,7 @@
               </Properties>
               <Constraints>
                 <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignCardLayout" value="org.netbeans.modules.form.compat2.layouts.DesignCardLayout$CardConstraintsDescription">
-                  <CardConstraints cardName="adminProfile"/>
+                  <CardConstraints cardName="labReports"/>
                 </Constraint>
               </Constraints>
 
@@ -3921,14 +3909,13 @@
                         <Component class="javax.swing.JTable" name="tblLab">
                           <Properties>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                              <Table columnCount="7" rowCount="4">
+                              <Table columnCount="6" rowCount="4">
                                 <Column editable="true" title="Lab ID" type="java.lang.Object"/>
                                 <Column editable="true" title="Patient ID" type="java.lang.Object"/>
-                                <Column editable="true" title="Doctor ID" type="java.lang.Object"/>
-                                <Column editable="true" title="Date" type="java.lang.Object"/>
-                                <Column editable="true" title="Status" type="java.lang.Object"/>
-                                <Column editable="true" title="Report" type="java.lang.Object"/>
-                                <Column editable="true" title="Remark" type="java.lang.Object"/>
+                                <Column editable="true" title="Requested By" type="java.lang.Object"/>
+                                <Column editable="true" title="Report Type" type="java.lang.Object"/>
+                                <Column editable="true" title="Priority" type="java.lang.Object"/>
+                                <Column editable="true" title="Remarks" type="java.lang.Object"/>
                               </Table>
                             </Property>
                             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
@@ -3975,6 +3962,9 @@
                               <TableHeader reorderingAllowed="false" resizingAllowed="true"/>
                             </Property>
                           </Properties>
+                          <Events>
+                            <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblLabMouseClicked"/>
+                          </Events>
                         </Component>
                       </SubComponents>
                     </Container>
@@ -4017,7 +4007,7 @@
                                           <EmptySpace min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="49" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="1" attributes="0">
                                               <Component id="LabAddBtn" alignment="1" min="-2" max="-2" attributes="0"/>
                                               <Component id="LabSaveBtn" alignment="1" min="-2" max="-2" attributes="0"/>
@@ -4025,9 +4015,9 @@
                                           <EmptySpace type="separate" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="LabClearBtn" alignment="1" min="-2" max="-2" attributes="0"/>
-                                              <Component id="LabDeleteBtn1" alignment="1" min="-2" max="-2" attributes="0"/>
+                                              <Component id="LabDeleteBtn" alignment="1" min="-2" max="-2" attributes="0"/>
                                           </Group>
-                                          <EmptySpace max="32767" attributes="0"/>
+                                          <EmptySpace pref="63" max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
@@ -4051,7 +4041,7 @@
                                           </Group>
                                           <EmptySpace type="unrelated" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="3" attributes="0">
-                                              <Component id="LabDeleteBtn1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                              <Component id="LabDeleteBtn" alignment="3" min="-2" max="-2" attributes="0"/>
                                               <Component id="LabSaveBtn" alignment="3" min="-2" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
@@ -4075,7 +4065,7 @@
                                   <Group type="102" alignment="1" attributes="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Group type="102" alignment="0" attributes="0">
-                                              <EmptySpace pref="53" max="32767" attributes="0"/>
+                                              <EmptySpace pref="22" max="32767" attributes="0"/>
                                               <Group type="103" groupAlignment="0" attributes="0">
                                                   <Group type="102" alignment="0" attributes="0">
                                                       <Group type="103" groupAlignment="1" attributes="0">
@@ -4194,7 +4184,7 @@
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Segoe UI" size="14" style="0"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="Date:"/>
+                                <Property name="text" type="java.lang.String" value="Report Type:"/>
                               </Properties>
                             </Component>
                             <Component class="javax.swing.JLabel" name="jLabel52">
@@ -4202,7 +4192,7 @@
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Segoe UI" size="14" style="0"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="Status:"/>
+                                <Property name="text" type="java.lang.String" value="Priority:"/>
                               </Properties>
                             </Component>
                             <Component class="javax.swing.JTextField" name="LabDateTF">
@@ -4227,9 +4217,9 @@
                               <Properties>
                                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                                   <StringArray count="3">
-                                    <StringItem index="0" value="Pending"/>
-                                    <StringItem index="1" value="Processing"/>
-                                    <StringItem index="2" value="Completed"/>
+                                    <StringItem index="0" value="Normal"/>
+                                    <StringItem index="1" value="High"/>
+                                    <StringItem index="2" value="Urgent"/>
                                   </StringArray>
                                 </Property>
                               </Properties>
@@ -4239,12 +4229,12 @@
                             </Component>
                           </SubComponents>
                         </Container>
-                        <Component class="javax.swing.JButton" name="LabDeleteBtn1">
+                        <Component class="javax.swing.JButton" name="LabDeleteBtn">
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Delete"/>
                           </Properties>
                           <Events>
-                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="LabDeleteBtn1ActionPerformed"/>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="LabDeleteBtnActionPerformed"/>
                           </Events>
                         </Component>
                         <Component class="javax.swing.JButton" name="LabClearBtn">
