@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package handler;
 
 import model.FilePath;
@@ -27,14 +23,17 @@ public class FinanceHandler {
     public static final String[] INCOME_CATEGORIES  = {"Consultation Fee", "Medication Fee", "Insurance Claim", "Donation", "Other Income"};
     public static final String[] EXPENSE_CATEGORIES = {"Staff Salary", "Medication Supply", "Asset Purchase", "Equipment Maintenance", "Utilities", "Other Expense"};
 
-    /** Adds one transaction. Returns false (with a dialog) if type/category/description/amount is invalid. */
-    public static boolean addFinanceRecord(String type, String category, String description, String amountText, String recordedBy) throws IOException {
+    /**
+     * Adds one transaction.
+     * Returns: the generated transaction ID on success (used for invoices), or null if invalid.
+     */
+    public static String addFinanceRecord(String type, String category, String description, String amountText, String recordedBy) throws IOException {
 
         String normType = type.equalsIgnoreCase("Income") ? "Income"
                         : type.equalsIgnoreCase("Expense") ? "Expense" : null;
         if (normType == null) {
             JOptionPane.showMessageDialog(null, "Type must be Income or Expense.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
+            return null;
         }
 
         boolean validCategory = false;
@@ -43,12 +42,12 @@ public class FinanceHandler {
         }
         if (!validCategory) {
             JOptionPane.showMessageDialog(null, "Please choose a valid category for " + normType + ".", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
+            return null;
         }
 
         if (description == null || description.trim().isEmpty()) {
             JOptionPane.showMessageDialog(null, "Description cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
+            return null;
         }
 
         double amount;
@@ -56,11 +55,11 @@ public class FinanceHandler {
             amount = Double.parseDouble(amountText.trim());
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "Amount must be a number.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
+            return null;
         }
         if (amount <= 0) {
             JOptionPane.showMessageDialog(null, "Amount must be greater than 0.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return false;
+            return null;
         }
 
         // Non-colliding transaction ID
@@ -75,7 +74,7 @@ public class FinanceHandler {
                 new String[]{txId, normType, category, description.trim(),
                              String.format("%.2f", amount), date, recordedBy},
                 FINANCE_FILE, null, "Transaction recorded successfully!");
-        return true;
+        return txId;
     }
 
     /** Total of all Income records. */
