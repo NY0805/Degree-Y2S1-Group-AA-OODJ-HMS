@@ -17,6 +17,7 @@ import javax.swing.JOptionPane;
 
 /**
  * Exports the finance ledger (income/expenses with categories) + totals as a PDF.
+ * Usage: new FinanceExporter("file.pdf").createPdf();  if true -> exportFinancePdf("title");
  */
 public class FinanceExporter extends Exporter {
 
@@ -25,10 +26,14 @@ public class FinanceExporter extends Exporter {
     }
 
     public void exportFinancePdf(String title) throws Exception {
+        if (document == null) {
+            return; // save dialog was cancelled — nothing to export
+        }
+
         addTitle(title);
 
         Paragraph totals = new Paragraph(
-                "Total Revenue: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
+                "Total Income: RM " + String.format("%,.2f", FinanceHandler.getTotalIncome())
               + "   |   Total Expenses: RM " + String.format("%,.2f", FinanceHandler.getTotalExpenses()));
         totals.setBold();
         document.add(totals);
@@ -36,7 +41,7 @@ public class FinanceExporter extends Exporter {
 
         Table table = new Table(6);
         table.setWidth(UnitValue.createPercentValue(100));
-        String[] headers = {"ID", "Type", "Category", "Description", "Amount (RM)", "Date"};
+        String[] headers = {"Transaction ID", "Type", "Category", "Description", "Amount (RM)", "Date"};
         DeviceRgb headerColor = new DeviceRgb(70, 179, 156);
         for (String h : headers) {
             table.addHeaderCell(new Cell().add(new Paragraph(h).setBold())
@@ -51,10 +56,15 @@ public class FinanceExporter extends Exporter {
             }
         }
         document.add(table);
-        document.close();
-        JOptionPane.showMessageDialog(null, "PDF exported successfully!"); 
-        if (Desktop.isDesktopSupported()) {
-            Desktop.getDesktop().open(selectedFile);
+        document.close(); // flush the PDF
+
+        JOptionPane.showMessageDialog(null, "PDF exported successfully!");
+        try {
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(selectedFile);
+            }
+        } catch (Exception e) {
+            // no PDF reader installed — the file is still saved, ignore
         }
     }
 }
