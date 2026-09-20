@@ -374,6 +374,7 @@ public class AdminHandler {
     }
 
     private String nameOf(List<String[]> users, String id) {
+        if ("-".equals(id)) return "-";
         for (String[] u : users) {
             if (u.length >= 13 && u[0].equalsIgnoreCase(id)) return u[2];
         }
@@ -394,6 +395,18 @@ public class AdminHandler {
         boolean exists = recordExistsIn(SETTINGS_FILE, BASE_FEE_ID);
         FileManager.updateData(exists, BASE_FEE_ID, SETTINGS_HEADER,
                 new String[]{BASE_FEE_ID, String.format("%.2f", fee)}, SETTINGS_FILE, null, null);
+    }
+    
+    /** Super Admin only: changes an existing admin's access level in admin.txt. */
+    public boolean updateAdminAccessLevel(String adminId, String accessLevel) throws IOException {
+        for (String[] a : FileManager.readFile(ADMIN_FILE)) {
+            if (a.length >= 3 && a[0].equalsIgnoreCase(adminId)) {
+                a[2] = nz(accessLevel);
+                FileManager.updateData(true, adminId, ADMIN_HEADER, a, ADMIN_FILE, null, null);
+                return true;
+            }
+        }
+        return false;
     }
 
         // LAB REPORT REQUESTS (doctor module creates; admin views/fulfils/deletes)
