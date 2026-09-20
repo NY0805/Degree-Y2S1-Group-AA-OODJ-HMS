@@ -8,6 +8,7 @@ import java.awt.Component;
 import java.awt.FlowLayout;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -109,7 +110,8 @@ public class Checkup {
     
     public String[] getData() {
         return new String[] {this.getCheckupId(), this.getCheckupName(), this.getCheckupDesc(), 
-            this.getCheckupCategory(), this.getcheckupStatus()};
+            this.getCheckupCategory(), String.join(", ", this.checkupAssessment), String.format("%.2f", this.checkupFee), 
+            String.valueOf(this.checkupDuration), this.getcheckupStatus()};
     }
     
     //setter
@@ -119,7 +121,10 @@ public class Checkup {
              this.checkupName = data[1];
              this.checkupDesc =  data[2];
              this.checkupCategory = data[3];
-             this.checkupStatus = data[4];
+             this.checkupAssessment = new ArrayList<>(Arrays.asList(data[4].split(", ")));
+             this.checkupFee = Double.parseDouble(data[5]);
+             this.checkupDuration = Integer.parseInt(data[6]);
+             this.checkupStatus = data[7];
         }
     }
         

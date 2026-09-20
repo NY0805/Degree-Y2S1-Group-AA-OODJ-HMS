@@ -433,7 +433,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                 } catch (IOException ex) {
                                     System.out.println("Error: " + ex.getMessage());
                                 }
-
+                                
                                 ArrayList<String> selectedAssessments = checkupObj.getCheckupAssessment();
                                 for (Component chkboxContainer : ass_grid1.getComponents()) {
                                     if (chkboxContainer instanceof JPanel checkboxPanel) {
@@ -527,10 +527,21 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                                     if (request[6].equals("Approved")) {
                                         radio_leave_approve.setSelected(true);
+                                        radio_leave_approve.setEnabled(false);
+                                        radio_leave_reject.setEnabled(false);
+                                        btn_save_leave_approval.setVisible(false);
+                                        
                                     } else if (request[6].equals("Rejected")) {
+                                        btn_save_leave_approval.setVisible(false);
                                         radio_leave_reject.setSelected(true);
+                                        radio_leave_approve.setEnabled(false);
+                                        radio_leave_reject.setEnabled(false);
+                                        
                                     } else {
+                                        btn_save_leave_approval.setVisible(true);
                                         leave_approval_status.clearSelection();
+                                        radio_leave_approve.setEnabled(true);
+                                        radio_leave_reject.setEnabled(true);
                                     }
 
                                     leave_approval_dialog.pack();
@@ -2374,6 +2385,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jScrollPane4.setBorder(null);
         jScrollPane4.setHorizontalScrollBar(null);
 
+        ta_leave_desc.setEditable(false);
         ta_leave_desc.setBackground(new java.awt.Color(235, 243, 248));
         ta_leave_desc.setColumns(20);
         ta_leave_desc.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -2381,6 +2393,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         ta_leave_desc.setRows(1);
         ta_leave_desc.setWrapStyleWord(true);
         ta_leave_desc.setBorder(null);
+        ta_leave_desc.setFocusable(false);
         jScrollPane4.setViewportView(ta_leave_desc);
 
         javax.swing.GroupLayout pn_request_detailsLayout = new javax.swing.GroupLayout(pn_request_details);
@@ -3687,6 +3700,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         jLabel39.setForeground(new java.awt.Color(31, 78, 121));
         jLabel39.setText("Assessment Management");
 
+        assessment_scrollpane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         assessment_scrollpane.setHorizontalScrollBar(null);
 
         assessment_container.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -6104,7 +6118,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_back_add_checkupActionPerformed
 
     private void btn_save_modify_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_checkupActionPerformed
-        String checkupName = tf_checkup_name1.getText();
+        String checkupName = TextFormatter.firstLetterUpper(tf_checkup_name1.getText());
         String checkupDesc = ta_checkup_desc1.getText();        
         String checkupCategory = String.valueOf(cb_checkup_category1.getSelectedItem());
         
@@ -6131,7 +6145,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String[] originalData = checkupObj.getData();
         String[] checkupData = {selectedCheckupId, checkupName, checkupDesc, 
             checkupCategory, checkupAssessment, checkupFee, checkupDuration, checkupStatus};
-                
+        
         //if data is not modified, don't save
         if (Arrays.equals(originalData, checkupData)) {
             return;
@@ -6183,7 +6197,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String requestStatus = null;
         if (radio_leave_approve.isSelected()) {
             requestStatus = "Approved";
-        } else if (radio_add_checkup_inactive.isSelected()) {
+        } else if (radio_leave_reject.isSelected()) {
             requestStatus = "Rejected";
         } else {
             return;
@@ -6200,6 +6214,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 }
             }
             leave_approval_dialog.dispose();
+            LeaveRequestHandler.leaveRequestStatusPieChart(pn_request_status_chart);
             
             //reload table
             TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
@@ -6415,7 +6430,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cb_checkup_dpt_categoryActionPerformed
 
     private void cb_checkup_statusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cb_checkup_statusActionPerformed
-        checkupFilter.setComboFilter(cb_checkup_status, checkupObj.getCheckupTableSorter(), "All Status", 5);
+        checkupFilter.setComboFilter2(cb_checkup_status, checkupObj.getCheckupTableSorter(), "All Status", 5);
     }//GEN-LAST:event_cb_checkup_statusActionPerformed
 
     private void cb_ass_statusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cb_ass_statusActionPerformed
@@ -6579,6 +6594,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     int deleteCheckup = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + checkup[1] + "?", "Delete Checkup", JOptionPane.YES_NO_OPTION);
                     if (deleteCheckup == JOptionPane.YES_OPTION) {
                         checkup_details_pane.setVisible(false);
+                        assessment_scrollpane.getVerticalScrollBar().setValue(0);
+                        checkup_details_pane.setVisible(false);
+                        btn_save_modify_checkup.setVisible(false);
+                        btn_delete_checkup.setVisible(false);
+                        btn_cancel_modify_checkup.setVisible(false);
                         FileManager.deleteData(FilePath.CHECKUP.get(), checkupObj.getCheckupHeader(), selectedCheckupId, "Checkup deleted successfully!");
                     } else {
                         return;
@@ -6587,14 +6607,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 }
             }
             TableLoader checkupTableLoader = new TableLoader(FilePath.CHECKUP.get(), table_checkup_list);
-            checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);
-            
-            assessment_scrollpane.getVerticalScrollBar().setValue(0);
-            checkup_details_pane.setVisible(false);
-            btn_save_modify_checkup.setVisible(false);
-            btn_delete_checkup.setVisible(false);
-            btn_cancel_modify_checkup.setVisible(false);
-            
+            checkupTableLoader.loadDataToTable(null, 0, 1, 3, 5, 6, 7);            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -6612,10 +6625,15 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         try {
             ArrayList<String[]> assessments = FileManager.readFile(FilePath.ASSESSMENT.get());
             for (String[] assessment : assessments) {
-                if (assessment[0].equals(selectedCheckupId)) {
+                if (assessment[0].equals(selectedAssessmentId)) {
                     int deleteCheckup = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + assessment[1] + "?", "Delete Assessment", JOptionPane.YES_NO_OPTION);
                     if (deleteCheckup == JOptionPane.YES_OPTION) {
                         assessment_details_pane.setVisible(false);
+                        assessment_scrollpane.getVerticalScrollBar().setValue(0);
+                        assessment_details_pane.setVisible(false);
+                        btn_save_modify_assessment.setVisible(false);
+                        btn_delete_assessment.setVisible(false);
+                        btn_cancel_modify_assessment.setVisible(false);
                         FileManager.deleteData(FilePath.ASSESSMENT.get(), assessmentObj.getAssessmentHeader(), selectedAssessmentId, "Assessment deleted successfully!");
                     } else {
                         return;
@@ -6625,13 +6643,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
             TableLoader assessmentTableLoader = new TableLoader(FilePath.ASSESSMENT.get(), table_ass_list);
             assessmentTableLoader.loadDataToTable(null, 0, 1, 3, 4, 5);
-            
-            assessment_scrollpane.getVerticalScrollBar().setValue(0);
-            assessment_details_pane.setVisible(false);
-            btn_save_modify_assessment.setVisible(false);
-            btn_delete_assessment.setVisible(false);
-            btn_cancel_modify_assessment.setVisible(false);
-            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -6728,7 +6739,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_export_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_export_shiftActionPerformed
         export_shift_dialog.pack();
         export_shift_dialog.setLocationRelativeTo(shift_roster);
-        export_shift_dialog.setVisible(true);
+        showDialogWithOverlay(null, export_shift_dialog);
     }//GEN-LAST:event_btn_export_shiftActionPerformed
 
     private void cb_transaction_typeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cb_transaction_typeActionPerformed

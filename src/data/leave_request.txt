@@ -2,8 +2,8 @@ Request ID: LR638
 Applicant: DT031 - SARAH LIM
 Leave Type: Annual
 Request Date: 18/09/2026
-Description: aknfwoiekmkv,smcksldmcknmnvok,nskldmclsdjfosmlvnmscodlfnkvfd
-Days: 1
+Description: I need to attend my daughter's graduation ceremony in China.
+Days: 3
 Status: Approved
 --------------------------------------------------
 Request ID: LR358
@@ -12,7 +12,7 @@ Leave Type: Medical
 Request Date: 18/09/2026
 Description: I have a scheduled medical appointment and require one day of rest after the treatment.
 Days: 1
-Status: Pending
+Status: Rejected
 --------------------------------------------------
 Request ID: LR003
 Applicant: DT031 - SARAH LIM

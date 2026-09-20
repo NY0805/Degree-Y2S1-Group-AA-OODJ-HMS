@@ -2455,6 +2455,7 @@
                   <SubComponents>
                     <Component class="javax.swing.JTextArea" name="ta_leave_desc">
                       <Properties>
+                        <Property name="editable" type="boolean" value="false"/>
                         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="f8" green="f3" red="eb" type="rgb"/>
                         </Property>
@@ -2468,6 +2469,7 @@
                         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                           <Border info="null"/>
                         </Property>
+                        <Property name="focusable" type="boolean" value="false"/>
                       </Properties>
                     </Component>
                   </SubComponents>
@@ -4872,6 +4874,7 @@
                 </Component>
                 <Container class="javax.swing.JScrollPane" name="assessment_scrollpane">
                   <Properties>
+                    <Property name="horizontalScrollBarPolicy" type="int" value="31"/>
                     <Property name="horizontalScrollBar" type="javax.swing.JScrollBar" editor="org.netbeans.modules.form.ComponentChooserEditor">
                       <ComponentRef name="null"/>
                     </Property>

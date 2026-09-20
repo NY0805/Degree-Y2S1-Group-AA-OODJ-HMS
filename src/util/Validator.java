@@ -6,7 +6,6 @@ package util;
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -151,19 +150,19 @@ public class Validator {
         }
     } 
     
-    public static boolean validateStartEndTime(String startTime, String endTime) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
-        if (startTime != null && startTime != null) {
-            LocalTime start = LocalTime.parse(startTime, formatter);
-            LocalTime end = LocalTime.parse(endTime, formatter);
-            if (!start.isBefore(end)) {
-                JOptionPane.showMessageDialog(null, "Start time should be earlier than end time.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-        }        
-        return true;
-    }
-    
+//    public static boolean validateStartEndTime(String startTime, String endTime) {
+//        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+//        if (startTime != null && startTime != null) {
+//            LocalTime start = LocalTime.parse(startTime, formatter);
+//            LocalTime end = LocalTime.parse(endTime, formatter);
+//            if (!start.isBefore(end)) {
+//                JOptionPane.showMessageDialog(null, "Start time should be earlier than end time.", "Failed", JOptionPane.ERROR_MESSAGE);
+//                return false;
+//            }
+//        }        
+//        return true;
+//    }
+//    
     public static boolean validateStartEndDate(LocalDate startDate, LocalDate endDate) throws IOException {
         ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
@@ -179,6 +178,9 @@ public class Validator {
             if(latestDate == null || shiftDate.isAfter(latestDate)) {
                 latestDate = shiftDate;
             }
+        }
+        if (startDate.equals(endDate)) {
+            return true;
         }
         if (!startDate.isBefore(endDate)) {
             JOptionPane.showMessageDialog(null, "Start date should be earlier than end date.", "Failed", JOptionPane.ERROR_MESSAGE);
@@ -342,8 +344,8 @@ public class Validator {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
 
         for (String[] row : dataList) {
-            if (row[1].equals(shiftData[1]) && row[2].equals(shiftData[2]) && 
-                    row[3].equals(shiftData[3]) && row[4].equals(shiftData[4]) && row[5].equals(shiftData[5])) {                
+            //doctor ID, shceduled date
+            if (row[3].equals(shiftData[3]) && row[6].equals(shiftData[6])) {                
                 return true;
             }
         }

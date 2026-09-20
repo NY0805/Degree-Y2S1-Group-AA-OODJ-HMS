@@ -81,7 +81,7 @@ public class Assessment {
     
     public String[] getData() {
         return new String[] {this.getAssId(), this.getAssName(), this.getAssDesc(), 
-            String.valueOf(this.getAssFee()), String.valueOf(this.getAssDuration()), this.getAssStatus()};
+            String.format("%.2f", this.getAssFee()), String.valueOf(this.getAssDuration()), this.getAssStatus()};
     }
     
     //setter

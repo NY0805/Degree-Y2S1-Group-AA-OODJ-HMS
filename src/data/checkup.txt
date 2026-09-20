@@ -1,11 +1,11 @@
 Checkup ID: CH868
-Checkup Name: routine heart checkup
+Checkup Name: Routine Heart Checkup
 Description: A general evaluation of heart health to identify possible cardiovascular problems.
 Checkup Category: Cardiology
-Assessment(s): Electrocardiogram, Echocardiogram
-Checkup Fee (RM): 330.00
-Checkup Duration (minutes): 75
-Status: Active
+Assessment(s): Cardiac Stress Test, Echocardiogram, Electrocardiogram
+Checkup Fee (RM): 510.00
+Checkup Duration (minutes): 155
+Status: Inactive
 --------------------------------------------------
 Checkup ID: CH739
 Checkup Name: Chest Pain Evluation
@@ -95,14 +95,5 @@ Checkup Category: Otolaryngology
 Assessment(s): Hearing Assessment
 Checkup Fee (RM): 100.00
 Checkup Duration (minutes): 30
-Status: Active
---------------------------------------------------
-Checkup ID: CH307
-Checkup Name: Psychiatric Evaluation
-Description: Provides a detailed assessment of mental health symptoms, history, and treatment needs.
-Checkup Category: Psychiatry
-Assessment(s): Mental Health Assessment, Psychiatric Consultation
-Checkup Fee (RM): 300.00
-Checkup Duration (minutes): 90
 Status: Active
 --------------------------------------------------

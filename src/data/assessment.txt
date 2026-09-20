@@ -1,15 +1,8 @@
-Assessment ID: AS260
-Assessment Name: Electrocardiogram
-Description: Records the electrical activity of the heart to detect abnormal heart rhythms and other heart conditions.
-Assessment Fee (RM): 80.00
-Assessment Duration (minutes): 30
-Status: Active
---------------------------------------------------
 Assessment ID: AS231
 Assessment Name: Cardiac Stress Test
 Description: Monitors heart activity during exercise to identify heart problems that may not appear at rest.
 Assessment Fee (RM): 180.00
-Assessment Duration (minutes): 60
+Assessment Duration (minutes): 80
 Status: Active
 --------------------------------------------------
 Assessment ID: AS051
@@ -129,7 +122,7 @@ Assessment Name: Retinal Examination
 Description: Examines the retina and other structures at the back of the eye.
 Assessment Fee (RM): 120.00
 Assessment Duration (minutes): 30
-Status: Active
+Status: Inactive
 --------------------------------------------------
 Assessment ID: AS762
 Assessment Name: Xray Examination
@@ -157,12 +150,12 @@ Assessment Name: Mental Health Assessment
 Description: Evaluates emotional, psychological, and behavioral well-being.
 Assessment Fee (RM): 120.00
 Assessment Duration (minutes): 45
-Status: Active
+Status: Inactive
 --------------------------------------------------
-Assessment ID: AS607
-Assessment Name: Psychiatric Consultation
-Description: Discusses symptoms, mental health concerns, diagnosis, and possible treatment options.
-Assessment Fee (RM): 180.00
-Assessment Duration (minutes): 45
+Assessment ID: AS874
+Assessment Name: Electrocardiogram
+Description: Records the electrical activity of the heart to detect abnormal heart rhythms and other heart conditions.
+Assessment Fee (RM): 80.00
+Assessment Duration (minutes): 30
 Status: Active
 --------------------------------------------------
