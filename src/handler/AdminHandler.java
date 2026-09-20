@@ -2,14 +2,15 @@ package handler;
 
 import model.Admin;
 import model.FilePath;
+import model.User;
 import util.FileManager;
+import util.IdGenerator;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import util.IdGenerator;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 public class AdminHandler {
 
@@ -18,6 +19,7 @@ public class AdminHandler {
      * users.txt (13 fields) | patients.txt (6) | doctor.txt (6) | admin.txt (3) | medical_manager.txt (4)
      * Indexes that matter: users.txt → IC[3], email[6], phone[7], password[8], Status[9], audit[10-12]
      * Registration & ID generation live in RegisterHandler / Validator / IdGenerator — not here.
+     * Passwords are SHA-256 hashed everywhere: User.hashPassword() before writing, never plaintext.
      */
     private static final String[] USER_HEADER    = {"User ID","Role","Name","IC Number","Gender","Date of Birth","Email","Phone Number","Password","Status","Last Login","Last Password Change","Account Created At"};
     private static final String[] PATIENT_HEADER = {"Patient ID", "Name", "Emergency Number", "Address", "Blood Type", "Allergies"};
@@ -70,7 +72,7 @@ public class AdminHandler {
                     return true;
             }
         } catch (IOException e) {
-            System.out.println("appendRoleRecord failed: " + e.getMessage());
+            System.err.println("appendRoleRecord failed: " + e.getMessage());
             return false;
         }
     }
@@ -93,7 +95,8 @@ public class AdminHandler {
 
             // Blank or "-" = keep existing value. IC is [3], password is [8] in the 13-field schema.
             String keptIc = (icNum == null || icNum.trim().isEmpty() || icNum.equals("-")) ? target[3] : icNum;
-            String keptPw = (password == null || password.trim().isEmpty()) ? target[8] : password;
+            // New password must be hashed — plaintext here would lock the user out (SHA-256 login comparison)
+            String keptPw = (password == null || password.trim().isEmpty()) ? target[8] : User.hashPassword(password);
 
             String[] updated = {
                 userId, nz(role), nz(name), nz(keptIc), nz(gender), nz(dob),
@@ -109,7 +112,7 @@ public class AdminHandler {
             }
             return true;
         } catch (IOException e) {
-            System.out.println("updateUser failed: " + e.getMessage());
+            System.err.println("updateUser failed: " + e.getMessage());
             return false;
         }
     }
@@ -127,7 +130,7 @@ public class AdminHandler {
             }
             return false;
         } catch (IOException e) {
-            System.out.println("setUserStatus failed: " + e.getMessage());
+            System.err.println("setUserStatus failed: " + e.getMessage());
             return false;
         }
     }
@@ -141,7 +144,7 @@ public class AdminHandler {
                 if (rec.length >= 13) users.add(rec);
             }
         } catch (IOException e) {
-            System.out.println("getAllUsers failed: " + e.getMessage());
+            System.err.println("getAllUsers failed: " + e.getMessage());
         }
         return users;
     }
@@ -152,7 +155,7 @@ public class AdminHandler {
                 if (rec.length >= 6 && rec[0].equalsIgnoreCase(userId)) return rec;
             }
         } catch (IOException e) {
-            System.out.println("getDoctorDetailsById failed: " + e.getMessage());
+            System.err.println("getDoctorDetailsById failed: " + e.getMessage());
         }
         return null;
     }
@@ -208,7 +211,7 @@ public class AdminHandler {
             removeFromRoleFile("Admin", userId);
             removeFromRoleFile("Medical Manager", userId);
         } catch (IOException e) {
-            System.out.println("deleteUser failed: " + e.getMessage());
+            System.err.println("deleteUser failed: " + e.getMessage());
         }
         return deleted;
     }
@@ -229,13 +232,12 @@ public class AdminHandler {
                 }
             }
         } catch (IOException e) {
-            System.out.println("getAllAdmins failed: " + e.getMessage());
+            System.err.println("getAllAdmins failed: " + e.getMessage());
         }
         return admins;
     }
-    
-    
-    // ASSETS / PROVIDERS / ASSIGNMENTS / BASE FEE 
+
+    // ASSETS / PROVIDERS / ASSIGNMENTS / BASE FEE
     private static final String[] ASSIGNMENT_HEADER = {"Assign ID", "Doctor ID", "Manager ID", "Date Assigned"};
     private static final String[] PROVIDERS_HEADER  = {"Provider ID", "Name", "Contact", "Coverage Type"};
     private static final String[] SETTINGS_HEADER   = {"Fee ID", "Amount (RM)"};
@@ -284,6 +286,13 @@ public class AdminHandler {
         return false;
     }
 
+    /** Permanently deletes an asset (complete CRUD). */
+    public boolean deleteAsset(String assetId) throws IOException {
+        if (!recordExistsIn(ASSETS_FILE, assetId)) return false;
+        FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, "Asset deleted.");
+        return true;
+    }
+
     // PROVIDERS
     public List<String[]> getAllProviders() {
         try { return FileManager.readFile(PROVIDERS_FILE); } catch (IOException e) { return new ArrayList<>(); }
@@ -302,9 +311,12 @@ public class AdminHandler {
         return true;
     }
 
-    // DOCTOR -> MANAGER ASSIGNMENT
-    /** Validates both IDs/roles, stores the manager in doctor.txt[5] (the column the Shift Roster
-     *  module filters on), and logs the assignment with its date. Returns the Assign ID, or null if invalid. */
+    // DOCTOR -> MANAGER ASSIGNMENT (1 doctor = 1 manager)
+    /**
+     * Validates both IDs/roles, stores the manager in doctor.txt[5] (the column the Shift Roster
+     * module filters on), and logs the assignment with its date.
+     * Returns: assignId on success, "ASSIGNED:<currentMgrId>" if the doctor already has a manager, null if invalid.
+     */
     public String assignDoctor(String doctorId, String managerId) throws IOException {
         String doctorName = null, managerName = null;
         for (String[] u : FileManager.readFile(USERS_FILE)) {
@@ -312,6 +324,16 @@ public class AdminHandler {
             if (u.length >= 13 && u[0].equalsIgnoreCase(managerId) && "Medical Manager".equalsIgnoreCase(u[1])) managerName = u[2];
         }
         if (doctorName == null || managerName == null) return null;
+
+        // One doctor can only have ONE manager — block re-assignment until unassigned
+        String currentManager = null;
+        for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
+            if (d.length >= 6 && d[0].equalsIgnoreCase(doctorId)) {
+                if (!d[5].equals("-")) currentManager = d[5];
+                break;
+            }
+        }
+        if (currentManager != null) return "ASSIGNED:" + currentManager;
 
         for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
             if (d.length >= 6 && d[0].equalsIgnoreCase(doctorId)) {
@@ -326,6 +348,19 @@ public class AdminHandler {
         FileManager.updateData(false, assignId, ASSIGNMENT_HEADER,
                 new String[]{assignId, doctorId, managerId, date}, ASSIGNMENT_FILE, null, null);
         return assignId;
+    }
+
+    /** Sets a doctor's Manager ID back to "-" so they can be assigned to another manager. */
+    public boolean unassignDoctor(String doctorId) throws IOException {
+        for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
+            if (d.length >= 6 && d[0].equalsIgnoreCase(doctorId)) {
+                if (d[5].equals("-")) return false; // nothing to unassign
+                d[5] = "-";
+                FileManager.updateData(true, doctorId, DOCTOR_HEADER, d, DOCTOR_FILE, null, null);
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Rows for the 6-column table: assignId, doctorId, doctorName, managerId, managerName, date. */
@@ -361,6 +396,58 @@ public class AdminHandler {
                 new String[]{BASE_FEE_ID, String.format("%.2f", fee)}, SETTINGS_FILE, null, null);
     }
 
+    // LAB REPORT REQUESTS (admin fulfils requests; doctor/patient modules may create them)
+    private static final String[] LAB_HEADER = {"Lab ID", "Patient ID", "Doctor ID", "Request Date", "Status", "Report", "Remark"};
+    private static final String LAB_FILE = FilePath.LAB_REQUEST.get();
+
+    public List<String[]> getAllLabRequests() {
+        try { return FileManager.readFile(LAB_FILE); } catch (IOException e) { return new ArrayList<>(); }
+    }
+
+    public String generateLabId() throws IOException { return uniqueId("lab_request", LAB_FILE); }
+
+    /** Adds a lab request, or updates it if the ID already exists. */
+    public boolean saveLabRequest(String labId, String patientId, String doctorId,
+                                  String date, String status, String report, String remark) throws IOException {
+        boolean exists = recordExistsIn(LAB_FILE, labId);
+        FileManager.updateData(exists, labId, LAB_HEADER,
+                new String[]{labId, nz(patientId), nz(doctorId), nz(date), nz(status), nz(report), nz(remark)},
+                LAB_FILE, null, null);
+        return true;
+    }
+
+    public boolean deleteLabRequest(String labId) throws IOException {
+        if (!recordExistsIn(LAB_FILE, labId)) return false;
+        FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, "Lab request deleted.");
+        return true;
+    }
+
+    // ADMIN-INPUT EXTRAS (leader: qualifications input by admin)
+    /** Saves doctor Department + Qualifications collected on the admin Add User form. */
+    public boolean updateDoctorExtras(String doctorId, String department, String qualifications) throws IOException {
+        for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
+            if (d.length >= 6 && d[0].equalsIgnoreCase(doctorId)) {
+                d[2] = nz(department);
+                d[4] = nz(qualifications);
+                FileManager.updateData(true, doctorId, DOCTOR_HEADER, d, DOCTOR_FILE, null, null);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Saves manager Qualifications collected on the admin Add User form. */
+    public boolean updateManagerExtras(String managerId, String qualifications) throws IOException {
+        for (String[] m : FileManager.readFile(MANAGER_FILE)) {
+            if (m.length >= 4 && m[0].equalsIgnoreCase(managerId)) {
+                m[3] = nz(qualifications);
+                FileManager.updateData(true, managerId, MANAGER_HEADER, m, MANAGER_FILE, null, null);
+                return true;
+            }
+        }
+        return false;
+    }
+
     // PRIVATE HELPERS
 
     private void removeFromRoleFile(String role, String userId) {
@@ -376,7 +463,7 @@ public class AdminHandler {
             }
             if (found) rewriteFile(path, header, kept);
         } catch (IOException e) {
-            System.out.println("removeFromRoleFile failed: " + e.getMessage());
+            System.err.println("removeFromRoleFile failed: " + e.getMessage());
         }
     }
 
@@ -411,7 +498,7 @@ public class AdminHandler {
             }
             return true;
         } catch (IOException e) {
-            System.out.println("rewriteFile failed for " + filePath + ": " + e.getMessage());
+            System.err.println("rewriteFile failed for " + filePath + ": " + e.getMessage());
             return false;
         }
     }
