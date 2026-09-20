@@ -26,6 +26,7 @@ public enum FilePath {
     INSURANCE("src/data/insurance.txt"),
     SETTINGS("src/data/settings.txt"),
     SLOT_AVAILABILITY("src/data/slot_availability.txt"),
+    LAB_REPORT("src/data/lab_report.txt"),
     LAB_REQUEST("src/data/lab_request.txt");
     
     private final String path;
