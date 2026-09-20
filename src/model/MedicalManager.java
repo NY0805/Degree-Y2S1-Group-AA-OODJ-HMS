@@ -50,7 +50,7 @@ public class MedicalManager extends User {
     public static String[] getManagerHeader() {
         return ManagerHeader;
     }
-    
+        
     public String getBiography() {
         return biography;
     }
@@ -59,35 +59,43 @@ public class MedicalManager extends User {
         return qualifications;
     }
     
-    public static void updateProfile(String id, String name, String email, String phoneNum, String biography) throws IOException {
+    public static boolean updateProfile(String id, String name, String email, String phoneNum, String biography) throws IOException {
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         ArrayList<String[]> managers = FileManager.readFile(FilePath.MEDICAL_MANAGER.get());
         
         if(!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phoneNum)) {
-            return;
+            return false;
         }
+        
+        name = name.trim().toUpperCase();
+        email = email.trim();
+        phoneNum = TextFormatter.finalPhoneNum(phoneNum);
+        biography = biography.trim();
         
         for(String[] user : users){
             if (user.length >= 13 && user[0].equals(id)){
-                user[2] = name.trim().toUpperCase();
-                user[6] = email.trim();
-                user[7] = TextFormatter.finalPhoneNum(phoneNum);
-                
-                FileManager.updateData(true, id, getUserHeader(), user, FilePath.USER.get(), null, null);                
+                if (!user[2].equals(name) || !user[6].equals(email) || !user[7].equals(phoneNum)) {
+                    user[2] = name.trim().toUpperCase();
+                    user[6] = email.trim();
+                    user[7] = TextFormatter.finalPhoneNum(phoneNum);
+
+                    FileManager.updateData(true, id, getUserHeader(), user, FilePath.USER.get(), null, null);
+                }                              
                 break;
             }
         }
         
         for(String[] manager : managers){
             if(manager[0].equals(id)){
-                manager[1] = name.trim().toUpperCase();
-                manager[2] = biography.trim();
-                
-                FileManager.updateData(true, id, ManagerHeader, manager, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);                
+                if (!manager[1].equals(name) || !manager[2].equals(biography)) {
+                    manager[1] = name.trim().toUpperCase();
+                    manager[2] = biography.trim();
+
+                    FileManager.updateData(true, id, ManagerHeader, manager, FilePath.MEDICAL_MANAGER.get(),"Profile updated successfully!", null);
+                }
                 break;
             }
         }
-    }
-    
-    
+        return true;
+    } 
 }

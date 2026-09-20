@@ -34,13 +34,13 @@ public class ReportHandler {
     
     public ReportHandler(JTable transactionTable) {
         this.transactionTable = transactionTable;
-    }
-    
-    public TableRowSorter<DefaultTableModel> getTransactionTableSorter() {
+        
         this.transactionTableModel = (DefaultTableModel) transactionTable.getModel();
         this.transactionTableSorter = new TableRowSorter<>(transactionTableModel);
         transactionTable.setRowSorter(transactionTableSorter);
-        
+    }
+    
+    public TableRowSorter<DefaultTableModel> getTransactionTableSorter() {       
         return transactionTableSorter;
     }
     

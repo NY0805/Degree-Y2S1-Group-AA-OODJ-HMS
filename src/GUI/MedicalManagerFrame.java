@@ -77,7 +77,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private ImageIcon showPwdIcon = new ImageIcon("src/images/show_pwd.png");
     private ImageIcon hidePwdIcon = new ImageIcon("src/images/hide_pwd.png");
     private boolean showPassword = false;
-    private boolean labelClickable = false;
     
     //constructor
     public MedicalManagerFrame(String id) throws IOException {        
@@ -175,7 +174,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         leaveRequestObj.sortLeaveRequestTable(table_leave_request_list);
         //report
         TableLoader reportTableLoader = new TableLoader(FilePath.FINANCE.get(), table_transaction_list);
-        reportTableLoader.loadDataToTable(null, 0, 1, 2, 3, 4, 5);        
+        reportTableLoader.loadDataToTable(null, 0, 1, 2, 3, 4, 5);     
         
         //make the window focus panel instead of searchbar
         department_overview.requestFocusInWindow();
@@ -316,15 +315,10 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_edit_profile.setEnabled(!editable);
         btn_save_profile.setEnabled(editable);
         btn_cancel_profile_change.setEnabled(editable);
-        labelClickable = editable;
-        lb_profile_pic.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         if (editable) {
             tf_profile_name.requestFocusInWindow();
             tf_profile_name.setCaretPosition(tf_profile_name.getText().length());
-        }
-        if(!editable) {
-            lb_profile_pic.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
         }
     }
     
@@ -2505,7 +2499,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         jPanel25.setBackground(new java.awt.Color(235, 243, 248));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(235, 243, 248));
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Change Password", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -4944,7 +4938,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGap(207, 207, 207))
         );
 
-        report_container.addTab("Transaction", transaction);
+        report_container.addTab("Finance", transaction);
 
         hospital_metrics.setBackground(new java.awt.Color(202, 219, 231));
         hospital_metrics.setMinimumSize(new java.awt.Dimension(800, 620));
@@ -5699,11 +5693,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             System.out.println("Error: " + e.getMessage());
         }
         
-        //dateChooserMinimumDate();
+        
+        reportHandler.getTransactionTableSorter().setComparator(5, Comparator.comparing(
+            x -> LocalDate.parse(x.toString(), DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        ));
         reportHandler.getTransactionTableSorter().setSortKeys(Arrays.asList(new RowSorter.SortKey(5, SortOrder.DESCENDING)));
-        
-        
-        
+        table_transaction_list.setRowSorter(reportHandler.getTransactionTableSorter());
     }//GEN-LAST:event_lb_reportMouseClicked
 
     private void lb_profileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_profileMouseClicked
@@ -6456,7 +6451,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String biography = ta_biography.getText();
         
         try{
-            MedicalManager.updateProfile(currentManagerId, name, email, phoneNum, biography);            
+            boolean validInput = MedicalManager.updateProfile(currentManagerId, name, email, phoneNum, biography);
+            if (validInput == false) {
+                setProfileEditMode(true);
+                return;
+            }
             displayProfile();
             
         }catch(IOException e){
@@ -6467,6 +6466,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_cancel_profile_changeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_cancel_profile_changeActionPerformed
         setProfileEditMode(false);
+        try {
+            displayProfile();
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }//GEN-LAST:event_btn_cancel_profile_changeActionPerformed
 
     private void btn_change_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_change_passwordActionPerformed
@@ -6699,41 +6703,32 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cb_dpt_statusActionPerformed
 
     private void lb_profile_picMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_profile_picMouseClicked
-        lb_profile_pic.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (!labelClickable) {                    
-                    return;
+        JFileChooser fileChooser = new JFileChooser();
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
+        fileChooser.setFileFilter(filter);
+
+        int result = fileChooser.showOpenDialog(profile);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                File profileFolder = new File("src/images/profilePic");
+                if (!profileFolder.exists()) {
+                    profileFolder.mkdir();
                 }
-                
-                JFileChooser fileChooser = new JFileChooser();
-                FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
-                fileChooser.setFileFilter(filter);
 
-                int result = fileChooser.showOpenDialog(profile);
+                String filename = selectedFile.getName();
+                String extension = filename.substring(filename.lastIndexOf("."));
+                File destination = new File(profileFolder, currentManagerId + extension);
+                Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                if (result == JFileChooser.APPROVE_OPTION) {
-                    File selectedFile = fileChooser.getSelectedFile();
-                    try {
-                        File profileFolder = new File("src/images/profilePic");
-                        if (!profileFolder.exists()) {
-                            profileFolder.mkdir();
-                        }
-
-                        String filename = selectedFile.getName();
-                        String extension = filename.substring(filename.lastIndexOf("."));
-                        File destination = new File(profileFolder, currentManagerId + extension);
-                        Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
-
-                        ProfileHandler profileHandler = new ProfileHandler();
-                        profileHandler.uploadProfilePic(destination.getAbsolutePath(), lb_profile_pic);
-                        JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
-                    } catch (Exception ex) {
-                        System.out.println("Error: " + ex.getMessage());
-                    }
-                }
+                ProfileHandler profileHandler = new ProfileHandler();
+                profileHandler.uploadProfilePic(destination.getAbsolutePath(), lb_profile_pic);
+                JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
+            } catch (Exception ex) {
+                System.out.println("Error: " + ex.getMessage());
             }
-        });   
+        } 
     }//GEN-LAST:event_lb_profile_picMouseClicked
 
     private void btn_export_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_export_shiftActionPerformed

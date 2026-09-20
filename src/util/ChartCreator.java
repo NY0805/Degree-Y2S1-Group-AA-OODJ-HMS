@@ -98,7 +98,7 @@ public class ChartCreator {
         barplot.getRangeAxis().setLabelFont(new Font("Segoe UI", Font.BOLD, 12));
         
         //set y-axis into integer only
-        if (xAxisLabel.equals("Appointment Status") || xAxisLabel.equals("Request Type") || xAxisLabel.equals("Rating")) {
+        if (xAxisLabel.equals("Appointment Status") || xAxisLabel.equals("Request Type") || xAxisLabel.equals("Departments")) {
             NumberAxis yAxis = (NumberAxis) barplot.getRangeAxis();
             yAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
         }
@@ -191,7 +191,6 @@ public class ChartCreator {
         renderer.setBarPainter(new StandardBarPainter());
         renderer.setMaximumBarWidth(0.15); //width of bar
         renderer.setShadowVisible(false); //remove shadow
-        //renderer.setItemMargin(0.10); //grouped bars
         barplot.setRenderer(renderer);
 
         //display chart
@@ -230,6 +229,11 @@ public class ChartCreator {
         JFreeChart chart = ChartFactory.createLineChart(title, xAxisLabel, yAxisLabel, dataset, PlotOrientation.VERTICAL, hasSeries, false, false);
         CategoryPlot plot = chart.getCategoryPlot();
 
+        if (xAxisLabel.equals("Months")) {
+            NumberAxis yAxis = (NumberAxis) plot.getRangeAxis();
+            yAxis.setStandardTickUnits(NumberAxis.createIntegerTickUnits());
+        }
+        
         plot.setBackgroundPaint(Color.WHITE);
         plot.setOutlineVisible(false);
         plot.setRangeGridlinePaint(Color.LIGHT_GRAY);
