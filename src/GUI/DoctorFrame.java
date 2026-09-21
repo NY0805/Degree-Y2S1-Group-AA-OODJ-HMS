@@ -812,7 +812,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tableAppointmentList.setColumnSelectionAllowed(true);
+        tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.getTableHeader().setReorderingAllowed(false);
         tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2547,18 +2547,14 @@ public class DoctorFrame extends javax.swing.JFrame {
         String disp  = tfDisp.getText().trim();
         String rf    = tfRf.getText().trim();
   
-//        if(!allFieldsFilled("Vital Sign")){
-//                JOptionPane.showMessageDialog(null, "Please fill in all details!");
-//                return;
-//            }
-//        try{
-//            MedicalHistory.saveMedicalHistory(currentDoctorId, currentPatientId,tableVitalSigns, notes, rx, sig, disp, rf);
+        if(!allFieldsFilled("Vital Sign")){
+                JOptionPane.showMessageDialog(null, "Please fill in all details!");
+                return;
+            }
+        //            MedicalHistory.saveMedicalHistory(currentDoctorId, currentPatientId,tableVitalSigns, notes, rx, sig, disp, rf);
 //            JOptionPane.showMessageDialog(null, "Medical History saved successfully!");
-//            clearAllFields();
-//            cardLayout.show(card_layout_container, "Appointment");            
-//        }catch(IOException e){
-//            JOptionPane.showMessageDialog(null, "Failed to save medical history: " + e.getMessage());
-//        }
+    clearAllFields();
+    cardLayout.show(card_layout_container, "Appointment");
     }//GEN-LAST:event_jLabel15MouseClicked
 
     private void btn_edit_profileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_edit_profileActionPerformed
@@ -2746,7 +2742,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
             try {
-                new DoctorFrame("DT031").setVisible(true);
+                new DoctorFrame("DT032").setVisible(true);
             } catch (IOException ex) {
                 System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
