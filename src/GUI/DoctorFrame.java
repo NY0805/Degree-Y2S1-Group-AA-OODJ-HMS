@@ -37,6 +37,11 @@ import javax.swing.JLabel;
 import javax.swing.JTable;
 import model.LabReport;
 import handler.LeaveRequestHandler;
+import java.util.ArrayList;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.TableRowSorter;
+import util.FileManager;
 import util.Validator;
 
 /**
@@ -56,12 +61,14 @@ public class DoctorFrame extends javax.swing.JFrame {
     private String currentPatientId;
     private String currentPatientName;
     private String currentDoctorId;
-    private LocalTime currentShiftStart;
-    private LocalTime currentShiftEnd;
+    private String currentShiftStart;
+    
     private DoctorAvailabilityHandler slotHandler = new DoctorAvailabilityHandler();
     private static DoctorFrame instance;
     private CardLayout cardLayout;
     private VitalSign vitalSignPanel;
+    private ArrayList<String> shiftIds = new ArrayList<>();
+
     
     public DoctorFrame(String id) throws IOException {         
         initComponents();
@@ -111,9 +118,15 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         
         // Populate combo boxes
-        loadDoctorShift();
         displayProfile();
         loadLeaveRequest();
+        loadDoctorShifts(currentDoctorId);
+        
+        // Table sorter
+        setTableSorting();
+        
+        // Make content of table in the center
+        centerTableColumns(tableAppointmentList);
         
         
         setEditMode(false);
@@ -238,97 +251,115 @@ public class DoctorFrame extends javax.swing.JFrame {
         });
     }
 
-    // Populate cbShiftSelection with doctor's shifts
-    private void loadDoctorShift() {
-        try {
-            List<ShiftRoster> allShifts = slotHandler.loadAllShifts();
-            String doctorName = currentDoctor.getName();
+    private void loadDoctorShifts(String doctorId) {
+        cbShiftSelection.removeAllItems();
+        shiftIds.clear();
 
-            cbShiftSelection.removeAllItems();
-            for (ShiftRoster shift : allShifts) {
-                if (shift.getShiftDoctorAssigned().equals(doctorName)) {
-                    cbShiftSelection.addItem(shift.getShiftId() + " - " + shift.getshiftHours());
+        try {
+            ArrayList<String[]> records =
+                    FileManager.readFile(FilePath.SHIFT_ROSTER.get());
+
+            for (String[] record : records) {
+                if (record.length < 7) {
+                    continue;
+                }
+
+                String shiftId = record[0];
+                String shiftType = record[1];
+                String department = record[2];
+                String recordDoctorId = record[3];
+                String doctorAssigned = record[4];
+                String workingHours = record[5];
+                String scheduleDate = record[6];
+
+                if (recordDoctorId.equalsIgnoreCase(doctorId)) {
+
+                    String displayText = shiftId + " | " + shiftType + " | " + scheduleDate + " | " + workingHours;
+
+                    cbShiftSelection.addItem(displayText);
+                    shiftIds.add(shiftId);
                 }
             }
 
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error loading shifts: " + ex.getMessage());
-        }
-    }
-
-    // Parse the selected shift's working hours into currentShiftStart & currentShiftEnd
-    private void updateSelectedShiftTimes() {
-        String selectedDisplay = (String) cbShiftSelection.getSelectedItem();
-        if (selectedDisplay == null) return;
-
-        String selectedShiftId = selectedDisplay.split(" - ")[0].trim();
-
-        try {
-            List<ShiftRoster> allShifts = slotHandler.loadAllShifts();
-            String doctorName = currentDoctor.getName();
-
-            for (ShiftRoster shift : allShifts) {
-                if (shift.getShiftDoctorAssigned().equals(doctorName) &&
-                    shift.getShiftId().equals(selectedShiftId)) {
-                    LocalTime[] times = slotHandler.parseWorkingHours(shift.getshiftHours());
-                    currentShiftStart = times[0];
-                    currentShiftEnd = times[1];
-                    break;
-                }
+            if (cbShiftSelection.getItemCount() == 0) {
+                cbShiftSelection.addItem("No shift available");
             }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error parsing shift time: " + ex.getMessage());
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to load shift roster: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
     private void generateSlots() {
-        String selectedDisplay = (String) cbShiftSelection.getSelectedItem();
-        String durationStr = (String) cbSlotDuration.getSelectedItem();
-
-        if (selectedDisplay == null || durationStr == null) {
-            JOptionPane.showMessageDialog(this, "Please select a shift and duration.");
-            return;
-        }
-
-        String selectedShiftId = selectedDisplay.split(" - ")[0].trim();
-        int interval = Integer.parseInt(durationStr);
-
         try {
-            List<ShiftRoster> allShifts = slotHandler.loadAllShifts();
-            String doctorId = currentDoctor.getName();
-            ShiftRoster selectedShift = null;
+            int selectedIndex = cbShiftSelection.getSelectedIndex();
 
-            for (ShiftRoster shift : allShifts) {
-                if (shift.getShiftDoctorAssigned().equals(currentDoctor.getName()) &&
-                    shift.getShiftId().equals(selectedShiftId)) {
-                    selectedShift = shift;
+            if (selectedIndex == -1 || shiftIds.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Select a valid shift first.");
+                return;
+            }
+
+            String shiftId = shiftIds.get(selectedIndex);
+
+            String durationStr = (String) cbSlotDuration.getSelectedItem();
+            if (durationStr == null) {
+                JOptionPane.showMessageDialog(this, "Select duration.");
+                return;
+            }
+
+            int interval = Integer.parseInt(durationStr);
+
+            List<ShiftRoster> all = slotHandler.loadAllShifts();
+            ShiftRoster target = null;
+            for (ShiftRoster s : all) {
+                if (s.getShiftDoctorAssigned().equals(currentDoctor.getName()) 
+                    && s.getShiftId().equals(shiftId)) {
+                    target = s;
                     break;
                 }
             }
 
-            if (selectedShift == null) {
-                JOptionPane.showMessageDialog(this, "Shift not found.");
+            if (target == null) {
+                JOptionPane.showMessageDialog(this, "Shift not found in handler.");
                 return;
             }
 
-            if (slotHandler.slotsAlreadyExistForShift(selectedShift)) {
-                int confirm = JOptionPane.showConfirmDialog(this,
-                    "Slots already exist for this shift. Generate again anyway?",
-                    "Duplicate Warning", JOptionPane.YES_NO_OPTION);
-                if (confirm != JOptionPane.YES_OPTION) return;
-            }
-
-            List<SlotAvailability> slots = slotHandler.createSlotAvailability(selectedShift, interval);
+            List<SlotAvailability> slots = slotHandler.createSlotAvailability(target, interval);
             slotHandler.saveSlots(slots);
 
-            JOptionPane.showMessageDialog(this, slots.size() + " slots generated successfully!");
+            JOptionPane.showMessageDialog(this, "Success! Saved " + slots.size() + " slots.");
+            cbSlotDuration.setEnabled(false);
+            btnGenerateSlot.setEnabled(false);
 
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
         }
     }
+
+    private boolean checkExistSlots(ShiftRoster target) {
+        try {
+            List<SlotAvailability> allSlots = slotHandler.loadAllSlots(); 
+
+            for (SlotAvailability slot : allSlots) {
+                if (slot.getScheduleDate().equals(target.getShiftScheduleDate()) 
+                    && slot.getDoctorName().equals(target.getShiftDoctorAssigned())) {
+                    return true; 
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return false; 
+    }
     
-    //To ensure all data is filled for vital signs and prescription
+    //To ensure all data is filled
     private boolean allFieldsFilled(String section){
         switch(section){
             
@@ -359,7 +390,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }
 
-    
     private void clearAllFields() {
     // Clear Vital Sign input fields
     tfSystolic.setText("");
@@ -390,6 +420,27 @@ public class DoctorFrame extends javax.swing.JFrame {
         return tableRequestLeave;
     }
         
+    private void setTableSorting() {
+        DefaultTableModel model = (DefaultTableModel) tableAppointmentList.getModel();
+        TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(model);
+        tableAppointmentList.setRowSorter(sorter);
+
+        for (int i = 0; i < model.getColumnCount(); i++) {
+            sorter.setSortable(i, false);
+        }
+
+        sorter.setSortable(0, true); 
+        sorter.setSortable(6, true); 
+    }
+    
+    private void centerTableColumns(JTable table) {
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < table.getColumnCount(); i++) {
+            table.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -414,11 +465,9 @@ public class DoctorFrame extends javax.swing.JFrame {
         logo = new javax.swing.JLabel();
         card_layout_container = new javax.swing.JPanel();
         Appoinment = new javax.swing.JPanel();
-        appointment_search = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tableAppointmentList = new javax.swing.JTable();
-        jComboBox4 = new javax.swing.JComboBox<>();
         logVitals_notes = new javax.swing.JPanel();
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
@@ -749,7 +798,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Object.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
                 false, false, false, false, false, false, true
@@ -763,6 +812,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tableAppointmentList.setColumnSelectionAllowed(true);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.getTableHeader().setReorderingAllowed(false);
         tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -776,8 +826,6 @@ public class DoctorFrame extends javax.swing.JFrame {
             tableAppointmentList.getColumnModel().getColumn(6).setCellEditor(new DefaultCellEditor(new javax.swing.JComboBox<>(new String[]{"Pending","Completed","Cancelled"})));
         }
 
-        jComboBox4.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pending", "Completed" }));
-
         javax.swing.GroupLayout AppoinmentLayout = new javax.swing.GroupLayout(Appoinment);
         Appoinment.setLayout(AppoinmentLayout);
         AppoinmentLayout.setHorizontalGroup(
@@ -785,25 +833,17 @@ public class DoctorFrame extends javax.swing.JFrame {
             .addGroup(AppoinmentLayout.createSequentialGroup()
                 .addGap(39, 39, 39)
                 .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 691, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(AppoinmentLayout.createSequentialGroup()
-                        .addComponent(appointment_search, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(37, 37, 37)
-                        .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(70, Short.MAX_VALUE))
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         AppoinmentLayout.setVerticalGroup(
             AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(AppoinmentLayout.createSequentialGroup()
                 .addGap(32, 32, 32)
                 .addComponent(jLabel6)
-                .addGap(30, 30, 30)
-                .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(appointment_search, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 499, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(41, Short.MAX_VALUE))
         );
 
@@ -1994,6 +2034,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         btnGenerateSlot.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGenerateSlot.setFocusPainted(false);
         btnGenerateSlot.setPreferredSize(new java.awt.Dimension(130, 31));
+        btnGenerateSlot.addItemListener(this::btnGenerateSlotItemStateChanged);
         btnGenerateSlot.addActionListener(this::btnGenerateSlotActionPerformed);
 
         javax.swing.GroupLayout jPanel29Layout = new javax.swing.GroupLayout(jPanel29);
@@ -2529,7 +2570,51 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_save_profileActionPerformed
 
     private void cbShiftSelectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbShiftSelectionActionPerformed
-
+        try {
+            int selectedIndex = cbShiftSelection.getSelectedIndex();
+            
+            if (selectedIndex == -1 || shiftIds.isEmpty()) {
+                cbSlotDuration.setEnabled(false);
+                btnGenerateSlot.setEnabled(false);
+                return;
+            }
+            
+            String selectedShiftId = shiftIds.get(selectedIndex);
+            
+            List<ShiftRoster> all = slotHandler.loadAllShifts();
+            ShiftRoster target = null;
+            
+            for (ShiftRoster s : all) {
+                if (s.getShiftId().equals(selectedShiftId)) {
+                    target = s;
+                    break;
+                }
+            }
+            
+            if (target == null) {
+                cbSlotDuration.setEnabled(false);
+                btnGenerateSlot.setEnabled(false);
+                return;
+            }
+            
+            boolean isLeave = target.getShiftType().equalsIgnoreCase("Leave");
+            boolean slotsExist = checkExistSlots(target);
+            
+            if (isLeave) {
+                JOptionPane.showMessageDialog(this, "This is a Leave day. No slots can be generated.");
+                cbSlotDuration.setEnabled(false);
+                btnGenerateSlot.setEnabled(false);
+            } else if (slotsExist) {
+                JOptionPane.showMessageDialog(this, "Slots for this shift have already been generated.");
+                cbSlotDuration.setEnabled(false);
+                btnGenerateSlot.setEnabled(false);
+            } else {
+                cbSlotDuration.setEnabled(true);
+                btnGenerateSlot.setEnabled(true);
+            }
+        } catch (IOException ex) {
+            System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }//GEN-LAST:event_cbShiftSelectionActionPerformed
 
     private void btnGenerateSlotActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateSlotActionPerformed
@@ -2581,9 +2666,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void cbSlotDurationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbSlotDurationActionPerformed
-        cbSlotDuration.removeAllItems();
-        cbSlotDuration.addItem("15");
-        cbSlotDuration.addItem("30");
+
     }//GEN-LAST:event_cbSlotDurationActionPerformed
 
     private void tfEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfEmailActionPerformed
@@ -2630,9 +2713,14 @@ public class DoctorFrame extends javax.swing.JFrame {
                 } catch (IOException ex) {
                     System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }
-                }  
+                }
         }
     }//GEN-LAST:event_btn_edit_profileMouseClicked
+
+    private void btnGenerateSlotItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btnGenerateSlotItemStateChanged
+        if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
+        }
+    }//GEN-LAST:event_btnGenerateSlotItemStateChanged
 
     /**
      * @param args the command line arguments
@@ -2675,7 +2763,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JPanel Leave_Request;
     private javax.swing.JPanel MedicalHistory;
     private javax.swing.JScrollPane Profile;
-    private javax.swing.JTextField appointment_search;
     private javax.swing.JButton btnAddVitalSigns;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnGenerateSlot;
@@ -2690,7 +2777,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton5;
-    private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -2849,12 +2935,3 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JTextArea txtNotes;
     // End of variables declaration//GEN-END:variables
 }
-
-
-
-
-
-
-
-
-

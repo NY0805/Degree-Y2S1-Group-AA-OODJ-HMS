@@ -35,8 +35,8 @@ public class SlotAvailability {
     public String getSlotId() { return slotId; }
     public void setSlotId(String slotId) { this.slotId = slotId; }
 
-    public String getDoctorId() { return doctorName; }
-    public void setDoctorId(String doctorId) { this.doctorName = doctorId; }
+    public String getDoctorName() { return doctorName; }
+    public void setDoctorName(String doctorId) { this.doctorName = doctorId; }
 
     public String getDepartment() { return department; }
     public void setDepartment(String department) { this.department = department; }
