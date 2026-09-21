@@ -844,7 +844,7 @@ Department: Dermatology
 Slot Time: 18:30 - 19:00
 Schedule Date: 21/09/2026, Monday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL107
 Doctor Name: MICHAEL WONG
