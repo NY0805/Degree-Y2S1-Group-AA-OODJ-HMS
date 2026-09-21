@@ -226,26 +226,62 @@ public class Validator {
         return true;
     }
 
-    //    public static boolean validateSystolic(String systolic)throws IOException{
-//
-//    }
-//    
-//    public static boolean validateDiastolic(String diastolic)throws IOException{
-//        
-//    }
-//    
-//    public static boolean validateTemperature(String temperature)throws IOException{
-//        
-//    }
-//    
-//    public static boolean validateHeartRate(String heartRate)throws IOException{
-//        
-//    }
-//    
-//    public static boolean validateLeaveDays(int days)throws IOException{
-//        
-//    }
-//    
+    public static boolean validateSystolic(String systolic) {
+        if (systolic == null || systolic.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            int value = Integer.parseInt(systolic.trim());
+            return value >= 50 && value <= 250;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+    
+    public static boolean validateDiastolic(String diastolic) {
+        if (diastolic == null || diastolic.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            int value = Integer.parseInt(diastolic.trim());
+            return value >= 30 && value <= 150;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    public static boolean validateTemperature(String temperature) {
+        if (temperature == null || temperature.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            double value = Double.parseDouble(temperature.trim());
+            return value >= 30.0 && value <= 45.0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+    
+    public static boolean validateHeartRate(String heartRate) {
+        if (heartRate == null || heartRate.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            int value = Integer.parseInt(heartRate.trim());
+            return value >= 30 && value <= 250;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+    
+    public static boolean validateBloodPressure(String systolic, String diastolic) {
+        if (!validateSystolic(systolic) || !validateDiastolic(diastolic)) {
+            return false;
+        }
+        int sys = Integer.parseInt(systolic.trim());
+        int dia = Integer.parseInt(diastolic.trim());
+        return sys > dia;
+    }
     
     // Check existence
     public static boolean icExists(String icNum) throws IOException{

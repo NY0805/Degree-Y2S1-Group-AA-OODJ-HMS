@@ -1,35 +1,3 @@
-Slot ID: SL002
-Date: 2026-09-10
-Patient ID: PT002
-Patient Name: Jane Smith
-Start Time: 10:00 AM
-End Time: 10:15 AM
-Status: Completed
---------------------------------------------------
-Slot ID: SL003
-Date: 2026-09-10
-Patient ID: PT003
-Patient Name: Michael Lee
-Start Time: 11:00 AM
-End Time: 11:15 AM
-Status: Pending
---------------------------------------------------
-Slot ID: SL005
-Date: 2025-06-11
-Patient ID: PT005
-Patient Name: David Kim
-Start Time: 02:30 PM
-End Time: 2:45 AM
-Status: Pending
---------------------------------------------------
-Slot ID: SL006
-Date: 2026-09-08
-Patient ID: -
-Patient Name: -
-Start Time: 10:00 AM
-End Time: 10:15 AM
-Status: Completed
---------------------------------------------------
 Slot ID: SL007
 Date: 2026-09-15
 Patient ID: PA369
@@ -60,7 +28,7 @@ Patient ID: PA566
 Patient Name: BAE JOOHYUN
 Start Time: 04:45 PM
 End Time: 05:00 PM
-Status: Cancelled
+Status: Completed
 --------------------------------------------------
 Slot ID: SL001
 Date: 2026-09-21
