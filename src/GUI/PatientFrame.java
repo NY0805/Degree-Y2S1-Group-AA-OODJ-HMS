@@ -112,12 +112,14 @@ public class PatientFrame extends javax.swing.JFrame {
         todayCalendar.set(Calendar.MILLISECOND, 0);
         Date today = todayCalendar.getTime();
         
-        SpinnerDateModel dateModel = new SpinnerDateModel(today, today, null, Calendar.DAY_OF_MONTH);
+        SpinnerDateModel dateModel = new SpinnerDateModel(today, null, null, Calendar.DAY_OF_MONTH);
         
         spnAppointmentDate.setModel(dateModel);
         
         
         JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spnAppointmentDate, "yyyy-MM-dd");
+        dateEditor.getFormat().setLenient(false);
+        dateEditor.getTextField().setFocusLostBehavior(javax.swing.JFormattedTextField.PERSIST);
         spnAppointmentDate.setEditor(dateEditor);
         dateEditor.getTextField().setEditable(true);
         spnAppointmentDate.setEnabled(true);
@@ -2715,6 +2717,7 @@ public class PatientFrame extends javax.swing.JFrame {
             spnAppointmentDate.commitEdit();
         }catch(Exception e){
             JOptionPane.showMessageDialog(this, "Please enter a valid date.");
+            spnAppointmentDate.setValue(new Date());
             return;
         }
         
@@ -2735,6 +2738,7 @@ public class PatientFrame extends javax.swing.JFrame {
         
         if(selectedCalendar.before(todayCalendar)){
             JOptionPane.showMessageDialog(this, "Past dates cannot be selected.");
+            spnAppointmentDate.setValue(new Date());
             return;
         }
         
@@ -2746,6 +2750,8 @@ public class PatientFrame extends javax.swing.JFrame {
             displayAvailableSlots(slots);
             if(slots.isEmpty()){
                 JOptionPane.showMessageDialog(this, "No available slots found for the selected filters.");
+                spnAppointmentDate.setValue(new Date());
+                loadAllAvailableSlots();
             }
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to search available slots.", "Search Error", JOptionPane.ERROR_MESSAGE);
