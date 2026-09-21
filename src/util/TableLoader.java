@@ -195,4 +195,34 @@ public class TableLoader {
         }
         return new LocalDate[] {currentWeekStart, currentWeekEnd}; //return current week for initial load
     }
+
+    public void loadLeaveRequestToTable(String userId, int... selectedColumns) throws IOException {
+        ArrayList<String[]> dataList = readFile(filepath);
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.setRowCount(0);
+
+        for (String[] row : dataList) {
+
+            String[] applicant = row[1].split(" - ", 2);
+
+            String id = applicant[0].trim();
+            String name = applicant.length > 1
+                    ? applicant[1].trim()
+                    : "";
+
+            if (userId != null && !id.equalsIgnoreCase(userId)) {
+                continue;
+            }
+
+            String[] selectedRow = new String[selectedColumns.length];
+
+            for (int i = 0; i < selectedColumns.length; i++) {
+                if (selectedColumns[i] < row.length) {
+                    selectedRow[i] = row[selectedColumns[i]];
+                }
+            }
+
+            model.addRow(selectedRow);
+        }
+    }
 }

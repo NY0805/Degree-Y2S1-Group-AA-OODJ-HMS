@@ -22,3 +22,11 @@ Description: Family vacation planned in advance.
 Days: 5
 Status: Approved
 --------------------------------------------------
+Request ID: LR828
+Applicant: DT032 - MICHAEL WONG
+Leave Type: Medical
+Request Date: 21/09/2026
+Description: I am experiencing health issues and have been advised to take medical leave.
+Days: 3
+Status: Pending
+--------------------------------------------------

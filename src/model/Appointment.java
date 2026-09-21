@@ -15,15 +15,16 @@ import util.FileManager;
  */
 public class Appointment {
     
-    private String slotId, patientId, patientName, status;
+    private String slotId, doctorId, patientId, patientName, status;
     private LocalDateTime start_time;
     private LocalDateTime end_time;
     private static final String[] headers = {"Slot ID", "Date", "Patient ID","Patient Name", "Start Time", "End Time", "Status"};
     private static String appointmentFile = FilePath.APPOINTMENT.get();
     
     
-    public Appointment(String slotId, String patientId, String patientName, String status){
+    public Appointment(String slotId, String doctorId, String patientId, String patientName, String status){
         this.slotId = slotId;
+        this.doctorId = doctorId;
         this.patientId = patientId;
         this.patientName = patientName;
         this.status = status;
@@ -31,6 +32,7 @@ public class Appointment {
     
     // Getters
     public String getSlotId(){return slotId;}
+    public String getDoctorId(){return doctorId;}
     public String getPatientId(){return patientId;}
     public String getPatientName(){return patientName;}
     public String getStatus(){return status;}

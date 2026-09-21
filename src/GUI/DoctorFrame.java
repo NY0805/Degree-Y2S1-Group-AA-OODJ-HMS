@@ -99,9 +99,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         TableLoader appointmentTableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tableAppointmentList);
         appointmentTableLoader.loadDataToTable(currentDoctorId, 0, 1, 2, 3, 4, 5, 6);
         
-        String applicant = currentDoctorId + " - " + currentDoctor.getName().toUpperCase();
         TableLoader leaveRequestTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), tableRequestLeave);
-        leaveRequestTableLoader.loadDataToTable(applicant, 1, 0, 3, 2, 5, 6);
+        leaveRequestTableLoader.loadLeaveRequestToTable(currentDoctorId, 1, 0, 3, 2, 5, 6);
         
         
         //status of appointment list
@@ -2652,7 +2651,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     private void jTabbedPane1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabbedPane1MouseClicked
             TableLoader leaveRequestTableLoader = new TableLoader (FilePath.LEAVE_REQUEST.get(), tableRequestLeave);
         try { 
-            leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 4, 6);
+            leaveRequestTableLoader.loadLeaveRequestToTable(currentDoctorId, 0, 3, 2, 5, 4, 6);
         } catch (IOException ex) {
             System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
