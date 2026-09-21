@@ -2720,12 +2720,33 @@ public class PatientFrame extends javax.swing.JFrame {
         
                 
         Date selectedDate = (Date) spnAppointmentDate.getValue();
+        Calendar selectedCalendar = Calendar.getInstance();
+        selectedCalendar.setTime(selectedDate);
+        selectedCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        selectedCalendar.set(Calendar.MINUTE, 0);
+        selectedCalendar.set(Calendar.SECOND, 0);
+        selectedCalendar.set(Calendar.MILLISECOND, 0);
+
+        Calendar todayCalendar = Calendar.getInstance();
+        todayCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        todayCalendar.set(Calendar.MINUTE, 0);
+        todayCalendar.set(Calendar.SECOND, 0);
+        todayCalendar.set(Calendar.MILLISECOND, 0);
+        
+        if(selectedCalendar.before(todayCalendar)){
+            JOptionPane.showMessageDialog(this, "Past dates cannot be selected.");
+            return;
+        }
+        
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
         String formattedDate = formatter.format(selectedDate);
         
         try{
             ArrayList<String[]> slots = AppointmentHandler.searchAvailableSlots(selectedSpeciality, selectedDoctor, formattedDate);
             displayAvailableSlots(slots);
+            if(slots.isEmpty()){
+                JOptionPane.showMessageDialog(this, "No available slots found for the selected filters.");
+            }
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to search available slots.", "Search Error", JOptionPane.ERROR_MESSAGE);
         }
