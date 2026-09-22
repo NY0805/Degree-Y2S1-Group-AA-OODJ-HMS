@@ -19,3 +19,31 @@ Address: 43, Jalan Happy, Taman RV, 41200 Klang, Selangor
 Blood Type: A+
 Allergies: -
 --------------------------------------------------
+Patient ID: PA101
+Name: Kang Seulgi
+Emergency Number: +601254443333
+Address: 12, Jalan 45, Taman 78, 41200 Klang, Selangor.
+Blood Type: -
+Allergies: -
+--------------------------------------------------
+Patient ID: PA823
+Name: wendy shon
+Emergency Number: +60123654789
+Address: 21, Jalan 81, Taman RV, 41200 Klang, Selangor
+Blood Type: -
+Allergies: -
+--------------------------------------------------
+Patient ID: PA344
+Name: park sooyoung
+Emergency Number: +60169874325
+Address: 9, Jalan Happy 9, Taman RV, 41200 Klang, Selangor.
+Blood Type: -
+Allergies: -
+--------------------------------------------------
+Patient ID: PA206
+Name: Kim Yerim
+Emergency Number: +60119764823
+Address: 35, Jalan Happy 3, Taman RV, 41200 Klang, Selangor
+Blood Type: -
+Allergies: -
+--------------------------------------------------
