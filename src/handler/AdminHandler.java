@@ -198,6 +198,7 @@ public class AdminHandler {
     }
 
     // DELETION
+
     public boolean deleteUser(String userId) {
         boolean deleted = false;
         String role = null;
@@ -301,10 +302,10 @@ public class AdminHandler {
         return false;
     }
 
-    /** Permanently deletes an asset (complete CRUD). */
+    /** Permanently deletes an asset (complete CRUD). Frame displays the dialog. */
     public boolean deleteAsset(String assetId) throws IOException {
         if (!recordExistsIn(ASSETS_FILE, assetId)) return false;
-        FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, "Asset deleted.");
+        FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, null);
         return true;
     }
 
@@ -378,41 +379,32 @@ public class AdminHandler {
         return false;
     }
 
-    /** Rows for the history table: assignId, doctorId, doctorName, managerId, managerName, date, active? */
+    /**
+     * Rows for the history table: assignId, doctorId, doctorName, managerId, managerName, date, active?
+     * The latest assignment per doctor is tracked in a map keyed by doctor ID; a row displays as
+     * Active only if it is that doctor's most recent assignment AND doctor.txt still points to that
+     * manager — all other rows are historical (Ended). Unassignment makes every row Ended.
+     */
     public List<String[]> getAllAssignments() throws IOException {
         List<String[]> rows = new ArrayList<>();
         List<String[]> users = FileManager.readFile(USERS_FILE);
         List<String[]> doctors = FileManager.readFile(DOCTOR_FILE);
         List<String[]> assignments = FileManager.readFile(ASSIGNMENT_FILE);
 
-        // find the latest assignment row per doctor (only that one can be the active relationship)
-        String latestAssignId = null;
-        DateTimeFormatter df = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate latestDate = null;
+        // latest assignment row per doctor (dd/MM/yyyy zero-pads, so string compare = date compare)
+        java.util.Map<String, String[]> latestPerDoctor = new java.util.HashMap<>();
         for (String[] a : assignments) {
             if (a.length < 4) continue;
-            try {
-                LocalDate d = LocalDate.parse(a[3], df);
-                if (latestDate == null || d.isAfter(latestDate)) {
-                    // only compare rows for the same doctor
-                }
-            } catch (Exception ignored) { }
-        }
-        // simpler: latest per doctor, comparing only that doctor's rows
-        java.util.Map<String, String> latestPerDoctor = new java.util.HashMap<>();
-        for (String[] a : assignments) {
-            if (a.length < 4) continue;
-            String doc = a[1];
-            String prev = latestPerDoctor.get(doc);
-            if (prev == null || a[3].compareTo(prev) >= 0) {   // dd/MM/yyyy compares lexicographically per-day-part
-                latestPerDoctor.put(doc, a[0]);                 // store assign id of latest row
+            String[] prev = latestPerDoctor.get(a[1]);
+            if (prev == null || a[3].compareTo(prev[3]) >= 0) {
+                latestPerDoctor.put(a[1], a);
             }
         }
 
         for (String[] a : assignments) {
             if (a.length < 4) continue;
             String active = "-";
-            if (a[0].equals(latestPerDoctor.get(a[1]))) {
+            if (a[0].equals(latestPerDoctor.get(a[1])[0])) {
                 // this is the doctor's latest assignment — active only if doctor.txt still points at this manager
                 for (String[] d : doctors) {
                     if (d.length >= 6 && d[0].equalsIgnoreCase(a[1])) {
@@ -451,7 +443,7 @@ public class AdminHandler {
         FileManager.updateData(exists, BASE_FEE_ID, SETTINGS_HEADER,
                 new String[]{BASE_FEE_ID, String.format("%.2f", fee)}, SETTINGS_FILE, null, null);
     }
-    
+
     /** Super Admin only: changes an existing admin's access level in admin.txt. */
     public boolean updateAdminAccessLevel(String adminId, String accessLevel) throws IOException {
         for (String[] a : FileManager.readFile(ADMIN_FILE)) {
@@ -486,7 +478,7 @@ public class AdminHandler {
 
     public boolean deleteLabRequest(String labId) throws IOException {
         if (!recordExistsIn(LAB_FILE, labId)) return false;
-        FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, "Lab request deleted.");
+        FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, null);   // frame shows the dialog
         return true;
     }
 
@@ -575,7 +567,7 @@ public class AdminHandler {
     private static String nz(String s) {
         return (s == null || s.trim().isEmpty()) ? "-" : s.trim();
     }
-    
+
     /** Keeps the Name in the role-specific file in sync with users.txt after an update. */
     private void syncNameToRoleFile(String role, String userId, String name) {
         String path = roleFilePath(role);
