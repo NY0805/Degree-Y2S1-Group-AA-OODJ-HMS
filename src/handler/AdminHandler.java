@@ -383,14 +383,47 @@ public class AdminHandler {
         List<String[]> rows = new ArrayList<>();
         List<String[]> users = FileManager.readFile(USERS_FILE);
         List<String[]> doctors = FileManager.readFile(DOCTOR_FILE);
-        for (String[] a : FileManager.readFile(ASSIGNMENT_FILE)) {
-            if (a.length >= 4) {
-                String active = "-";
-                for (String[] d : doctors) {
-                    if (d.length >= 6 && d[0].equalsIgnoreCase(a[1])) { active = d[5].equalsIgnoreCase(a[2]) ? "Active" : "Ended"; break; }
+        List<String[]> assignments = FileManager.readFile(ASSIGNMENT_FILE);
+
+        // find the latest assignment row per doctor (only that one can be the active relationship)
+        String latestAssignId = null;
+        DateTimeFormatter df = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate latestDate = null;
+        for (String[] a : assignments) {
+            if (a.length < 4) continue;
+            try {
+                LocalDate d = LocalDate.parse(a[3], df);
+                if (latestDate == null || d.isAfter(latestDate)) {
+                    // only compare rows for the same doctor
                 }
-                rows.add(new String[]{ a[0], a[1], nameOf(users, a[1]), a[2], nameOf(users, a[2]), a[3], active });
+            } catch (Exception ignored) { }
+        }
+        // simpler: latest per doctor, comparing only that doctor's rows
+        java.util.Map<String, String> latestPerDoctor = new java.util.HashMap<>();
+        for (String[] a : assignments) {
+            if (a.length < 4) continue;
+            String doc = a[1];
+            String prev = latestPerDoctor.get(doc);
+            if (prev == null || a[3].compareTo(prev) >= 0) {   // dd/MM/yyyy compares lexicographically per-day-part
+                latestPerDoctor.put(doc, a[0]);                 // store assign id of latest row
             }
+        }
+
+        for (String[] a : assignments) {
+            if (a.length < 4) continue;
+            String active = "-";
+            if (a[0].equals(latestPerDoctor.get(a[1]))) {
+                // this is the doctor's latest assignment — active only if doctor.txt still points at this manager
+                for (String[] d : doctors) {
+                    if (d.length >= 6 && d[0].equalsIgnoreCase(a[1])) {
+                        active = d[5].equalsIgnoreCase(a[2]) ? "Active" : "Ended";
+                        break;
+                    }
+                }
+            } else {
+                active = "Ended";
+            }
+            rows.add(new String[]{ a[0], a[1], nameOf(users, a[1]), a[2], nameOf(users, a[2]), a[3], active });
         }
         return rows;
     }
