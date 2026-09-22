@@ -32,7 +32,9 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import javax.swing.table.DefaultTableModel;
+import model.FilePath;
 import model.MedicalHistory;
+import util.TableLoader;
 
 /**
  *
@@ -306,11 +308,8 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void displayAvailableSlots(ArrayList<String[]> slots){
-        DefaultTableModel tableModel = (DefaultTableModel) tblAvailableSlots.getModel();
-        tableModel.setRowCount(0);
-        for(String[] slot : slots){
-            tableModel.addRow(slot);
-        }
+        TableLoader tableLoader = new TableLoader(FilePath.SLOT_AVAILABILITY.get(), tblAvailableSlots);
+        tableLoader.loadDataToTable(slots);
     }
     
     private void loadAllAvailableSlots(){
@@ -326,11 +325,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private void loadPatientAppointments(){
         try{
             ArrayList<String[]> appointments = AppointmentHandler.getPatientAppointments(currentPatientId);
-            DefaultTableModel tableModel = (DefaultTableModel) tblAppointments.getModel();
-            tableModel.setRowCount(0);
-            for(String[] appointment : appointments){
-                tableModel.addRow(appointment);
-            }
+            TableLoader tableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tblAppointments);
+            tableLoader.loadDataToTable(appointments);
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load your appointments.", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -424,18 +420,22 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void displayMedicalHistory(ArrayList<MedicalHistory> histories) throws IOException{
-        DefaultTableModel tableModel = (DefaultTableModel) tblMedicalHistory.getModel();
-        tableModel.setRowCount(0);
+        ArrayList<String[]> historyRows = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-        
         for(MedicalHistory history : histories){
-            tableModel.addRow(new Object[]{
-                history.getHistoryId(),
+            String[] row = {
+                history.getHistoryId(), 
                 MedicalHistoryHandler.getDoctorName(history.getDoctorId()),
                 history.getDateTime().format(formatter),
                 history.getNotes()
-            });
+            };
+                    
+            historyRows.add(row);
         }
+        
+        TableLoader tableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tblMedicalHistory);
+        tableLoader.loadDataToTable(historyRows);
+            
     }
     
     private void loadTotalVisits(){

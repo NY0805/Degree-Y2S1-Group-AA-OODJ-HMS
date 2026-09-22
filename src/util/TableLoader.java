@@ -216,4 +216,13 @@ public class TableLoader {
             model.addRow(selectedRow);
         }
     }
+    
+    public void loadDataToTable(ArrayList<String[]> dataList){
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.setRowCount(0);
+        
+        for(String[] row : dataList){
+            model.addRow(row);
+        }
+    }
 }
