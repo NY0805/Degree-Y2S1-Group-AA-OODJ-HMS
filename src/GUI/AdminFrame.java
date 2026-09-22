@@ -25,6 +25,7 @@ import handler.ProfileHandler;
 import util.TextFormatter;
 import java.io.File;
 import handler.FinanceHandler;
+import util.SearchFunction;
 
 
 /**
@@ -39,7 +40,6 @@ public class AdminFrame extends javax.swing.JFrame {
     public static final int FRAME_HEIGHT = 620;
 
     private final AdminHandler adminHandler = new AdminHandler();
-    //private final FilterFunction userTableFilter = new FilterFunction();
     private TableRowSorter<DefaultTableModel> usersSorter;
     
     private String selectedUserId; //for update user data
@@ -52,7 +52,7 @@ public class AdminFrame extends javax.swing.JFrame {
         initComponents();
         
         this.currentAdminId = adminId;
-        currentAdmin = (Admin)LoginHandler.getUserData(adminId);  //use this to load profile(eg: currentAdmin.getName())
+        currentAdmin = (Admin)LoginHandler.getUserData(adminId);
         
         loadProfile();
         
@@ -76,15 +76,9 @@ public class AdminFrame extends javax.swing.JFrame {
         usersSorter = new TableRowSorter<>((DefaultTableModel) UsersTbl.getModel());
         UsersTbl.setRowSorter(usersSorter);
         FilterFunction.setSearchFilter(SearchTxt, usersSorter);
-        // live search: FilterFunction no longer self-wires, so attach the listener here (team pattern from MM frame)
-        SearchTxt.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-            private void search() {
-                FilterFunction.setSearchFilter(SearchTxt, usersSorter);
-            }
-            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { search(); }
-            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { search(); }
-            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { search(); }
-        });
+
+        SearchFunction.searchBarAutoSearch(SearchTxt, usersSorter);
+        
         FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); // col 2 = Role
         RoleFilterTxt.addActionListener(evt ->
             FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
