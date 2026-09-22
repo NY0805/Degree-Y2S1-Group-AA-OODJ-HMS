@@ -409,8 +409,8 @@ public class AdminHandler {
         return false;
     }
 
-        // LAB REPORT REQUESTS (doctor module creates; admin views/fulfils/deletes)
-    private static final String[] LAB_HEADER = {"Lab Request ID", "Patient ID", "Requested By", "Report Type", "Priority", "Remarks"};
+    // LAB REPORT REQUESTS (doctor module creates; admin views/fulfils/deletes)
+    private static final String[] LAB_HEADER = {"Lab Request ID", "Patient ID", "Requested By", "Report Type", "Priority", "Status", "Remarks"};
     private static final String LAB_FILE = FilePath.LAB_REQUEST.get();
 
     public List<String[]> getAllLabRequests() {
@@ -421,10 +421,10 @@ public class AdminHandler {
 
     /** Adds a lab request, or updates it if the ID already exists. */
     public boolean saveLabRequest(String labId, String patientId, String doctorId,
-                                  String reportType, String priority, String remarks) throws IOException {
+                                  String reportType, String priority, String status, String remarks) throws IOException {
         boolean exists = recordExistsIn(LAB_FILE, labId);
         FileManager.updateData(exists, labId, LAB_HEADER,
-                new String[]{labId, nz(patientId), nz(doctorId), nz(reportType), nz(priority), nz(remarks)},
+                new String[]{labId, nz(patientId), nz(doctorId), nz(reportType), nz(priority), nz(status), nz(remarks)},
                 LAB_FILE, null, null);
         return true;
     }
