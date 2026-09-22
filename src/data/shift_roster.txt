@@ -3,7 +3,7 @@ Shift Type: Morning
 Department: Dermatology
 Doctor ID: DT032
 Doctor Assigned: MICHAEL WONG
-Working Hours: 06:00 – 14:00
+Working Hours: 06:00 - 14:00
 Schedule Date: 16/09/2026, Wednesday
 --------------------------------------------------
 Shift ID: SR006
@@ -19,7 +19,7 @@ Shift Type: Afternoon
 Department: Cardiology
 Doctor ID: DT031
 Doctor Assigned: SARAH LIM
-Working Hours: 14:00 – 22:00
+Working Hours: 14:00 - 22:00
 Schedule Date: 21/09/2026, Monday
 --------------------------------------------------
 Shift ID: SR533
@@ -27,7 +27,7 @@ Shift Type: Afternoon
 Department: Cardiology
 Doctor ID: DT034
 Doctor Assigned: WINNIE
-Working Hours: 14:00 – 22:00
+Working Hours: 14:00 - 22:00
 Schedule Date: 20/09/2026, Sunday
 --------------------------------------------------
 Shift ID: SR959
@@ -35,15 +35,15 @@ Shift Type: Morning
 Department: Cardiology
 Doctor ID: DT031
 Doctor Assigned: SARAH LIM
-Working Hours: 06:00 – 14:00
-Schedule Date: 20/09/2026, Sunday
+Working Hours: 06:00 - 14:00
+Schedule Date: 19/09/2026, Saturday
 --------------------------------------------------
 Shift ID: SR208
 Shift Type: Morning
 Department: Dermatology
 Doctor ID: DT032
 Doctor Assigned: MICHAEL WONG
-Working Hours: 06:00 – 14:00
+Working Hours: 06:00 - 14:00
 Schedule Date: 20/09/2026, Sunday
 --------------------------------------------------
 Shift ID: SR754
@@ -59,7 +59,7 @@ Shift Type: Night
 Department: Cardiology
 Doctor ID: DT034
 Doctor Assigned: WINNIE
-Working Hours: 22:00 – 06:00
+Working Hours: 22:00 - 06:00
 Schedule Date: 21/09/2026, Monday
 --------------------------------------------------
 Shift ID: SR794
@@ -67,7 +67,7 @@ Shift Type: Afternoon
 Department: Dermatology
 Doctor ID: DT032
 Doctor Assigned: MICHAEL WONG
-Working Hours: 14:00 – 22:00
+Working Hours: 14:00 - 22:00
 Schedule Date: 21/09/2026, Monday
 --------------------------------------------------
 Shift ID: SR783
@@ -77,4 +77,28 @@ Doctor ID: DT032
 Doctor Assigned: MICHAEL WONG
 Working Hours: -
 Schedule Date: 24/09/2026, Thursday
+--------------------------------------------------
+Shift ID: SR871
+Shift Type: Night
+Department: Cardiology
+Doctor ID: DT031
+Doctor Assigned: SARAH LIM
+Working Hours: 22:00 - 06:00
+Schedule Date: 23/09/2026, Wednesday
+--------------------------------------------------
+Shift ID: SR114
+Shift Type: Morning
+Department: Cardiology
+Doctor ID: DT031
+Doctor Assigned: SARAH LIM
+Working Hours: 06:00 - 14:00
+Schedule Date: 23/09/2026, Wednesday
+--------------------------------------------------
+Shift ID: SR122
+Shift Type: Night
+Department: Cardiology
+Doctor ID: DT034
+Doctor Assigned: WINNIE
+Working Hours: 22:00 - 06:00
+Schedule Date: 22/09/2026, Tuesday
 --------------------------------------------------

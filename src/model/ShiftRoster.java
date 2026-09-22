@@ -87,7 +87,7 @@ public class ShiftRoster {
         return shiftDoctorAssigned;
     }
     
-    public String getshiftHours() {
+    public String getShiftHours() {
         return shiftHours;
     }
     
@@ -101,7 +101,7 @@ public class ShiftRoster {
     
     public String[] getData() {
         return new String[] {this.getShiftId(), this.getShiftType(), this.getShiftDepartment(), 
-            this.getShiftDoctorId(), this.getShiftDoctorAssigned(), this.getshiftHours(), this.getShiftScheduleDate()};
+            this.getShiftDoctorId(), this.getShiftDoctorAssigned(), this.getShiftHours(), this.getShiftScheduleDate()};
     }
         
     //setter
@@ -159,7 +159,7 @@ public class ShiftRoster {
     }
     
     //combobox settings
-    public void filterShiftDoctorComboBox(boolean isExport, JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
+    public void filterShiftDoctorComboBox(boolean isExport, boolean forShiftTable, JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         TreeSet<String> doctors = new TreeSet<>();
@@ -176,7 +176,11 @@ public class ShiftRoster {
             if (user[1].equals("Doctor") && user[9].equals("Active")) {
                 for (String[] doctorRow : doctorList) {
                     if (user[0].equals(doctorRow[0]) && !doctorRow[2].trim().equals("-") && doctorRow[5].equals(currentManagerId)) {
-                        doctors.add(doctorRow[0] + " - " + doctorRow[1]);
+                        if (forShiftTable) {
+                            doctors.add(doctorRow[1]);
+                        } else {
+                            doctors.add(doctorRow[0] + " - " + doctorRow[1]);
+                        }
                     }
                 }
             }

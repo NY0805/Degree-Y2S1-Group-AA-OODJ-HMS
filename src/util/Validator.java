@@ -367,8 +367,8 @@ public class Validator {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
 
         for (String[] row : dataList) {
-            //doctor ID, working hours
-            if (row[3].equals(shiftData[3]) && row[5].equals(shiftData[5])) {                
+            //doctor ID, working hours, scheduled date
+            if (row[3].equals(shiftData[3]) && row[5].equals(shiftData[5]) && row[6].equals(shiftData[6])) {                
                 return true;
             }
         }

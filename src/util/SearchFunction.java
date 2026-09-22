@@ -62,41 +62,17 @@ public class SearchFunction {
         int selectedRow = tableName.getSelectedRow();
         int selectedColumn = tableName.getSelectedColumn();
 
-        // No valid selection
+        // column 1 and 2 can't be selected
         if (selectedRow == -1 || selectedColumn < 2) {
             return null;
         }
 
-        // Get employee and department from the table
-        String employee = tableName.getValueAt(selectedRow, 0).toString();
-        String department = tableName.getValueAt(selectedRow, 1).toString();
+        Object objId = tableName.getValueAt(selectedRow, 9);
 
-        // Convert table column to day
-        String day = switch (selectedColumn) {
-            case 2 -> "Sunday";
-            case 3 -> "Monday";
-            case 4 -> "Tuesday";
-            case 5 -> "Wednesday";
-            case 6 -> "Thursday";
-            case 7 -> "Friday";
-            case 8 -> "Saturday";
-            default -> null;
-        };
-
-        ArrayList<String[]> dataList = readFile(filepath);
-
-        for (String[] row : dataList) {
-            String rowDepartment = row[2];
-            String rowEmployee = row[4];
-            String rowDay = row[6].split(", ")[1].trim();
-
-            if (rowEmployee.equals(employee) && rowDepartment.equals(department) && rowDay.equals(day)) {
-
-                id = row[0];
-                return searchDataById();
-            }
-        }
-
+        if (objId != null) {
+            id = objId.toString();
+            return searchDataById();
+        }        
         return null;
     }
     

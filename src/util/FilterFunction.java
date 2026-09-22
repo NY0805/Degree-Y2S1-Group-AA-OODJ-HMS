@@ -20,6 +20,7 @@ public class FilterFunction {
     private static RowFilter<DefaultTableModel, Object> searchFilter;
     private static RowFilter<DefaultTableModel, Object> comboFilter1;
     private static RowFilter<DefaultTableModel, Object> comboFilter2;
+    private static RowFilter<DefaultTableModel, Object> comboFilterShift;
 
     //search bar function
     public static void setSearchFilter(JTextField searchTextField, TableRowSorter<DefaultTableModel> tableSorter) {
@@ -61,6 +62,28 @@ public class FilterFunction {
 
         updateFilter(tableSorter);
     }
+    
+    //dropdown shift type filter
+    public static void setShiftTypeFilter(JComboBox comboboxFilter, TableRowSorter<DefaultTableModel> tableSorter) {
+
+        String selected = String.valueOf(comboboxFilter.getSelectedItem());
+
+        String filterValue = switch (selected) {
+            case "Morning" -> "06:00 - 14:00";
+            case "Afternoon" -> "14:00 - 22:00";
+            case "Night" -> "22:00 - 06:00";
+            case "Leave" -> "LEAVE";
+            default -> null;
+        };
+
+        if (filterValue == null) {
+            comboFilterShift = null;
+        } else {
+            comboFilterShift = RowFilter.regexFilter(Pattern.quote(filterValue));
+        }
+
+        updateFilter(tableSorter);
+    }
         
     //can filter within search or search within filter (combine search and filter)
     //no need call this function
@@ -76,6 +99,9 @@ public class FilterFunction {
         }
         if (comboFilter2 != null) {
             filters.add(comboFilter2);
+        }
+        if (comboFilterShift != null) {
+            filters.add(comboFilterShift);
         }
         
         if (filters.isEmpty()) {
