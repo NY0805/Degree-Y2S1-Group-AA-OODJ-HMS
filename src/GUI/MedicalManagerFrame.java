@@ -359,16 +359,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                             selectedShiftId = shiftRosterObj.getShiftId();
                             cb_shift_type1.setSelectedItem(shiftRosterObj.getShiftType());
-                            lb_working_hour1.setText(shiftRosterObj.getShiftHours());
+                            lb_working_hour1.setText(shiftRosterObj.getShiftHours().replace("–", "-"));
                             SimpleDateFormat scheduleDateFormat = new SimpleDateFormat("dd/MM/yyyy, EEEE");
                             Date scheduleDate = scheduleDateFormat.parse(shiftRosterObj.getShiftScheduleDate());                        
                             spinner_shift_schedule_date1.setValue(scheduleDate);
                             lb_modify_shift_department.setText(shiftRosterObj.getShiftDepartment());
-                            cb_modify_shift_doctor_assigned.setSelectedItem(shiftRosterObj.getShiftDoctorId() + " - " + shiftRosterObj.getShiftDoctorAssigned());        
-
-                            boolean dateBeforeToday = LocalDate.parse(shiftRosterObj.getShiftScheduleDate(), DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE")).isBefore(today);
-                            btn_save_modify_shift.setEnabled(!dateBeforeToday);
-                            btn_delete_shift.setEnabled(!dateBeforeToday);
+                            cb_modify_shift_doctor_assigned.setSelectedItem(shiftRosterObj.getShiftDoctorId() + " - " + shiftRosterObj.getShiftDoctorAssigned());
+                            
+                            boolean shiftStarted = Validator.validateShiftTypeTime(shiftRosterObj.getShiftScheduleDate(), shiftRosterObj.getShiftType());
+                            btn_save_modify_shift.setEnabled(shiftStarted);
+                            btn_delete_shift.setEnabled(shiftStarted);
                             
                             modify_shift_pane.setVisible(true);
                         }
@@ -5820,7 +5820,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_save_add_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_add_shiftActionPerformed
         String shiftId = IdGenerator.generateId("shiftRoster");
         String shiftType = cb_shift_type.getSelectedItem().toString();
-        String workingHours = lb_working_hour.getText();        
+        String workingHours = lb_working_hour.getText().replace("–", "-");        
         String shiftDepartment = lb_add_shift_department.getText();
         String doctorIdName = cb_add_shift_doctor_assigned.getSelectedItem().toString();
         if (doctorIdName.equals("Select Doctor")) {
@@ -6315,7 +6315,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_save_modify_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_modify_shiftActionPerformed
         String shiftType = cb_shift_type1.getSelectedItem().toString();
-        String workingHour = lb_working_hour1.getText();        
+        String workingHour = lb_working_hour1.getText().replace("–", "-");        
         String shiftDepartment = lb_modify_shift_department.getText();
         String shiftDoctorId = cb_modify_shift_doctor_assigned.getSelectedItem().toString().split("-")[0].trim();
         String shiftDoctorAssigned = cb_modify_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
@@ -6332,7 +6332,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 return;
         }
         
-        try {          
+        try {
             if (Validator.checkDuplicateShift(shiftData)) {
                 JOptionPane.showMessageDialog(null, shiftDoctorAssigned + " is currently unavailable for this shift. Please select another time.", "Failed", JOptionPane.ERROR_MESSAGE);
                 return;

@@ -79,12 +79,12 @@ Working Hours: -
 Schedule Date: 24/09/2026, Thursday
 --------------------------------------------------
 Shift ID: SR871
-Shift Type: Night
+Shift Type: Morning
 Department: Cardiology
 Doctor ID: DT031
 Doctor Assigned: SARAH LIM
-Working Hours: 22:00 - 06:00
-Schedule Date: 23/09/2026, Wednesday
+Working Hours: 06:00 - 14:00
+Schedule Date: 22/09/2026, Tuesday
 --------------------------------------------------
 Shift ID: SR114
 Shift Type: Morning
@@ -95,10 +95,10 @@ Working Hours: 06:00 - 14:00
 Schedule Date: 23/09/2026, Wednesday
 --------------------------------------------------
 Shift ID: SR122
-Shift Type: Night
+Shift Type: Morning
 Department: Cardiology
 Doctor ID: DT034
 Doctor Assigned: WINNIE
-Working Hours: 22:00 - 06:00
+Working Hours: 06:00 - 14:00
 Schedule Date: 22/09/2026, Tuesday
 --------------------------------------------------

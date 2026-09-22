@@ -6,6 +6,8 @@ package util;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -184,6 +186,28 @@ public class Validator {
             return false;
         }
         return true;
+    }
+    
+    public static boolean validateShiftTypeTime(String scheduledDate, String shiftType) {
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
+
+        LocalDate shiftDate = LocalDate.parse(scheduledDate, dateFormatter);
+
+        LocalTime shiftStartTime;
+
+        switch (shiftType) {
+            case "Morning" -> shiftStartTime = LocalTime.of(6, 0);
+
+            case "Afternoon" -> shiftStartTime = LocalTime.of(14, 0);
+
+            case "Night" -> shiftStartTime = LocalTime.of(22, 0);
+
+            default -> shiftStartTime = LocalTime.MIDNIGHT; //00:00
+        }
+        LocalDateTime shiftStart = LocalDateTime.of(shiftDate, shiftStartTime);
+        LocalDateTime now = LocalDateTime.now(); //get current time in yyyy-mm-dd HH:mm
+
+        return now.isBefore(shiftStart); //check whether current time is before shift start
     }
     
     public static boolean validateDepartment(String department){
@@ -365,14 +389,16 @@ public class Validator {
     
     public static boolean checkDuplicateShift(String[] shiftData) throws IOException {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
-
+        
         for (String[] row : dataList) {
+            if (row[0].equals(shiftData[0])) {
+                continue;
+            }
             //doctor ID, working hours, scheduled date
-            if (row[3].equals(shiftData[3]) && row[5].equals(shiftData[5]) && row[6].equals(shiftData[6])) {                
+            if (row[3].equals(shiftData[3]) && row[5].equals(shiftData[5]) && row[6].equals(shiftData[6])) {
                 return true;
             }
         }
-
         return false;
     }
 }
