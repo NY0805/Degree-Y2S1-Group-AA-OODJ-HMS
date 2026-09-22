@@ -305,7 +305,7 @@ public class AdminHandler {
     /** Permanently deletes an asset (complete CRUD). Frame displays the dialog. */
     public boolean deleteAsset(String assetId) throws IOException {
         if (!recordExistsIn(ASSETS_FILE, assetId)) return false;
-        FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, null);
+        FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, "Asset deleted.");
         return true;
     }
 
@@ -417,6 +417,8 @@ public class AdminHandler {
             }
             rows.add(new String[]{ a[0], a[1], nameOf(users, a[1]), a[2], nameOf(users, a[2]), a[3], active });
         }
+        
+        rows.sort((r1, r2) -> r2[5].compareTo(r1[5])); // newest first (dd/MM/yyyy string compare = date compare)
         return rows;
     }
 
@@ -478,7 +480,7 @@ public class AdminHandler {
 
     public boolean deleteLabRequest(String labId) throws IOException {
         if (!recordExistsIn(LAB_FILE, labId)) return false;
-        FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, null);   // frame shows the dialog
+        FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, "Lab request deleted.");
         return true;
     }
 
