@@ -78,21 +78,6 @@ public class AdminFrame extends javax.swing.JFrame {
         styleTable(tblLab);
         styleTable(ActivityLogTbl);
 
-        // assignment history: newest assignment at top (sort by Date Assigned, descending)
-        javax.swing.table.TableRowSorter<DefaultTableModel> assignSorter =
-                new javax.swing.table.TableRowSorter<>((DefaultTableModel) DoctorAssignmentTbl.getModel());
-        DoctorAssignmentTbl.setRowSorter(assignSorter);
-        assignSorter.setComparator(5, (d1, d2) -> {
-            try {
-                java.time.LocalDate a = java.time.LocalDate.parse(d1.toString(), java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                java.time.LocalDate b = java.time.LocalDate.parse(d2.toString(), java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                return b.compareTo(a); // reversed so ASCENDING renders newest-first
-            } catch (Exception e) {
-                return d1.toString().compareTo(d2.toString());
-            }
-        });
-        assignSorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(5, javax.swing.SortOrder.ASCENDING)));
-
         clearUserForm();
         
         SearchTxt.setText(""); // clear "Search" placeholder so the filter starts empty
@@ -2916,13 +2901,14 @@ public class AdminFrame extends javax.swing.JFrame {
         int viewRow = UsersTbl.getSelectedRow();
         if (viewRow == -1) return;
         int row = UsersTbl.convertRowIndexToModel(viewRow);
+        javax.swing.table.TableModel model = UsersTbl.getModel();   // MODEL, not the table
 
-        selectedUserId = UsersTbl.getValueAt(row, 0).toString();
-        UserFulNameTF.setText(UsersTbl.getValueAt(row, 1).toString());
-        RoleCB.setSelectedItem(UsersTbl.getValueAt(row, 2).toString());
-        UserContactTF.setText(UsersTbl.getValueAt(row, 3).toString());
-        UserEmailTF.setText(UsersTbl.getValueAt(row, 4).toString());
-        UserStatusTF.setSelectedItem(UsersTbl.getValueAt(row, 5).toString());
+        selectedUserId = model.getValueAt(row, 0).toString();
+        UserFulNameTF.setText(model.getValueAt(row, 1).toString());
+        RoleCB.setSelectedItem(model.getValueAt(row, 2).toString());
+        UserContactTF.setText(model.getValueAt(row, 3).toString());
+        UserEmailTF.setText(model.getValueAt(row, 4).toString());
+        UserStatusTF.setSelectedItem(model.getValueAt(row, 5).toString());
         UserPasswordTF.setText(""); // never show passwords; blank = keep current on Update
 
         // IC isn't a table column — read it from users.txt ([3]) into the read-only field
@@ -3176,15 +3162,16 @@ public class AdminFrame extends javax.swing.JFrame {
     private void DoctorAssignmentTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentTblMouseClicked
         int viewRow = DoctorAssignmentTbl.getSelectedRow();
         if (viewRow == -1) {
-            UnassignBtn.setEnabled(false);   // clicked empty space — no active assignment selected
+            UnassignBtn.setEnabled(false);
             return;
         }
         int row = DoctorAssignmentTbl.convertRowIndexToModel(viewRow);
-        AssignmentIdTF.setText(DoctorAssignmentTbl.getValueAt(row, 0).toString());
-        SelectDoctorCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 1) + " - " + DoctorAssignmentTbl.getValueAt(row, 2));
-        SelectManagerCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 3) + " - " + DoctorAssignmentTbl.getValueAt(row, 4));
-        DoctorAssignmentDateTF.setText(DoctorAssignmentTbl.getValueAt(row, 5).toString());
-        UnassignBtn.setEnabled("Active".equals(DoctorAssignmentTbl.getValueAt(row, 6)));
+        javax.swing.table.TableModel model = DoctorAssignmentTbl.getModel();   // read via MODEL from here on
+        AssignmentIdTF.setText(model.getValueAt(row, 0).toString());
+        SelectDoctorCB.setSelectedItem(model.getValueAt(row, 1) + " - " + model.getValueAt(row, 2));
+        SelectManagerCB.setSelectedItem(model.getValueAt(row, 3) + " - " + model.getValueAt(row, 4));
+        DoctorAssignmentDateTF.setText(model.getValueAt(row, 5).toString());
+        UnassignBtn.setEnabled("Active".equals(model.getValueAt(row, 6)));
     }//GEN-LAST:event_DoctorAssignmentTblMouseClicked
 
     private void ActivityLogTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ActivityLogTblMouseClicked
@@ -3454,7 +3441,6 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.deleteLabRequest(labId)) {
-                JOptionPane.showMessageDialog(this, "Lab request deleted.");
                 LabClearBtnActionPerformed(evt);
                 loadLabTable();
             } else {
@@ -3800,7 +3786,6 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.deleteAsset(id)) {
-                JOptionPane.showMessageDialog(this, "Asset deleted.");
                 AssetClearFormBtnActionPerformed(evt);
                 loadAssetTable();
                 refreshDashboardMetrics();
@@ -3845,13 +3830,14 @@ public class AdminFrame extends javax.swing.JFrame {
         int viewRow = tblLab.getSelectedRow();
         if (viewRow == -1) return;
         int row = tblLab.convertRowIndexToModel(viewRow);
-        LabIdTF.setText(tblLab.getValueAt(row, 0).toString());
-        LabPatientTF.setText(tblLab.getValueAt(row, 1).toString());
-        LabDoctorTF.setText(tblLab.getValueAt(row, 2).toString());
-        LabDateTF.setText(tblLab.getValueAt(row, 3).toString());        // Report Type
-        LabStatusCB.setSelectedItem(tblLab.getValueAt(row, 4).toString()); // Priority
-        cmbLabStatus.setSelectedItem(tblLab.getValueAt(row, 5).toString()); // Status
-        LabRemarkTF.setText(tblLab.getValueAt(row, 6).toString());
+        javax.swing.table.TableModel model = tblLab.getModel();           
+        LabIdTF.setText(model.getValueAt(row, 0).toString());
+        LabPatientTF.setText(model.getValueAt(row, 1).toString());
+        LabDoctorTF.setText(model.getValueAt(row, 2).toString());
+        LabDateTF.setText(model.getValueAt(row, 3).toString());        // Report Type
+        LabStatusCB.setSelectedItem(model.getValueAt(row, 4).toString()); // Priority
+        cmbLabStatus.setSelectedItem(model.getValueAt(row, 5).toString()); // Status
+        LabRemarkTF.setText(model.getValueAt(row, 6).toString());
     }//GEN-LAST:event_tblLabMouseClicked
 
     private void cmbAccessLevelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbAccessLevelActionPerformed
