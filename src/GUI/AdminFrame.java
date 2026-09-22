@@ -24,6 +24,9 @@ import handler.ProfileHandler;
 import util.TextFormatter;
 import java.io.File;
 import handler.FinanceHandler;
+import java.awt.Point;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import util.SearchFunction;
 
 
@@ -49,6 +52,17 @@ public class AdminFrame extends javax.swing.JFrame {
 
     public AdminFrame(String adminId) throws IOException {
         initComponents();
+        
+        setSize(FRAME_WIDTH, FRAME_HEIGHT);
+        setLocationRelativeTo(null);
+        //fix the position of JFrame
+        Point fixedLocation = getLocation();
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentMoved(ComponentEvent e) {
+                setLocation(fixedLocation);
+            }
+        });
         
         this.currentAdminId = adminId;
         currentAdmin = (Admin)LoginHandler.getUserData(adminId);
@@ -82,9 +96,6 @@ public class AdminFrame extends javax.swing.JFrame {
         RoleFilterTxt.addActionListener(evt ->
             FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
         
-        setSize(FRAME_WIDTH, FRAME_HEIGHT);
-        setLocationRelativeTo(null);
-
         // load saved profile photo so it persists across logins
         File savedPhoto = new File("src/images/profilePic/" + currentAdminId + ".jpg");
         if (savedPhoto.exists()) {

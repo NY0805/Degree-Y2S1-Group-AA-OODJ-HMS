@@ -15,6 +15,9 @@ import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Point;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
@@ -55,6 +58,17 @@ public class PatientFrame extends javax.swing.JFrame {
         //activate navigation tab
         this.navigationLabels = new JLabel[]{lblHome, lblAppointment, lblHistory, lblFeedback, lblProfile};
         
+        setLocationRelativeTo(null); // set the window to center
+        setSize(FRAME_WIDTH, FRAME_HEIGHT);
+        //fix the position of JFrame
+        Point fixedLocation = getLocation();
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentMoved(ComponentEvent e) {
+                setLocation(fixedLocation);
+            }
+        });
+        
         configureAppointmentDateSpinner();
         configureHistoryDateSpinners();
         
@@ -92,11 +106,10 @@ public class PatientFrame extends javax.swing.JFrame {
         loadLastVisits();
         loadLatestPrescription();
                 
-        setLocationRelativeTo(null); // set the window to center
         
         setEditMode(false);
         
-        setSize(FRAME_WIDTH, FRAME_HEIGHT);
+        
     }
     
     private void configureAppointmentDateSpinner(){
