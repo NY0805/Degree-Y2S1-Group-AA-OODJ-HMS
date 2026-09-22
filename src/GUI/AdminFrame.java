@@ -1506,15 +1506,18 @@ public class AdminFrame extends javax.swing.JFrame {
         jPanel8.setBackground(new java.awt.Color(202, 219, 231));
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
         jLabel9.setText("Assignment ID");
 
         AssignmentIdTF.setText("Asgn ID");
         AssignmentIdTF.addActionListener(this::AssignmentIdTFActionPerformed);
 
         jLabel24.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel24.setForeground(new java.awt.Color(0, 0, 0));
         jLabel24.setText("Select Doctor");
 
         jLabel25.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel25.setForeground(new java.awt.Color(0, 0, 0));
         jLabel25.setText("Select Manager");
 
         SelectManagerCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -1524,6 +1527,7 @@ public class AdminFrame extends javax.swing.JFrame {
         DoctorAssignmentDateTF.addActionListener(this::DoctorAssignmentDateTFActionPerformed);
 
         jLabel26.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel26.setForeground(new java.awt.Color(0, 0, 0));
         jLabel26.setText("Date");
 
         SelectDoctorCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
