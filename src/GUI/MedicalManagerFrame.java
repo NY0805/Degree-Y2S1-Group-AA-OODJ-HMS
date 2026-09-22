@@ -1252,7 +1252,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         add_shift_dialog.setResizable(false);
 
         add_shift.setBackground(new java.awt.Color(235, 243, 248));
-        add_shift.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(241, 241, 241), 1, true));
+        add_shift.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(102, 102, 102), null));
 
         btn_save_add_shift.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btn_save_add_shift.setText("Save");
@@ -1398,7 +1398,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         add_department_dialog.setUndecorated(true);
 
         department_details.setBackground(new java.awt.Color(235, 243, 248));
-        department_details.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 255, 255), new java.awt.Color(204, 204, 204)));
+        department_details.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(102, 102, 102), null));
         department_details.setMinimumSize(new java.awt.Dimension(655, 405));
         department_details.setPreferredSize(new java.awt.Dimension(655, 405));
 
@@ -1523,7 +1523,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(btn_back_add_dpt, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pn_dpt_details, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(12, Short.MAX_VALUE))
+                .addContainerGap(10, Short.MAX_VALUE))
         );
         department_detailsLayout.setVerticalGroup(
             department_detailsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2263,7 +2263,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         leave_approval_dialog.setUndecorated(true);
 
         leave_request_details.setBackground(new java.awt.Color(235, 243, 248));
-        leave_request_details.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(13, 59, 102), null));
+        leave_request_details.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(102, 102, 102), null));
         leave_request_details.setMinimumSize(new java.awt.Dimension(592, 361));
         leave_request_details.setPreferredSize(new java.awt.Dimension(592, 361));
 
@@ -2439,6 +2439,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         change_password_dialog.setUndecorated(true);
 
         jPanel25.setBackground(new java.awt.Color(235, 243, 248));
+        jPanel25.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(102, 102, 102), null));
 
         jPanel1.setBackground(new java.awt.Color(235, 243, 248));
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Change Password", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
@@ -2576,6 +2577,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         export_shift_dialog.setUndecorated(true);
 
         jPanel18.setBackground(new java.awt.Color(235, 243, 248));
+        jPanel18.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(102, 102, 102), null));
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(31, 78, 121));
@@ -2679,7 +2681,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         export_shift_dialog.getContentPane().setLayout(export_shift_dialogLayout);
         export_shift_dialogLayout.setHorizontalGroup(
             export_shift_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 425, Short.MAX_VALUE)
             .addGroup(export_shift_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(export_shift_dialogLayout.createSequentialGroup()
                     .addGap(0, 0, Short.MAX_VALUE)
@@ -2688,7 +2690,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         );
         export_shift_dialogLayout.setVerticalGroup(
             export_shift_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGap(0, 320, Short.MAX_VALUE)
             .addGroup(export_shift_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(export_shift_dialogLayout.createSequentialGroup()
                     .addGap(0, 0, Short.MAX_VALUE)
@@ -2700,6 +2702,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         export_report_dialog.setUndecorated(true);
 
         jPanel22.setBackground(new java.awt.Color(235, 243, 248));
+        jPanel22.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(102, 102, 102), null));
 
         jLabel51.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         jLabel51.setForeground(new java.awt.Color(31, 78, 121));
@@ -2784,6 +2787,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         add_doctor_to_department_dialog.setUndecorated(true);
 
         jPanel23.setBackground(new java.awt.Color(235, 243, 248));
+        jPanel23.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, null, java.awt.Color.lightGray, new java.awt.Color(102, 102, 102), null));
 
         btn_cancel_add_doctor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btn_cancel_add_doctor.setText("Cancel");
@@ -2799,6 +2803,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
         jScrollPane3.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
 
+        pn_add_doctor_checkbox.setBackground(new java.awt.Color(255, 255, 255));
+        pn_add_doctor_checkbox.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         pn_add_doctor_checkbox.setLayout(new javax.swing.BoxLayout(pn_add_doctor_checkbox, javax.swing.BoxLayout.Y_AXIS));
 
         jCheckBox2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -2829,7 +2835,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     .addGroup(jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(lb_add_doctor_department, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(23, Short.MAX_VALUE))
         );
         jPanel23Layout.setVerticalGroup(
             jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2842,7 +2848,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 .addGroup(jPanel23Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_cancel_add_doctor)
                     .addComponent(btn_confirm_add_doctor))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(18, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout add_doctor_to_department_dialogLayout = new javax.swing.GroupLayout(add_doctor_to_department_dialog.getContentPane());

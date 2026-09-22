@@ -21,7 +21,7 @@ Manager ID: -
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
-Department: DP798
+Department: -
 Biography: -
 Qualifications: -
 Manager ID: MA001
