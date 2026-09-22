@@ -33,8 +33,7 @@ public class TableLoader {
     //int... selectedCOlumns = int[] selectedColumns
     //int... can directly write integer as parameters, while int[] need to declare new int[]
     //GENERAL
-    //userRole can be null, just use to load appointment table and leave request table
-    public void loadDataToTable(String userRole, int... selectedColumns) throws IOException {
+    public void loadDataToTable(String userRole, int... selectedColumns) throws IOException {  //userRole can be null
         ArrayList<String[]> dataList = readFile(filepath);
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0); // remove all existing row
