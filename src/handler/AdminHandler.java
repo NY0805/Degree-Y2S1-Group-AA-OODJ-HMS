@@ -418,7 +418,8 @@ public class AdminHandler {
             rows.add(new String[]{ a[0], a[1], nameOf(users, a[1]), a[2], nameOf(users, a[2]), a[3], active });
         }
         
-        rows.sort((r1, r2) -> r2[5].compareTo(r1[5])); // newest first (dd/MM/yyyy string compare = date compare)
+        // file order is chronological (records append); reversed = newest first
+        java.util.Collections.reverse(rows);
         return rows;
     }
 
