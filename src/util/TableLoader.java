@@ -32,8 +32,8 @@ public class TableLoader {
     
     //int... selectedCOlumns = int[] selectedColumns
     //int... can directly write integer as parameters, while int[] need to declare new int[]
-    //GENERAL
     //userRole can be null, just use in appointment table and leave request table
+    //GENERAL
     public void loadDataToTable(String userRole, int... selectedColumns) throws IOException { 
         ArrayList<String[]> dataList = readFile(filepath);
         DefaultTableModel model = (DefaultTableModel) table.getModel();
@@ -140,7 +140,7 @@ public class TableLoader {
         model.setRowCount(0);
         
         for (String[] shift : shiftRosterList) {
-            
+            //System.out.println(shift[5]);
             String employee = shift[4];
 
             if (!doctorAssigned.contains(employee)) {
@@ -157,6 +157,7 @@ public class TableLoader {
             String id = shift[0];
             String department = shift[2];
             String hours;
+            
             if (shift[5].equals("-")) {
                 hours = "LEAVE";
             } else {
@@ -164,19 +165,8 @@ public class TableLoader {
             }
             String day = shift[6].split(", ")[1].trim();
 
-            int row = -1;  //no row found
-            for (int i = 0; i < model.getRowCount(); i++) {
-                
-                if (model.getValueAt(i, 0).equals(employee) && model.getValueAt(i, 1).equals(department)) {
-                    row = i;
-                    break;
-                }
-            }
-
-            if (row == -1) {
-                model.addRow(new String[]{employee, department, "", "", "", "", "", "", "", id});
-                row = model.getRowCount() - 1; //after added a row, get the last row count for append purpose
-            }
+            int row = model.getRowCount();
+            model.addRow(new String[]{employee, department, "", "", "", "", "", "", "", id});
             
             //convert day into column index
             int getDay = switch (day) {
@@ -224,6 +214,15 @@ public class TableLoader {
             }
 
             model.addRow(selectedRow);
+        }
+    }
+    
+    public void loadDataToTable(ArrayList<String[]> dataList){
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.setRowCount(0);
+        
+        for(String[] row : dataList){
+            model.addRow(row);
         }
     }
 }

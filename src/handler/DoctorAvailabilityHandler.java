@@ -66,7 +66,7 @@ public class DoctorAvailabilityHandler {
     public List<SlotAvailability> createSlotAvailability(ShiftRoster shift, int intervalMinutes) throws IOException {
         List<SlotAvailability> slotList = new ArrayList<>();
 
-        LocalTime[] times = parseWorkingHours(shift.getshiftHours());
+        LocalTime[] times = parseWorkingHours(shift.getShiftHours());
         List<String> slotTimes = generateSlotTimes(times[0], times[1], intervalMinutes);
 
         int nextId = getNextSlotIdNumber();

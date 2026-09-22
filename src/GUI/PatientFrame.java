@@ -15,6 +15,9 @@ import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Point;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
@@ -29,7 +32,9 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import javax.swing.table.DefaultTableModel;
+import model.FilePath;
 import model.MedicalHistory;
+import util.TableLoader;
 
 /**
  *
@@ -45,6 +50,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private Patient currentPatient;
     private String currentPatientId;
     private ArrayList<String[]> historyDoctors = new ArrayList<>();
+    private ArrayList<String[]> feedbackAppointments = new ArrayList<>();
+    private ArrayList<String[]> clinicVisits = new ArrayList<>();
     
     private JLabel[] navigationLabels;
 
@@ -54,6 +61,17 @@ public class PatientFrame extends javax.swing.JFrame {
         this.currentPatientId = patientId;
         //activate navigation tab
         this.navigationLabels = new JLabel[]{lblHome, lblAppointment, lblHistory, lblFeedback, lblProfile};
+        
+        setLocationRelativeTo(null); // set the window to center
+        setSize(FRAME_WIDTH, FRAME_HEIGHT);
+        //fix the position of JFrame
+        Point fixedLocation = getLocation();
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentMoved(ComponentEvent e) {
+                setLocation(fixedLocation);
+            }
+        });
         
         configureAppointmentDateSpinner();
         configureHistoryDateSpinners();
@@ -91,16 +109,11 @@ public class PatientFrame extends javax.swing.JFrame {
         loadTotalVisits();
         loadLastVisits();
         loadLatestPrescription();
-        
-        // set window icon
-//        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-//        setIconImage(icon.getImage());
-        
-        setLocationRelativeTo(null); // set the window to center
+                
         
         setEditMode(false);
         
-        setSize(FRAME_WIDTH, FRAME_HEIGHT);
+        
     }
     
     private void configureAppointmentDateSpinner(){
@@ -217,12 +230,13 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadFeedbackAppointments(){
         try{
-            ArrayList<String[]> appointments = FeedbackHandler.getCompletedAppointments(currentPatientId);
+            feedbackAppointments = FeedbackHandler.getCompletedAppointments(currentPatientId);
             cmbAppointment.removeAllItems();
             cmbAppointment.addItem("Select Appointment");
             
-            for(String[] appointment : appointments){
-                cmbAppointment.addItem(appointment[0]);
+            for(String[] appointment : feedbackAppointments){
+                String appointmentDetails = appointment[1] + " | " + appointment[4] + " - " + appointment[5];
+                cmbAppointment.addItem(appointmentDetails);
             }
             
         }catch(IOException e){
@@ -251,11 +265,12 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadClinicVisits(){
         try{
-            ArrayList<String[]> visits = FeedbackHandler.getCompletedClinicVisits(currentPatientId);
+            clinicVisits = FeedbackHandler.getCompletedClinicVisits(currentPatientId);
             cmbClinicVisit.removeAllItems();
             cmbClinicVisit.addItem("Select Visit");
-            for(String[] visit : visits){
-                cmbClinicVisit.addItem(visit[0]);
+            for(String[] visit : clinicVisits){
+                String visitDetails = visit[1] + " | " + visit[4] + " - " + visit[5];
+                cmbClinicVisit.addItem(visitDetails);
             }
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load completed clinic visits.", "Loading Error", JOptionPane.ERROR_MESSAGE);
@@ -297,11 +312,8 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void displayAvailableSlots(ArrayList<String[]> slots){
-        DefaultTableModel tableModel = (DefaultTableModel) tblAvailableSlots.getModel();
-        tableModel.setRowCount(0);
-        for(String[] slot : slots){
-            tableModel.addRow(slot);
-        }
+        TableLoader tableLoader = new TableLoader(FilePath.SLOT_AVAILABILITY.get(), tblAvailableSlots);
+        tableLoader.loadDataToTable(slots);
     }
     
     private void loadAllAvailableSlots(){
@@ -317,11 +329,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private void loadPatientAppointments(){
         try{
             ArrayList<String[]> appointments = AppointmentHandler.getPatientAppointments(currentPatientId);
-            DefaultTableModel tableModel = (DefaultTableModel) tblAppointments.getModel();
-            tableModel.setRowCount(0);
-            for(String[] appointment : appointments){
-                tableModel.addRow(appointment);
-            }
+            TableLoader tableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tblAppointments);
+            tableLoader.loadDataToTable(appointments);
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load your appointments.", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -415,18 +424,38 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void displayMedicalHistory(ArrayList<MedicalHistory> histories) throws IOException{
-        DefaultTableModel tableModel = (DefaultTableModel) tblMedicalHistory.getModel();
-        tableModel.setRowCount(0);
+        ArrayList<String[]> historyRows = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-        
         for(MedicalHistory history : histories){
-            tableModel.addRow(new Object[]{
-                history.getHistoryId(),
+            String[] row = {
+                history.getHistoryId(), 
                 MedicalHistoryHandler.getDoctorName(history.getDoctorId()),
                 history.getDateTime().format(formatter),
                 history.getNotes()
-            });
+            };
+                    
+            historyRows.add(row);
         }
+        
+        TableLoader tableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tblMedicalHistory);
+        tableLoader.loadDataToTable(historyRows);
+            
+    }
+    
+    private void clearMedicalHistoryDetails(){
+        tblMedicalHistory.clearSelection();
+        lblHistoryId.setText("-");
+        lblDoctor.setText("-");
+        lblDate.setText("-");
+        lblBloodPressure.setText("-");
+        lblTemperature.setText("-");
+        lblHeartRate.setText("-");
+        txtNotes.setText("");
+        txtNotes.setCaretPosition(0);
+        lblRx.setText("-");
+        lblSig.setText("-");
+        lblDisp.setText("-");
+        lblRefill.setText("-"); 
     }
     
     private void loadTotalVisits(){
@@ -2561,15 +2590,16 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCompleteProfileActionPerformed
 
     private void cmbAppointmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbAppointmentActionPerformed
-        String selectedAppointment = (String) cmbAppointment.getSelectedItem();
-        
-        if(selectedAppointment == null || selectedAppointment.equals("Select Appointment")){
+        int selectedIndex = cmbAppointment.getSelectedIndex();
+        if(selectedIndex <= 0){
             lblDoctorFeedback.setText("-");
             return;
         }
         
+        String appointmentId = feedbackAppointments.get(selectedIndex -1)[0];
+        
         try{
-            String doctorName = FeedbackHandler.getDoctorNameByAppointment(selectedAppointment);
+            String doctorName = FeedbackHandler.getDoctorNameByAppointment(appointmentId);
             if(doctorName == null){
                 lblDoctorFeedback.setText("Unavailable");
             }else{
@@ -2581,12 +2611,11 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbAppointmentActionPerformed
 
     private void btnSubmitDocFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitDocFeedbackActionPerformed
-        String appointmentId = (String) cmbAppointment.getSelectedItem();
-        
-        if(appointmentId == null ||appointmentId.equals("Select Appointment")){
-            JOptionPane.showMessageDialog(this, "Please select an appointment.");
-            return;
+        int selectedIndex = cmbAppointment.getSelectedIndex();
+        if(selectedIndex <= 0){
+            JOptionPane.showMessageDialog(this, "Please select an appointment");
         }
+        String appointmentId = feedbackAppointments.get(selectedIndex -1)[0];
         
         if(cmbDoctorRating.getSelectedIndex() == 0){
             JOptionPane.showMessageDialog(this, "Please select a rating.");
@@ -2632,35 +2661,25 @@ public class PatientFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnGiveFeedbackActionPerformed
 
     private void cmbClinicVisitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbClinicVisitActionPerformed
-        String appointmentId = (String) cmbClinicVisit.getSelectedItem();
-        if(appointmentId == null || appointmentId.equals("Select Visit")){
+        int selectedIndex = cmbClinicVisit.getSelectedIndex();
+        if(selectedIndex <= 0){
             lblClinic.setText("-");
             return;
         }
         
-        try{
-            String[] appointment = FeedbackHandler.getAppointmentById(appointmentId);
-            
-            if(appointment == null || appointment.length <7){
-                lblClinic.setText("Visit details unavailable.");
-                return;
-            }
-            
-            String date = appointment[1];
-            String time = appointment[4] + " - " + appointment[5];
-            
-            lblClinic.setText("Date: " + date + " | Time: " + time);
-        }catch(IOException e){
-            lblClinic.setText("Unable to load visit details.");
-        }
+        String[] appointment = clinicVisits.get(selectedIndex - 1);
+        String date = appointment[1];
+        String time = appointment[4] + "-" + appointment[5];
+        lblClinic.setText("Date: " + date + " | Time: " + time);
     }//GEN-LAST:event_cmbClinicVisitActionPerformed
 
     private void btnSubmitClinicFeedbackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitClinicFeedbackActionPerformed
-        String appointmentId = (String) cmbClinicVisit.getSelectedItem();
-        if(appointmentId == null || appointmentId.equals("Select Visit")){
+        int selectedIndex = cmbClinicVisit.getSelectedIndex();
+        if(selectedIndex <= 0){
             JOptionPane.showMessageDialog(this, "Please select a completed visit.");
             return;
         }
+        String appointmentId = clinicVisits.get(selectedIndex -1)[0];
         
         if(cmbClinicRating.getSelectedIndex() == 0){
             JOptionPane.showMessageDialog(this, "Please select a rating.");
@@ -2869,6 +2888,7 @@ public class PatientFrame extends javax.swing.JFrame {
             );
             
             displayMedicalHistory(results);
+            clearMedicalHistoryDetails();
             
             if(results.isEmpty()){
                 JOptionPane.showMessageDialog(this, "No medical history found.");
@@ -2888,24 +2908,8 @@ public class PatientFrame extends javax.swing.JFrame {
             cmbDoctorMH.setSelectedIndex(0);
         }
         
-        tblMedicalHistory.clearSelection();
         loadMedicalHistory();
-        
-        lblHistoryId.setText("-");
-        lblDoctor.setText("-");
-        lblDate.setText("-");
-        
-        lblBloodPressure.setText("-");
-        lblTemperature.setText("-");
-        lblHeartRate.setText("-");
-
-        txtNotes.setText("");
-        txtNotes.setCaretPosition(0);
-
-        lblRx.setText("-");
-        lblSig.setText("-");
-        lblDisp.setText("-");
-        lblRefill.setText("-");
+        clearMedicalHistoryDetails();
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void lb_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logoutMouseClicked
