@@ -112,12 +112,14 @@ public class PatientFrame extends javax.swing.JFrame {
         todayCalendar.set(Calendar.MILLISECOND, 0);
         Date today = todayCalendar.getTime();
         
-        SpinnerDateModel dateModel = new SpinnerDateModel(today, today, null, Calendar.DAY_OF_MONTH);
+        SpinnerDateModel dateModel = new SpinnerDateModel(today, null, null, Calendar.DAY_OF_MONTH);
         
         spnAppointmentDate.setModel(dateModel);
         
         
         JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spnAppointmentDate, "yyyy-MM-dd");
+        dateEditor.getFormat().setLenient(false);
+        dateEditor.getTextField().setFocusLostBehavior(javax.swing.JFormattedTextField.PERSIST);
         spnAppointmentDate.setEditor(dateEditor);
         dateEditor.getTextField().setEditable(true);
         spnAppointmentDate.setEnabled(true);
@@ -372,14 +374,20 @@ public class PatientFrame extends javax.swing.JFrame {
                 )
         );
 
-    JSpinner.DateEditor fromEditor = new JSpinner.DateEditor(spnFromDate, "yyyy-MM-dd");
-    JSpinner.DateEditor toEditor = new JSpinner.DateEditor(spnToDate, "yyyy-MM-dd");
+        JSpinner.DateEditor fromEditor = new JSpinner.DateEditor(spnFromDate, "yyyy-MM-dd");
+        JSpinner.DateEditor toEditor = new JSpinner.DateEditor(spnToDate, "yyyy-MM-dd");
 
-    spnFromDate.setEditor(fromEditor);
-    spnToDate.setEditor(toEditor);
+        fromEditor.getFormat().setLenient(false);
+        toEditor.getFormat().setLenient(false);
 
-    fromEditor.getTextField().setEditable(true);
-    toEditor.getTextField().setEditable(true);
+        fromEditor.getTextField().setFocusLostBehavior(javax.swing.JFormattedTextField.PERSIST);
+        toEditor.getTextField().setFocusLostBehavior(javax.swing.JFormattedTextField.PERSIST);
+
+        spnFromDate.setEditor(fromEditor);
+        spnToDate.setEditor(toEditor);
+
+        fromEditor.getTextField().setEditable(true);
+        toEditor.getTextField().setEditable(true);
     }
     
     private void loadMedicalHistory(){
@@ -683,10 +691,8 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel32.setText("New Password:");
 
         txtOldPassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtOldPassword.setForeground(new java.awt.Color(0, 0, 0));
 
         txtNewPassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        txtNewPassword.setForeground(new java.awt.Color(0, 0, 0));
 
         btnSavePassword.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnSavePassword.setText("Save");
@@ -1025,7 +1031,6 @@ public class PatientFrame extends javax.swing.JFrame {
 
         home.add(pnlUpcomingAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 760, 120));
 
-        btnViewPrescription.setBackground(new java.awt.Color(255, 255, 255));
         btnViewPrescription.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnViewPrescription.setForeground(new java.awt.Color(0, 102, 153));
         btnViewPrescription.setText("View Prescription");
@@ -1034,7 +1039,6 @@ public class PatientFrame extends javax.swing.JFrame {
         btnViewPrescription.addActionListener(this::btnViewPrescriptionActionPerformed);
         home.add(btnViewPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 90, 138, -1));
 
-        btnBookAppointment.setBackground(new java.awt.Color(255, 255, 255));
         btnBookAppointment.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBookAppointment.setForeground(new java.awt.Color(0, 102, 153));
         btnBookAppointment.setText("Book Appointment");
@@ -2349,7 +2353,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(profileLayout.createSequentialGroup()
-                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 0, Short.MAX_VALUE)
+                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlAddressInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -2715,6 +2719,7 @@ public class PatientFrame extends javax.swing.JFrame {
             spnAppointmentDate.commitEdit();
         }catch(Exception e){
             JOptionPane.showMessageDialog(this, "Please enter a valid date.");
+            spnAppointmentDate.setValue(new Date());
             return;
         }
         
@@ -2735,6 +2740,7 @@ public class PatientFrame extends javax.swing.JFrame {
         
         if(selectedCalendar.before(todayCalendar)){
             JOptionPane.showMessageDialog(this, "Past dates cannot be selected.");
+            spnAppointmentDate.setValue(new Date());
             return;
         }
         
@@ -2746,6 +2752,8 @@ public class PatientFrame extends javax.swing.JFrame {
             displayAvailableSlots(slots);
             if(slots.isEmpty()){
                 JOptionPane.showMessageDialog(this, "No available slots found for the selected filters.");
+                spnAppointmentDate.setValue(new Date());
+                loadAllAvailableSlots();
             }
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to search available slots.", "Search Error", JOptionPane.ERROR_MESSAGE);
@@ -2836,7 +2844,13 @@ public class PatientFrame extends javax.swing.JFrame {
         try{
             spnFromDate.commitEdit();
             spnToDate.commitEdit();
-            
+        }catch(java.text.ParseException e){
+            JOptionPane.showMessageDialog(this, "Please enter valid dates.");
+            configureHistoryDateSpinners();
+            return;
+        }
+
+        try{
             Date fromDate = (Date)spnFromDate.getValue();
             Date toDate = (Date)spnToDate.getValue();
             
@@ -2860,8 +2874,9 @@ public class PatientFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "No medical history found.");
             }
             
-        }catch(java.text.ParseException e){
-            JOptionPane.showMessageDialog(this, "Please enter valid dates.");
+        }catch(IllegalArgumentException e){
+            JOptionPane.showMessageDialog(this, e.getMessage());
+            configureHistoryDateSpinners();
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to search medical History.", "Search Error", JOptionPane.ERROR_MESSAGE);
         }

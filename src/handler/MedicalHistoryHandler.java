@@ -11,12 +11,17 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
+import javax.swing.JTable;
 import model.FilePath;
 import model.MedicalHistory;
 import util.FileManager;
+import util.IdGenerator;
+
 
 
 public class MedicalHistoryHandler {
+    private static final String[] headers = {"History ID", "Doctor ID", "Patient ID", "DateTime","Blood Pressure", "Temperature", "Heart Rate",
+        "Notes","Rx", "Sig", "Disp", "Rf"};
     
     //create MedicalHistory object using one line from medical_history.txt
     private static MedicalHistory createMedicalHistory(String[] data){
@@ -107,6 +112,10 @@ public class MedicalHistoryHandler {
     public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, Date fromDateValue, Date toDateValue, String doctorId) throws IOException{
         LocalDate fromDate = fromDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         LocalDate toDate = toDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate today = LocalDate.now();
+        if(fromDate.isAfter(today) || toDate.isAfter(today)){
+            throw new IllegalArgumentException("Future dates cannot be selected.");
+        }
         if(fromDate.isAfter(toDate)){
             throw new IllegalArgumentException("From Date cannot be after To Date.");
         }
@@ -184,4 +193,31 @@ public class MedicalHistoryHandler {
         
         return latestPrescription;
     }
+    
+    public static void saveMedicalHistory(String doctorId, String patientId,
+            JTable tableVitalSigns, String notes, String rx, String sig,
+            String disp, String rf) throws IOException {
+
+        for (int i = 0; i < tableVitalSigns.getRowCount(); i++) {
+
+            String dateTime = tableVitalSigns.getValueAt(i, 0).toString();
+            String systolic = tableVitalSigns.getValueAt(i, 1).toString();
+            String diastolic = tableVitalSigns.getValueAt(i, 2).toString();
+            String temperature = tableVitalSigns.getValueAt(i, 3).toString();
+            String heartRate = tableVitalSigns.getValueAt(i, 4).toString();
+
+            String bloodPressure = systolic + "/" + diastolic;
+            String historyId = IdGenerator.generateId("medicalHistory");
+
+            String[] medicalHistoryData = {
+                historyId, doctorId, patientId, dateTime, bloodPressure,
+                temperature, heartRate, notes, rx, sig, disp, rf
+            };
+
+            FileManager.updateData(
+                    false, historyId, headers, medicalHistoryData,
+                    FilePath.MEDICAL_HISTORY.get(), null, null
+            );
+        }
+    }    
 }

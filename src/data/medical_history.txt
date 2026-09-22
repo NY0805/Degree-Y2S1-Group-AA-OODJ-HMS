@@ -11,4 +11,55 @@ Sig: Take 1 tablet every 6 hours as needed for fever
 Disp: 20 tablets
 Rf: 0
 --------------------------------------------------
-
+History ID: MH424
+Doctor ID: DT031
+Patient ID: PA369
+DateTime: 22/09/2026 03:40
+Blood Pressure: 125/83
+Temperature: 37.0
+Heart Rate: 75
+Notes: Drink more water and rest
+Rx: Amoxicillin 500mg
+Sig: Take 1 capsule 3 times daily for 7 days
+Disp: 21 capsules
+Rf: 0
+--------------------------------------------------
+History ID: MH330
+Doctor ID: DT031
+Patient ID: PA566
+DateTime: 22/09/2026 03:46
+Blood Pressure: 130/90
+Temperature: 36.5
+Heart Rate: 90
+Notes: Do more exercises, eat more fruits
+Rx: Amlodipine 5mg
+Sig: Take 1 tablet once daily in the morning
+Disp: 30 tablets
+Rf: 3
+--------------------------------------------------
+History ID: MH610
+Doctor ID: DT031
+Patient ID: PA566
+DateTime: 22/09/2026 03:57
+Blood Pressure: 120/80
+Temperature: 37.5
+Heart Rate: 120
+Notes: resttttttt
+Rx: vbnm,
+Sig: 6789
+Disp: ghjk
+Rf: vbnmj,
+--------------------------------------------------
+History ID: MH068
+Doctor ID: DT031
+Patient ID: PA369
+DateTime: 22/09/2026 05:10
+Blood Pressure: 123/90
+Temperature: 37.0
+Heart Rate: 90
+Notes: efrgtyhjuk
+Rx: sdfgsdfg
+Sig: w
+Disp: df
+Rf: sdf
+--------------------------------------------------
