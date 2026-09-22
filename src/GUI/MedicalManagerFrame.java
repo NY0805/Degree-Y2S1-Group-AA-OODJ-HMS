@@ -6610,7 +6610,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_confirm_shift_cancelActionPerformed
 
     private void cb_dpt_statusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cb_dpt_statusActionPerformed
-        FilterFunction.setComboFilter2(cb_dpt_status, departmentObj.getDptTableSorter(), "All Status", 6);
+        FilterFunction.setComboFilter2(cb_dpt_status, departmentObj.getDptTableSorter(), "All Status", 5);
     }//GEN-LAST:event_cb_dpt_statusActionPerformed
 
     private void lb_profile_picMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_profile_picMouseClicked

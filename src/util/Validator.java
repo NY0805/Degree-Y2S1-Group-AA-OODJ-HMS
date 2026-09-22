@@ -150,19 +150,6 @@ public class Validator {
         }
     } 
     
-//    public static boolean validateStartEndTime(String startTime, String endTime) {
-//        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
-//        if (startTime != null && startTime != null) {
-//            LocalTime start = LocalTime.parse(startTime, formatter);
-//            LocalTime end = LocalTime.parse(endTime, formatter);
-//            if (!start.isBefore(end)) {
-//                JOptionPane.showMessageDialog(null, "Start time should be earlier than end time.", "Failed", JOptionPane.ERROR_MESSAGE);
-//                return false;
-//            }
-//        }        
-//        return true;
-//    }
-//    
     public static boolean validateStartEndDate(LocalDate startDate, LocalDate endDate) throws IOException {
         ArrayList<String[]> shifts = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH);
@@ -380,8 +367,8 @@ public class Validator {
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.SHIFT_ROSTER.get());
 
         for (String[] row : dataList) {
-            //doctor ID, shceduled date
-            if (row[3].equals(shiftData[3]) && row[6].equals(shiftData[6])) {                
+            //doctor ID, working hours
+            if (row[3].equals(shiftData[3]) && row[5].equals(shiftData[5])) {                
                 return true;
             }
         }
