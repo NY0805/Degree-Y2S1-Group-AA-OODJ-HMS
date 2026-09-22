@@ -112,6 +112,10 @@ public class MedicalHistoryHandler {
     public static ArrayList<MedicalHistory> searchMedicalHistory(String patientId, Date fromDateValue, Date toDateValue, String doctorId) throws IOException{
         LocalDate fromDate = fromDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         LocalDate toDate = toDateValue.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        LocalDate today = LocalDate.now();
+        if(fromDate.isAfter(today) || toDate.isAfter(today)){
+            throw new IllegalArgumentException("Future dates cannot be selected.");
+        }
         if(fromDate.isAfter(toDate)){
             throw new IllegalArgumentException("From Date cannot be after To Date.");
         }
