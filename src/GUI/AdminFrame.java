@@ -66,7 +66,6 @@ public class AdminFrame extends javax.swing.JFrame {
         ProviderIDTF.setEditable(false);
         DoctorAssignmentDateTF.setEditable(false);
         LabIdTF.setEditable(false);
-        LabDateTF.setEditable(false);
         
         setupRoleComboBoxes();
         refreshDashboardMetrics();
@@ -175,6 +174,11 @@ public class AdminFrame extends javax.swing.JFrame {
         t.getTableHeader().setForeground(new java.awt.Color(187, 214, 233));
         t.getTableHeader().setFont(t.getTableHeader().getFont().deriveFont(java.awt.Font.BOLD));
         t.getTableHeader().setReorderingAllowed(false);
+
+        // make every cell non-editable — tables are display-only; edits go through the forms
+        t.setDefaultEditor(Object.class, null);
+
+        // center every column's values
         javax.swing.table.DefaultTableCellRenderer center = new javax.swing.table.DefaultTableCellRenderer();
         center.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         for (int i = 0; i < t.getColumnCount(); i++) {
@@ -243,6 +247,7 @@ public class AdminFrame extends javax.swing.JFrame {
         SelectManagerCB.setModel(new DefaultComboBoxModel<>(managers.toArray(new String[0])));
         DoctorAssignmentDateTF.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
         loadAssignmentTable();
+        UnassignBtn.setEnabled(false);
     }
 
     private void loadAssignmentTable() {
@@ -1590,13 +1595,13 @@ public class AdminFrame extends javax.swing.JFrame {
 
         DoctorAssignmentTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Assign ID", "Doctor ID", "Doctor Name", "Manager ID", "Manager Name", "Date Assigned"
+                "Assign ID", "Doctor ID", "Doctor Name", "Manager ID", "Manager Name", "Date Assigned", "Active"
             }
         ));
         DoctorAssignmentTbl.setRowHeight(25);
@@ -3158,6 +3163,7 @@ public class AdminFrame extends javax.swing.JFrame {
             SelectManagerCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 3) + " - " + DoctorAssignmentTbl.getValueAt(row, 4));
             DoctorAssignmentDateTF.setText(DoctorAssignmentTbl.getValueAt(row, 5).toString());
         }
+        UnassignBtn.setEnabled("Active".equals(DoctorAssignmentTbl.getValueAt(row, 6)));
     }//GEN-LAST:event_DoctorAssignmentTblMouseClicked
 
     private void ActivityLogTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ActivityLogTblMouseClicked
@@ -3512,6 +3518,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (SelectDoctorCB.getItemCount() > 0) SelectDoctorCB.setSelectedIndex(0);
         if (SelectManagerCB.getItemCount() > 0) SelectManagerCB.setSelectedIndex(0);
         DoctorAssignmentDateTF.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        UnassignBtn.setEnabled(false);
     }//GEN-LAST:event_DoctorAssignmentClearFormBtnActionPerformed
 
     private void AssignDoctorBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignDoctorBtnActionPerformed
