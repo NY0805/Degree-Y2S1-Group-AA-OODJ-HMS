@@ -78,3 +78,11 @@ Doctor Assigned: MICHAEL WONG
 Working Hours: -
 Schedule Date: 24/09/2026, Thursday
 --------------------------------------------------
+Shift ID: SR609
+Shift Type: Morning
+Department: Cardiology
+Doctor ID: DT035
+Doctor Assigned: JASON LEE
+Working Hours: 06:00 – 14:00
+Schedule Date: 22/09/2026, Tuesday
+--------------------------------------------------
