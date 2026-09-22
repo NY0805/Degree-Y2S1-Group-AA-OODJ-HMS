@@ -378,12 +378,19 @@ public class AdminHandler {
         return false;
     }
 
-    /** Rows for the 6-column table: assignId, doctorId, doctorName, managerId, managerName, date. */
+    /** Rows for the history table: assignId, doctorId, doctorName, managerId, managerName, date, active? */
     public List<String[]> getAllAssignments() throws IOException {
         List<String[]> rows = new ArrayList<>();
         List<String[]> users = FileManager.readFile(USERS_FILE);
+        List<String[]> doctors = FileManager.readFile(DOCTOR_FILE);
         for (String[] a : FileManager.readFile(ASSIGNMENT_FILE)) {
-            if (a.length >= 4) rows.add(new String[]{ a[0], a[1], nameOf(users, a[1]), a[2], nameOf(users, a[2]), a[3] });
+            if (a.length >= 4) {
+                String active = "-";
+                for (String[] d : doctors) {
+                    if (d.length >= 6 && d[0].equalsIgnoreCase(a[1])) { active = d[5].equalsIgnoreCase(a[2]) ? "Active" : "Ended"; break; }
+                }
+                rows.add(new String[]{ a[0], a[1], nameOf(users, a[1]), a[2], nameOf(users, a[2]), a[3], active });
+            }
         }
         return rows;
     }
