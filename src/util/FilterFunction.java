@@ -17,12 +17,12 @@ import javax.swing.table.TableRowSorter;
  * @author user
  */
 public class FilterFunction {
-    private RowFilter<DefaultTableModel, Object> searchFilter;
-    private RowFilter<DefaultTableModel, Object> comboFilter1;
-    private RowFilter<DefaultTableModel, Object> comboFilter2;
+    private static RowFilter<DefaultTableModel, Object> searchFilter;
+    private static RowFilter<DefaultTableModel, Object> comboFilter1;
+    private static RowFilter<DefaultTableModel, Object> comboFilter2;
 
     //search bar function
-    public void setSearchFilter(JTextField searchTextField, TableRowSorter<DefaultTableModel> tableSorter) {
+    public static void setSearchFilter(JTextField searchTextField, TableRowSorter<DefaultTableModel> tableSorter) {
         String text = searchTextField.getText();
         if (text.isEmpty()) {
             searchFilter = null;
@@ -33,7 +33,7 @@ public class FilterFunction {
     }
 
     //dropdown filter (combobox)
-    public void setComboFilter(JComboBox comboboxFilter, TableRowSorter<DefaultTableModel> tableSorter, 
+    public static void setComboFilter(JComboBox comboboxFilter, TableRowSorter<DefaultTableModel> tableSorter, 
             String defaultSelection, int tableColumnToFilter) {
         
         String selected = String.valueOf(comboboxFilter.getSelectedItem());
@@ -48,7 +48,7 @@ public class FilterFunction {
         updateFilter(tableSorter);
     }
     
-    public void setComboFilter2(JComboBox comboboxFilter, TableRowSorter<DefaultTableModel> tableSorter, 
+    public static void setComboFilter2(JComboBox comboboxFilter, TableRowSorter<DefaultTableModel> tableSorter, 
             String defaultSelection, int tableColumnToFilter) {
         
         String selected = String.valueOf(comboboxFilter.getSelectedItem());
@@ -64,7 +64,7 @@ public class FilterFunction {
         
     //can filter within search or search within filter (combine search and filter)
     //no need call this function
-    public void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
+    public static void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
 
         ArrayList<RowFilter<DefaultTableModel, Object>> filters = new ArrayList<>();
 

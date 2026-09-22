@@ -39,7 +39,7 @@ public class AdminFrame extends javax.swing.JFrame {
     public static final int FRAME_HEIGHT = 620;
 
     private final AdminHandler adminHandler = new AdminHandler();
-    private final FilterFunction userTableFilter = new FilterFunction();
+    //private final FilterFunction userTableFilter = new FilterFunction();
     private TableRowSorter<DefaultTableModel> usersSorter;
     
     private String selectedUserId; //for update user data
@@ -75,19 +75,19 @@ public class AdminFrame extends javax.swing.JFrame {
         SearchTxt.setText(""); // clear "Search" placeholder so the filter starts empty
         usersSorter = new TableRowSorter<>((DefaultTableModel) UsersTbl.getModel());
         UsersTbl.setRowSorter(usersSorter);
-        userTableFilter.setSearchFilter(SearchTxt, usersSorter);
+        FilterFunction.setSearchFilter(SearchTxt, usersSorter);
         // live search: FilterFunction no longer self-wires, so attach the listener here (team pattern from MM frame)
         SearchTxt.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
             private void search() {
-                userTableFilter.setSearchFilter(SearchTxt, usersSorter);
+                FilterFunction.setSearchFilter(SearchTxt, usersSorter);
             }
             @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { search(); }
             @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { search(); }
             @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { search(); }
         });
-        userTableFilter.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); // col 2 = Role
+        FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); // col 2 = Role
         RoleFilterTxt.addActionListener(evt ->
-            userTableFilter.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
+            FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
         
         try {
             ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));

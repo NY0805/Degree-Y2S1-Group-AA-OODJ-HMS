@@ -4092,9 +4092,6 @@
                               <Dimension value="[253, 31]"/>
                             </Property>
                           </Properties>
-                          <Events>
-                            <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="dpt_searchFocusGained"/>
-                          </Events>
                         </Component>
                         <Component class="javax.swing.JComboBox" name="cb_select_dpt_location">
                           <Properties>

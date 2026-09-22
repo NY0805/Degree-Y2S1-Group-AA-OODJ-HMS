@@ -7,6 +7,11 @@ package util;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import static util.FileManager.readFile;
 
 /**
@@ -26,7 +31,18 @@ public class SearchFunction {
         this.filepath = filepath;
         this.id = id;
     }
-        
+    
+    public String[] searchDataById() throws IOException {
+        ArrayList<String[]> dataList = readFile(filepath);
+
+        for (String[] row : dataList) {
+            if (row.length > 0 && row[0].equals(id)) {
+                return row;
+            }
+        }
+        return null;
+    }
+
     public String[] searchTableDataById() throws IOException {
         int selectedRow = tableName.getSelectedRow();
 
@@ -84,14 +100,23 @@ public class SearchFunction {
         return null;
     }
     
-    public String[] searchDataById() throws IOException {
-        ArrayList<String[]> dataList = readFile(filepath);
-
-        for (String[] row : dataList) {
-            if (row.length > 0 && row[0].equals(id)) {
-                return row;
+    public static void searchBarAutoSearch(JTextField tfSearchBar, TableRowSorter<DefaultTableModel> tableSorter) {
+        tfSearchBar.getDocument().addDocumentListener(new DocumentListener() {
+            private void search() {
+                FilterFunction.setSearchFilter(tfSearchBar, tableSorter);
             }
-        }
-        return null;
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                search();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                search();
+            }
+        });
     }
 }
