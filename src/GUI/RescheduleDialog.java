@@ -8,7 +8,8 @@ import handler.AppointmentHandler;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
+import model.FilePath;
+import util.TableLoader;
 
 public class RescheduleDialog extends javax.swing.JDialog {
     
@@ -38,25 +39,11 @@ public class RescheduleDialog extends javax.swing.JDialog {
     
     private void loadAvailableSlots() {
         try {
-            ArrayList<String[]> slots =
-                    AppointmentHandler.getAvailableSlots();
-
-            DefaultTableModel tableModel =
-                    (DefaultTableModel) tblRescheduleSlots.getModel();
-
-            tableModel.setRowCount(0);
-
-            for (String[] slot : slots) {
-                tableModel.addRow(slot);
-            }
-
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Unable to load available slots.",
-                    "Loading Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+            ArrayList<String[]> slots = AppointmentHandler.getAvailableSlots();
+            TableLoader tableLoader = new TableLoader(FilePath.SLOT_AVAILABILITY.get(), tblRescheduleSlots);
+            tableLoader.loadDataToTable(slots);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load available slots.", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
     }
     
