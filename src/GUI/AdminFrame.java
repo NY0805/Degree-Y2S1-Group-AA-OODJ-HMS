@@ -70,12 +70,29 @@ public class AdminFrame extends javax.swing.JFrame {
         setupRoleComboBoxes();
         refreshDashboardMetrics();
         loadUsersTable();
+
         styleTable(UsersTbl);
         styleTable(DoctorAssignmentTbl);
         styleTable(AssetsTbl);
         styleTable(InsuranceProvidersTbl);
         styleTable(tblLab);
         styleTable(ActivityLogTbl);
+
+        // assignment history: newest assignment at top (sort by Date Assigned, descending)
+        javax.swing.table.TableRowSorter<DefaultTableModel> assignSorter =
+                new javax.swing.table.TableRowSorter<>((DefaultTableModel) DoctorAssignmentTbl.getModel());
+        DoctorAssignmentTbl.setRowSorter(assignSorter);
+        assignSorter.setComparator(5, (d1, d2) -> {
+            try {
+                java.time.LocalDate a = java.time.LocalDate.parse(d1.toString(), java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                java.time.LocalDate b = java.time.LocalDate.parse(d2.toString(), java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                return b.compareTo(a); // reversed so ASCENDING renders newest-first
+            } catch (Exception e) {
+                return d1.toString().compareTo(d2.toString());
+            }
+        });
+        assignSorter.setSortKeys(java.util.List.of(new javax.swing.RowSorter.SortKey(5, javax.swing.SortOrder.ASCENDING)));
+
         clearUserForm();
         
         SearchTxt.setText(""); // clear "Search" placeholder so the filter starts empty
@@ -2896,7 +2913,7 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AddNewUserBtnActionPerformed
 
     private void UsersTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UsersTblMouseClicked
-        int row = UsersTbl.getSelectedRow();
+        int row = UsersTbl.convertRowIndexToModel(DoctorAssignmentTbl.getSelectedRow());
         if (row != -1) {
             selectedUserId = UsersTbl.getValueAt(row, 0).toString();
             UserFulNameTF.setText(UsersTbl.getValueAt(row, 1).toString());
@@ -3156,7 +3173,7 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_TriggerEmergencySurgeBtnActionPerformed
 
     private void DoctorAssignmentTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentTblMouseClicked
-        int row = DoctorAssignmentTbl.getSelectedRow();
+        int row = DoctorAssignmentTbl.convertRowIndexToModel(DoctorAssignmentTbl.getSelectedRow());
         if (row != -1) {
             AssignmentIdTF.setText(DoctorAssignmentTbl.getValueAt(row, 0).toString());
             SelectDoctorCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 1) + " - " + DoctorAssignmentTbl.getValueAt(row, 2));
@@ -3821,7 +3838,7 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbDocDeptActionPerformed
 
     private void tblLabMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblLabMouseClicked
-        int row = tblLab.getSelectedRow();
+        int row = tblLab.convertRowIndexToModel(DoctorAssignmentTbl.getSelectedRow());
         if (row != -1) {
             LabIdTF.setText(tblLab.getValueAt(row, 0).toString());
             LabPatientTF.setText(tblLab.getValueAt(row, 1).toString());
