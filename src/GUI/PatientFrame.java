@@ -91,11 +91,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadTotalVisits();
         loadLastVisits();
         loadLatestPrescription();
-        
-        // set window icon
-//        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-//        setIconImage(icon.getImage());
-        
+                
         setLocationRelativeTo(null); // set the window to center
         
         setEditMode(false);

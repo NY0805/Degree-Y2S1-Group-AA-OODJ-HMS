@@ -5,7 +5,6 @@
 package GUI;
 
 import model.Doctor;
-import model.VitalSign;
 import model.SlotAvailability;
 import model.Appointment;
 import GUI.login_page;
@@ -20,9 +19,7 @@ import javax.swing.DefaultCellEditor;
 import javax.swing.JOptionPane;
 import util.TableLoader;
 import java.io.IOException;
-import javax.swing.ImageIcon;
 import handler.DoctorAvailabilityHandler;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
 import handler.ProfileHandler;
@@ -86,10 +83,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         //activate_navigation tab
         this.navigationLabels = new JLabel[]{lblAppointment, lblLabReport, lblLeaveRequest, lblProfile};
-        
-        //set window icon
-        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
-        setIconImage(icon.getImage());
         
         setLocationRelativeTo(null); // set the window to center
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
