@@ -105,6 +105,9 @@ public class AdminHandler {
             };
             FileManager.updateData(true, userId, USER_HEADER, updated, USERS_FILE, null, null);
 
+            // keep the role file's Name in sync (modules read names from role files, not users.txt)
+            syncNameToRoleFile(role, userId, name);
+
             // If the role changed, move the role-specific record too
             if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
                 removeFromRoleFile(oldRole, userId);
@@ -195,21 +198,33 @@ public class AdminHandler {
     }
 
     // DELETION
-
     public boolean deleteUser(String userId) {
         boolean deleted = false;
+        String role = null;
         try {
             List<String[]> kept = new ArrayList<>();
             for (String[] rec : FileManager.readFile(USERS_FILE)) {
-                if (rec.length > 0 && rec[0].equalsIgnoreCase(userId)) deleted = true;
+                if (rec.length >= 13 && rec[0].equalsIgnoreCase(userId)) { deleted = true; role = rec[1]; }
                 else kept.add(rec);
             }
-            if (deleted) rewriteFile(USERS_FILE, USER_HEADER, kept);
+            if (deleted) {
+                rewriteFile(USERS_FILE, USER_HEADER, kept);
 
-            removeFromRoleFile("Doctor", userId);
-            removeFromRoleFile("Patient", userId);
-            removeFromRoleFile("Admin", userId);
-            removeFromRoleFile("Medical Manager", userId);
+                // relationship cleanup: a deleted manager releases their doctors
+                if ("Medical Manager".equalsIgnoreCase(role)) {
+                    for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
+                        if (d.length >= 6 && d[5].equalsIgnoreCase(userId)) {
+                            d[5] = "-";
+                            FileManager.updateData(true, d[0], DOCTOR_HEADER, d, DOCTOR_FILE, null, null);
+                        }
+                    }
+                }
+
+                removeFromRoleFile("Doctor", userId);
+                removeFromRoleFile("Patient", userId);
+                removeFromRoleFile("Admin", userId);
+                removeFromRoleFile("Medical Manager", userId);
+            }
         } catch (IOException e) {
             System.err.println("deleteUser failed: " + e.getMessage());
         }
@@ -519,5 +534,24 @@ public class AdminHandler {
     /** null/blank → "-" so no field is ever null. */
     private static String nz(String s) {
         return (s == null || s.trim().isEmpty()) ? "-" : s.trim();
+    }
+    
+    /** Keeps the Name in the role-specific file in sync with users.txt after an update. */
+    private void syncNameToRoleFile(String role, String userId, String name) {
+        String path = roleFilePath(role);
+        if (path == null) return;
+        try {
+            for (String[] rec : FileManager.readFile(path)) {
+                if (rec.length >= 2 && rec[0].equalsIgnoreCase(userId)) {
+                    if (!rec[1].equals(nz(name))) {
+                        rec[1] = nz(name);
+                        FileManager.updateData(true, userId, roleHeader(role), rec, path, null, null);
+                    }
+                    break;
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("syncNameToRoleFile failed: " + e.getMessage());
+        }
     }
 }
