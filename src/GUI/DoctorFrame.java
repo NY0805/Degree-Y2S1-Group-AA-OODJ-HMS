@@ -5,6 +5,7 @@
 package GUI;
 
 import model.Doctor;
+import model.VitalSign;
 import model.SlotAvailability;
 import model.Appointment;
 import GUI.login_page;
@@ -19,7 +20,9 @@ import javax.swing.DefaultCellEditor;
 import javax.swing.JOptionPane;
 import util.TableLoader;
 import java.io.IOException;
+import javax.swing.ImageIcon;
 import handler.DoctorAvailabilityHandler;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
 import handler.ProfileHandler;
@@ -35,9 +38,6 @@ import javax.swing.JTable;
 import model.LabReport;
 import handler.LeaveRequestHandler;
 import handler.MedicalHistoryHandler;
-import java.awt.Point;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.util.ArrayList;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -87,16 +87,12 @@ public class DoctorFrame extends javax.swing.JFrame {
         //activate_navigation tab
         this.navigationLabels = new JLabel[]{lblAppointment, lblLabReport, lblLeaveRequest, lblProfile};
         
+        //set window icon
+        ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
+        setIconImage(icon.getImage());
+        
         setLocationRelativeTo(null); // set the window to center
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
-        //fix the position of JFrame
-        Point fixedLocation = getLocation();
-        addComponentListener(new ComponentAdapter() {
-            @Override
-            public void componentMoved(ComponentEvent e) {
-                setLocation(fixedLocation);
-            }
-        });
         
         //load data to table
         TableLoader appointmentTableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tableAppointmentList);
@@ -498,7 +494,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tableAppointmentList = new javax.swing.JTable();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
         logVitals_notes = new javax.swing.JPanel();
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
@@ -809,7 +804,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         Appoinment.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(13, 59, 102));
         jLabel6.setText("Appointment List");
 
@@ -866,9 +861,8 @@ public class DoctorFrame extends javax.swing.JFrame {
             .addGroup(AppoinmentLayout.createSequentialGroup()
                 .addGap(39, 39, 39)
                 .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(40, Short.MAX_VALUE))
         );
         AppoinmentLayout.setVerticalGroup(
@@ -876,11 +870,9 @@ public class DoctorFrame extends javax.swing.JFrame {
             .addGroup(AppoinmentLayout.createSequentialGroup()
                 .addGap(32, 32, 32)
                 .addComponent(jLabel6)
-                .addGap(13, 13, 13)
-                .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(156, Short.MAX_VALUE))
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(134, Short.MAX_VALUE))
         );
 
         card_layout_container.add(Appoinment, "Appointment");
@@ -2964,7 +2956,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cbSlotDuration;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton5;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
