@@ -1,7 +1,7 @@
 Manager ID: MA001
 Name: BENJAMIN CHUA
 Biography: -
-Qualifications: -
+Qualifications: MBChB – Bachelor of Medicine and Bachelor of Surgery
 --------------------------------------------------
 Manager ID: MA002
 Name: OLIVIA HO
