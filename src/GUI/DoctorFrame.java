@@ -5,7 +5,6 @@
 package GUI;
 
 import model.Doctor;
-import model.VitalSign;
 import model.SlotAvailability;
 import model.Appointment;
 import GUI.login_page;
@@ -20,9 +19,7 @@ import javax.swing.DefaultCellEditor;
 import javax.swing.JOptionPane;
 import util.TableLoader;
 import java.io.IOException;
-import javax.swing.ImageIcon;
 import handler.DoctorAvailabilityHandler;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
 import handler.ProfileHandler;
@@ -44,6 +41,18 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 import util.FileManager;
 import util.Validator;
+import java.awt.Point;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.regex.Pattern;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
+import javax.swing.RowFilter;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -94,12 +103,19 @@ public class DoctorFrame extends javax.swing.JFrame {
         setLocationRelativeTo(null); // set the window to center
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         
+        // Set header background color
+        tblRequestLeave.getTableHeader().setBackground(new Color(13,59,102));
+        tblRequestLeave.getTableHeader().setForeground(Color.WHITE);
+        
         //load data to table
         TableLoader appointmentTableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tableAppointmentList);
         appointmentTableLoader.loadDataToTable(null, 0, 1, 2, 3, 4, 5, 6);
         
+        TableLoader vitalSignsTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tableVitalSigns);
+        vitalSignsTableLoader.loadDataToTable(currentPatientId, 3, 4, 5, 6);
+        
         TableLoader leaveRequestTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), tblRequestLeave);
-        leaveRequestTableLoader.loadLeaveRequestToTable(currentDoctorId, 0, 3, 2, 5, 6);
+        leaveRequestTableLoader.loadLeaveRequestToTable(currentDoctorId, 0, 3, 2, 5, 4, 6);
         
         TableLoader medicalHistoryTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tblMedicalHistory);
         medicalHistoryTableLoader.loadDataToTable(currentPatientId, 0, 1, 3, 7);
@@ -114,10 +130,14 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .getColumnModel()
                 .getColumn(6)
                 .setCellEditor(new DefaultCellEditor(statusComboBox));
+
+        DefaultTableModel model = (DefaultTableModel) tableAppointmentList.getModel();
+        TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(model);
+        tableAppointmentList.setRowSorter(sorter);
+
         
         //call to update appointment status
         updateAppointmentStatus();
-
         
         // Populate combo boxes
         displayProfile();
@@ -129,6 +149,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         // Make content of table in the center
         centerTableColumns(tableAppointmentList);
+        centerTableColumns(tblRequestLeave);
         
         
         setEditMode(false);
@@ -410,11 +431,63 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return reportTypeSelected && remarksFilled;
             }
             
+            case "Leave Request":{ 
+                String description = (String) taDescription.getText().trim();
+                String days = (String) txtDays.getText().trim();
+                String leaveType = (String) cbLeaveType.getSelectedItem();
+                
+                boolean descriptionFilled = !description.isEmpty();
+                boolean daysFilled = !days.isEmpty();
+                boolean leaveTypeSelected = leaveType != null & !leaveType.isEmpty();
+                
+                return descriptionFilled && daysFilled && leaveTypeSelected;
+            }
+            
             default:
                 return false;
             
         }
     }
+    
+    private void applyFilters() {
+
+        Date calDate = calendarAppointment.getDate();
+        final LocalDate selectedDate = (calDate != null)
+                ? calDate.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate()
+                : null;
+
+        String status = (String) cbStatus.getSelectedItem();
+        final String selectedStatus = "All".equals(status) ? null : status;
+
+        TableRowSorter<DefaultTableModel> sorter =
+                (TableRowSorter<DefaultTableModel>)
+                tableAppointmentList.getRowSorter();
+
+        sorter.setRowFilter(new RowFilter<DefaultTableModel, Integer>() {
+            @Override
+            public boolean include(
+                    Entry<? extends DefaultTableModel, ? extends Integer> entry) {
+
+                if (selectedDate != null) {
+                    String tableDate = entry.getStringValue(1);
+                    if (!tableDate.equals(selectedDate.toString())) {
+                        return false;
+                    }
+                }
+
+                if (selectedStatus != null) {
+                    String tableStatus = entry.getStringValue(6);
+                    if (!tableStatus.equals(selectedStatus)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+        });
+    }   
 
     private void clearAllFields() {
     // Clear Vital Sign input fields
@@ -494,6 +567,9 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jScrollPane3 = new javax.swing.JScrollPane();
         tableAppointmentList = new javax.swing.JTable();
+        calendarAppointment = new com.toedter.calendar.JDateChooser();
+        jButton2 = new javax.swing.JButton();
+        cbStatus = new javax.swing.JComboBox<>();
         logVitals_notes = new javax.swing.JPanel();
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
@@ -610,7 +686,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         jPanel3 = new javax.swing.JPanel();
         jscrollpane = new javax.swing.JScrollPane();
         tblRequestLeave = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
         Profile = new javax.swing.JScrollPane();
         jPanel5 = new javax.swing.JPanel();
         jLabel46 = new javax.swing.JLabel();
@@ -854,15 +929,30 @@ public class DoctorFrame extends javax.swing.JFrame {
             tableAppointmentList.getColumnModel().getColumn(6).setCellEditor(new DefaultCellEditor(new javax.swing.JComboBox<>(new String[]{"Pending","Completed","Cancelled"})));
         }
 
+        calendarAppointment.addPropertyChangeListener(this::calendarAppointmentPropertyChange);
+
+        jButton2.setText("Clear");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Pending", "Completed", "Cancelled" }));
+        cbStatus.addActionListener(this::cbStatusActionPerformed);
+
         javax.swing.GroupLayout AppoinmentLayout = new javax.swing.GroupLayout(Appoinment);
         Appoinment.setLayout(AppoinmentLayout);
         AppoinmentLayout.setHorizontalGroup(
             AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(AppoinmentLayout.createSequentialGroup()
                 .addGap(39, 39, 39)
-                .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(AppoinmentLayout.createSequentialGroup()
+                        .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(calendarAppointment, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE))
+                        .addGap(43, 43, 43)
+                        .addComponent(cbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(40, Short.MAX_VALUE))
         );
         AppoinmentLayout.setVerticalGroup(
@@ -870,9 +960,18 @@ public class DoctorFrame extends javax.swing.JFrame {
             .addGroup(AppoinmentLayout.createSequentialGroup()
                 .addGap(32, 32, 32)
                 .addComponent(jLabel6)
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 409, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(134, Short.MAX_VALUE))
+                .addGap(14, 14, 14)
+                .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(AppoinmentLayout.createSequentialGroup()
+                        .addGroup(AppoinmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(calendarAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(AppoinmentLayout.createSequentialGroup()
+                                .addGap(2, 2, 2)
+                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 348, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(153, Short.MAX_VALUE))
         );
 
         card_layout_container.add(Appoinment, "Appointment");
@@ -901,7 +1000,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, true, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -1747,9 +1846,15 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         Leave_Request.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(13, 59, 102));
         jLabel3.setText("Doctor Leave");
+
+        jTabbedPane1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTabbedPane1MouseClicked(evt);
+            }
+        });
 
         jPanel4.setBackground(new java.awt.Color(202, 219, 231));
 
@@ -1791,6 +1896,12 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblRequestDate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblRequestDate.setForeground(new java.awt.Color(60, 109, 156));
 
+        txtDays.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtDaysKeyTyped(evt);
+            }
+        });
+
         taDescription.setColumns(20);
         taDescription.setRows(5);
         jScrollPane11.setViewportView(taDescription);
@@ -1822,7 +1933,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                             .addComponent(jLabel27)
                             .addGap(50, 50, 50)
                             .addComponent(jScrollPane11, javax.swing.GroupLayout.PREFERRED_SIZE, 519, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(93, Short.MAX_VALUE))
+                .addContainerGap(81, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1860,19 +1971,22 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(202, 219, 231));
 
+        jscrollpane.setBackground(new java.awt.Color(202, 219, 231));
+
+        tblRequestLeave.setBackground(new java.awt.Color(202, 219, 231));
         tblRequestLeave.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Request ID", "Request Date", "Request Type", "Status"
+                "Request ID", "Request Date", "Request Type", "Days", "Description", "Status"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -1887,39 +2001,33 @@ public class DoctorFrame extends javax.swing.JFrame {
         });
         jscrollpane.setViewportView(tblRequestLeave);
         if (tblRequestLeave.getColumnModel().getColumnCount() > 0) {
-            tblRequestLeave.getColumnModel().getColumn(0).setMaxWidth(100);
+            tblRequestLeave.getColumnModel().getColumn(0).setResizable(false);
+            tblRequestLeave.getColumnModel().getColumn(0).setPreferredWidth(20);
+            tblRequestLeave.getColumnModel().getColumn(1).setResizable(false);
             tblRequestLeave.getColumnModel().getColumn(1).setPreferredWidth(20);
+            tblRequestLeave.getColumnModel().getColumn(2).setResizable(false);
             tblRequestLeave.getColumnModel().getColumn(2).setPreferredWidth(20);
-            tblRequestLeave.getColumnModel().getColumn(3).setMaxWidth(150);
+            tblRequestLeave.getColumnModel().getColumn(3).setResizable(false);
+            tblRequestLeave.getColumnModel().getColumn(3).setPreferredWidth(15);
+            tblRequestLeave.getColumnModel().getColumn(4).setResizable(false);
+            tblRequestLeave.getColumnModel().getColumn(4).setPreferredWidth(180);
+            tblRequestLeave.getColumnModel().getColumn(5).setResizable(false);
+            tblRequestLeave.getColumnModel().getColumn(5).setPreferredWidth(30);
         }
-
-        jButton1.setText("View");
-        jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton1MouseClicked(evt);
-            }
-        });
-        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(53, 53, 53)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jButton1)
-                    .addComponent(jscrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 676, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(59, Short.MAX_VALUE))
+                .addComponent(jscrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 732, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 44, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(jscrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(31, 31, 31)
-                .addComponent(jButton1)
-                .addContainerGap(93, Short.MAX_VALUE))
+                .addComponent(jscrollpane, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 153, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Past Leave Request", jPanel3);
@@ -1929,22 +2037,20 @@ public class DoctorFrame extends javax.swing.JFrame {
         Leave_RequestLayout.setHorizontalGroup(
             Leave_RequestLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(Leave_RequestLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(28, 28, 28)
                 .addGroup(Leave_RequestLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(Leave_RequestLayout.createSequentialGroup()
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 462, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jTabbedPane1))
-                .addContainerGap())
+                    .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 776, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 462, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         Leave_RequestLayout.setVerticalGroup(
             Leave_RequestLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Leave_RequestLayout.createSequentialGroup()
-                .addGap(17, 17, 17)
+                .addGap(35, 35, 35)
                 .addComponent(jLabel3)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 424, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(129, Short.MAX_VALUE))
+                .addContainerGap(119, Short.MAX_VALUE))
         );
 
         card_layout_container.add(Leave_Request, "Leave Request");
@@ -1964,6 +2070,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         DoctorID.setText("Doctor ID:");
 
         lblProfilePic.setForeground(new java.awt.Color(255, 255, 255));
+        lblProfilePic.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblProfilePicMouseClicked(evt);
+            }
+        });
 
         jLabel82.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel82.setForeground(new java.awt.Color(31, 78, 121));
@@ -2459,7 +2570,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
 
         if (!Validator.validateTemperature(temperatureStr)) {
-            JOptionPane.showMessageDialog(this, "Temperature must be between 30.0 and 45.0 °C.", null, JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Temperature must be between 30.0°C and 45.0 °C.", null, JOptionPane.WARNING_MESSAGE);
             tfTemperature.requestFocus();
             return;
         }
@@ -2510,35 +2621,38 @@ public class DoctorFrame extends javax.swing.JFrame {
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         try {
-           String leaveType = cbLeaveType.getSelectedItem().toString();
-           String description = taDescription.getText().trim();
-           int days = Integer.parseInt(txtDays.getText().trim());
+            if (!allFieldsFilled("Leave Request")) {
+                JOptionPane.showMessageDialog(this,"Please fill in all information.", "Input Error", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
 
-           LeaveRequestHandler.submitRequest(
-                currentDoctor.getUserId() + " - " + currentDoctor.getName(),
-                leaveType,
-                description,
-                days
-           );
-           
-            loadLeaveRequest();
+            String leaveType = cbLeaveType.getSelectedItem().toString();
+            String description = taDescription.getText().trim();
+            int days = Integer.parseInt(txtDays.getText().trim());
+
+            String doctorInfo = currentDoctor.getUserId() + " - " + currentDoctor.getName();
+
+            LeaveRequestHandler.submitRequest(
+                    doctorInfo,
+                    leaveType,
+                    description,
+                    days
+            );    
+            
+            TableLoader leaveRequestTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), tblRequestLeave);
+            leaveRequestTableLoader.loadLeaveRequestToTable(currentDoctorId, 0, 3, 2, 5, 4, 6);            
             clearAllFields();
-            TableLoader leaveRequestTableLoader = new TableLoader (FilePath.LEAVE_REQUEST.get(), tblRequestLeave);
-            leaveRequestTableLoader.loadDataToTable(null, 0, 3, 2, 5, 4, 6);
 
-       } catch (NumberFormatException ex) {
-
-           JOptionPane.showMessageDialog(
-                this, "Please enter a valid number of days."
-           );
-
-       } catch (IOException ex) {
-
-           JOptionPane.showMessageDialog(
-                this,"Unable to submit leave request: " + ex.getMessage()
-           );
-       }
-
+            
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid number of days.", "Input Error", JOptionPane.ERROR_MESSAGE);
+            txtDays.requestFocus();
+            ex.printStackTrace();
+            
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Unable to submit leave request: " + ex.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+            ex.printStackTrace(); 
+        }
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void lb_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logoutMouseClicked
@@ -2871,33 +2985,70 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tblRequestLeaveMouseMoved
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void calendarAppointmentPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_calendarAppointmentPropertyChange
+        System.out.println("Changed: " + evt.getPropertyName());
 
-    private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
-        int selectedRow = tblRequestLeave.getSelectedRow();
-        if(selectedRow == -1) {
-            JOptionPane.showMessageDialog(this,"Please select a medical history record.");
-            return;
+        if ("date".equals(evt.getPropertyName())) {
+            applyFilters();
         }
-        
-        int modelRow = tblRequestLeave.convertRowIndexToModel(selectedRow);
-        String historyId = tblRequestLeave.getModel().getValueAt(modelRow, 0).toString();
+    }//GEN-LAST:event_calendarAppointmentPropertyChange
 
-//        try{
-//            MedicalHistory history = LeaveRequestHandler.getMedicalHistoryByRecordId(historyId);
-//            if(history == null) {
-//                JOptionPane.showMessageDialog(this, "Leave record cannot be found.");
-//                return;
-//            }
-//            
-//            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-//
-//        }catch(IOException e) {
-//            JOptionPane.showMessageDialog(this, "Unable to load details.", "Loading Error", JOptionPane.ERROR_MESSAGE);
-//        }
-    }//GEN-LAST:event_jButton1MouseClicked
+    private void cbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbStatusActionPerformed
+        applyFilters();
+    }//GEN-LAST:event_cbStatusActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        cbStatus.setSelectedItem("All");
+
+        TableRowSorter<DefaultTableModel> sorter =
+                (TableRowSorter<DefaultTableModel>)
+                tableAppointmentList.getRowSorter();
+
+        if (sorter != null) {
+            sorter.setRowFilter(null);
+            JOptionPane.showMessageDialog(this, "All appointments are now displayed.", "Filter Cleared",JOptionPane.INFORMATION_MESSAGE);
+        }
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void lblProfilePicMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblProfilePicMouseClicked
+        JFileChooser fileChooser = new JFileChooser();
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
+        fileChooser.setFileFilter(filter);
+
+        int result = fileChooser.showOpenDialog(Profile);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                File profileFolder = new File("src/images/profilePic");
+                if (!profileFolder.exists()) {
+                    profileFolder.mkdir();
+                }
+
+                String filename = selectedFile.getName();
+                String extension = filename.substring(filename.lastIndexOf("."));
+                File destination = new File(profileFolder, currentDoctorId + extension);
+                Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+                ProfileHandler profileHandler = new ProfileHandler();
+                profileHandler.uploadProfilePic(destination.getAbsolutePath(), lblProfilePic);
+                JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
+            } catch (Exception ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        }
+    }//GEN-LAST:event_lblProfilePicMouseClicked
+
+    private void txtDaysKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDaysKeyTyped
+        if(Character.isLetter(evt.getKeyChar()))  {
+            evt.consume();
+            Toolkit.getDefaultToolkit().beep();
+        }
+    }//GEN-LAST:event_txtDaysKeyTyped
+
+    private void jTabbedPane1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabbedPane1MouseClicked
+
+    }//GEN-LAST:event_jTabbedPane1MouseClicked
 
     /**
      * @param args the command line arguments
@@ -2949,12 +3100,14 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnViewMedicalHistory;
     private javax.swing.JButton btn_edit_profile;
     private javax.swing.JButton btn_save_profile;
+    private com.toedter.calendar.JDateChooser calendarAppointment;
     private javax.swing.JPanel card_layout_container;
     private javax.swing.JComboBox<String> cbLeaveType;
     private javax.swing.JComboBox<String> cbReportType;
     private javax.swing.JComboBox<String> cbShiftSelection;
     private javax.swing.JComboBox<String> cbSlotDuration;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JComboBox<String> cbStatus;
+    private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
