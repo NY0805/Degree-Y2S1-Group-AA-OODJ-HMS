@@ -79,17 +79,18 @@ public class AdminFrame extends javax.swing.JFrame {
         ProviderIDTF.setEditable(false);
         DoctorAssignmentDateTF.setEditable(false);
         LabIdTF.setEditable(false);
-        LabDateTF.setEditable(false);
         
         setupRoleComboBoxes();
         refreshDashboardMetrics();
         loadUsersTable();
+
         styleTable(UsersTbl);
         styleTable(DoctorAssignmentTbl);
         styleTable(AssetsTbl);
         styleTable(InsuranceProvidersTbl);
         styleTable(tblLab);
         styleTable(ActivityLogTbl);
+
         clearUserForm();
         
         SearchTxt.setText(""); // clear "Search" placeholder so the filter starts empty
@@ -172,6 +173,11 @@ public class AdminFrame extends javax.swing.JFrame {
         t.getTableHeader().setForeground(new java.awt.Color(187, 214, 233));
         t.getTableHeader().setFont(t.getTableHeader().getFont().deriveFont(java.awt.Font.BOLD));
         t.getTableHeader().setReorderingAllowed(false);
+
+        // make every cell non-editable — tables are display-only; edits go through the forms
+        t.setDefaultEditor(Object.class, null);
+
+        // center every column's values
         javax.swing.table.DefaultTableCellRenderer center = new javax.swing.table.DefaultTableCellRenderer();
         center.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         for (int i = 0; i < t.getColumnCount(); i++) {
@@ -240,6 +246,7 @@ public class AdminFrame extends javax.swing.JFrame {
         SelectManagerCB.setModel(new DefaultComboBoxModel<>(managers.toArray(new String[0])));
         DoctorAssignmentDateTF.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
         loadAssignmentTable();
+        UnassignBtn.setEnabled(false);
     }
 
     private void loadAssignmentTable() {
@@ -1588,13 +1595,13 @@ public class AdminFrame extends javax.swing.JFrame {
 
         DoctorAssignmentTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Assign ID", "Doctor ID", "Doctor Name", "Manager ID", "Manager Name", "Date Assigned"
+                "Assign ID", "Doctor ID", "Doctor Name", "Manager ID", "Manager Name", "Date Assigned", "Active"
             }
         ));
         DoctorAssignmentTbl.setRowHeight(25);
@@ -2889,76 +2896,78 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AddNewUserBtnActionPerformed
 
     private void UsersTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UsersTblMouseClicked
-        int row = UsersTbl.getSelectedRow();
-        if (row != -1) {
-            selectedUserId = UsersTbl.getValueAt(row, 0).toString();
-            UserFulNameTF.setText(UsersTbl.getValueAt(row, 1).toString());
-            RoleCB.setSelectedItem(UsersTbl.getValueAt(row, 2).toString());
-            UserContactTF.setText(UsersTbl.getValueAt(row, 3).toString());
-            UserEmailTF.setText(UsersTbl.getValueAt(row, 4).toString());
-            UserStatusTF.setSelectedItem(UsersTbl.getValueAt(row, 5).toString());
-            UserPasswordTF.setText(""); // never show passwords; blank = keep current on Update
+        int viewRow = UsersTbl.getSelectedRow();
+        if (viewRow == -1) return;
+        int row = UsersTbl.convertRowIndexToModel(viewRow);
+        javax.swing.table.TableModel model = UsersTbl.getModel();   // MODEL, not the table
 
-            // IC isn't a table column — read it from users.txt ([3]) into the read-only field
-            ICNumTF.setText("");
+        selectedUserId = model.getValueAt(row, 0).toString();
+        UserFulNameTF.setText(model.getValueAt(row, 1).toString());
+        RoleCB.setSelectedItem(model.getValueAt(row, 2).toString());
+        UserContactTF.setText(model.getValueAt(row, 3).toString());
+        UserEmailTF.setText(model.getValueAt(row, 4).toString());
+        UserStatusTF.setSelectedItem(model.getValueAt(row, 5).toString());
+        UserPasswordTF.setText(""); // never show passwords; blank = keep current on Update
+
+        // IC isn't a table column — read it from users.txt ([3]) into the read-only field
+        ICNumTF.setText("");
+        try {
+            for (String[] user : FileManager.readFile(FilePath.USER.get())) {
+                if (user.length >= 13 && user[0].equals(selectedUserId)) {
+                    ICNumTF.setText(user[3]);
+                    ICNumTF.setEditable(false);
+                    break;
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+        // show admin-input extras for doctor/manager rows
+        boolean isDoctor = RoleCB.getSelectedItem().toString().equalsIgnoreCase("Doctor");
+        boolean isManager = RoleCB.getSelectedItem().toString().equalsIgnoreCase("Medical Manager");
+        txtQuals.setVisible(isDoctor || isManager);
+        jLabelQuals.setVisible(isDoctor || isManager);
+        cmbDocDept.setVisible(isDoctor);
+        jLabelDept.setVisible(isDoctor);
+        txtQuals.setText("");
+        try {
+            if (isDoctor) {
+                for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
+                    if (d.length >= 6 && d[0].equals(selectedUserId)) {
+                        txtQuals.setText(d[4].equals("-") ? "" : d[4]);
+                        cmbDocDept.setSelectedItem(d[2].equals("-") ? cmbDocDept.getItemAt(0) : d[2]);
+                        break;
+                    }
+                }
+            } else if (isManager) {
+                for (String[] m : FileManager.readFile(FilePath.MEDICAL_MANAGER.get())) {
+                    if (m.length >= 4 && m[0].equals(selectedUserId)) {
+                        txtQuals.setText(m[3].equals("-") ? "" : m[3]);
+                        break;
+                    }
+                }
+            }
+        } catch (IOException ex) {
+            System.err.println("Extras load failed: " + ex.getMessage());
+        }
+
+        RoleCB.setEnabled(false);
+
+        // access-level editor: visible for Admin rows, editable only by Super Admin
+        cmbAccessLevel.setVisible(isAdminRole());
+        jLabelAccess.setVisible(isAdminRole());
+        if (isAdminRole()) {
+            cmbAccessLevel.setEnabled(isSuperAdmin);
             try {
-                for (String[] user : FileManager.readFile(FilePath.USER.get())) {
-                    if (user.length >= 13 && user[0].equals(selectedUserId)) {
-                        ICNumTF.setText(user[3]);
-                        ICNumTF.setEditable(false);
+                for (String[] a : FileManager.readFile(FilePath.ADMIN.get())) {
+                    if (a.length >= 3 && a[0].equals(selectedUserId)) {
+                        cmbAccessLevel.setSelectedItem(a[2].equals("-") ? "Standard Admin" : a[2]);
                         break;
                     }
                 }
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            }
-            
-            // show admin-input extras for doctor/manager rows
-            boolean isDoctor = RoleCB.getSelectedItem().toString().equalsIgnoreCase("Doctor");
-            boolean isManager = RoleCB.getSelectedItem().toString().equalsIgnoreCase("Medical Manager");
-            txtQuals.setVisible(isDoctor || isManager);
-            jLabelQuals.setVisible(isDoctor || isManager);
-            cmbDocDept.setVisible(isDoctor);
-            jLabelDept.setVisible(isDoctor);
-            txtQuals.setText("");
-            try {
-                if (isDoctor) {
-                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
-                        if (d.length >= 6 && d[0].equals(selectedUserId)) {
-                            txtQuals.setText(d[4].equals("-") ? "" : d[4]);
-                            cmbDocDept.setSelectedItem(d[2].equals("-") ? cmbDocDept.getItemAt(0) : d[2]);
-                            break;
-                        }
-                    }
-                } else if (isManager) {
-                    for (String[] m : FileManager.readFile(FilePath.MEDICAL_MANAGER.get())) {
-                        if (m.length >= 4 && m[0].equals(selectedUserId)) {
-                            txtQuals.setText(m[3].equals("-") ? "" : m[3]);
-                            break;
-                        }
-                    }
-                }
-            } catch (IOException ex) {
-                System.err.println("Extras load failed: " + ex.getMessage());
-            }
-            
-            RoleCB.setEnabled(false);
-            
-            // access-level editor: visible for Admin rows, editable only by Super Admin
-            cmbAccessLevel.setVisible(isAdminRole());
-            jLabelAccess.setVisible(isAdminRole());
-            if (isAdminRole()) {
-                cmbAccessLevel.setEnabled(isSuperAdmin);
-                try {
-                    for (String[] a : FileManager.readFile(FilePath.ADMIN.get())) {
-                        if (a.length >= 3 && a[0].equals(selectedUserId)) {
-                            cmbAccessLevel.setSelectedItem(a[2].equals("-") ? "Standard Admin" : a[2]);
-                            break;
-                        }
-                    }
-                } catch (IOException ex) {
-                    System.err.println("Access level load failed: " + ex.getMessage());
-                }
+                System.err.println("Access level load failed: " + ex.getMessage());
             }
         }
     }//GEN-LAST:event_UsersTblMouseClicked
@@ -3149,13 +3158,18 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_TriggerEmergencySurgeBtnActionPerformed
 
     private void DoctorAssignmentTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentTblMouseClicked
-        int row = DoctorAssignmentTbl.getSelectedRow();
-        if (row != -1) {
-            AssignmentIdTF.setText(DoctorAssignmentTbl.getValueAt(row, 0).toString());
-            SelectDoctorCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 1) + " - " + DoctorAssignmentTbl.getValueAt(row, 2));
-            SelectManagerCB.setSelectedItem(DoctorAssignmentTbl.getValueAt(row, 3) + " - " + DoctorAssignmentTbl.getValueAt(row, 4));
-            DoctorAssignmentDateTF.setText(DoctorAssignmentTbl.getValueAt(row, 5).toString());
+        int viewRow = DoctorAssignmentTbl.getSelectedRow();
+        if (viewRow == -1) {
+            UnassignBtn.setEnabled(false);
+            return;
         }
+        int row = DoctorAssignmentTbl.convertRowIndexToModel(viewRow);
+        javax.swing.table.TableModel model = DoctorAssignmentTbl.getModel();   // read via MODEL from here on
+        AssignmentIdTF.setText(model.getValueAt(row, 0).toString());
+        SelectDoctorCB.setSelectedItem(model.getValueAt(row, 1) + " - " + model.getValueAt(row, 2));
+        SelectManagerCB.setSelectedItem(model.getValueAt(row, 3) + " - " + model.getValueAt(row, 4));
+        DoctorAssignmentDateTF.setText(model.getValueAt(row, 5).toString());
+        UnassignBtn.setEnabled("Active".equals(model.getValueAt(row, 6)));
     }//GEN-LAST:event_DoctorAssignmentTblMouseClicked
 
     private void ActivityLogTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ActivityLogTblMouseClicked
@@ -3425,7 +3439,6 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.deleteLabRequest(labId)) {
-                JOptionPane.showMessageDialog(this, "Lab request deleted.");
                 LabClearBtnActionPerformed(evt);
                 loadLabTable();
             } else {
@@ -3510,6 +3523,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (SelectDoctorCB.getItemCount() > 0) SelectDoctorCB.setSelectedIndex(0);
         if (SelectManagerCB.getItemCount() > 0) SelectManagerCB.setSelectedIndex(0);
         DoctorAssignmentDateTF.setText(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        UnassignBtn.setEnabled(false);
     }//GEN-LAST:event_DoctorAssignmentClearFormBtnActionPerformed
 
     private void AssignDoctorBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssignDoctorBtnActionPerformed
@@ -3770,7 +3784,6 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.deleteAsset(id)) {
-                JOptionPane.showMessageDialog(this, "Asset deleted.");
                 AssetClearFormBtnActionPerformed(evt);
                 loadAssetTable();
                 refreshDashboardMetrics();
@@ -3812,16 +3825,17 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbDocDeptActionPerformed
 
     private void tblLabMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblLabMouseClicked
-        int row = tblLab.getSelectedRow();
-        if (row != -1) {
-            LabIdTF.setText(tblLab.getValueAt(row, 0).toString());
-            LabPatientTF.setText(tblLab.getValueAt(row, 1).toString());
-            LabDoctorTF.setText(tblLab.getValueAt(row, 2).toString());
-            LabDateTF.setText(tblLab.getValueAt(row, 3).toString());        // Report Type
-            LabStatusCB.setSelectedItem(tblLab.getValueAt(row, 4).toString()); // Priority
-            cmbLabStatus.setSelectedItem(tblLab.getValueAt(row, 5).toString()); // Status
-            LabRemarkTF.setText(tblLab.getValueAt(row, 6).toString());
-        }
+        int viewRow = tblLab.getSelectedRow();
+        if (viewRow == -1) return;
+        int row = tblLab.convertRowIndexToModel(viewRow);
+        javax.swing.table.TableModel model = tblLab.getModel();           
+        LabIdTF.setText(model.getValueAt(row, 0).toString());
+        LabPatientTF.setText(model.getValueAt(row, 1).toString());
+        LabDoctorTF.setText(model.getValueAt(row, 2).toString());
+        LabDateTF.setText(model.getValueAt(row, 3).toString());        // Report Type
+        LabStatusCB.setSelectedItem(model.getValueAt(row, 4).toString()); // Priority
+        cmbLabStatus.setSelectedItem(model.getValueAt(row, 5).toString()); // Status
+        LabRemarkTF.setText(model.getValueAt(row, 6).toString());
     }//GEN-LAST:event_tblLabMouseClicked
 
     private void cmbAccessLevelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbAccessLevelActionPerformed
