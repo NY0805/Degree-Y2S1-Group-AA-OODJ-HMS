@@ -1,12 +1,48 @@
-Asset ID: AT541
-Asset Name: Patient Monitor v2
-Type: Equipment
-Category: Medical
-Status: Available
+Asset ID: CR001
+Asset Type: Consultation Room
+Name/Number: Room 101
+Location: Block A, Level 1
+Department: Cardiology
+Status: Allocated
+Capacity: 2
 --------------------------------------------------
-Asset ID: AT547
-Asset Name: Wheelchair
-Type: Equipment
-Category: Ward
+Asset ID: CR002
+Asset Type: Consultation Room
+Name/Number: Room 102
+Location: Block A, Level 1
+Department: Neurology
+Status: Allocated
+Capacity: 2
+--------------------------------------------------
+Asset ID: W001
+Asset Type: Inpatient Ward
+Name/Number: Ward A
+Location: Block B, Level 2
+Department: Oncology
+Status: Allocated
+Capacity: 12
+--------------------------------------------------
+Asset ID: XR001
+Asset Type: X-Ray Room
+Name/Number: X-Ray 01
+Location: Block C, Level 1
+Department: Radiology
+Status: Maintenance
+Capacity: 1
+--------------------------------------------------
+Asset ID: LB001
+Asset Type: Laboratory
+Name/Number: Lab 01
+Location: Block C, Level 2
+Department: -
 Status: Available
+Capacity: 5
+--------------------------------------------------
+Asset ID: CR003
+Asset Type: Consultation Room
+Name/Number: Room 103
+Location: Block A, Level 1
+Department: -
+Status: Available
+Capacity: 2
 --------------------------------------------------
