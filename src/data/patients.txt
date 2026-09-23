@@ -47,3 +47,10 @@ Address: 35, Jalan Happy 3, Taman RV, 41200 Klang, Selangor
 Blood Type: -
 Allergies: -
 --------------------------------------------------
+Patient ID: PA207
+Name: test
+Emergency Number: +60119764823
+Address: 35, Jalan Happy 3, Taman RV, 41200 Klang, Selangor
+Blood Type: -
+Allergies: -
+--------------------------------------------------

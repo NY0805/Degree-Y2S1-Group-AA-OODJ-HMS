@@ -1,8 +1,20 @@
 Admin ID: AD667
 Name: ANDREW KOH
-Access Level: -
+Access Level: Standard Admin
 --------------------------------------------------
 Admin ID: AD123
 Name: EMILY CHEN
-Access Level: -
+Access Level: Super Admin
+--------------------------------------------------
+Admin ID: AD201
+Name: FARAH AZIZ
+Access Level: Standard Admin
+--------------------------------------------------
+Admin ID: AD202
+Name: GOH WEI MING
+Access Level: Standard Admin
+--------------------------------------------------
+Admin ID: AD203
+Name: HUDA RAHMAN
+Access Level: Standard Admin
 --------------------------------------------------

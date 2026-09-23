@@ -20,7 +20,7 @@ Gender: FEMALE
 Date of Birth: 1990-01-01
 Email: emily@gmail.com
 Phone Number: +60123456733
-Password: 8c5ade29da65f31f57e70f964be6ebf1834a5aa29141683d38e22f2b73b72c82
+Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
 Status: Active
 Last Login: 14/09/2026, 03:43:56 PM
 Last Password Change: 13/09/2026, 07:00:45 PM
@@ -303,6 +303,20 @@ Phone Number: +60168795432
 Password: 1e07e6b7bdf549d641468e182fed8e84dd2fa3f7451c0367dccb9a70e09775aa
 Status: Active
 Last Login: -
+Last Password Change: -
+Account Created At: 22/09/2026, 11:32:27 am
+--------------------------------------------------
+User ID: PA207
+Role: Patient
+Name: test
+IC Number: 990305-10-2424
+Gender: FEMALE
+Date of Birth: 1999-03-05
+Email: test@gmail.com
+Phone Number: +60168795432
+Password: 8776f108e247ab1e2b323042c049c266407c81fbad41bde1e8dfc1bb66fd267e
+Status: Active
+Last Login: 23/09/2026, 01:00:15 pm
 Last Password Change: -
 Account Created At: 22/09/2026, 11:32:27 am
 --------------------------------------------------
