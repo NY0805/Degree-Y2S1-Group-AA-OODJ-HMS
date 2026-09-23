@@ -977,14 +977,17 @@ public class AdminFrame extends javax.swing.JFrame {
         lblUpcomingAppointment2.setText("Quick Actions");
 
         RegisterNewUserBtn.setText("+ Register New User  ");
+        RegisterNewUserBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         RegisterNewUserBtn.addActionListener(this::RegisterNewUserBtnActionPerformed);
 
         AssignDoctorToManagerBtn.setText("Assign Doctor to Manager");
+        AssignDoctorToManagerBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AssignDoctorToManagerBtn.addActionListener(this::AssignDoctorToManagerBtnActionPerformed);
 
         TriggerEmergencySurgeBtn.setBackground(new java.awt.Color(255, 153, 153));
         TriggerEmergencySurgeBtn.setForeground(new java.awt.Color(0, 0, 0));
         TriggerEmergencySurgeBtn.setText("Trigger Emergency Surge");
+        TriggerEmergencySurgeBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         TriggerEmergencySurgeBtn.addActionListener(this::TriggerEmergencySurgeBtnActionPerformed);
 
         jPanel17.setPreferredSize(new java.awt.Dimension(170, 85));
@@ -1188,6 +1191,7 @@ public class AdminFrame extends javax.swing.JFrame {
         RoleFilterTxt.addActionListener(this::RoleFilterTxtActionPerformed);
 
         AddNewUserBtn.setText("+ Add New User  ");
+        AddNewUserBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AddNewUserBtn.addActionListener(this::AddNewUserBtnActionPerformed);
 
         modify_shift_pane4.setBackground(new java.awt.Color(202, 219, 231));
@@ -1320,18 +1324,23 @@ public class AdminFrame extends javax.swing.JFrame {
         lb_working_hour2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         AddUserBtn.setText("Add User");
+        AddUserBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AddUserBtn.addActionListener(this::AddUserBtnActionPerformed);
 
         UpdateUserBtn.setText("Update User");
+        UpdateUserBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         UpdateUserBtn.addActionListener(this::UpdateUserBtnActionPerformed);
 
         DeactivateBtn.setText("Deactivate");
+        DeactivateBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DeactivateBtn.addActionListener(this::DeactivateBtnActionPerformed);
 
         ClearFormBtn.setText("Clear Form");
+        ClearFormBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         ClearFormBtn.addActionListener(this::ClearFormBtnActionPerformed);
 
         DeleteUserBtn.setText("Delete");
+        DeleteUserBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DeleteUserBtn.addActionListener(this::DeleteUserBtnActionPerformed);
 
         jLabelQuals.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -1585,12 +1594,15 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         AssignDoctorBtn.setText("Assign Doctor");
+        AssignDoctorBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AssignDoctorBtn.addActionListener(this::AssignDoctorBtnActionPerformed);
 
         DoctorAssignmentClearFormBtn.setText("Clear Form");
+        DoctorAssignmentClearFormBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DoctorAssignmentClearFormBtn.addActionListener(this::DoctorAssignmentClearFormBtnActionPerformed);
 
         UnassignBtn.setText("Unassign");
+        UnassignBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         UnassignBtn.addActionListener(this::UnassignBtnActionPerformed);
 
         javax.swing.GroupLayout modify_shift_pane5Layout = new javax.swing.GroupLayout(modify_shift_pane5);
@@ -1847,15 +1859,19 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         jButton11.setText("Allocate Asset");
+        jButton11.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton11.addActionListener(this::jButton11ActionPerformed);
 
         ReleaseAssetBtn.setText("Release Asset");
+        ReleaseAssetBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         ReleaseAssetBtn.addActionListener(this::ReleaseAssetBtnActionPerformed);
 
         AssetClearFormBtn.setText("Clear Form");
+        AssetClearFormBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AssetClearFormBtn.addActionListener(this::AssetClearFormBtnActionPerformed);
 
         DeleteAssetBtn.setText("Delete");
+        DeleteAssetBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DeleteAssetBtn.addActionListener(this::DeleteAssetBtnActionPerformed);
 
         javax.swing.GroupLayout modify_shift_pane6Layout = new javax.swing.GroupLayout(modify_shift_pane6);
@@ -1896,6 +1912,7 @@ public class AdminFrame extends javax.swing.JFrame {
         AssetTriggerEmergencySurgeBtn.setBackground(new java.awt.Color(255, 153, 153));
         AssetTriggerEmergencySurgeBtn.setForeground(new java.awt.Color(0, 0, 0));
         AssetTriggerEmergencySurgeBtn.setText("Trigger Emergency Surge");
+        AssetTriggerEmergencySurgeBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AssetTriggerEmergencySurgeBtn.addActionListener(this::AssetTriggerEmergencySurgeBtnActionPerformed);
 
         javax.swing.GroupLayout dashboard3Layout = new javax.swing.GroupLayout(dashboard3);
@@ -2034,6 +2051,7 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         GenerateInvoiceTF.setText("Generate Report");
+        GenerateInvoiceTF.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GenerateInvoiceTF.addActionListener(this::GenerateInvoiceTFActionPerformed);
 
         modify_shift_pane7.setBackground(new java.awt.Color(202, 219, 231));
@@ -2074,15 +2092,19 @@ public class AdminFrame extends javax.swing.JFrame {
         CoverageTypeTF.addActionListener(this::CoverageTypeTFActionPerformed);
 
         RemoveProviderBtn.setText("Remove Provider");
+        RemoveProviderBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         RemoveProviderBtn.addActionListener(this::RemoveProviderBtnActionPerformed);
 
         ClearFormProviderBtn.setText("Clear Form");
+        ClearFormProviderBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         ClearFormProviderBtn.addActionListener(this::ClearFormProviderBtnActionPerformed);
 
         AddProviderBtn.setText("Add Provider");
+        AddProviderBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AddProviderBtn.addActionListener(this::AddProviderBtnActionPerformed);
 
         UpdateProviderBtn.setText("Update");
+        UpdateProviderBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         UpdateProviderBtn.addActionListener(this::UpdateProviderBtnActionPerformed);
 
         javax.swing.GroupLayout jPanel24Layout = new javax.swing.GroupLayout(jPanel24);
@@ -2248,6 +2270,7 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         AddFinanceBtn.setText("Record Transaction");
+        AddFinanceBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AddFinanceBtn.addActionListener(this::AddFinanceBtnActionPerformed);
 
         javax.swing.GroupLayout modify_shift_pane8Layout = new javax.swing.GroupLayout(modify_shift_pane8);
@@ -2276,9 +2299,11 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         GenerateInvoiceBtn.setText("Generate Invoice");
+        GenerateInvoiceBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         GenerateInvoiceBtn.addActionListener(this::GenerateInvoiceBtnActionPerformed);
 
         UpdateConsultationFeeBtn.setText("Update Fee");
+        UpdateConsultationFeeBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         UpdateConsultationFeeBtn.addActionListener(this::UpdateConsultationFeeBtnActionPerformed);
 
         javax.swing.GroupLayout dashboard4Layout = new javax.swing.GroupLayout(dashboard4);
@@ -2385,6 +2410,7 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         AdminChangePasswordBtn.setText("Change Password");
+        AdminChangePasswordBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AdminChangePasswordBtn.addActionListener(this::AdminChangePasswordBtnActionPerformed);
 
         lblWelcome7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
@@ -2398,6 +2424,7 @@ public class AdminFrame extends javax.swing.JFrame {
         PhotoLbl.setPreferredSize(new java.awt.Dimension(133, 133));
 
         UploadPhotoBtn.setText("Upload Photo");
+        UploadPhotoBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         UploadPhotoBtn.addActionListener(this::UploadPhotoBtnActionPerformed);
 
         modify_shift_pane10.setBackground(new java.awt.Color(202, 219, 231));
@@ -2515,6 +2542,7 @@ public class AdminFrame extends javax.swing.JFrame {
         );
 
         AdminUpdateProfileBtn.setText("Update Profile Details");
+        AdminUpdateProfileBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AdminUpdateProfileBtn.addActionListener(this::AdminUpdateProfileBtnActionPerformed);
 
         javax.swing.GroupLayout modify_shift_pane10Layout = new javax.swing.GroupLayout(modify_shift_pane10);
@@ -2709,15 +2737,19 @@ public class AdminFrame extends javax.swing.JFrame {
         LabRemarkTF.addActionListener(this::LabRemarkTFActionPerformed);
 
         LabAddBtn.setText("Add");
+        LabAddBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LabAddBtn.addActionListener(this::LabAddBtnActionPerformed);
 
         LabSaveBtn.setText("Save");
+        LabSaveBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LabSaveBtn.addActionListener(this::LabSaveBtnActionPerformed);
 
         LabClearBtn.setText("Clear");
+        LabClearBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LabClearBtn.addActionListener(this::LabClearBtnActionPerformed);
 
         LabDeleteBtn.setText("Delete");
+        LabDeleteBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LabDeleteBtn.addActionListener(this::LabDeleteBtnActionPerformed);
 
         javax.swing.GroupLayout jPanel20Layout = new javax.swing.GroupLayout(jPanel20);
