@@ -122,7 +122,6 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         
         // Populate combo boxes
-        displayProfile();
         loadLeaveRequest();
         loadDoctorShifts(currentDoctorId);
         
@@ -2494,6 +2493,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         CardLayout ProfileCard = (CardLayout) card_layout_container.getLayout();
         ProfileCard.show(card_layout_container, "Profile");
         NavigationHandler.activeLabel(lblProfile, navigationLabels);
+        try {
+            displayProfile();
+        } catch (IOException e) {
+            System.out.println("Error" + e.getMessage());
+        }
     }//GEN-LAST:event_lblProfileMouseClicked
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
