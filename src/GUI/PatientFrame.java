@@ -13,7 +13,7 @@ import handler.FeedbackHandler;
 import handler.LoginHandler;
 import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
-import handler.ProfileHandler;
+import handler.ProfilePicHandler;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Point;
@@ -3304,7 +3304,7 @@ public class PatientFrame extends javax.swing.JFrame {
                                 for (File file : files) {
                                     String filename = file.getName();
                                     if (filename.startsWith(doctor[0] + ".")) {
-                                        ProfileHandler.uploadProfilePic(file.getAbsolutePath(), lblAppDoctorPic);
+                                        ProfilePicHandler.uploadProfilePic(file.getAbsolutePath(), lblAppDoctorPic);
                                         found = true;
                                         break;
                                     }
@@ -3312,7 +3312,7 @@ public class PatientFrame extends javax.swing.JFrame {
                                 if(!found) {
                                     File defaultImg = new File("src/images/default_profile_pic.png");
                                     if(defaultImg.exists()) {
-                                        ProfileHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lblAppDoctorPic);
+                                        ProfilePicHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lblAppDoctorPic);
                                     }
                                 }
                             }

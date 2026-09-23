@@ -253,7 +253,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         for (File file : files) {
             String filename = file.getName();
             if (filename.startsWith(currentManagerId + ".")) {
-                ProfileHandler.uploadProfilePic(file.getAbsolutePath(), lb_profile_pic);
+                ProfilePicHandler.uploadProfilePic(file.getAbsolutePath(), lb_profile_pic);
                 found = true;
                 break;
             }
@@ -261,7 +261,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         if(!found) {
             File defaultImg = new File("src/images/default_profile_pic.png");
             if(defaultImg.exists()) {
-                ProfileHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lb_profile_pic);
+                ProfilePicHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lb_profile_pic);
             }
         }
        
@@ -6278,25 +6278,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_save_change_pwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_change_pwdActionPerformed
         String oldPassword = new String(tf_old_pwd.getPassword());
         String newPassword = new String(tf_new_pwd.getPassword());
-        boolean changePassword = currentManager.changePassword(oldPassword, newPassword);
-        if (!changePassword) {
-            return;
-        }
+        
         try {
-            ArrayList<String[]> managers = FileManager.readFile(FilePath.USER.get());
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentManagerId)) {
-                        manager[8] = currentManager.getPassword();
-                        manager[11] = currentManager.getLastPwdChange();
-                    FileManager.updateData(true, currentManagerId, MedicalManager.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
-                    break;
-                }
+            boolean passwordChanged = MedicalManager.changeManagerPassword(currentManager, currentManagerId, oldPassword, newPassword);
+            if (passwordChanged) {
+                change_password_dialog.dispose();
+                displayProfile();
+
+                tf_old_pwd.setText("");
+                tf_new_pwd.setText("");
             }
-            change_password_dialog.dispose();
-            displayProfile();
-            
-            tf_old_pwd.setText("");
-            tf_new_pwd.setText("");
         } catch (IOException ex) {
             System.out.println("Error: " + ex.getMessage());
         }
@@ -6484,7 +6475,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 File destination = new File(profileFolder, currentManagerId + extension);
                 Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                ProfileHandler profileHandler = new ProfileHandler();
+                ProfilePicHandler profileHandler = new ProfilePicHandler();
                 profileHandler.uploadProfilePic(destination.getAbsolutePath(), lb_profile_pic);
                 JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
             } catch (Exception ex) {

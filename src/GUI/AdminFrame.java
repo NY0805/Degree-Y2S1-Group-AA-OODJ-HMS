@@ -20,7 +20,7 @@ import javax.swing.*;
 import javax.swing.table.TableRowSorter;
 import javax.swing.table.DefaultTableModel;
 import util.FileManager;
-import handler.ProfileHandler;
+import handler.ProfilePicHandler;
 import util.TextFormatter;
 import java.io.File;
 import handler.FinanceHandler;
@@ -107,7 +107,7 @@ public class AdminFrame extends javax.swing.JFrame {
         // load saved profile photo so it persists across logins
         File savedPhoto = new File("src/images/profilePic/" + currentAdminId + ".jpg");
         if (savedPhoto.exists()) {
-            ProfileHandler.uploadProfilePic(savedPhoto.getPath(), PhotoLbl);
+            ProfilePicHandler.uploadProfilePic(savedPhoto.getPath(), PhotoLbl);
         }
     }
     
@@ -4026,7 +4026,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 File destination = new File(profileFolder, currentManagerId + extension);
                 Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                ProfileHandler profileHandler = new ProfileHandler();
+                ProfilePicHandler profileHandler = new ProfilePicHandler();
                 profileHandler.uploadProfilePic(destination.getAbsolutePath(), PhotoLbl);
                 JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
             } catch (Exception ex) {

@@ -316,4 +316,22 @@ public class MedicalManager extends User {
             }
         }
     }
+    
+    public static boolean changeManagerPassword(User currentManager, String currentManagerId, String oldPassword, String newPassword) throws IOException {
+        boolean changePassword = currentManager.changePassword(oldPassword, newPassword);
+        if (!changePassword) {
+            return false;
+        }
+        ArrayList<String[]> managers = FileManager.readFile(FilePath.USER.get());
+        for (String[] manager : managers) {
+            if (manager[0].equals(currentManagerId)) {
+                    manager[8] = currentManager.getPassword();
+                    manager[11] = currentManager.getLastPwdChange();
+                FileManager.updateData(true, currentManagerId, getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
+                break;
+            }
+        }
+        
+        return true;
+    }
 }

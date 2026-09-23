@@ -25,7 +25,7 @@ public class LoginHandler {
     public static String loginPatient(String email, String password) throws IOException{
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         for (String[] user : users){
-            if(user.length >= 10){
+            if(user.length >= 12){
                 String role = user[1];
                 String storedEmail = user[6];
                 String storedPassword = user[8];
@@ -47,7 +47,7 @@ public class LoginHandler {
         
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         for (String[] user : users){
-            if(user.length >= 10){
+            if(user.length >= 12){
                 String role = user[1];
                 String storedId = user[0];
                 String storedPassword = user[8];
@@ -66,7 +66,7 @@ public class LoginHandler {
         
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
         for(String[] user: users){
-            if(user.length >= 7){
+            if(user.length >= 12){
                 String storedId = user[0];
                 
                 if(storedId.equals(userId)){
