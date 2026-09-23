@@ -5,7 +5,6 @@
 package GUI;
 
 import model.Doctor;
-import model.VitalSign;
 import model.SlotAvailability;
 import model.Appointment;
 import GUI.login_page;
@@ -22,7 +21,6 @@ import util.TableLoader;
 import java.io.IOException;
 import javax.swing.ImageIcon;
 import handler.DoctorAvailabilityHandler;
-import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
 import handler.ProfileHandler;
@@ -478,6 +476,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         jScrollPane5 = new javax.swing.JScrollPane();
+        lab_priority = new javax.swing.ButtonGroup();
         main_bg = new javax.swing.JPanel();
         side_nav = new javax.swing.JPanel();
         logout_icon = new javax.swing.JLabel();
@@ -679,6 +678,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         lb_logout.setForeground(new java.awt.Color(255, 255, 255));
         lb_logout.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lb_logout.setText("Log Out");
+        lb_logout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lb_logout.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lb_logoutMouseClicked(evt);
@@ -690,6 +690,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblAppointment.setForeground(new java.awt.Color(255, 255, 255));
         lblAppointment.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblAppointment.setText("Appointment");
+        lblAppointment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblAppointment.setOpaque(true);
         lblAppointment.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -702,6 +703,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblLabReport.setForeground(new java.awt.Color(255, 255, 255));
         lblLabReport.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLabReport.setText("Lab Report");
+        lblLabReport.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblLabReport.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblLabReportMouseClicked(evt);
@@ -713,6 +715,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblProfile.setForeground(new java.awt.Color(255, 255, 255));
         lblProfile.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblProfile.setText("Profile");
+        lblProfile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblProfile.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblProfileMouseClicked(evt);
@@ -724,6 +727,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblLeaveRequest.setForeground(new java.awt.Color(255, 255, 255));
         lblLeaveRequest.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLeaveRequest.setText("Leave Request");
+        lblLeaveRequest.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblLeaveRequest.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblLeaveRequestMouseClicked(evt);
@@ -808,18 +812,9 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel6.setForeground(new java.awt.Color(13, 59, 102));
         jLabel6.setText("Appointment List");
 
-        jScrollPane3.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jScrollPane3MouseClicked(evt);
-            }
-        });
-
         tableAppointmentList.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+
             },
             new String [] {
                 "Slot ID", "Date", "Patient ID", "Patient Name", "Start Time", "End Time", "Status"
@@ -840,6 +835,10 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tableAppointmentList.setColumnSelectionAllowed(true);
+        tableAppointmentList.setGridColor(new java.awt.Color(203, 203, 203));
+        tableAppointmentList.setSelectionBackground(new java.awt.Color(195, 229, 221));
+        tableAppointmentList.setSelectionForeground(new java.awt.Color(0, 0, 0));
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.getTableHeader().setReorderingAllowed(false);
@@ -891,10 +890,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         tableVitalSigns.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
                 "Date Time", "Systolic", "Diastolic", "Temperature", "Heart Rate"
@@ -1169,14 +1165,13 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         card_layout_container.add(logVitals_notes, "VitalSign");
 
+        MedicalHistory.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
         MedicalHistory1.setPreferredSize(new java.awt.Dimension(800, 690));
 
         tblMedicalHistory.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "History ID", "Doctor", "Date Time", "Notes"
@@ -1190,6 +1185,10 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblMedicalHistory.setGridColor(new java.awt.Color(203, 203, 203));
+        tblMedicalHistory.setSelectionBackground(new java.awt.Color(195, 229, 221));
+        tblMedicalHistory.setSelectionForeground(new java.awt.Color(0, 0, 0));
+        tblMedicalHistory.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tblMedicalHistory.getTableHeader().setReorderingAllowed(false);
         jScrollPane14.setViewportView(tblMedicalHistory);
 
@@ -1442,21 +1441,18 @@ public class DoctorFrame extends javax.swing.JFrame {
         MedicalHistory1Layout.setHorizontalGroup(
             MedicalHistory1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(MedicalHistory1Layout.createSequentialGroup()
-                .addGap(38, 38, 38)
+                .addGap(28, 28, 28)
                 .addGroup(MedicalHistory1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(MedicalHistory1Layout.createSequentialGroup()
-                        .addGroup(MedicalHistory1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(btnViewMedicalHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(MedicalHistory1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jScrollPane14, javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel59, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(pnlHistoryDetailsContent1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 720, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(MedicalHistory1Layout.createSequentialGroup()
                         .addComponent(jLabel32, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(524, 524, 524)
-                        .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(22, 22, 22))))
+                        .addGap(504, 504, 504)
+                        .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnViewMedicalHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(MedicalHistory1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jScrollPane14, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(jLabel59, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlHistoryDetailsContent1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 720, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(52, Short.MAX_VALUE))
         );
         MedicalHistory1Layout.setVerticalGroup(
             MedicalHistory1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1465,7 +1461,9 @@ public class DoctorFrame extends javax.swing.JFrame {
                     .addGroup(MedicalHistory1Layout.createSequentialGroup()
                         .addGap(25, 25, 25)
                         .addComponent(jLabel32))
-                    .addComponent(btnClose))
+                    .addGroup(MedicalHistory1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnClose)))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane14, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -1474,7 +1472,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addComponent(jLabel59)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pnlHistoryDetailsContent1, javax.swing.GroupLayout.PREFERRED_SIZE, 359, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(38, Short.MAX_VALUE))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
 
         MedicalHistory.setViewportView(MedicalHistory1);
@@ -1559,36 +1557,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+
             },
             new String [] {
                 "Date", "Report ID", "Patient ID", "Test Type", "Uploaded By", "Status"
@@ -1610,6 +1579,9 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         });
         jTable1.setAutoscrolls(false);
+        jTable1.setGridColor(new java.awt.Color(203, 203, 203));
+        jTable1.setSelectionBackground(new java.awt.Color(195, 229, 221));
+        jTable1.setSelectionForeground(new java.awt.Color(0, 0, 0));
         jTable1.getTableHeader().setReorderingAllowed(false);
         jScrollPane9.setViewportView(jTable1);
 
@@ -1621,9 +1593,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblRequestedBy.setForeground(new java.awt.Color(31, 78, 121));
         lblRequestedBy.setText("-");
 
+        lab_priority.add(rbNormal);
         rbNormal.setText("Normal");
         rbNormal.addActionListener(this::rbNormalActionPerformed);
 
+        lab_priority.add(rbUrgent);
         rbUrgent.setText("Urgent");
         rbUrgent.addActionListener(this::rbUrgentActionPerformed);
 
@@ -2422,10 +2396,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jScrollPane3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jScrollPane3MouseClicked
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jScrollPane3MouseClicked
-
     private void btnAddVitalSignsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddVitalSignsActionPerformed
         String systolicStr = tfSystolic.getText().trim();
         String diastolicStr = tfDiastolic.getText().trim();
@@ -3043,6 +3013,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JTabbedPane jTabbedPane2;
     private javax.swing.JTable jTable1;
     private javax.swing.JScrollPane jscrollpane;
+    private javax.swing.ButtonGroup lab_priority;
     private javax.swing.JLabel lb_HMS;
     private javax.swing.JLabel lb_logout;
     private javax.swing.JLabel lb_qualifications;
