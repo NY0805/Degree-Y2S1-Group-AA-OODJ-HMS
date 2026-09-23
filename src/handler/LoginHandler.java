@@ -7,7 +7,6 @@ package handler;
 import model.Doctor;
 import model.MedicalManager;
 import model.Patient;
-import static handler.PatientProfileHandler.prefillAddress;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -104,7 +103,7 @@ public class LoginHandler {
                             if (patient[0].equals(userId)) {
 
                                 String emergencyNum = patient[2];
-                                String[] addressParts = prefillAddress(patient[3]);
+                                String[] addressParts = Address.prefillAddress(patient[3]);
 
                                 Address address = new Address(
                                         addressParts[0],

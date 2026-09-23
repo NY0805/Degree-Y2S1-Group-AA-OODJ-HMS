@@ -4,7 +4,6 @@
  */
 package GUI;
 
-import handler.PatientProfileHandler;
 import model.Patient;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.FeedbackHandler;
@@ -107,6 +106,7 @@ public class PatientFrame extends javax.swing.JFrame {
         tblMedicalHistory.getTableHeader().setReorderingAllowed(false);
         tblMedicalHistory.getTableHeader().setResizingAllowed(false);
         
+        loadProfile();
         loadProfileCompletion();  
         loadPendingFeedback();
         loadUpcomingAppointment();
@@ -211,8 +211,14 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void loadProfileCompletion(){
+        if(currentPatient == null){
+            progressProfile.setValue(0);
+            progressProfile.setString("0% Complete");
+            return;
+        }
+        
         try{
-            int percentage = PatientProfileHandler.getProfileCompletion(currentPatientId);
+            int percentage = currentPatient.getProfileCompletion();
             progressProfile.setValue(percentage);
             progressProfile.setString(percentage + "% Complete");
             
@@ -2780,7 +2786,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String allergies = txtAllergies.getText();
         
         try{
-            PatientProfileHandler.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
+            currentPatient.updateProfile(name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
             loadProfile();
             loadProfileCompletion();
             setEditMode(false);
@@ -3244,7 +3250,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String newPassword = new String(txtNewPassword.getPassword());
         
         try{
-            boolean changed = PatientProfileHandler.changePassword(currentPatientId, oldPassword, newPassword);
+            boolean changed = currentPatient.changeAndSavePassword(oldPassword, newPassword);
             if(!changed){
                 return;
             }
@@ -3254,6 +3260,7 @@ public class PatientFrame extends javax.swing.JFrame {
             txtOldPassword.setText("");
             txtNewPassword.setText("");
             loadProfile();
+            
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
