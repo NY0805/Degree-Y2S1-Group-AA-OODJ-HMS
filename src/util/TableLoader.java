@@ -110,7 +110,7 @@ public class TableLoader {
                 }                
                 LocalDate scheduleDate = LocalDate.parse(shift[6], dateFormatter);
                 
-                //adjust the  day of week start based on schedule date
+                //adjust the day of week start based on schedule date
                 //if schedule date is Sunday itself, weekstart set to that date, else. set find the Sunday that contain the schedule date
                 LocalDate weekStart = scheduleDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
 
