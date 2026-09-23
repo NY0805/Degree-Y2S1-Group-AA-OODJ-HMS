@@ -338,6 +338,12 @@ public class AdminHandler {
         FileManager.updateData(true, assetId, ASSETS_HEADER, updated, ASSETS_FILE, null, null);
         return true;
     }
+    
+    public boolean deleteAsset(String assetId) throws IOException {
+        if (!recordExistsIn(ASSETS_FILE, assetId)) return false;
+        FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, "Asset deleted.");
+        return true;
+    }
 
     // PROVIDERS
     public List<String[]> getAllProviders() {
