@@ -36,8 +36,12 @@ import javax.swing.JTable;
 import model.LabReport;
 import handler.LeaveRequestHandler;
 import handler.MedicalHistoryHandler;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import javax.swing.JFileChooser;
 import javax.swing.SwingConstants;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableRowSorter;
 import util.FileManager;
@@ -1946,6 +1950,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         DoctorID.setText("Doctor ID:");
 
         lblProfilePic.setForeground(new java.awt.Color(255, 255, 255));
+        lblProfilePic.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblProfilePicMouseClicked(evt);
+            }
+        });
 
         jLabel82.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel82.setForeground(new java.awt.Color(31, 78, 121));
@@ -2877,6 +2886,35 @@ public class DoctorFrame extends javax.swing.JFrame {
 //            JOptionPane.showMessageDialog(this, "Unable to load details.", "Loading Error", JOptionPane.ERROR_MESSAGE);
 //        }
     }//GEN-LAST:event_jButton1MouseClicked
+
+    private void lblProfilePicMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblProfilePicMouseClicked
+        JFileChooser fileChooser = new JFileChooser();
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
+        fileChooser.setFileFilter(filter);
+
+        int result = fileChooser.showOpenDialog(Profile);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                File profileFolder = new File("src/images/profilePic");
+                if (!profileFolder.exists()) {
+                    profileFolder.mkdir();
+                }
+
+                String filename = selectedFile.getName();
+                String extension = filename.substring(filename.lastIndexOf("."));
+                File destination = new File(profileFolder, currentDoctorId + extension);
+                Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+                ProfileHandler profileHandler = new ProfileHandler();
+                profileHandler.uploadProfilePic(destination.getAbsolutePath(), lblProfilePic);
+                JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
+            } catch (Exception ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        }
+    }//GEN-LAST:event_lblProfilePicMouseClicked
 
     /**
      * @param args the command line arguments
