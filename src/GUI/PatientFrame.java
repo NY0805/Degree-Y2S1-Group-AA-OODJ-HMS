@@ -31,7 +31,6 @@ import javax.swing.JPasswordField;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
-import javax.swing.table.DefaultTableModel;
 import model.FilePath;
 import model.MedicalHistory;
 import util.TableLoader;
@@ -862,6 +861,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lb_logout.setForeground(new java.awt.Color(255, 255, 255));
         lb_logout.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lb_logout.setText("Log Out");
+        lb_logout.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lb_logout.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lb_logoutMouseClicked(evt);
@@ -873,6 +873,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblHome.setForeground(new java.awt.Color(255, 255, 255));
         lblHome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblHome.setText("Home");
+        lblHome.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblHome.setOpaque(true);
         lblHome.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -885,6 +886,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblAppointment.setForeground(new java.awt.Color(255, 255, 255));
         lblAppointment.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblAppointment.setText("Appointment");
+        lblAppointment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblAppointment.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblAppointmentMouseClicked(evt);
@@ -896,6 +898,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblHistory.setForeground(new java.awt.Color(255, 255, 255));
         lblHistory.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblHistory.setText("Medical History");
+        lblHistory.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblHistory.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblHistoryMouseClicked(evt);
@@ -907,6 +910,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblProfile.setForeground(new java.awt.Color(255, 255, 255));
         lblProfile.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblProfile.setText("Profile");
+        lblProfile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblProfile.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblProfileMouseClicked(evt);
@@ -918,6 +922,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblFeedback.setForeground(new java.awt.Color(255, 255, 255));
         lblFeedback.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblFeedback.setText("Feedback");
+        lblFeedback.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblFeedback.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblFeedbackMouseClicked(evt);
@@ -1030,6 +1035,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblViewDetails.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblViewDetails.setForeground(new java.awt.Color(0, 102, 153));
         lblViewDetails.setText("View Details");
+        lblViewDetails.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblViewDetails.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblViewDetailsMouseClicked(evt);
@@ -1064,6 +1070,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnViewPrescription.setForeground(new java.awt.Color(0, 102, 153));
         btnViewPrescription.setText("View Prescription");
         btnViewPrescription.setBorder(null);
+        btnViewPrescription.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnViewPrescription.setPreferredSize(new java.awt.Dimension(125, 28));
         btnViewPrescription.addActionListener(this::btnViewPrescriptionActionPerformed);
         home.add(btnViewPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 90, 138, -1));
@@ -1072,6 +1079,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnBookAppointment.setForeground(new java.awt.Color(0, 102, 153));
         btnBookAppointment.setText("Book Appointment");
         btnBookAppointment.setBorder(null);
+        btnBookAppointment.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBookAppointment.setPreferredSize(new java.awt.Dimension(125, 28));
         btnBookAppointment.addActionListener(this::btnBookAppointmentActionPerformed);
         home.add(btnBookAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 140, -1));
@@ -1138,6 +1146,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnCompleteProfile.setForeground(new java.awt.Color(0, 102, 153));
         btnCompleteProfile.setText("Complete");
         btnCompleteProfile.setBorder(null);
+        btnCompleteProfile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCompleteProfile.setPreferredSize(new java.awt.Dimension(125, 28));
         btnCompleteProfile.addActionListener(this::btnCompleteProfileActionPerformed);
 
@@ -1219,6 +1228,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnGiveFeedback.setForeground(new java.awt.Color(0, 102, 153));
         btnGiveFeedback.setText("Give Feedback");
         btnGiveFeedback.setBorder(null);
+        btnGiveFeedback.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnGiveFeedback.setPreferredSize(new java.awt.Dimension(125, 28));
         btnGiveFeedback.addActionListener(this::btnGiveFeedbackActionPerformed);
 
@@ -1289,6 +1299,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnSubmitDocFeedback.addActionListener(this::btnSubmitDocFeedbackActionPerformed);
 
         btnClearDocFeedback.setText("Clear");
+        btnClearDocFeedback.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnClearDocFeedback.addActionListener(this::btnClearDocFeedbackActionPerformed);
 
         txtDoctorComment.setColumns(20);
@@ -1376,9 +1387,11 @@ public class PatientFrame extends javax.swing.JFrame {
         jLabel48.setText("Comment:");
 
         btnSubmitClinicFeedback.setText("Submit");
+        btnSubmitClinicFeedback.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSubmitClinicFeedback.addActionListener(this::btnSubmitClinicFeedbackActionPerformed);
 
         btnClearClinicFeedback.setText("Clear");
+        btnClearClinicFeedback.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnClearClinicFeedback.addActionListener(this::btnClearClinicFeedbackActionPerformed);
 
         txtClinicComment.setColumns(20);
@@ -1499,10 +1512,12 @@ public class PatientFrame extends javax.swing.JFrame {
         scrMyAppointment.setViewportView(tblAppointments);
 
         btnReschedule.setText("Reschedule");
+        btnReschedule.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnReschedule.setPreferredSize(new java.awt.Dimension(96, 23));
         btnReschedule.addActionListener(this::btnRescheduleActionPerformed);
 
         btnCancel.setText("Cancel");
+        btnCancel.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancel.setPreferredSize(new java.awt.Dimension(96, 23));
         btnCancel.addActionListener(this::btnCancelActionPerformed);
 
@@ -1594,6 +1609,7 @@ public class PatientFrame extends javax.swing.JFrame {
         scrAvailableSlots.setViewportView(tblAvailableSlots);
 
         btnBook.setText("Book");
+        btnBook.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBook.addActionListener(this::btnBookActionPerformed);
 
         javax.swing.GroupLayout pnlBookAppointmentLayout = new javax.swing.GroupLayout(pnlBookAppointment);
@@ -1669,9 +1685,11 @@ public class PatientFrame extends javax.swing.JFrame {
         medicalHistory.setBackground(new java.awt.Color(202, 219, 231));
 
         btnClear.setText("Clear");
+        btnClear.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnClear.addActionListener(this::btnClearActionPerformed);
 
         btnSearchMH.setText("Search");
+        btnSearchMH.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSearchMH.addActionListener(this::btnSearchMHActionPerformed);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -1721,6 +1739,7 @@ public class PatientFrame extends javax.swing.JFrame {
         scrMedicalHisotry.setViewportView(tblMedicalHistory);
 
         btnViewDetails.setText("View Details");
+        btnViewDetails.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnViewDetails.addActionListener(this::btnViewDetailsActionPerformed);
 
         scrHistoryDetails.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
@@ -2328,21 +2347,25 @@ public class PatientFrame extends javax.swing.JFrame {
         btnEdit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnEdit.setForeground(new java.awt.Color(0, 102, 153));
         btnEdit.setText("Edit Profile");
+        btnEdit.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnEdit.addActionListener(this::btnEditActionPerformed);
 
         btnSave.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnSave.setForeground(new java.awt.Color(0, 102, 153));
         btnSave.setText("Save Changes");
+        btnSave.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSave.addActionListener(this::btnSaveActionPerformed);
 
         btnCancelChanges.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnCancelChanges.setForeground(new java.awt.Color(0, 102, 153));
         btnCancelChanges.setText("Cancel Changes");
+        btnCancelChanges.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnCancelChanges.addActionListener(this::btnCancelChangesActionPerformed);
 
         btnChangePw.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnChangePw.setForeground(new java.awt.Color(0, 102, 153));
         btnChangePw.setText("Change Password");
+        btnChangePw.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnChangePw.addActionListener(this::btnChangePwActionPerformed);
 
         javax.swing.GroupLayout profileLayout = new javax.swing.GroupLayout(profile);
@@ -2350,19 +2373,20 @@ public class PatientFrame extends javax.swing.JFrame {
         profileLayout.setHorizontalGroup(
             profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(profileLayout.createSequentialGroup()
-                .addGap(34, 34, 34)
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addGroup(profileLayout.createSequentialGroup()
-                            .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(pnlContactInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(pnlAddressInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addComponent(jLabel65, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(pnlPersonalInfo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(profileLayout.createSequentialGroup()
-                        .addGap(63, 63, 63)
+                        .addGap(34, 34, 34)
+                        .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(profileLayout.createSequentialGroup()
+                                .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(pnlContactInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(pnlAddressInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jLabel65, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(pnlPersonalInfo1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(profileLayout.createSequentialGroup()
+                        .addGap(98, 98, 98)
                         .addComponent(btnEdit)
                         .addGap(60, 60, 60)
                         .addComponent(btnSave)
@@ -2386,13 +2410,13 @@ public class PatientFrame extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlAddressInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnEdit)
                     .addComponent(btnSave)
                     .addComponent(btnCancelChanges)
                     .addComponent(btnChangePw))
-                .addContainerGap(74, Short.MAX_VALUE))
+                .addContainerGap(68, Short.MAX_VALUE))
         );
 
         card_layout_container.add(profile, "profile");
