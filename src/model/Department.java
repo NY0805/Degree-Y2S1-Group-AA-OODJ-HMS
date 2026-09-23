@@ -22,7 +22,7 @@ public class Department {
     private TableRowSorter<DefaultTableModel> dptTableSorter;
     
     //constructor
-    public Department() {};
+    //public Department() {};
     public Department(String id, String dptName, String dptDesc, String HOD, String location, String dptStatus) {
         this.id = id;
         this.departmentName = dptName;
@@ -127,23 +127,26 @@ public class Department {
         }
     }
 
-    public void filterDptComboBox(JComboBox combobox, String obj, String currentManagerId) throws IOException {
+    //methods
+    public void dptOverviewComboBox(JComboBox combobox, String filterTarget, String currentManagerId) throws IOException {
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+        
         ArrayList<String> doctorDepartment = new ArrayList<>();
+        TreeSet<String> itemList = new TreeSet<>(); //treeset is a java collection that store unique values in sorted order
+        
         for (String[] doctor : doctors) {
             if (doctor[5].equals(currentManagerId)) {
                 doctorDepartment.add(doctor[2]);
             }
         }
-        
-        TreeSet<String> itemList = new TreeSet<>(); //treeset is a java collection that store unique values in sorted order
 
         combobox.removeAllItems();
-        if (obj == null || obj.trim().isEmpty()) {
+        if (filterTarget == null || filterTarget.trim().isEmpty()) {
             return;
         }
-        if (obj.equals("location")) {
+        
+        if (filterTarget.equals("location")) {
             combobox.addItem("All Location");
             for (String[] row : departments) {
                 itemList.add(row[4]);            
@@ -151,9 +154,9 @@ public class Department {
             for (String item : itemList) {
                 combobox.addItem(item);
             }
-        } else if (obj.equals("department")) {
-            combobox.addItem("All Department");
             
+        } else if (filterTarget.equals("department")) {
+            combobox.addItem("All Department");            
             for (String[] row : departments) {
                 if (doctorDepartment.contains(row[0])) {
                     itemList.add(row[1]);
@@ -165,7 +168,7 @@ public class Department {
         }
     }
     
-    public void filterDptDoctorComboBox(JComboBox cb_HOD, String departmentId, String currentManagerId) throws IOException {
+    public void departmentHODComboBox(JComboBox cb_HOD, String departmentId, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         

@@ -159,7 +159,7 @@ public class ShiftRoster {
     }
     
     //combobox settings
-    public void filterShiftDoctorComboBox(boolean isExport, boolean forShiftTable, JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
+    public void shiftDoctorComboBox(boolean isExport, boolean forShiftTable, JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
         TreeSet<String> doctors = new TreeSet<>();

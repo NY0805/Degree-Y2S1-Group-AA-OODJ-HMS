@@ -17,18 +17,13 @@ import FileExport.ShiftExporter;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.*;
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.text.DecimalFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.text.*;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -143,12 +138,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_cancel_modify_assessment.setVisible(false);
                
         //load selection into combobox
-        departmentObj.filterDptComboBox(cb_select_dpt_location, "location", currentManagerId); //department overview
-        shiftRosterObj.filterShiftDoctorComboBox(true, true, cb_select_shift_doctor, currentManagerId); //shift roster overview
-        departmentObj.filterDptComboBox(cb_export_shift_dpt, "department", currentManagerId); //export shift dialog
-        shiftRosterObj.filterShiftDoctorComboBox(true, false, cb_export_shift_doctor, currentManagerId); //export shift dialog
-        shiftRosterObj.filterShiftDoctorComboBox(false, false, cb_add_shift_doctor_assigned, currentManagerId); //add shift dialog
-        shiftRosterObj.filterShiftDoctorComboBox(false, false, cb_modify_shift_doctor_assigned, currentManagerId); //modify shift dialog
+        departmentObj.dptOverviewComboBox(cb_select_dpt_location, "location", currentManagerId); //department overview
+        shiftRosterObj.shiftDoctorComboBox(true, true, cb_select_shift_doctor, currentManagerId); //shift roster overview
+        departmentObj.dptOverviewComboBox(cb_export_shift_dpt, "department", currentManagerId); //export shift dialog
+        shiftRosterObj.shiftDoctorComboBox(true, false, cb_export_shift_doctor, currentManagerId); //export shift dialog
+        shiftRosterObj.shiftDoctorComboBox(false, false, cb_add_shift_doctor_assigned, currentManagerId); //add shift dialog
+        shiftRosterObj.shiftDoctorComboBox(false, false, cb_modify_shift_doctor_assigned, currentManagerId); //modify shift dialog
         checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false); //checkup main panel
         checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true); //mofify checkup panel
         assessmentObj.filterAssComboBox(cb_ass_status); //assessment main panel
@@ -309,7 +304,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             if (departmentDisplay != null) {                                
                                 departmentObj.setOriginalData(departmentDisplay);
                                 
-                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptId(), currentManagerId);
+                                departmentObj.departmentHODComboBox(cb_HOD1, departmentObj.getDptId(), currentManagerId);
                                 selectedDepartmentId = departmentObj.getDptId();
                                 lb_total_doctor.setText(departmentObj.getTotalDoctor() + " Doctor(s)");
                                 dpt_name_title.setText(departmentObj.getDptName());
@@ -5726,37 +5721,19 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String location = cb_location_block.getSelectedItem().toString() + ", " + cb_location_level.getSelectedItem().toString();
         String departmentStatus = radio_dpt_active.isSelected() ? radio_dpt_active.getText() : radio_dpt_inactive.getText();
         
-        if (!Validator.validateName(departmentName, "Department name")) {
-            return;
-        }
-        
-        if(departmentDesc == null || departmentDesc.trim().isEmpty()) {
-            departmentDesc= "-";
-        }
-        if (headOfDepartment.equals("Select Doctor")) {
-            headOfDepartment = "-";
-        }
-        
         try {
-            if (Validator.checkDuplicateDptName(null, departmentName)) {
-                JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
+            boolean departmentAdded = MedicalManager.addDepartment(departmentId, departmentName, departmentDesc, headOfDepartment, location, departmentStatus);
+            if (departmentAdded) {
+                add_department_dialog.dispose();
+                resetToDefaultSettings("department");
+                
+                //update total department panel
+                lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
+                lb_total_dpt.setText(String.valueOf(FileManager.readFile(FilePath.DEPARTMENT.get()).size()));
+
+                //reload table
+                loadTable("department");
             }
-            Department department = new Department(departmentId, departmentName, departmentDesc, headOfDepartment, location, departmentStatus);
-            
-            FileManager.updateData(false, department.getDptId(), department.getDepartmentHeader(), department.getData(), FilePath.DEPARTMENT.get(), null, "Department created successfully!");
-            add_department_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("department");
-            
-            //update total department panel
-            lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
-            lb_total_dpt.setText(String.valueOf(FileManager.readFile(FilePath.DEPARTMENT.get()).size()));
-            
-            //reload table
-            loadTable("department");
-            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }        
@@ -5779,45 +5756,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String departmentStatus = radio_dpt_active1.isSelected() ? radio_dpt_active1.getText() : radio_dpt_inactive1.getText();
 
         try {
-            if (!Validator.validateHOD(headOfDepartment, departmentObj.getData()[0])) {
-                return;
+            boolean departmentModified = MedicalManager.modifyDepartment(departmentObj, selectedDepartmentId, departmentName, 
+                    departmentDesc, headOfDepartment, location, lb_total_doctor.getText().replaceAll("\\D+", ""), departmentStatus);
+
+            if (departmentModified) {
+                modify_department_dialog.dispose();
+                btn_remove_department_doctor.setEnabled(false);
+
+                //reload table
+                loadTable("department");
             }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }   
-        
-        if (headOfDepartment.equals("Select Doctor")) {
-            headOfDepartment = "-";
-        }
-        
-        String[] originalData = departmentObj.getData();
-        String[] departmentData = {selectedDepartmentId, departmentName, departmentDesc, headOfDepartment, 
-            location, lb_total_doctor.getText().replaceAll("\\D+", ""), departmentStatus};        
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, departmentData)) {
-            return;
-        }
-        if (!Validator.validateName(departmentName, "Department name")) {
-            return;
-        }
-        
-        if(departmentDesc == null || departmentDesc.trim().isEmpty()) {
-            departmentDesc= "-";
-        }
-        
-        try {
-            if (Validator.checkDuplicateDptName(selectedDepartmentId, departmentName)) {
-                JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            
-            FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), departmentData, FilePath.DEPARTMENT.get(), "Department updated successfully!", null);
-            modify_department_dialog.dispose();
-            btn_remove_department_doctor.setEnabled(false);
-            
-            //reload table
-            loadTable("department");
-            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -5837,32 +5785,22 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftDoctorAssigned = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date.getValue());
-        if (!Validator.validateShiftTime(shiftScheduleDate)) {
-            return;
-        }
-        
-        String[] shiftData = {shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate}; 
-        
-        try {
-            if (Validator.checkDuplicateShift(shiftData)) {
-                JOptionPane.showMessageDialog(null, shiftDoctorAssigned + " is currently unavailable for this shift. Please select another time.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }           
-            
-            ShiftRoster shiftRoster = new ShiftRoster(shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate);            
-            FileManager.updateData(false, shiftRoster.getShiftId(), shiftRoster.getShiftHeader(), shiftRoster.getData(), FilePath.SHIFT_ROSTER.get(), null, "Shift created successfully!");
-            add_shift_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("shift");
-                        
-            //reload table
-            LocalDate addedDate = LocalDate.parse(shiftScheduleDate, DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
 
-            currentWeekStart = addedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
-            currentWeekEnd = currentWeekStart.plusDays(6);
-            shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
+        try {
+            boolean shiftAdded = MedicalManager.addShift(shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate);
+            if (shiftAdded) {
+                add_shift_dialog.dispose();
             
+                //clear all input
+                resetToDefaultSettings("shift");
+                LocalDate formattedScheduledDate = LocalDate.parse(shiftScheduleDate, DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
+
+                //find sunday of current week
+                currentWeekStart = formattedScheduledDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+                currentWeekEnd = currentWeekStart.plusDays(6);
+                //reload table
+                shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
+            } 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -6327,29 +6265,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftDoctorAssigned = cb_modify_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date1.getValue());
         
-        String[] originalData = shiftRosterObj.getData();
-        String[] shiftData = {selectedShiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHour, shiftScheduleDate};
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, shiftData)) {
-            return;
-        }
-        if (shiftDoctorAssigned.equals("Select Doctor")) {
-            JOptionPane.showMessageDialog(null, "Please select a doctor to continue.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-        }
-        
         try {
-            if (Validator.checkDuplicateShift(shiftData)) {
-                JOptionPane.showMessageDialog(null, shiftDoctorAssigned + " is currently unavailable for this shift. Please select another time.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
+            boolean shiftModified = MedicalManager.modifyShift(shiftRosterObj, selectedShiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHour, shiftScheduleDate);
+            if (shiftModified) {
+                modify_shift_pane.setVisible(false);
+                //reload table
+                loadTable("shift");
             }
-
-            FileManager.updateData(true, selectedShiftId, shiftRosterObj.getShiftHeader(), shiftData, FilePath.SHIFT_ROSTER.get(), "Shift updated successfully!", null);
-            modify_shift_pane.setVisible(false);
-
-            //reload table
-            loadTable("shift");
-
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }  
@@ -6780,7 +6702,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             loadTable("department doctor");
             loadTable("department");
-            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
+            departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
             add_doctor_to_department_dialog.dispose();
             loadDoctorsToAddIntoDepartment();
         } catch (IOException e) {
@@ -6816,7 +6738,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             loadTable("department doctor");
             loadTable("department");
             btn_remove_department_doctor.setEnabled(false);
-            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
+            departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
             loadDoctorsToAddIntoDepartment();
             
         } catch (IOException e) {
