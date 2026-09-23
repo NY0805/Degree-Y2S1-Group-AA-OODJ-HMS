@@ -8,7 +8,6 @@ import model.Patient;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.FeedbackHandler;
 import handler.LoginHandler;
-import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
 import handler.ProfilePicHandler;
 import java.awt.CardLayout;
@@ -51,6 +50,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private Patient currentPatient;
     private String currentPatientId;
     private Appointment appointmentObj;
+    private MedicalHistory medicalHistoryObj;
     private ArrayList<String[]> historyDoctors = new ArrayList<>();
     private ArrayList<String[]> feedbackAppointments = new ArrayList<>();
     private ArrayList<String[]> clinicVisits = new ArrayList<>();
@@ -62,6 +62,7 @@ public class PatientFrame extends javax.swing.JFrame {
         
         this.currentPatientId = patientId;
         this.appointmentObj= new Appointment(patientId);
+        this.medicalHistoryObj = new MedicalHistory(patientId);
         //activate navigation tab
         this.navigationLabels = new JLabel[]{lblHome, lblAppointment, lblHistory, lblFeedback, lblProfile};
         
@@ -423,7 +424,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadMedicalHistory(){
         try{
-            ArrayList<MedicalHistory> histories = MedicalHistoryHandler.getMedicalHistoryByPatientId(currentPatientId);
+            ArrayList<MedicalHistory> histories = medicalHistoryObj.getMedicalHistoryByPatientId();
             displayMedicalHistory(histories);
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load medical history", "Loading Error", JOptionPane.ERROR_MESSAGE);
@@ -432,7 +433,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadHistoryDoctors() {
         try{
-            historyDoctors = MedicalHistoryHandler.getHistoryDoctors(currentPatientId);
+            historyDoctors = medicalHistoryObj.getHistoryDoctors();
             cmbDoctorMH.removeAllItems();
             cmbDoctorMH.addItem("All Doctors");
 
@@ -451,7 +452,7 @@ public class PatientFrame extends javax.swing.JFrame {
         for(MedicalHistory history : histories){
             String[] row = {
                 history.getHistoryId(), 
-                MedicalHistoryHandler.getDoctorName(history.getDoctorId()),
+                history.getDoctorName(),
                 history.getDateTime().format(formatter),
                 history.getNotes()
             };
@@ -482,7 +483,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadTotalVisits(){
         try{
-            int totalVisits = MedicalHistoryHandler.getTotalVisits(currentPatientId);
+            int totalVisits = medicalHistoryObj.getTotalVisits();
             lblTotalVisits.setText(totalVisits + " completed visit(s)");
             lblTotalVisits.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         }catch(IOException e){
@@ -492,7 +493,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadLastVisits(){
         try{
-            MedicalHistory lastVisit = MedicalHistoryHandler.getLastVisit(currentPatientId);
+            MedicalHistory lastVisit = medicalHistoryObj.getLastVisit();
             if(lastVisit == null){
                 lblLastVisit.setText("No previous visit");
             }else{
@@ -508,7 +509,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadLatestPrescription(){
         try{
-            MedicalHistory prescription = MedicalHistoryHandler.getLatestPrescription(currentPatientId);
+            MedicalHistory prescription = medicalHistoryObj.getLatestPrescription();
             if(prescription == null){
                 lblPrescription.setText("No prescription");
             }else{
@@ -2729,7 +2730,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String historyId = tblMedicalHistory.getModel().getValueAt(modelRow, 0).toString();
 
         try{
-            MedicalHistory history = MedicalHistoryHandler.getMedicalHistoryByRecordId(historyId);
+            MedicalHistory history = medicalHistoryObj.getMedicalHistoryByRecordId(historyId);
             if(history == null) {
                 JOptionPane.showMessageDialog(this, "Medical history record cannot be found.");
                 return;
@@ -2738,7 +2739,7 @@ public class PatientFrame extends javax.swing.JFrame {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
             lblHistoryId.setText(history.getHistoryId());
-            lblDoctor.setText(MedicalHistoryHandler.getDoctorName(history.getDoctorId()));
+            lblDoctor.setText(history.getDoctorName());
             lblDate.setText(history.getDateTime().format(formatter));
             
             lblBloodPressure.setText(history.getBloodPressure());
@@ -3125,8 +3126,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 doctorId = historyDoctors.get(selectedIndex - 1)[0];
             }
             
-            ArrayList<MedicalHistory> results = MedicalHistoryHandler.searchMedicalHistory(
-                currentPatientId,
+            ArrayList<MedicalHistory> results = medicalHistoryObj.searchMedicalHistory(
                 fromDate,
                 toDate,
                 doctorId
@@ -3189,7 +3189,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
     private void btnViewPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewPrescriptionActionPerformed
         try{
-            MedicalHistory prescription = MedicalHistoryHandler.getLatestPrescription(currentPatientId);
+            MedicalHistory prescription = medicalHistoryObj.getLatestPrescription();
             if(prescription == null){
                 JOptionPane.showMessageDialog(this, "You have no prescription.", "Prescription", JOptionPane.INFORMATION_MESSAGE);
                 return;
@@ -3200,7 +3200,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 "Date: "
                 + prescription.getDateTime().format(formatter)
                 + "\nDoctor: "
-                + MedicalHistoryHandler.getDoctorName(prescription.getDoctorId())
+                + prescription.getDoctorName()
                 + "\n\nRx: "
                 + prescription.getRx()
                 + "\nSig: "
