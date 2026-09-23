@@ -4,10 +4,10 @@
  */
 package GUI;
 
-import handler.AppointmentHandler;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import model.Appointment;
 import model.FilePath;
 import util.TableLoader;
 
@@ -17,6 +17,7 @@ public class RescheduleDialog extends javax.swing.JDialog {
     private String currentPatientId;
     private String oldSlotId;
     private boolean rescheduled = false;
+    private Appointment appointmentObj;
     
     public RescheduleDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -26,6 +27,7 @@ public class RescheduleDialog extends javax.swing.JDialog {
     public RescheduleDialog(java.awt.Frame parent, boolean modal, String patientId, String appointmentId, String doctor, String date, String time) {
         this(parent, modal);
         this.currentPatientId = patientId;
+        this.appointmentObj = new Appointment(patientId);
         this.oldSlotId = appointmentId;
         
         lblAppointmentId.setText(appointmentId);
@@ -39,7 +41,7 @@ public class RescheduleDialog extends javax.swing.JDialog {
     
     private void loadAvailableSlots() {
         try {
-            ArrayList<String[]> slots = AppointmentHandler.getAvailableSlots();
+            ArrayList<String[]> slots = appointmentObj.getAvailableSlots();
             TableLoader tableLoader = new TableLoader(FilePath.SLOT_AVAILABILITY.get(), tblRescheduleSlots);
             tableLoader.loadDataToTable(slots);
         }catch(IOException e){
@@ -286,7 +288,7 @@ public class RescheduleDialog extends javax.swing.JDialog {
         }
         
         try{
-            boolean successful = AppointmentHandler.rescheduleAppointment(oldSlotId, newSlotId, currentPatientId);
+            boolean successful = appointmentObj.rescheduleAppointment(oldSlotId, newSlotId);
             if(successful){
                 rescheduled = true;
                 JOptionPane.showMessageDialog(this, "Appointment rescheduled successfully.");

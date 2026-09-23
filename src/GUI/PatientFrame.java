@@ -6,9 +6,7 @@ package GUI;
 
 import handler.PatientProfileHandler;
 import model.Patient;
-import GUI.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
-import handler.AppointmentHandler;
 import handler.FeedbackHandler;
 import handler.LoginHandler;
 import handler.MedicalHistoryHandler;
@@ -34,6 +32,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
+import model.Appointment;
 import model.FilePath;
 import model.MedicalHistory;
 import util.FileManager;
@@ -52,6 +51,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private Patient currentPatient;
     private String currentPatientId;
+    private Appointment appointmentObj;
     private ArrayList<String[]> historyDoctors = new ArrayList<>();
     private ArrayList<String[]> feedbackAppointments = new ArrayList<>();
     private ArrayList<String[]> clinicVisits = new ArrayList<>();
@@ -62,6 +62,7 @@ public class PatientFrame extends javax.swing.JFrame {
         initComponents();
         
         this.currentPatientId = patientId;
+        this.appointmentObj= new Appointment(patientId);
         //activate navigation tab
         this.navigationLabels = new JLabel[]{lblHome, lblAppointment, lblHistory, lblFeedback, lblProfile};
         
@@ -283,7 +284,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadAppointmentSpecialities(){
         try{
-            ArrayList<String> specialities = AppointmentHandler.getSpecialities();
+            ArrayList<String> specialities = appointmentObj.getSpecialities();
             cmbSpeciality.removeAllItems();
             cmbSpeciality.addItem("Select Speciality");
             
@@ -333,7 +334,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadAllAvailableSlots(){
         try{
-            ArrayList<String[]> slots = AppointmentHandler.getAvailableSlots();
+            ArrayList<String[]> slots = appointmentObj.getAvailableSlots();
             displayAvailableSlots(slots);
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load available slots", "Loading Error", JOptionPane.ERROR_MESSAGE);
@@ -343,7 +344,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadPatientAppointments(){
         try{
-            ArrayList<String[]> appointments = AppointmentHandler.getPatientAppointments(currentPatientId);
+            ArrayList<String[]> appointments = appointmentObj.getPatientAppointments();
             TableLoader tableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tblAppointments);
             tableLoader.loadDataToTable(appointments);
         }catch(IOException e){
@@ -353,21 +354,21 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadUpcomingAppointment(){
         try{
-            String[] appointment = AppointmentHandler.getUpcomingAppointment(currentPatientId);
+            String[] appointment = appointmentObj.getUpcomingAppointment();
             if(appointment == null){
-                lblAppointmentDate.setText("-");;
+                lblAppointmentDate.setText("-");
                 lblAppointmentTime.setText("-");
                 lblDoctorName.setText("-");
                 lblStatus.setText("None");
                 return;
             }
             
-            lblAppointmentDate.setText(appointment[0]);;
+            lblAppointmentDate.setText(appointment[0]);
             lblAppointmentTime.setText(appointment[1]);
             lblDoctorName.setText("DR. " + appointment[2]);
             lblStatus.setText(appointment[3]);
         }catch(IOException e){
-            lblAppointmentDate.setText("-");;
+            lblAppointmentDate.setText("-");
             lblAppointmentTime.setText("-");
             lblDoctorName.setText("-");
             lblStatus.setText("Unable to load");
@@ -2807,7 +2808,7 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
         try{
-            boolean booked = AppointmentHandler.bookAppointment(slotId, currentPatientId);
+            boolean booked = appointmentObj.bookAppointment(slotId);
             if(booked){
                 JOptionPane.showMessageDialog(this, "Appointment booked successfully");
                 loadAllAvailableSlots();
@@ -2950,7 +2951,7 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
         try{
-            ArrayList<String[]> doctors = AppointmentHandler.getDoctorsBySpeciality(selectedSpeciality);
+            ArrayList<String[]> doctors = appointmentObj.getDoctorsBySpeciality(selectedSpeciality);
             for(String[] doctor : doctors){
                 cmbDoctor.addItem(doctor[1]);
             }
@@ -3006,7 +3007,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String formattedDate = formatter.format(selectedDate);
         
         try{
-            ArrayList<String[]> slots = AppointmentHandler.searchAvailableSlots(selectedSpeciality, selectedDoctor, formattedDate);
+            ArrayList<String[]> slots = appointmentObj.searchAvailableSlots(selectedSpeciality, selectedDoctor, formattedDate);
             displayAvailableSlots(slots);
             if(slots.isEmpty()){
                 JOptionPane.showMessageDialog(this, "No available slots found for the selected filters.");
@@ -3083,7 +3084,7 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
         try{
-            boolean cancelled = AppointmentHandler.cancelAppointment(slotId, currentPatientId);
+            boolean cancelled = appointmentObj.cancelAppointment(slotId);
             if(cancelled){
                 JOptionPane.showMessageDialog(this, "Appointment cancelled successfully.");
                 loadPatientAppointments();
