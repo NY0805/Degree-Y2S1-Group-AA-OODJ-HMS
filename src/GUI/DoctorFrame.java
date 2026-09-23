@@ -812,6 +812,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel6.setForeground(new java.awt.Color(13, 59, 102));
         jLabel6.setText("Appointment List");
 
+        jScrollPane3.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
         tableAppointmentList.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -947,6 +949,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         });
 
         btnAddVitalSigns.setText("Add");
+        btnAddVitalSigns.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnAddVitalSigns.addActionListener(this::btnAddVitalSignsActionPerformed);
 
         taConsultationNotes.setColumns(20);
@@ -1127,6 +1130,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel15.setForeground(new java.awt.Color(0, 102, 153));
         jLabel15.setText("<< Back");
+        jLabel15.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel15.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel15MouseClicked(evt);
@@ -1426,6 +1430,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         );
 
         btnViewMedicalHistory.setText("View Details");
+        btnViewMedicalHistory.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnViewMedicalHistory.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 btnViewMedicalHistoryMouseClicked(evt);
@@ -1434,6 +1439,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         btnViewMedicalHistory.addActionListener(this::btnViewMedicalHistoryActionPerformed);
 
         btnClose.setText("X");
+        btnClose.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnClose.addActionListener(this::btnCloseActionPerformed);
 
         javax.swing.GroupLayout MedicalHistory1Layout = new javax.swing.GroupLayout(MedicalHistory1);
@@ -1728,6 +1734,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(202, 219, 231));
 
         jButton5.setText("Submit");
+        jButton5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton5.addActionListener(this::jButton5ActionPerformed);
 
         lblDoctorName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -1868,6 +1875,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
 
         jButton1.setText("View");
+        jButton1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jButton1MouseClicked(evt);
@@ -1957,6 +1965,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         jLabel36.setForeground(new java.awt.Color(0, 102, 153));
         jLabel36.setText("Change Password");
+        jLabel36.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jLabel36.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel36MouseClicked(evt);
