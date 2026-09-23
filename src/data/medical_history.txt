@@ -24,17 +24,16 @@ Sig: Take 1 capsule 3 times daily for 7 days
 Disp: 21 capsules
 Rf: 0
 --------------------------------------------------
-History ID: MH330
+History ID: MH122
 Doctor ID: DT031
 Patient ID: PA566
-DateTime: 22/09/2026 03:46
-Blood Pressure: 130/90
-Temperature: 36.5
-Heart Rate: 90
-Notes: Do more exercises, eat more fruits
-Rx: Amlodipine 5mg
-Sig: Take 1 tablet once daily in the morning
-Disp: 30 tablets
-Rf: 3
+DateTime: 23/09/2026 04:21
+Blood Pressure: 120/80
+Temperature: 37.0
+Heart Rate: 95
+Notes: Advised warm fluids, adequate rest, and to avoid cold beverages.
+Rx: Dextromethorphan 15 mg/5 mL syrup
+Sig: Take 10 mL by mouth three times daily as needed for cough.
+Disp: 100 ml
+Rf: 0
 --------------------------------------------------
-
