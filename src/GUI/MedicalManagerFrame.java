@@ -6,7 +6,7 @@ package GUI;
 
 import model.MedicalManager;
 import model.ShiftRoster;
-import handler.LeaveRequestHandler;
+import model.LeaveRequest;
 import model.Department;
 import model.Checkup;
 import model.Assessment;
@@ -52,7 +52,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private ShiftRoster shiftRosterObj;
     private Checkup checkupObj;
     private Assessment assessmentObj;
-    private LeaveRequestHandler leaveRequestObj;
+    private LeaveRequest leaveRequestObj;
     private ReportHandler reportHandler;
     
     private LocalDate today = LocalDate.now();
@@ -98,7 +98,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         shiftRosterObj = new ShiftRoster(table_shift_roster, lb_shift_week);
         checkupObj = new Checkup(table_checkup_list);
         assessmentObj = new Assessment(table_ass_list);
-        leaveRequestObj = new LeaveRequestHandler(table_leave_request_list);
+        leaveRequestObj = new LeaveRequest(table_leave_request_list);
         reportHandler = new ReportHandler(table_transaction_list);
         
         //initial table load
@@ -110,8 +110,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         loadTable("report");
         
         //initial load of chart
-        LeaveRequestHandler.leaveRequestStatusPieChart(pn_request_status_chart);
-        LeaveRequestHandler.leaveRequestTypeBarChart(pn_request_type_chart);
+        LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
+        LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
         ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
         ReportHandler.monthlyRevenueTrendLineChart(pn_monthly_revenue_trend_chart);
         ReportHandler.monthlyPatientVisitLineChart(pn_monthly_patient_visit_chart);
@@ -146,7 +146,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         shiftRosterObj.shiftDoctorComboBox(false, false, cb_modify_shift_doctor_assigned, currentManagerId); //modify shift dialog
         checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false); //checkup main panel
         checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true); //mofify checkup panel
-        assessmentObj.filterAssComboBox(cb_ass_status); //assessment main panel
         leaveRequestObj.filterLeaveComboBox(cb_leave_type, cb_leave_request_status); //leave request panel
         
         //search bar autosearch function
@@ -4226,7 +4225,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_save_modify_assessment.addActionListener(this::btn_save_modify_assessmentActionPerformed);
 
         cb_ass_status.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cb_ass_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Status" }));
+        cb_ass_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Status", "Active", "Inactive" }));
         cb_ass_status.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         cb_ass_status.setPreferredSize(new java.awt.Dimension(86, 31));
         cb_ass_status.addActionListener(this::cb_ass_statusActionPerformed);
@@ -5845,21 +5844,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_save_add_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_add_assessmentActionPerformed
         String assessmentId = IdGenerator.generateId("assessment");
         String assessmentName = TextFormatter.firstLetterUpper(tf_ass_name.getText());        
-        if (!Validator.validateName(assessmentName, "Assessment name")) {
-            return;
-        }
-        
         String assessmentDesc = ta_ass_desc.getText();
         double assessmentFee = Double.parseDouble(spinner_ass_fee.getValue().toString());
-        if (assessmentFee == 0) {
-            JOptionPane.showMessageDialog(null, "Please fill in assessment fee", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
         int assessmentDuration = Integer.parseInt(spinner_ass_duration.getValue().toString());
-        if (assessmentDuration == 0) {
-            JOptionPane.showMessageDialog(null, "Please fill in duration.", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
         String assessmentStatus = null;
         if (radio_ass_status_active.isSelected()) {
             assessmentStatus = "Active";
@@ -5868,21 +5855,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }     
         
         try {
-            if (Validator.checkDuplicateAssName(null, assessmentName)) {
-                JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+            boolean assessmentAdded = MedicalManager.addAssessment(assessmentId, assessmentName, 
+                    assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus);
+                    
+            if (assessmentAdded) {
+                add_assessment_dialog.dispose();
             
-            Assessment assessment = new Assessment(assessmentId, assessmentName, assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus);
-            FileManager.updateData(false, assessmentId, assessment.getAssessmentHeader(), assessment.getData(), FilePath.ASSESSMENT.get(), null, "Assessment created successfully!");
-            add_assessment_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("assessment");
-                        
-            //reload table
-            loadTable("assessment");
-            
+                //clear all input
+                resetToDefaultSettings("assessment");
+
+                //reload table
+                loadTable("assessment");
+            } 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -5907,44 +5891,23 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         } else if (radio_ass_status_inactive1.isSelected()) {
             assStatus = "Inactive";
         }
-        if (assFee.equals("0.00")) {
-            JOptionPane.showMessageDialog(null, "Assessment fee cannot be 0.", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        if (assDuration.equals("0")) {
-            JOptionPane.showMessageDialog(null, "Duration cannot be 0.", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        String[] originalData = assessmentObj.getData();
-        String[] assessmentData = {selectedAssessmentId, assName, assDesc, assFee, assDuration, assStatus};        
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, assessmentData)) {
-            return;
-        }
-        if (!Validator.validateName(assName, "Assessment name")) {
-            return;
-        }
         
         try {            
-            if (Validator.checkDuplicateAssName(selectedAssessmentId, assName)) {
-                JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            FileManager.updateData(true, selectedAssessmentId, assessmentObj.getAssessmentHeader(), assessmentData, FilePath.ASSESSMENT.get(), "Assessment updated successfully!", null);
-            assessment_details_pane.setVisible(false);
-            btn_save_modify_assessment.setVisible(false);
-            btn_delete_assessment.setVisible(false);
-            btn_cancel_modify_assessment.setVisible(false);
+            boolean assessmentModified = MedicalManager.modoifyAssessment(assessmentObj, selectedAssessmentId, assName, 
+                    assDesc, assFee, assDuration, assStatus);
             
-            //reload table
-            loadTable("assessment");
-            
+            if (assessmentModified) {
+                assessment_details_pane.setVisible(false);
+                btn_save_modify_assessment.setVisible(false);
+                btn_delete_assessment.setVisible(false);
+                btn_cancel_modify_assessment.setVisible(false);
+                //reload table
+                loadTable("assessment");
+                assessment_scrollpane.getVerticalScrollBar().setValue(0);
+            }  
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
-        assessment_scrollpane.getVerticalScrollBar().setValue(0);
     }//GEN-LAST:event_btn_save_modify_assessmentActionPerformed
 
     private void btn_save_add_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_add_checkupActionPerformed
@@ -5952,17 +5915,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String checkupName = TextFormatter.firstLetterUpper(tf_checkup_name.getText());
         String checkupDesc = ta_checkup_desc.getText();        
         String checkupCategory = String.valueOf(cb_checkup_category.getSelectedItem());        
-        ArrayList<String> assessmentArray = new ArrayList<>();
-        for (Component chkboxContainer : ass_grid.getComponents()) {
-            if (chkboxContainer instanceof JPanel checkboxPanel) {
-                for (Component chkbox : checkboxPanel.getComponents()) {
-                    if (chkbox instanceof JCheckBox checkBox && checkBox.isSelected()) {
-                        assessmentArray.add(checkBox.getText());                        
-                    }
-                }                
-            }            
-        }        
-        
         double checkupFee = Double.parseDouble(lb_checkup_fee.getText());
         int checkupDuration = Integer.parseInt(lb_checkup_duration.getText());
         String checkupStatus = null;
@@ -5972,30 +5924,19 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             checkupStatus = "Inactive";
         }        
         
-        if (!Validator.validateName(checkupName, "Checkup name")) {
-            return;
-        }
-        if (assessmentArray.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Please select at least one assessment.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
         try {            
-            if (Validator.checkDuplicateCheckupName(null, checkupName)) {
-                JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
+            boolean checkupAdded = MedicalManager.addCheckup(checkupId, checkupName, checkupDesc, 
+                    checkupCategory, Checkup.getAssessmentFromCheckBox(ass_grid), checkupFee, checkupDuration, checkupStatus);
+            
+            if (checkupAdded) {
+                add_checkup_dialog.dispose();
+            
+                //clear all input
+                resetToDefaultSettings("checkup");
+
+                //reload table
+                loadTable("checkup");
             }
-            
-            Checkup checkup = new Checkup(checkupId, checkupName, checkupDesc, checkupCategory, assessmentArray, checkupFee, checkupDuration, checkupStatus);
-            FileManager.updateData(false, checkupId, checkup.getCheckupHeader(), checkup.getData(), FilePath.CHECKUP.get(), null, "Checkup created successfully!");
-            add_checkup_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("checkup");
-                        
-            //reload table
-            loadTable("checkup");
-            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -6010,18 +5951,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String checkupName = TextFormatter.firstLetterUpper(tf_checkup_name1.getText());
         String checkupDesc = ta_checkup_desc1.getText();        
         String checkupCategory = String.valueOf(cb_checkup_category1.getSelectedItem());
-        
-        ArrayList<String> assessmentArray = new ArrayList<>();
-        for (Component chkboxContainer : ass_grid1.getComponents()) {
-            if (chkboxContainer instanceof JPanel checkboxPanel) {
-                for (Component chkbox : checkboxPanel.getComponents()) {
-                    if (chkbox instanceof JCheckBox checkBox && checkBox.isSelected()) {
-                        assessmentArray.add(checkBox.getText());                        
-                    }
-                }                
-            }
-        }
-        String checkupAssessment = String.join(", ", assessmentArray);
+        String checkupAssessment = String.join(", ", Checkup.getAssessmentFromCheckBox(ass_grid1));
         String checkupFee = lb_checkup_fee1.getText();
         String checkupDuration = lb_checkup_duration1.getText();
         String checkupStatus = null;
@@ -6031,42 +5961,23 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             checkupStatus = "Inactive";
         }
         
-        String[] originalData = checkupObj.getData();
-        String[] checkupData = {selectedCheckupId, checkupName, checkupDesc, 
-            checkupCategory, checkupAssessment, checkupFee, checkupDuration, checkupStatus};
-        
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, checkupData)) {
-            return;
-        }
-        if (!Validator.validateName(checkupName, "Checkup name")) {
-            return;
-        }
-        if (assessmentArray.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Please select at least one assessment.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }        
-        
         try {
-            if (Validator.checkDuplicateCheckupName(selectedCheckupId, checkupName)) {
-                JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            
-            FileManager.updateData(true, selectedCheckupId, checkupObj.getCheckupHeader(), checkupData, FilePath.CHECKUP.get(), "Checkup updated successfully!", null);
-            checkup_details_pane.setVisible(false);
-            btn_save_modify_checkup.setVisible(false);
-            btn_delete_checkup.setVisible(false);
-            btn_cancel_modify_checkup.setVisible(false);
-            
-            //reload table
-            loadTable("checkup");
-            
+            boolean checkupModified = MedicalManager.modifyCheckup(checkupObj, ass_grid1, selectedCheckupId, checkupName, 
+                    checkupDesc, checkupCategory, checkupAssessment, checkupFee, checkupDuration, checkupStatus);
+
+            if (checkupModified) {
+                checkup_details_pane.setVisible(false);
+                btn_save_modify_checkup.setVisible(false);
+                btn_delete_checkup.setVisible(false);
+                btn_cancel_modify_checkup.setVisible(false);
+
+                //reload table
+                loadTable("checkup");
+                assessment_scrollpane.getVerticalScrollBar().setValue(0);
+            }   
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
-        assessment_scrollpane.getVerticalScrollBar().setValue(0);
     }//GEN-LAST:event_btn_save_modify_checkupActionPerformed
 
     private void btn_back_leave_approval_departmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_leave_approval_departmentActionPerformed
@@ -6074,13 +5985,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_back_leave_approval_departmentActionPerformed
 
     private void btn_save_leave_approvalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_leave_approvalActionPerformed
-        TitledBorder border = (TitledBorder) pn_request_details.getBorder();
-        String applicantName = border.getTitle();
-        String leaveType = lb_leave_type.getText();
-        String requestDate = lb_request_date.getText();
-        String leaveDesc = ta_leave_desc.getText();
-        int days = Integer.parseInt(lb_days.getText());
-
         String requestStatus = null;
         if (radio_leave_approve.isSelected()) {
             requestStatus = "Approved";
@@ -6091,17 +5995,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }        
                 
         try {
-            ArrayList<String[]> requests = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
-            for (String[] request : requests) {
-                if (request[0].equals(selectedRequestId)) {
-                    request[6] = requestStatus;
-                    
-                    FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), request, FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);                    
-                    break;
-                }
-            }
+            MedicalManager.approveRequest(leaveRequestObj, selectedRequestId, requestStatus);
             leave_approval_dialog.dispose();
-            LeaveRequestHandler.leaveRequestStatusPieChart(pn_request_status_chart);
+            LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
             
             //reload table
             loadTable("leave");

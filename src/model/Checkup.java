@@ -108,6 +108,20 @@ public class Checkup {
         return checkupAssessment;
     }
     
+    public static ArrayList<String> getAssessmentFromCheckBox(JPanel gridPanel) {
+        ArrayList<String> assessmentArray = new ArrayList<>();
+        for (Component chkboxContainer : gridPanel.getComponents()) {
+            if (chkboxContainer instanceof JPanel checkboxPanel) {
+                for (Component chkbox : checkboxPanel.getComponents()) {
+                    if (chkbox instanceof JCheckBox checkBox && checkBox.isSelected()) {
+                        assessmentArray.add(checkBox.getText());                        
+                    }
+                }                
+            }
+        }
+        return assessmentArray;
+    }
+    
     public String[] getData() {
         return new String[] {this.getCheckupId(), this.getCheckupName(), this.getCheckupDesc(), 
             this.getCheckupCategory(), String.join(", ", this.checkupAssessment), String.format("%.2f", this.checkupFee), 
@@ -127,6 +141,8 @@ public class Checkup {
              this.checkupStatus = data[7];
         }
     }
+    
+    
         
     public boolean retrieveAssessment() throws IOException {
         panel.removeAll();

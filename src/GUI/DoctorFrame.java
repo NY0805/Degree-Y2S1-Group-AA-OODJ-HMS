@@ -33,7 +33,7 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import model.LabReport;
-import handler.LeaveRequestHandler;
+import model.LeaveRequest;
 import handler.MedicalHistoryHandler;
 import java.util.ArrayList;
 import javax.swing.SwingConstants;
@@ -2636,7 +2636,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
             String doctorInfo = currentDoctor.getUserId() + " - " + currentDoctor.getName();
 
-            LeaveRequestHandler.submitRequest(
+            LeaveRequest.submitRequest(
                     doctorInfo,
                     leaveType,
                     description,

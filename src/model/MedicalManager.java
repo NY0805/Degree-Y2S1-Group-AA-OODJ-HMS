@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import model.FilePath;
 import model.User;
 import util.FileManager;
@@ -200,5 +201,119 @@ public class MedicalManager extends User {
 
         FileManager.updateData(true, selectedShiftId, shiftRoster.getShiftHeader(), shiftData, FilePath.SHIFT_ROSTER.get(), "Shift updated successfully!", null);
         return true;
+    }
+    
+    public static boolean addCheckup(String checkupId, String checkupName, String checkupDesc, String checkupCategory, 
+            ArrayList<String> assessmentArray, double checkupFee, int checkupDuration, String checkupStatus) throws IOException {
+        
+        if (!Validator.validateName(checkupName, "Checkup name")) {
+            return false;
+        }
+        if (assessmentArray.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please select at least one assessment.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        if (Validator.checkDuplicateCheckupName(null, checkupName)) {
+            JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        Checkup checkup = new Checkup(checkupId, checkupName, checkupDesc, checkupCategory, assessmentArray, checkupFee, checkupDuration, checkupStatus);
+        FileManager.updateData(false, checkupId, checkup.getCheckupHeader(), checkup.getData(), FilePath.CHECKUP.get(), null, "Checkup created successfully!");
+        
+        return true;
+    }
+    
+    public static boolean modifyCheckup(Checkup checkup, JPanel gridPanel, String selectedCheckupId, String checkupName, String checkupDesc, 
+            String checkupCategory, String checkupAssessment, String checkupFee, String checkupDuration, String checkupStatus) throws IOException {
+        
+        String[] originalData = checkup.getData();
+        String[] checkupData = {selectedCheckupId, checkupName, checkupDesc, 
+            checkupCategory, checkupAssessment, checkupFee, checkupDuration, checkupStatus};
+        
+        if (Arrays.equals(originalData, checkupData)) {
+            return false;
+        }
+        if (!Validator.validateName(checkupName, "Checkup name")) {
+            return false;
+        }
+        if (Checkup.getAssessmentFromCheckBox(gridPanel).isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Please select at least one assessment.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        if (Validator.checkDuplicateCheckupName(selectedCheckupId, checkupName)) {
+            JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        FileManager.updateData(true, selectedCheckupId, checkup.getCheckupHeader(), checkupData, FilePath.CHECKUP.get(), "Checkup updated successfully!", null);
+        return true;
+    }
+    
+    public static boolean addAssessment(String assessmentId, String assessmentName, String assessmentDesc, 
+            double assessmentFee, int assessmentDuration, String assessmentStatus) throws IOException {
+        
+        if (!Validator.validateName(assessmentName, "Assessment name")) {
+            return false;
+        }
+        if (assessmentFee == 0) {
+            JOptionPane.showMessageDialog(null, "Please fill in assessment fee", null, JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        if (assessmentDuration == 0) {
+            JOptionPane.showMessageDialog(null, "Please fill in duration.", null, JOptionPane.ERROR_MESSAGE);
+            return false;
+        }        
+        if (Validator.checkDuplicateAssName(null, assessmentName)) {
+            JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        Assessment assessment = new Assessment(assessmentId, assessmentName, assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus);
+        FileManager.updateData(false, assessmentId, assessment.getAssessmentHeader(), assessment.getData(), FilePath.ASSESSMENT.get(), null, "Assessment created successfully!");
+        
+        return true;
+    }
+    
+    public static boolean modoifyAssessment(Assessment assessment, String selectedAssessmentId, String assName, 
+            String assDesc, String assFee, String assDuration, String assStatus) throws IOException {
+        
+        if (assFee.equals("0.00")) {
+            JOptionPane.showMessageDialog(null, "Assessment fee cannot be 0.", null, JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        if (assDuration.equals("0")) {
+            JOptionPane.showMessageDialog(null, "Duration cannot be 0.", null, JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        
+        String[] originalData = assessment.getData();
+        String[] assessmentData = {selectedAssessmentId, assName, assDesc, assFee, assDuration, assStatus};        
+        //if data is not modified, don't save
+        if (Arrays.equals(originalData, assessmentData)) {
+            return false;
+        }
+        if (!Validator.validateName(assName, "Assessment name")) {
+            return false;
+        }
+        if (Validator.checkDuplicateAssName(selectedAssessmentId, assName)) {
+            JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+        
+        FileManager.updateData(true, selectedAssessmentId, assessment.getAssessmentHeader(), assessmentData, FilePath.ASSESSMENT.get(), "Assessment updated successfully!", null);
+        return true;
+    }
+    
+    public static void approveRequest(LeaveRequest leaveRequest, String selectedRequestId, String requestStatus) throws IOException {
+        ArrayList<String[]> requests = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
+        for (String[] request : requests) {
+            if (request[0].equals(selectedRequestId)) {
+                request[6] = requestStatus;
+
+                FileManager.updateData(true, selectedRequestId, leaveRequest.getRequestHeader(), request, FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);                    
+                break;
+            }
+        }
     }
 }

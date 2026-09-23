@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package handler;
+package model;
 
 import util.ChartCreator;
 import java.awt.Color;
@@ -19,7 +19,6 @@ import javax.swing.SortOrder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
-import model.FilePath;
 import util.FileManager;
 import util.IdGenerator;
 
@@ -27,7 +26,7 @@ import util.IdGenerator;
  *
  * @author user
  */
-public class LeaveRequestHandler {
+public class LeaveRequest {
     private String id, applicant, leaveType, requestDate, description, status;
     private int days;
     private static final String[] headers = {"Request ID", "Applicant", "Leave Type", "Request Date", "Description", "Days", "Status"};
@@ -36,7 +35,7 @@ public class LeaveRequestHandler {
     private TableRowSorter<DefaultTableModel> leaveRequestTableSorter; 
 
     //constructor
-    public LeaveRequestHandler(String id, String applicant, String leaveType, String requestDate, String description, int days, String status) {
+    public LeaveRequest(String id, String applicant, String leaveType, String requestDate, String description, int days, String status) {
         this.id = id;
         this.applicant = applicant;
         this.leaveType = leaveType;
@@ -46,7 +45,7 @@ public class LeaveRequestHandler {
         this.status = status;
     }
     
-    public LeaveRequestHandler(JTable leaveRequestTable) {
+    public LeaveRequest(JTable leaveRequestTable) {
         this.leaveRequestTable = leaveRequestTable;
         
         this.model = (DefaultTableModel) leaveRequestTable.getModel();
@@ -209,7 +208,7 @@ public class LeaveRequestHandler {
             System.out.println("Error: " + e.getMessage());
         }
     }
-    
+ 
     public static void submitRequest(String doctorName, String leaveType, String description, int days) throws IOException {
         String requestId = IdGenerator.generateId("leave_request");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
