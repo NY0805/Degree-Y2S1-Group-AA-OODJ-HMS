@@ -273,7 +273,7 @@ public class PatientFrame extends javax.swing.JFrame {
             cmbClinicVisit.removeAllItems();
             cmbClinicVisit.addItem("Select Visit");
             for(String[] visit : clinicVisits){
-                String visitDetails = visit[1] + " | " + visit[4] + " - " + visit[5];
+                String visitDetails = visit[0];
                 cmbClinicVisit.addItem(visitDetails);
             }
         }catch(IOException e){
