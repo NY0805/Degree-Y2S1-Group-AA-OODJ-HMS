@@ -6,12 +6,11 @@ package GUI;
 
 import model.Patient;
 import com.formdev.flatlaf.FlatLightLaf;
-import handler.FeedbackHandler;
 import handler.LoginHandler;
 import handler.NavigationHandler;
 import handler.ProfilePicHandler;
 import java.awt.CardLayout;
-import java.awt.Color;
+import java.awt.Color;      
 import java.awt.Point;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
@@ -31,6 +30,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import model.Appointment;
+import model.Feedback;
 import model.FilePath;
 import model.MedicalHistory;
 import util.FileManager;
@@ -51,6 +51,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private String currentPatientId;
     private Appointment appointmentObj;
     private MedicalHistory medicalHistoryObj;
+    private Feedback feedbackObj;
     private ArrayList<String[]> historyDoctors = new ArrayList<>();
     private ArrayList<String[]> feedbackAppointments = new ArrayList<>();
     private ArrayList<String[]> clinicVisits = new ArrayList<>();
@@ -63,6 +64,8 @@ public class PatientFrame extends javax.swing.JFrame {
         this.currentPatientId = patientId;
         this.appointmentObj= new Appointment(patientId);
         this.medicalHistoryObj = new MedicalHistory(patientId);
+        this.feedbackObj = new Feedback(patientId);
+        
         //activate navigation tab
         this.navigationLabels = new JLabel[]{lblHome, lblAppointment, lblHistory, lblFeedback, lblProfile};
         
@@ -242,7 +245,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadFeedbackAppointments(){
         try{
-            feedbackAppointments = FeedbackHandler.getCompletedAppointments(currentPatientId);
+            feedbackAppointments = feedbackObj.getCompletedAppointments();
             cmbAppointment.removeAllItems();
             cmbAppointment.addItem("Select Appointment");
             
@@ -258,7 +261,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadPendingFeedback(){
         try{
-            int pendingCount = FeedbackHandler.getPendingFeedbackCount(currentPatientId);
+            int pendingCount = feedbackObj.getPendingFeedbackCount();
             
             if(pendingCount == 0){
                 lblPendingFeedback.setText("You have no appointment waiting for feedback.");
@@ -277,7 +280,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadClinicVisits(){
         try{
-            clinicVisits = FeedbackHandler.getCompletedClinicVisits(currentPatientId);
+            clinicVisits = feedbackObj.getCompletedClinicVisits();
             cmbClinicVisit.removeAllItems();
             cmbClinicVisit.addItem("Select Visit");
             for(String[] visit : clinicVisits){
@@ -2845,7 +2848,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String appointmentId = feedbackAppointments.get(selectedIndex -1)[0];
         
         try{
-            String doctorName = FeedbackHandler.getDoctorNameByAppointment(appointmentId);
+            String doctorName = feedbackObj.getDoctorNameByAppointment(appointmentId);
             if(doctorName == null){
                 lblDoctorFeedback.setText("Unavailable");
             }else{
@@ -2873,7 +2876,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String comment = txtDoctorComment.getText();
         
         try{
-            boolean submitted = FeedbackHandler.submitDoctorFeedback(currentPatientId, appointmentId, rating, comment);
+            boolean submitted = feedbackObj.submitDoctorFeedback(appointmentId, rating, comment);
             if(submitted){
                 clearDoctorFeedbackForm();
                 loadFeedbackAppointments();
@@ -2936,7 +2939,7 @@ public class PatientFrame extends javax.swing.JFrame {
         int rating = Integer.parseInt(cmbClinicRating.getSelectedItem().toString());
         String comment = txtClinicComment.getText();
         try{
-            boolean submitted = FeedbackHandler.submitClinicVisitFeedback(currentPatientId, appointmentId, rating, comment);
+            boolean submitted = feedbackObj.submitClinicVisitFeedback(appointmentId, rating, comment);
             if(submitted){
                 clearClinicFeedbackForm();
                 loadClinicVisits();
