@@ -63,6 +63,10 @@ public class Checkup {
         checkupTable.setRowSorter(checkupTableSorter);
     }
     
+    public Checkup(){
+        
+    }
+    
     //getter
     public String[] getCheckupHeader() {
         return headers;
@@ -212,5 +216,69 @@ public class Checkup {
         cb_status.addItem("All Status"); //default  selection 
         cb_status.addItem("Active");
         cb_status.addItem("Inactive");
-    }    
+    }
+
+    public ArrayList<Checkup> getActiveCheckups() throws IOException{
+        ArrayList<String[]> records = FileManager.readFile(FilePath.CHECKUP.get());
+        ArrayList<Checkup> activeCheckups = new ArrayList<>();
+        
+        for(String[] record : records){
+            if(record.length < 8 || !record[7].equals("Active")){
+                continue;
+            }
+            
+            try{
+                ArrayList<String> assessments = new ArrayList<>(Arrays.asList(record[4].split(",\\s*")));
+                Checkup checkup = new Checkup(
+                        record[0],
+                        record[1],
+                        record[2],
+                        record[3],
+                        assessments,
+                        Double.parseDouble(record[5]),
+                        Integer.parseInt(record[6]),
+                        record[7]
+                );
+                
+                activeCheckups.add(checkup);
+            }catch(NumberFormatException e){
+                
+            }
+        }
+        
+        return activeCheckups;
+    }
+    
+    public Checkup getCheckupById(String checkupId) throws IOException{
+        ArrayList<String[]> records = FileManager.readFile(FilePath.CHECKUP.get());
+
+        for(String[] record : records){
+            if(record.length < 8){
+                continue;
+            }
+
+            if(!record[0].equals(checkupId)){
+                continue;
+            }
+
+            try{
+                ArrayList<String> assessments = new ArrayList<>(Arrays.asList(record[4].split(",\\s*")));
+
+                return new Checkup(
+                        record[0],
+                        record[1],
+                        record[2],
+                        record[3],
+                        assessments,
+                        Double.parseDouble(record[5]),
+                        Integer.parseInt(record[6]),
+                        record[7]
+                );
+                
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
 }

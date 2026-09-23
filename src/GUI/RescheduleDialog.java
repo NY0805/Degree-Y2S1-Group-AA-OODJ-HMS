@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import model.Appointment;
+import model.Checkup;
 import model.FilePath;
 import util.TableLoader;
 
@@ -18,17 +19,20 @@ public class RescheduleDialog extends javax.swing.JDialog {
     private String oldSlotId;
     private boolean rescheduled = false;
     private Appointment appointmentObj;
+    private String appointmentType;
+    private Checkup selectedCheckup;
     
     public RescheduleDialog(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
     }
     
-    public RescheduleDialog(java.awt.Frame parent, boolean modal, String patientId, String appointmentId, String doctor, String date, String time) {
+    public RescheduleDialog(java.awt.Frame parent, boolean modal, String patientId, String appointmentId, String doctor, String date, String time, String appointmentType) {
         this(parent, modal);
         this.currentPatientId = patientId;
         this.appointmentObj = new Appointment(patientId);
         this.oldSlotId = appointmentId;
+        this.appointmentType = appointmentType;
         
         lblAppointmentId.setText(appointmentId);
         lblCurrentDoctor.setText(doctor);
@@ -39,12 +43,29 @@ public class RescheduleDialog extends javax.swing.JDialog {
         setLocationRelativeTo(parent);
     }
     
-    private void loadAvailableSlots() {
-        try {
-            ArrayList<String[]> slots = appointmentObj.getAvailableSlots();
-            TableLoader tableLoader = new TableLoader(FilePath.SLOT_AVAILABILITY.get(), tblRescheduleSlots);
+    private void loadAvailableSlots(){
+        try{
+            ArrayList<String[]> slots;
+            
+            if(appointmentType.equalsIgnoreCase("Checkup")){
+                selectedCheckup = appointmentObj.getCheckupForAppointment(oldSlotId);
+                if (selectedCheckup == null){
+                    JOptionPane.showMessageDialog(this, "Unable to find the checkup information.");
+                    return;
+                }
+
+                slots = appointmentObj.getAvailableCheckupSlots(selectedCheckup);
+            }else{
+                slots = appointmentObj.getAvailableSlots();
+            }
+
+            TableLoader tableLoader = new TableLoader(FilePath.SLOT_AVAILABILITY.get(),tblRescheduleSlots);
             tableLoader.loadDataToTable(slots);
-        }catch(IOException e){
+
+            if (slots.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "No suitable reschedule slots are available.");
+            }
+        }catch (IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load available slots.", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -288,7 +309,18 @@ public class RescheduleDialog extends javax.swing.JDialog {
         }
         
         try{
-            boolean successful = appointmentObj.rescheduleAppointment(oldSlotId, newSlotId);
+            boolean successful;
+            if(appointmentType.equalsIgnoreCase("Checkup")){
+                if(selectedCheckup == null){
+                    JOptionPane.showMessageDialog(this, "Unable to find the checkup information.");
+                    return;
+                }
+
+                successful = appointmentObj.rescheduleCheckup(oldSlotId, newSlotId, selectedCheckup);
+            }else{
+                successful = appointmentObj.rescheduleAppointment(oldSlotId, newSlotId);
+            }
+            
             if(successful){
                 rescheduled = true;
                 JOptionPane.showMessageDialog(this, "Appointment rescheduled successfully.");
