@@ -22,23 +22,30 @@ public class ProfileHandler {
     public static void uploadProfilePic(String imagePath, JLabel label) {
         try {
             BufferedImage originalImage = ImageIO.read(new File(imagePath));
+            
+            if (originalImage == null) {
+                System.out.println("Unable to read image: " + imagePath);
+                return;
+            }
+            
             int labelWidth = label.getWidth();
             int labelHeight = label.getHeight();
+            
+            if (labelWidth <= 0 || labelHeight <= 0) {
+                return;
+            }
 
             // Scale image so it completely fills the label
             double scale = Math.max((double) labelWidth / originalImage.getWidth(), (double) labelHeight / originalImage.getHeight());
 
             int newWidth = (int) (originalImage.getWidth() * scale);
-
             int newHeight = (int) (originalImage.getHeight() * scale);
 
             Image scaledImage = originalImage.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
-
             BufferedImage result = new BufferedImage(labelWidth, labelHeight, BufferedImage.TYPE_INT_RGB);
 
             Graphics2D g2 = result.createGraphics();
             g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-
             g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 
             // Center the image
