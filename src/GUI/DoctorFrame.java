@@ -19,8 +19,6 @@ import javax.swing.DefaultCellEditor;
 import javax.swing.JOptionPane;
 import util.TableLoader;
 import java.io.IOException;
-import handler.DoctorAvailabilityHandler;
-import handler.MedicalHistoryHandler;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
 import handler.ProfilePicHandler;
@@ -69,12 +67,12 @@ public class DoctorFrame extends javax.swing.JFrame {
     private JLabel[] navigationLabels;
 
     private MedicalHistory medicalHistoryObj;
+    private SlotAvailability slotAvailabilityObj;
     private Doctor currentDoctor;
     private String currentPatientId;
     private String currentPatientName;
     private String currentDoctorId;
-    
-    private DoctorAvailabilityHandler slotHandler = new DoctorAvailabilityHandler();
+
     private static DoctorFrame instance;
     private CardLayout cardLayout;
     private ArrayList<String> shiftIds = new ArrayList<>();
@@ -95,6 +93,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         this.currentDoctorId = id;
         currentDoctor = (Doctor)LoginHandler.getUserData(id);
         this.medicalHistoryObj = new MedicalHistory(currentPatientId);
+        this.slotAvailabilityObj = new SlotAvailability();
         
         //activate_navigation tab
         this.navigationLabels = new JLabel[]{lblAppointment, lblLabReport, lblLeaveRequest, lblProfile};
@@ -363,7 +362,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
             int interval = Integer.parseInt(durationStr);
 
-            List<ShiftRoster> all = slotHandler.loadAllShifts();
+            List<ShiftRoster> all = slotAvailabilityObj.loadAllShifts();
             ShiftRoster target = null;
             for (ShiftRoster s : all) {
                 if (s.getShiftDoctorAssigned().equals(currentDoctor.getName()) 
@@ -378,8 +377,8 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return;
             }
 
-            List<SlotAvailability> slots = slotHandler.createSlotAvailability(target, interval);
-            slotHandler.saveSlots(slots);
+            List<SlotAvailability> slots = slotAvailabilityObj.createSlotAvailability(target, interval);
+            slotAvailabilityObj.saveSlots(slots);
 
             JOptionPane.showMessageDialog(this, "Success! Saved " + slots.size() + " slots.");
             cbSlotDuration.setEnabled(false);
@@ -393,7 +392,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
     private boolean checkExistSlots(ShiftRoster target) {
         try {
-            List<SlotAvailability> allSlots = slotHandler.loadAllSlots(); 
+            List<SlotAvailability> allSlots = slotAvailabilityObj.loadAllSlots(); 
 
             for (SlotAvailability slot : allSlots) {
                 if (slot.getScheduleDate().equals(target.getShiftScheduleDate()) 
@@ -922,7 +921,6 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tableAppointmentList.setColumnSelectionAllowed(true);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.getTableHeader().setReorderingAllowed(false);
@@ -2714,18 +2712,19 @@ public class DoctorFrame extends javax.swing.JFrame {
         if(evt.getClickCount() != 2){
             return;
         }
-        
-        int selectedRow = tableAppointmentList.getSelectedRow();
-        
-        if(selectedRow != -1){
+
+        int viewRow = tableAppointmentList.getSelectedRow();
+
+        if(viewRow != -1){
+            int selectedRow = tableAppointmentList.convertRowIndexToModel(viewRow);
+
             DefaultTableModel model = (DefaultTableModel) tableAppointmentList.getModel();
             Object patientIdObj = model.getValueAt(selectedRow, 2);
             Object patientNameObj = model.getValueAt(selectedRow, 3);
-            
+
             if(patientIdObj == null || patientNameObj == null) {
                 return;
             }
-            
 
             String selectedPatientId = patientIdObj.toString().trim();
             String selectedPatientName = patientNameObj.toString().trim();
@@ -2739,24 +2738,19 @@ public class DoctorFrame extends javax.swing.JFrame {
             this.currentPatientId = selectedPatientId;
             this.currentPatientName = selectedPatientName;
             this.medicalHistoryObj = new MedicalHistory(this.currentPatientId);
-            
-            currentPatientName = model.getValueAt(selectedRow, 3).toString();
-            currentPatientId = patientIdObj.toString();   
-            clearAllFields();
-            
-            this.currentPatientId = selectedPatientId;
-            
+
             lblPatientId.setText(currentPatientId);
             lblPrescriptionName.setText(currentPatientName);
+
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
             lblPrescriptionDateTime.setText(now.format(formatter));
-            
+
             TableLoader vitalSignsTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tableVitalSigns);
             vitalSignsTableLoader.loadVitalSignsToTable(currentPatientId);
-            
+
             cardLayout.show(card_layout_container, "VitalSign");
-        }   
+        }
     }//GEN-LAST:event_tableAppointmentListMouseClicked
 
     private void tfSystolicKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tfSystolicKeyTyped
@@ -2849,7 +2843,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             
             String selectedShiftId = shiftIds.get(selectedIndex);
             
-            List<ShiftRoster> all = slotHandler.loadAllShifts();
+            List<ShiftRoster> all = slotAvailabilityObj.loadAllShifts();
             ShiftRoster target = null;
             
             for (ShiftRoster s : all) {
