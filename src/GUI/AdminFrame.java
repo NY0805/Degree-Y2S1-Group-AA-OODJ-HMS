@@ -3316,17 +3316,6 @@ public class AdminFrame extends javax.swing.JFrame {
         if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
             return;
         }
-        
-        // Role changes are allowed — AdminHandler.updateUser migrates the role record — but NOT
-        // into Patient: patients self-register so address/emergency are captured, and
-        // LoginHandler.getUserData() parses patients.txt[3] into an Address object at login.
-        if (role.equalsIgnoreCase("Patient") && !"Patient".equalsIgnoreCase(selectedUserRole)) {
-            JOptionPane.showMessageDialog(this,
-                    "Role cannot be changed to Patient here.\n"
-                    + "Patients must self-register on the login page (address and emergency details are required).",
-                    "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
 
         boolean roleChanged = !role.equalsIgnoreCase(selectedUserRole);
         if (roleChanged) {
