@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import model.Asset;
 import util.TextFormatter;
 
 public class AdminHandler {
@@ -377,9 +378,9 @@ public class AdminHandler {
         String deptField = isAllocated ? nz(department) : "-";
 
         boolean exists = recordExistsIn(ASSETS_FILE, assetId);
-        FileManager.updateData(exists, assetId, ASSETS_HEADER,
-                new String[]{nz(assetId), nz(type), nz(nameNumber), nz(location),
-                             deptField, isAllocated ? "Allocated" : nz(status), nz(capacity)},
+        Asset asset = new Asset(assetId, type, nameNumber, location, deptField,
+                isAllocated ? "Allocated" : status, capacity);
+        FileManager.updateData(exists, assetId, Asset.getAssetHeader(), asset.getData(),
                 ASSETS_FILE, null, null);
         return true;
     }
