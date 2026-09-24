@@ -151,6 +151,14 @@ public class AdminFrame extends javax.swing.JFrame {
         }
     }
     
+    private void loadActivityLog() {
+        try {
+            new TableLoader(null, ActivityLogTbl).loadDataToTable(new ArrayList<>(adminHandler.getRecentActivity()));
+        } catch (IOException ex) {
+            System.err.println("Activity log load failed: " + ex.getMessage());
+        }
+    }
+    
     private void setupRoleComboBoxes() {
         RoleCB.setModel(new DefaultComboBoxModel<>(new String[] { "Doctor", "Patient", "Admin", "Medical Manager" }));
         RoleFilterTxt.setModel(new DefaultComboBoxModel<>(new String[] { "All Roles", "Doctor", "Patient", "Admin", "Medical Manager" }));
@@ -178,6 +186,8 @@ public class AdminFrame extends javax.swing.JFrame {
         } catch (IOException ex) {
             System.out.println("Finance metrics failed: " + ex.getMessage());
         }
+        
+        loadActivityLog();
     }
 
     public void loadUsersTable() {
@@ -3106,12 +3116,12 @@ public class AdminFrame extends javax.swing.JFrame {
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         NavigationHandler.activeLabel(jLabel1, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
-        refreshDashboardMetrics();                                                       // ← ADD
+        refreshDashboardMetrics();                                              
         switchCard("dashboard");
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void RegisterNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterNewUserBtnActionPerformed
-        clearUserForm();                                                                 // ← ADD
+        clearUserForm();                                                               
         NavigationHandler.activeLabel(UserManagementNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
         switchCard("userManagement");
@@ -3217,7 +3227,8 @@ public class AdminFrame extends javax.swing.JFrame {
         boolean registerUser;
         try {
             registerUser = RegisterHandler.registerUser(name, icNum, role, phone, email, password, "", "");
-            if (registerUser) {
+            if (registerUser) {            
+                adminHandler.logActivity(currentAdminId, "Registered new user: " + name + " (" + role + ")");
                 // find the new user's generated ID via their unique IC, then save admin-input extras
                 try {
                     String newId = null;
@@ -3336,6 +3347,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         if (adminHandler.updateUser(id, name, icNum, gender, dob, password, email, phone, role, status, lastLogin, lastPwdChange, accountCreated)) {
             JOptionPane.showMessageDialog(this, "User " + name + " updated successfully!");
+            adminHandler.logActivity(currentAdminId, "Updated user " + id + (roleChanged ? " (role changed to " + role + ")" : ""));
 
             // persist admin-editable extras for doctor/manager
             try {
@@ -3378,7 +3390,7 @@ public class AdminFrame extends javax.swing.JFrame {
         }
         
         if (uId.equalsIgnoreCase(currentAdminId)) {
-            JOptionPane.showMessageDialog(this, "You cannot " + (evt.getActionCommand().contains("Delete") ? "delete" : "deactivate") + " your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "You cannot deactivate your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -3386,6 +3398,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
 
         if (adminHandler.setUserStatus(uId, "Inactive")) {
+            adminHandler.logActivity(currentAdminId, "Deactivated user " + uId);
             JOptionPane.showMessageDialog(this, "User deactivated.");
             clearUserForm();
             loadUsersTable();
@@ -3518,6 +3531,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 return;
             }
             JOptionPane.showMessageDialog(this, "Asset saved as " + finalId + "!");
+            adminHandler.logActivity(currentAdminId, "Saved asset " + finalId + " (" + status + ")");
             AssetClearFormBtnActionPerformed(evt);
             loadAssetTable();
             refreshDashboardMetrics();
@@ -3536,6 +3550,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.releaseAsset(id)) {
+                adminHandler.logActivity(currentAdminId, "Released asset " + id);
                 JOptionPane.showMessageDialog(this, "Asset released.");
                 AssetClearFormBtnActionPerformed(evt);
                 loadAssetTable();
@@ -3653,6 +3668,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.deleteLabRequest(labId)) {
+                adminHandler.logActivity(currentAdminId, "Deleted lab request " + labId);   
                 LabClearBtnActionPerformed(evt);
                 loadLabTable();
             } else {
@@ -3685,6 +3701,7 @@ public class AdminFrame extends javax.swing.JFrame {
                     LabDateTF.getText().trim(), LabStatusCB.getSelectedItem().toString(),
                     cmbLabStatus.getSelectedItem().toString(), LabRemarkTF.getText().trim());
             JOptionPane.showMessageDialog(this, "Lab request updated.");
+            adminHandler.logActivity(currentAdminId, "Updated lab request " + labId);
             loadLabTable();
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -3763,6 +3780,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 return;
             }
             JOptionPane.showMessageDialog(this, "Doctor assigned! Assign ID: " + result);
+            adminHandler.logActivity(currentAdminId, "Assigned " + doctorId + " to manager " + managerId);
             loadAssignmentTable();
             DoctorAssignmentClearFormBtnActionPerformed(evt);
         } catch (IOException ex) {
@@ -3794,6 +3812,7 @@ public class AdminFrame extends javax.swing.JFrame {
         try {
             String txId = FinanceHandler.addFinanceRecord(type, category, desc, amount, currentAdminId);
             if (txId != null) {
+                adminHandler.logActivity(currentAdminId, "Recorded " + type + " - " + category + ": RM " + amount);
                 FinanceDescTF.setText("");
                 FinanceAmountTF.setText("");
                 refreshDashboardMetrics();
@@ -3817,6 +3836,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.removeProvider(id)) {
+                adminHandler.logActivity(currentAdminId, "Removed provider " + id);
                 ClearFormProviderBtnActionPerformed(evt);
                 loadProviderTable();
             } else {
@@ -3843,6 +3863,7 @@ public class AdminFrame extends javax.swing.JFrame {
         try {
             adminHandler.saveProvider(id, ProviderNameTF.getText().trim(), ContactTF.getText().trim(), CoverageTypeTF.getText().trim());
             JOptionPane.showMessageDialog(this, "Provider updated.");
+            adminHandler.logActivity(currentAdminId, "Updated provider " + id);
             loadProviderTable();
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -3861,6 +3882,7 @@ public class AdminFrame extends javax.swing.JFrame {
             String providerId = adminHandler.generateProviderId();
             adminHandler.saveProvider(providerId, name, contact, coverage);
             JOptionPane.showMessageDialog(this, "Provider added as " + providerId + "!");
+            adminHandler.logActivity(currentAdminId, "Added insurance provider " + providerId);
             ClearFormProviderBtnActionPerformed(evt);
             loadProviderTable();
         } catch (IOException ex) {
@@ -3903,6 +3925,7 @@ public class AdminFrame extends javax.swing.JFrame {
             adminHandler.setBaseConsultationFee(fee);
             ConsultationFeeTF.setText(String.format("%.2f", fee));
             JOptionPane.showMessageDialog(this, "Base consultation fee updated.");
+            adminHandler.logActivity(currentAdminId, "Updated base consultation fee to RM " + fee);
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -3961,6 +3984,7 @@ public class AdminFrame extends javax.swing.JFrame {
             String txId = FinanceHandler.addFinanceRecord("Income", category,
                     desc.trim() + " (Patient " + patientId.trim() + ")", amountStr, currentAdminId);
             if (txId == null) return; // FinanceHandler showed the reason
+            adminHandler.logActivity(currentAdminId, "Generated invoice " + txId + " for patient " + patientId.trim());
             refreshDashboardMetrics();
             double amount = Double.parseDouble(amountStr.trim());
             FileExport.InvoiceExporter exporter = new FileExport.InvoiceExporter(
@@ -3982,7 +4006,7 @@ public class AdminFrame extends javax.swing.JFrame {
         }
         
         if (uId.equalsIgnoreCase(currentAdminId)) {
-            JOptionPane.showMessageDialog(this, "You cannot " + (evt.getActionCommand().contains("Delete") ? "delete" : "deactivate") + " your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "You cannot delete your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
             return;
         }
         
@@ -3990,6 +4014,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 "PERMANENTLY delete user " + uId + " and all their role records?", "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (confirm != JOptionPane.YES_OPTION) return;
         if (adminHandler.deleteUser(uId)) {
+            adminHandler.logActivity(currentAdminId, "Deleted user " + uId);
             JOptionPane.showMessageDialog(this, "User deleted.");
             clearUserForm();
             loadUsersTable();
@@ -4006,9 +4031,10 @@ public class AdminFrame extends javax.swing.JFrame {
             return;
         }
         int confirm = JOptionPane.showConfirmDialog(this, "Permanently delete asset " + id + "?", "Confirm", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (confirm != JOptionPane.YES_OPTION) return;
+        if (confirm != JOptionPane.YES_OPTION) return;    
         try {
             if (adminHandler.deleteAsset(id)) {
+                adminHandler.logActivity(currentAdminId, "Deleted asset " + id);
                 AssetClearFormBtnActionPerformed(evt);
                 loadAssetTable();
                 refreshDashboardMetrics();
@@ -4031,6 +4057,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
             if (adminHandler.unassignDoctor(doctorId)) {
+                adminHandler.logActivity(currentAdminId, "Unassigned doctor " + doctorId);
                 JOptionPane.showMessageDialog(this, "Doctor unassigned.");
                 loadAssignmentTable();
             } else {
@@ -4107,9 +4134,10 @@ public class AdminFrame extends javax.swing.JFrame {
                 }
             }
             if (adminHandler.updateAdminProfile(currentAdminId, name, email, phone)) {
-                currentAdmin = (Admin) LoginHandler.getUserData(currentAdminId); // re-sync in-memory model
+                currentAdmin = (Admin) LoginHandler.getUserData(currentAdminId);
                 loadProfile();
                 JOptionPane.showMessageDialog(this, "Profile updated successfully!");
+                adminHandler.logActivity(currentAdminId, "Updated own profile");
             }
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -4141,6 +4169,7 @@ public class AdminFrame extends javax.swing.JFrame {
             adminHandler.saveLabResultPdf(labId, chooser.getSelectedFile().getAbsolutePath());
             JOptionPane.showMessageDialog(this, "Result PDF uploaded for " + labId + ".\n"
                     + "Dr can now open it from the Doctor module (" + labId + ".pdf).");
+            adminHandler.logActivity(currentAdminId, "Uploaded result PDF for " + labId);
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Upload failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
