@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import util.FileManager;
 import java.time.format.DateTimeFormatter;
+import util.IdGenerator;
 
 /**
  *
@@ -117,17 +118,15 @@ public class SlotAvailability {
         return slots;
     }
 
-    // Build SlotAvailability objects 
     public List<SlotAvailability> createSlotAvailability(ShiftRoster shift, int intervalMinutes) throws IOException {
         List<SlotAvailability> slotList = new ArrayList<>();
 
         LocalTime[] times = parseWorkingHours(shift.getShiftHours());
         List<String> slotTimes = generateSlotTimes(times[0], times[1], intervalMinutes);
 
-        int nextId = getNextSlotIdNumber();
-
         for (String slotTime : slotTimes) {
-            String slotId = "SL" + String.format("%03d", nextId);
+            String slotId = IdGenerator.generateId("slot");
+
             SlotAvailability slot = new SlotAvailability(
                 slotId,
                 shift.getShiftDoctorAssigned(),
@@ -138,7 +137,6 @@ public class SlotAvailability {
                 "Available"
             );
             slotList.add(slot);
-            nextId++;
         }
         return slotList;
     }

@@ -227,6 +227,9 @@ public class DoctorFrame extends javax.swing.JFrame {
         tfEmail.setEditable(editing);
         tfPhoneNum.setEditable(editing);
         ta_biography.setEditable(editing);
+        
+        btn_edit_profile.setVisible(!editing);
+        btn_cancel_profile.setVisible(editing);
     }
     
     private void loadLeaveRequest()throws IOException{
@@ -737,6 +740,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblAccStatus = new javax.swing.JLabel();
         lblAccCreated = new javax.swing.JLabel();
         btn_save_profile = new javax.swing.JButton();
+        btn_cancel_profile = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png")).getImage());
@@ -2433,6 +2437,19 @@ public class DoctorFrame extends javax.swing.JFrame {
         btn_save_profile.setPreferredSize(new java.awt.Dimension(130, 31));
         btn_save_profile.addActionListener(this::btn_save_profileActionPerformed);
 
+        btn_cancel_profile.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_cancel_profile.setForeground(new java.awt.Color(0, 102, 153));
+        btn_cancel_profile.setText("Cancel");
+        btn_cancel_profile.setBorderPainted(false);
+        btn_cancel_profile.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_cancel_profile.setFocusPainted(false);
+        btn_cancel_profile.setPreferredSize(new java.awt.Dimension(130, 31));
+        btn_cancel_profile.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_cancel_profileMouseClicked(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
@@ -2474,6 +2491,8 @@ public class DoctorFrame extends javax.swing.JFrame {
                             .addComponent(jPanel29, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
                                 .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btn_cancel_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(0, 9, Short.MAX_VALUE)))
@@ -2518,7 +2537,9 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(btn_edit_profile, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btn_cancel_profile, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(btn_save_profile, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(45, Short.MAX_VALUE))
         );
@@ -2952,18 +2973,6 @@ public class DoctorFrame extends javax.swing.JFrame {
 
     private void btn_edit_profileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_edit_profileMouseClicked
         setEditMode(true);
-        
-        if(evt.getClickCount() == 2){
-            int choice = JOptionPane.showConfirmDialog(this, "Discard all unsaved changes?", "Confirm Cancel", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-                if(choice == JOptionPane.YES_OPTION){
-                try {
-                    displayProfile();
-                    setEditMode(false);
-                } catch (IOException ex) {
-                    System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-                }
-                }
-        }
     }//GEN-LAST:event_btn_edit_profileMouseClicked
 
     private void btnGenerateSlotItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btnGenerateSlotItemStateChanged
@@ -3138,6 +3147,21 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_button1ActionPerformed
 
+    private void btn_cancel_profileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_cancel_profileMouseClicked
+        int choice = JOptionPane.showConfirmDialog(
+            this, "Discard all unsaved changes?", "Confirm Cancel", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (choice == JOptionPane.YES_OPTION) {
+            try {
+                displayProfile();
+                setEditMode(false);
+            } catch (IOException ex) {
+                System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+        }
+    }//GEN-LAST:event_btn_cancel_profileMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -3186,6 +3210,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnGenerateSlot;
     private javax.swing.JButton btnSubmit;
     private javax.swing.JButton btnViewMedicalHistory;
+    private javax.swing.JButton btn_cancel_profile;
     private javax.swing.JButton btn_edit_profile;
     private javax.swing.JButton btn_save_profile;
     private java.awt.Button button1;

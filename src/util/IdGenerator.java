@@ -71,6 +71,9 @@ public class IdGenerator {
             case "invoice": {
                 return String.format("IV%03d", randomID);
             }
+            case "slot": {
+                return String.format("SL%03d", randomID);
+            }
             default:
                 return "Invalid ID";
         }
