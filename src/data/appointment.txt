@@ -88,8 +88,19 @@ Patient ID: PA823
 Patient Name: WENDY SHON
 Start Time: 06:00 AM
 End Time: 06:50 AM
-Status: Pending
+Status: Cancelled
 Appointment Type: Checkup
 Service ID: CH349
 Reserved Slot IDs: SL049, SL050
+--------------------------------------------------
+Slot ID: SL051
+Date: 2026-09-26
+Patient ID: PA823
+Patient Name: WENDY SHON
+Start Time: 07:00 AM
+End Time: 07:50 AM
+Status: Pending
+Appointment Type: Checkup
+Service ID: CH349
+Reserved Slot IDs: SL051, SL052
 --------------------------------------------------
