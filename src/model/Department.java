@@ -7,11 +7,16 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.TreeSet;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JRadioButton;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
+import util.SearchFunction;
 
 public class Department {
     private String id, departmentName, departmentDesc, headOfDepartment, location, departmentStatus;
@@ -110,6 +115,21 @@ public class Department {
         return dptTableSorter;
     }
     
+    public static String getDepartmentNamebyId(String deptID){
+        try{
+            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+            
+            for(String[] row : departments){
+                if (row[0].equals(deptID)){
+                    return row[1];
+                }
+            }
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+        return "Department not found.";
+    }
+    
     //setter
     public void setTotalDoctor(int totalDoctor) {
         this.totalDoctors = totalDoctor;
@@ -192,18 +212,37 @@ public class Department {
         }
     }
     
-    public static String getDepartmentNamebyId(String deptID){
-        try{
-            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
-            
-            for(String[] row : departments){
-                if (row[0].equals(deptID)){
-                    return row[1];
-                }
+    public String selectTableRowToDisplay(String currentManagerId, JComboBox cbHOD, JLabel lbTotalDoctor, 
+            JLabel dptNameTitle, JTextField tfDptName, JTextArea taDptDesc, JComboBox cbLocationBlock, 
+            JComboBox cbLocationLevel, JRadioButton radioDptActive, JRadioButton radioDptInactive, JLabel lbAddDoctorDpt) {
+        
+        try {
+            SearchFunction selectedDepartment = new SearchFunction(FilePath.DEPARTMENT.get(), departmentTable);
+            String[] departmentDisplay = selectedDepartment.searchTableDataById();                        
+
+            if (departmentDisplay != null) {                                
+                setOriginalData(departmentDisplay);
+
+                departmentHODComboBox(cbHOD, getDptId(), currentManagerId);
+                lbTotalDoctor.setText(getTotalDoctor() + " Doctor(s)");
+                dptNameTitle.setText(getDptName());
+                tfDptName.setText(getDptName());
+                taDptDesc.setText(getDptDesc());
+                cbHOD.setSelectedItem(getHOD());
+                String[] location = getLocation().split(", ");
+                cbLocationBlock.setSelectedItem(location[0]);
+                cbLocationLevel.setSelectedItem(location[1]);
+                if (getdptStatus().equals("Active")) {
+                    radioDptActive.setSelected(true);
+                } else if (getdptStatus().equals("Inactive")) {
+                    radioDptInactive.setSelected(true);
+                }                                
+                lbAddDoctorDpt.setText("Add doctor(s) for " + getDptName());
             }
-        }catch(IOException e){
-            e.printStackTrace();
+        } catch (IOException ex) {
+            System.out.println("Error: " + ex.getMessage());
         }
-        return "Department not found.";
+        
+        return getDptId();
     }
 }

@@ -18,11 +18,8 @@ import com.formdev.flatlaf.FlatLightLaf;
 import handler.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.io.File;
 import java.io.IOException;
 import java.net.URI;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.text.*;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -30,8 +27,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
-import javax.swing.filechooser.FileNameExtensionFilter;
 import model.FilePath;
 import util.*;
 
@@ -223,16 +218,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         tf_profile_phone.setText(currentManager.getPhoneNum());
         tf_profile_email.setText(currentManager.getEmail());
         ta_biography.setText(currentManager.getBiography());
-        lb_qualifications.setText(currentManager.getQualifications());
-        
-        int doctorManagedNum = 0;
-        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
-        for (String[] doctor : doctors) {
-            if (doctor[5].equals(currentManagerId)) {
-                doctorManagedNum += 1;
-            }
-        }
-        lb_num_doctor_managed.setText(String.valueOf(doctorManagedNum)); 
+        lb_qualifications.setText(currentManager.getQualifications());        
+        lb_num_doctor_managed.setText(currentManager.getTotalManagedDoctor(currentManagerId));
         
         //account info
         lb_profile_role.setText(currentManager.getRole());
@@ -241,30 +228,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         lb_profile_last_pwd_change.setText(currentManager.getLastPwdChange());
         lb_profile_acc_created.setText(currentManager.getAccountCreated());
         
-        //profile picture        
-        File profileFolder = new File("src/images/profilePic");
-        File[] files = profileFolder.listFiles();
-        
-        if(files == null) {
-            return;
-        }
-        boolean found = false;
-        
-        for (File file : files) {
-            String filename = file.getName();
-            if (filename.startsWith(currentManagerId + ".")) {
-                ProfilePicHandler.uploadProfilePic(file.getAbsolutePath(), lb_profile_pic);
-                found = true;
-                break;
-            }
-        }
-        if(!found) {
-            File defaultImg = new File("src/images/default_profile_pic.png");
-            if(defaultImg.exists()) {
-                ProfilePicHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lb_profile_pic);
-            }
-        }
-       
+        ProfilePicHandler.loadProfilePic(currentManagerId, lb_profile_pic);
     }
     
     private void setProfileEditMode(boolean editable) {
@@ -296,35 +260,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
                     if (selectedRow != -1) {
                         table_department_list.setRowSelectionInterval(selectedRow, selectedRow);
+                        selectedDepartmentId = departmentObj.selectTableRowToDisplay(currentManagerId, cb_HOD1, lb_total_doctor, dpt_name_title, 
+                                tf_dpt_name1, ta_dpt_desc1, cb_location_block1, cb_location_level1, radio_dpt_active1, radio_dpt_inactive1, lb_add_doctor_department);
                         try {
-                            SearchFunction selectedDepartment = new SearchFunction(FilePath.DEPARTMENT.get(), table_department_list);
-                            String[] departmentDisplay = selectedDepartment.searchTableDataById();                        
-
-                            if (departmentDisplay != null) {                                
-                                departmentObj.setOriginalData(departmentDisplay);
-                                
-                                departmentObj.departmentHODComboBox(cb_HOD1, departmentObj.getDptId(), currentManagerId);
-                                selectedDepartmentId = departmentObj.getDptId();
-                                lb_total_doctor.setText(departmentObj.getTotalDoctor() + " Doctor(s)");
-                                dpt_name_title.setText(departmentObj.getDptName());
-                                tf_dpt_name1.setText(departmentObj.getDptName());
-                                ta_dpt_desc1.setText(departmentObj.getDptDesc());
-                                cb_HOD1.setSelectedItem(departmentObj.getHOD());
-                                String[] location = departmentObj.getLocation().split(", ");
-                                cb_location_block1.setSelectedItem(location[0]);
-                                cb_location_level1.setSelectedItem(location[1]);
-                                if (departmentObj.getdptStatus().equals("Active")) {
-                                    radio_dpt_active1.setSelected(true);
-                                } else if (departmentObj.getdptStatus().equals("Inactive")) {
-                                    radio_dpt_inactive1.setSelected(true);
-                                }                                
-                                lb_add_doctor_department.setText("Add doctor(s) for " + departmentObj.getDptName());
-
+                            if (selectedDepartmentId != null) {
                                 loadTable("department doctor");
                                 loadDoctorsToAddIntoDepartment();  //add doctor to department dialog
                                 modify_department_dialog.pack();
                                 modify_department_dialog.setVisible(true);
-                                
                             }
                         } catch (IOException ex) {
                             System.out.println("Error: " + ex.getMessage());
@@ -343,31 +286,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     if (selectedRow == -1 || selectedColumn == -1  || selectedColumn < 2) {
                         return;                    
                     }
-
-                    try {
-                        SearchFunction selectedShift = new SearchFunction(FilePath.SHIFT_ROSTER.get(), table_shift_roster);                        
-                        String[] shift = selectedShift.searchShiftTableDataById();
-
-                        if (shift != null) {
-                            shiftRosterObj.setOriginalData(shift);
-
-                            selectedShiftId = shiftRosterObj.getShiftId();
-                            cb_shift_type1.setSelectedItem(shiftRosterObj.getShiftType());
-                            lb_working_hour1.setText(shiftRosterObj.getShiftHours().replace("–", "-"));
-                            SimpleDateFormat scheduleDateFormat = new SimpleDateFormat("dd/MM/yyyy, EEEE");
-                            Date scheduleDate = scheduleDateFormat.parse(shiftRosterObj.getShiftScheduleDate());                        
-                            spinner_shift_schedule_date1.setValue(scheduleDate);
-                            lb_modify_shift_department.setText(shiftRosterObj.getShiftDepartment());
-                            cb_modify_shift_doctor_assigned.setSelectedItem(shiftRosterObj.getShiftDoctorId() + " - " + shiftRosterObj.getShiftDoctorAssigned());
-                            
-                            boolean shiftStarted = Validator.validateShiftTypeTime(shiftRosterObj.getShiftScheduleDate(), shiftRosterObj.getShiftType());
-                            btn_save_modify_shift.setEnabled(shiftStarted);
-                            btn_delete_shift.setEnabled(shiftStarted);
-                            
-                            modify_shift_pane.setVisible(true);
-                        }
-                    } catch (IOException | ParseException ex) {
-                        System.out.println("Error: " + ex.getMessage());
+                    selectedShiftId = shiftRosterObj.selectTableRowToDisplay(cb_shift_type1, lb_working_hour1, spinner_shift_schedule_date1, 
+                            lb_modify_shift_department, cb_modify_shift_doctor_assigned, btn_save_modify_shift, btn_delete_shift);
+                   
+                    if (selectedShiftId != null) {
+                        modify_shift_pane.setVisible(true);
                     }
                 }
             }
@@ -437,32 +360,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 if (e.getClickCount() == 1) {
                     int selectedRow = table_ass_list.getSelectedRow();
 
-                    if (selectedRow != -1) {
-                        try {
-                            SearchFunction selectedAssessment = new SearchFunction(FilePath.ASSESSMENT.get(), table_ass_list);
-                            String[] assessment = selectedAssessment.searchTableDataById();
-
-                            if (assessment != null) {
-                                assessmentObj.setOriginalData(assessment);
-
-                                selectedAssessmentId = assessmentObj.getAssId();
-                                tf_ass_name1.setText(assessmentObj.getAssName());
-                                ta_ass_desc1.setText(assessmentObj.getAssDesc());
-                                spinner_ass_fee1.setValue(assessmentObj.getAssFee());
-                                spinner_ass_duration1.setValue(assessmentObj.getAssDuration());
-                                if (assessmentObj.getAssStatus().equals("Active")) {
-                                    radio_ass_status_active1.setSelected(true);
-                                } else {
-                                    radio_ass_status_inactive1.setSelected(true);
-                                }
-
-                                assessment_details_pane.setVisible(true);
-                                btn_save_modify_assessment.setVisible(true);
-                                btn_delete_assessment.setVisible(true);
-                                btn_cancel_modify_assessment.setVisible(true);
-                            }
-                        } catch (IOException ex) {
-                            System.out.println("Error: " + ex.getMessage());
+                    if (selectedRow != -1) {                       
+                        selectedAssessmentId = assessmentObj.selectTableRowToDisplay(tf_ass_name1, ta_ass_desc1, spinner_ass_fee1, 
+                                spinner_ass_duration1, radio_ass_status_active1, radio_ass_status_inactive1);
+                        if (selectedAssessmentId != null) {
+                            assessment_details_pane.setVisible(true);
+                            btn_save_modify_assessment.setVisible(true);
+                            btn_delete_assessment.setVisible(true);
+                            btn_cancel_modify_assessment.setVisible(true);
                         }
                     }
                 }
@@ -475,45 +380,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         int selectedRow = table_leave_request_list.getSelectedRow();
 
                         if (selectedRow != -1) {
-                            try {
-                                SearchFunction selectedRequest = new SearchFunction(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
-                                String[] request = selectedRequest.searchTableDataById();
-
-                                if (request != null) {
-                                    selectedRequestId = request[0];
-                                    TitledBorder border = (TitledBorder) pn_request_details.getBorder();
-                                    border.setTitle(" " + request[1] + " ");                            
-                                    lb_leave_type.setText(request[2]);
-                                    lb_request_date.setText(request[3]);
-                                    ta_leave_desc.setText(request[4]);
-                                    lb_days.setText(request[5]);
-
-                                    if (request[6].equals("Approved")) {
-                                        radio_leave_approve.setSelected(true);
-                                        radio_leave_approve.setEnabled(false);
-                                        radio_leave_reject.setEnabled(false);
-                                        btn_save_leave_approval.setVisible(false);
-                                        
-                                    } else if (request[6].equals("Rejected")) {
-                                        btn_save_leave_approval.setVisible(false);
-                                        radio_leave_reject.setSelected(true);
-                                        radio_leave_approve.setEnabled(false);
-                                        radio_leave_reject.setEnabled(false);
-                                        
-                                    } else {
-                                        btn_save_leave_approval.setVisible(true);
-                                        leave_approval_status.clearSelection();
-                                        radio_leave_approve.setEnabled(true);
-                                        radio_leave_reject.setEnabled(true);
-                                    }
-
-                                    leave_approval_dialog.pack();
-                                    leave_approval_dialog.setLocationRelativeTo(leave_request);                            
-                                    showDialogWithOverlay(null, leave_approval_dialog);
-                                }
-                            } catch (IOException ex) {
-                                System.out.println("Error: " + ex.getMessage());
-                            }
+                            selectedRequestId = leaveRequestObj.selectTableRowToDisplay(pn_request_details, lb_leave_type, 
+                                    lb_request_date, ta_leave_desc, lb_days, radio_leave_approve, radio_leave_reject, 
+                                    btn_save_leave_approval, leave_approval_status);
+                            if (selectedRequestId != null) {
+                                leave_approval_dialog.pack();
+                                leave_approval_dialog.setLocationRelativeTo(leave_request);                            
+                                showDialogWithOverlay(null, leave_approval_dialog);
+                            }  
                         }
                     }
                 }
@@ -6456,32 +6330,11 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_cb_dpt_statusActionPerformed
 
     private void lb_profile_picMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_profile_picMouseClicked
-        JFileChooser fileChooser = new JFileChooser();
-        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
-        fileChooser.setFileFilter(filter);
-
-        int result = fileChooser.showOpenDialog(profile);
-
-        if (result == JFileChooser.APPROVE_OPTION) {
-            File selectedFile = fileChooser.getSelectedFile();
-            try {
-                File profileFolder = new File("src/images/profilePic");
-                if (!profileFolder.exists()) {
-                    profileFolder.mkdir();
-                }
-
-                String filename = selectedFile.getName();
-                String extension = filename.substring(filename.lastIndexOf("."));
-                File destination = new File(profileFolder, currentManagerId + extension);
-                Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
-
-                ProfilePicHandler profileHandler = new ProfilePicHandler();
-                profileHandler.uploadProfilePic(destination.getAbsolutePath(), lb_profile_pic);
-                JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
-            } catch (Exception ex) {
-                System.out.println("Error: " + ex.getMessage());
-            }
-        } 
+        try {
+            ProfilePicHandler.selectProfilePic(profile, currentManagerId, lb_profile_pic);
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }//GEN-LAST:event_lb_profile_picMouseClicked
 
     private void btn_export_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_export_shiftActionPerformed
