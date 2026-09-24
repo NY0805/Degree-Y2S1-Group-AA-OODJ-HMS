@@ -1822,7 +1822,7 @@ public class PatientFrame extends javax.swing.JFrame {
             .addGroup(pnlMyAppointmentLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
                 .addComponent(jLabel52, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(476, Short.MAX_VALUE))
+                .addContainerGap(457, Short.MAX_VALUE))
             .addGroup(pnlMyAppointmentLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(scrMyAppointment)
@@ -1917,7 +1917,7 @@ public class PatientFrame extends javax.swing.JFrame {
                             .addComponent(spnAppointmentDate))
                         .addGap(18, 18, 18)
                         .addComponent(btnSearch)
-                        .addContainerGap(363, Short.MAX_VALUE))
+                        .addContainerGap(344, Short.MAX_VALUE))
                     .addGroup(pnlBookAppointmentLayout.createSequentialGroup()
                         .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(btnBook, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -2108,7 +2108,7 @@ public class PatientFrame extends javax.swing.JFrame {
                                 .addComponent(cmbCheckupDoctor, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(18, 18, 18)
                         .addComponent(btnCheckupSearch)))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(10, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBookCheckUpLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnCheckupBook)
@@ -2159,6 +2159,9 @@ public class PatientFrame extends javax.swing.JFrame {
 
         tabbedAppointment.addTab("Book Checkup", pnlBookCheckUp);
 
+        pnDoctor.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        pnDoctor.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel83.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -2201,8 +2204,8 @@ public class PatientFrame extends javax.swing.JFrame {
             appointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, appointmentLayout.createSequentialGroup()
                 .addContainerGap(18, Short.MAX_VALUE)
-                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(14, 14, 14))
+                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 749, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(33, 33, 33))
         );
         appointmentLayout.setVerticalGroup(
             appointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -3119,13 +3122,20 @@ public class PatientFrame extends javax.swing.JFrame {
             return;
         }
         
-        String slotId = tblAvailableSlots.getValueAt(selectedRow, 0).toString();
-        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to book " + slotId +"?", "Booking Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        if(choice != JOptionPane.YES_OPTION){
-            return;
-        }
+        int modelRow = tblAvailableSlots.convertRowIndexToModel(selectedRow);
+        String slotId = tblAvailableSlots.getValueAt(modelRow, 0).toString();
+        String appointmentDate = tblAvailableSlots.getModel().getValueAt(modelRow, 3).toString();
         
         try{
+            if(appointmentObj.hasActiveAppointmentOnDate(appointmentDate)){
+                JOptionPane.showMessageDialog(this, "You already have an appointment on " + appointmentDate +".\nOnly one appointment can be booked per day.");
+                return;
+            }
+            int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to book " + slotId +"?", "Booking Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+            if(choice != JOptionPane.YES_OPTION){
+                return;
+            }
+            
             boolean booked = appointmentObj.bookAppointment(slotId);
             if(booked){
                 JOptionPane.showMessageDialog(this, "Appointment booked successfully");
