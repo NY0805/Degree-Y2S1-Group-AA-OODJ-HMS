@@ -6,3 +6,15 @@ Admin ID: AD123
 Name: EMILY CHEN
 Access Level: Super Admin
 --------------------------------------------------
+Admin ID: AD280
+Name: FARAH AZIZ
+Access Level: Standard Admin
+--------------------------------------------------
+Admin ID: AD081
+Name: GOH WEI MING
+Access Level: Standard Admin
+--------------------------------------------------
+Admin ID: AD398
+Name: HUDA RAHMAN
+Access Level: Standard Admin
+--------------------------------------------------
