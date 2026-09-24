@@ -29,6 +29,10 @@ import java.awt.Point;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import util.SearchFunction;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 
 /**
@@ -46,6 +50,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private TableRowSorter<DefaultTableModel> usersSorter;
     
     private String selectedUserId; //for update user data
+    private String selectedUserRole; // role at row-select time — used to block role changes INTO Patient
     
     private Admin currentAdmin;
     private String currentAdminId;
@@ -73,7 +78,6 @@ public class AdminFrame extends javax.swing.JFrame {
         isSuperAdmin = "Super Admin".equalsIgnoreCase(currentAdmin.getAccessLevel());
         applyAccessLevel();
         
-        AdminIdTF.setEditable(false);  // profile ID is display-only
         AssignmentIdTF.setEditable(false); 
         AssetIdTF.setEditable(false);
         ProviderIDTF.setEditable(false);
@@ -104,10 +108,11 @@ public class AdminFrame extends javax.swing.JFrame {
         RoleFilterTxt.addActionListener(evt ->
             FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
         
-        // load saved profile photo so it persists across logins
-        File savedPhoto = new File("src/images/profilePic/" + currentAdminId + ".jpg");
-        if (savedPhoto.exists()) {
-            ProfilePicHandler.uploadProfilePic(savedPhoto.getPath(), PhotoLbl);
+        // load saved profile photo (any extension) so it persists across logins
+        File picFolder = new File("src/images/profilePic");
+        File[] pics = picFolder.listFiles((d, fn) -> fn.startsWith(currentAdminId + "."));
+        if (pics != null && pics.length > 0) {
+            ProfilePicHandler.uploadProfilePic(pics[0].getAbsolutePath(), PhotoLbl);
         }
     }
     
@@ -121,6 +126,28 @@ public class AdminFrame extends javax.swing.JFrame {
             new TableLoader(FilePath.LAB_REQUEST.get(), tblLab).loadDataToTable(null, 0, 1, 2, 3, 4, 5, 6);
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error loading lab requests: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    /** Validates the IDs typed on the lab form: patient must exist, doctor must be a Doctor. */
+    private boolean labIdsValid(String patientId, String doctorId) {
+        try {
+            if (!Validator.userIdExists(patientId)) {
+                JOptionPane.showMessageDialog(this, "Patient ID not found.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+            boolean isDoctor = false;
+            for (String[] u : adminHandler.getAllUsers()) {
+                if (u[0].equalsIgnoreCase(doctorId) && "Doctor".equalsIgnoreCase(u[1])) { isDoctor = true; break; }
+            }
+            if (!isDoctor) {
+                JOptionPane.showMessageDialog(this, "Requested By must be an existing Doctor ID.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return false;
+            }
+            return true;
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return false;
         }
     }
     
@@ -188,14 +215,17 @@ public class AdminFrame extends javax.swing.JFrame {
     // Fills the profile fields from the logged-in admin's loaded data.
     private void loadProfile() {
         AdminIdTF.setText(currentAdmin.getUserId());
-        s.setText(currentAdmin.getName());
+        AdminNameTF.setText(currentAdmin.getName());
         AdminEmailTF.setText(currentAdmin.getEmail());
         AdminPhoneTF.setText(currentAdmin.getPhoneNum());
         AdminAccessLevelTF.setText(currentAdmin.getAccessLevel());
-        lblAccStatus.setText(currentAdmin.getAccountStatus());
-        lblLastLogin.setText(currentAdmin.getLastLogin());
-        lblLastPwd.setText(currentAdmin.getLastPwdChange());
-        lblAccCreated.setText(currentAdmin.getAccountCreated());
+        lb_profile_role.setText(currentAdmin.getRole());
+        lb_profile_acc_status.setText(currentAdmin.getAccountStatus());
+        lb_profile_last_login.setText(currentAdmin.getLastLogin());
+        lb_profile_last_pwd_change.setText(currentAdmin.getLastPwdChange());
+        lb_profile_acc_created.setText(currentAdmin.getAccountCreated());
+        DepartmentTF.setText("-");          // Admin has no department — display-only placeholder
+        DepartmentTF.setEditable(false);
     }
     
     /** Role-based access: Super Admin gets permanent deletes and invoice generation (financial
@@ -204,7 +234,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private void applyAccessLevel() {
         DeleteUserBtn.setVisible(isSuperAdmin);
         DeleteAssetBtn.setVisible(isSuperAdmin);
-        GenerateInvoiceBtn.setVisible(isSuperAdmin);
     }
     
     private boolean isAdminRole() {
@@ -225,6 +254,7 @@ public class AdminFrame extends javax.swing.JFrame {
     
     private void clearUserForm() {
         selectedUserId = null;
+        selectedUserRole = null;
         ICNumTF.setEditable(true);
         UserFulNameTF.setText("");
         ICNumTF.setText("");
@@ -243,8 +273,8 @@ public class AdminFrame extends javax.swing.JFrame {
     private void loadAssignmentPage() {
         ArrayList<String> doctors = new ArrayList<>(), managers = new ArrayList<>();
         for (String[] u : adminHandler.getAllUsers()) {
-            if ("Doctor".equalsIgnoreCase(u[1])) doctors.add(u[0] + " - " + u[2]);
-            else if ("Medical Manager".equalsIgnoreCase(u[1])) managers.add(u[0] + " - " + u[2]);
+            if ("Doctor".equalsIgnoreCase(u[1]) && "Active".equalsIgnoreCase(u[9])) doctors.add(u[0] + " - " + u[2]);
+            else if ("Medical Manager".equalsIgnoreCase(u[1]) && "Active".equalsIgnoreCase(u[9])) managers.add(u[0] + " - " + u[2]);
         }
         SelectDoctorCB.setModel(new DefaultComboBoxModel<>(doctors.toArray(new String[0])));
         SelectManagerCB.setModel(new DefaultComboBoxModel<>(managers.toArray(new String[0])));
@@ -254,10 +284,8 @@ public class AdminFrame extends javax.swing.JFrame {
     }
 
     private void loadAssignmentTable() {
-        DefaultTableModel model = (DefaultTableModel) DoctorAssignmentTbl.getModel();
-        model.setRowCount(0);
         try {
-            for (String[] row : adminHandler.getAllAssignments()) model.addRow(row);
+            new TableLoader(null, DoctorAssignmentTbl).loadDataToTable(new ArrayList<>(adminHandler.getAllAssignments()));
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -299,6 +327,24 @@ public class AdminFrame extends javax.swing.JFrame {
             new TableLoader(FilePath.INSURANCE.get(), InsuranceProvidersTbl).loadDataToTable(null, 0, 1, 2, 3);
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error loading providers: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    /** Picks an image, copies it to src/images/profilePic/<adminId><ext>, and shows it. */
+    private void pickProfilePhoto() {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png"));
+        if (chooser.showOpenDialog(adminProfile) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            File folder = new File("src/images/profilePic");
+            if (!folder.exists()) folder.mkdir();
+            String srcName = chooser.getSelectedFile().getName();
+            File dest = new File(folder, currentAdminId + srcName.substring(srcName.lastIndexOf(".")));
+            Files.copy(chooser.getSelectedFile().toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            new ProfilePicHandler().uploadProfilePic(dest.getAbsolutePath(), PhotoLbl);
+            JOptionPane.showMessageDialog(this, "Profile picture uploaded successfully.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Upload failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -549,6 +595,7 @@ public class AdminFrame extends javax.swing.JFrame {
         LabSaveBtn = new javax.swing.JButton();
         LabClearBtn = new javax.swing.JButton();
         LabDeleteBtn = new javax.swing.JButton();
+        LabUploadBtn = new javax.swing.JButton();
         lb_working_hour1 = new javax.swing.JLabel();
 
         change_password_dialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -2814,50 +2861,58 @@ public class AdminFrame extends javax.swing.JFrame {
         LabDeleteBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         LabDeleteBtn.addActionListener(this::LabDeleteBtnActionPerformed);
 
+        LabUploadBtn.setText("Upload Result");
+        LabUploadBtn.addActionListener(this::LabUploadBtnActionPerformed);
+
         javax.swing.GroupLayout jPanel20Layout = new javax.swing.GroupLayout(jPanel20);
         jPanel20.setLayout(jPanel20Layout);
         jPanel20Layout.setHorizontalGroup(
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel20Layout.createSequentialGroup()
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel20Layout.createSequentialGroup()
-                        .addContainerGap(22, Short.MAX_VALUE)
-                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel48)
-                            .addComponent(jLabel49)
-                            .addComponent(jLabel50)
-                            .addComponent(jLabel51))
-                        .addGap(50, 50, 50)
-                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(LabPatientTF, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(LabIdTF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(LabDoctorTF, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(LabDateTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel20Layout.createSequentialGroup()
-                        .addGap(52, 52, 52)
-                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel52)
-                            .addComponent(jLabel54))
-                        .addGap(53, 53, 53)
-                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(LabStatusCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(cmbLabStatus, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel20Layout.createSequentialGroup()
-                        .addGap(27, 27, 27)
-                        .addComponent(jLabel53)
-                        .addGap(50, 50, 50)
-                        .addComponent(LabRemarkTF, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel20Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(LabUploadBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel20Layout.createSequentialGroup()
+                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel20Layout.createSequentialGroup()
+                                .addContainerGap(22, Short.MAX_VALUE)
+                                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel48)
+                                    .addComponent(jLabel49)
+                                    .addComponent(jLabel50)
+                                    .addComponent(jLabel51))
+                                .addGap(50, 50, 50)
+                                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                        .addComponent(LabPatientTF, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(LabIdTF, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(LabDoctorTF, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(LabDateTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel20Layout.createSequentialGroup()
+                                .addGap(52, 52, 52)
+                                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel52)
+                                    .addComponent(jLabel54))
+                                .addGap(53, 53, 53)
+                                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(LabStatusCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(cmbLabStatus, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(LabAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(LabSaveBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(LabDeleteBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
-                            .addComponent(LabClearBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addGroup(jPanel20Layout.createSequentialGroup()
+                                .addGap(27, 27, 27)
+                                .addComponent(jLabel53)
+                                .addGap(50, 50, 50)
+                                .addComponent(LabRemarkTF, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel20Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(LabAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(LabSaveBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(LabDeleteBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
+                                    .addComponent(LabClearBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
                 .addContainerGap())
         );
         jPanel20Layout.setVerticalGroup(
@@ -2881,7 +2936,9 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel51)
                     .addComponent(LabDateTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(3, 3, 3)
+                .addComponent(LabUploadBtn)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel20Layout.createSequentialGroup()
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -2892,7 +2949,7 @@ public class AdminFrame extends javax.swing.JFrame {
                             .addComponent(jLabel54)
                             .addComponent(cmbLabStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel20Layout.createSequentialGroup()
-                        .addComponent(LabClearBtn)
+                        .addComponent(LabClearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(LabDeleteBtn))
                     .addGroup(jPanel20Layout.createSequentialGroup()
@@ -2919,9 +2976,11 @@ public class AdminFrame extends javax.swing.JFrame {
             .addGroup(modify_shift_paneLayout.createSequentialGroup()
                 .addGap(6, 6, 6)
                 .addGroup(modify_shift_paneLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lb_working_hour1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(modify_shift_paneLayout.createSequentialGroup()
+                        .addComponent(lb_working_hour1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(jPanel20, javax.swing.GroupLayout.PREFERRED_SIZE, 241, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout dashboard6Layout = new javax.swing.GroupLayout(dashboard6);
@@ -2960,12 +3019,12 @@ public class AdminFrame extends javax.swing.JFrame {
         );
         labReportsLayout.setVerticalGroup(
             labReportsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
+            .addGap(0, 624, Short.MAX_VALUE)
             .addGroup(labReportsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, labReportsLayout.createSequentialGroup()
-                    .addContainerGap(7, Short.MAX_VALUE)
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(dashboard6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(8, Short.MAX_VALUE)))
+                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
 
         card_layout_container.add(labReports, "labReports");
@@ -3043,10 +3102,12 @@ public class AdminFrame extends javax.swing.JFrame {
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         NavigationHandler.activeLabel(jLabel1, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
+        refreshDashboardMetrics();                                                       // ← ADD
         switchCard("dashboard");
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void RegisterNewUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RegisterNewUserBtnActionPerformed
+        clearUserForm();                                                                 // ← ADD
         NavigationHandler.activeLabel(UserManagementNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
         switchCard("userManagement");
@@ -3064,6 +3125,7 @@ public class AdminFrame extends javax.swing.JFrame {
         javax.swing.table.TableModel model = UsersTbl.getModel();   // MODEL, not the table
 
         selectedUserId = model.getValueAt(row, 0).toString();
+        selectedUserRole = model.getValueAt(row, 2).toString();
         UserFulNameTF.setText(model.getValueAt(row, 1).toString());
         RoleCB.setSelectedItem(model.getValueAt(row, 2).toString());
         UserContactTF.setText(model.getValueAt(row, 3).toString());
@@ -3098,7 +3160,11 @@ public class AdminFrame extends javax.swing.JFrame {
                 for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
                     if (d.length >= 6 && d[0].equals(selectedUserId)) {
                         txtQuals.setText(d[4].equals("-") ? "" : d[4]);
-                        cmbDocDept.setSelectedItem(d[2].equals("-") ? cmbDocDept.getItemAt(0) : d[2]);
+                        if (d[2].equals("-")) {
+                            cmbDocDept.setSelectedIndex(0);   // no department
+                        } else {
+                            cmbDocDept.setSelectedItem(adminHandler.getDepartmentNameById(d[2]));
+                        }
                         break;
                     }
                 }
@@ -3113,8 +3179,6 @@ public class AdminFrame extends javax.swing.JFrame {
         } catch (IOException ex) {
             System.err.println("Extras load failed: " + ex.getMessage());
         }
-
-        RoleCB.setEnabled(false);
 
         // access-level editor: visible for Admin rows, editable only by Super Admin
         cmbAccessLevel.setVisible(isAdminRole());
@@ -3160,7 +3224,9 @@ public class AdminFrame extends javax.swing.JFrame {
                     if (newId != null) {
                         if (role.equalsIgnoreCase("Doctor")) {
                             Object dept = cmbDocDept.getSelectedItem();
-                            adminHandler.updateDoctorExtras(newId, dept == null ? "-" : dept.toString(), txtQuals.getText().trim());
+                            adminHandler.updateDoctorExtras(newId,
+                                    adminHandler.getDepartmentIdByName(dept == null ? "-" : dept.toString()),
+                                    txtQuals.getText().trim());
                         } else if (role.equalsIgnoreCase("Medical Manager")) {
                             adminHandler.updateManagerExtras(newId, txtQuals.getText().trim());
                         } else if (role.equalsIgnoreCase("Admin")) {
@@ -3181,6 +3247,11 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AddUserBtnActionPerformed
 
     private void UpdateUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateUserBtnActionPerformed
+        if (selectedUserId == null || selectedUserId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a user row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
         String id = selectedUserId;
         String name = UserFulNameTF.getText().trim().toUpperCase();
         String role = RoleCB.getSelectedItem().toString();
@@ -3230,6 +3301,25 @@ public class AdminFrame extends javax.swing.JFrame {
         if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
             return;
         }
+        
+        // Role changes are allowed — AdminHandler.updateUser migrates the role record — but NOT
+        // into Patient: patients self-register so address/emergency are captured, and
+        // LoginHandler.getUserData() parses patients.txt[3] into an Address object at login.
+        if (role.equalsIgnoreCase("Patient") && !"Patient".equalsIgnoreCase(selectedUserRole)) {
+            JOptionPane.showMessageDialog(this,
+                    "Role cannot be changed to Patient here.\n"
+                    + "Patients must self-register on the login page (address and emergency details are required).",
+                    "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        boolean roleChanged = !role.equalsIgnoreCase(selectedUserRole);
+        if (roleChanged) {
+            int rc = JOptionPane.showConfirmDialog(this,
+                    "Changing the role will move their role record (e.g. a Patient's address/allergies record is removed).\nContinue?",
+                    "Confirm Role Change", JOptionPane.YES_NO_OPTION);
+            if (rc != JOptionPane.YES_OPTION) return;
+        }
 
         int confirm = JOptionPane.showConfirmDialog(this, "Save changes?", "Confirm Update", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
@@ -3247,7 +3337,9 @@ public class AdminFrame extends javax.swing.JFrame {
             try {
                 if (role.equalsIgnoreCase("Doctor")) {
                     Object dept = cmbDocDept.getSelectedItem();
-                    adminHandler.updateDoctorExtras(id, dept == null ? "-" : dept.toString(), txtQuals.getText().trim());
+                    adminHandler.updateDoctorExtras(id,
+                            adminHandler.getDepartmentIdByName(dept == null ? "-" : dept.toString()),
+                            txtQuals.getText().trim());
                 } else if (role.equalsIgnoreCase("Medical Manager")) {
                     adminHandler.updateManagerExtras(id, txtQuals.getText().trim());
                 }
@@ -3389,21 +3481,28 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Capacity is required (e.g. 2).", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        
+        if (!capacity.matches("\\d+")) {
+            JOptionPane.showMessageDialog(this, "Capacity must be a number (e.g. 2).", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         try {
             String assetId = AssetIdTF.getText().trim();
             boolean isEdit = !assetId.isEmpty();
 
-            // reallocation guard: an already-Allocated asset must be Released before moving
+            // Reallocation guard (leader spec): an already-Allocated asset must be Released
+            // before its status OR department can change.
             String[] existing = isEdit ? adminHandler.getAssetById(assetId) : null;
-            if (existing != null && existing.length >= 7
-                    && "Allocated".equalsIgnoreCase(existing[5])
-                    && !"Allocated".equalsIgnoreCase(status)) {
-                JOptionPane.showMessageDialog(this,
-                        assetId + " is currently Allocated to " + existing[4]
-                        + ".\nRelease it first before changing allocation.",
-                        "Reallocate Not Allowed", JOptionPane.WARNING_MESSAGE);
-                return;
+            if (existing != null && existing.length >= 7 && "Allocated".equalsIgnoreCase(existing[5])) {
+                boolean statusChanged = !"Allocated".equalsIgnoreCase(status);
+                boolean deptChanged = !existing[4].equalsIgnoreCase(department);
+                if (statusChanged || deptChanged) {
+                    JOptionPane.showMessageDialog(this,
+                            assetId + " is currently Allocated to " + existing[4]
+                            + ".\nRelease it first before changing its allocation.",
+                            "Reallocate Not Allowed", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
             }
 
             String finalId = isEdit ? assetId : adminHandler.generateAssetId(); // leader rule: ID generated on save
@@ -3520,6 +3619,7 @@ public class AdminFrame extends javax.swing.JFrame {
             change_password_dialog.dispose();
             OldPasswordPF.setText("");
             NewPasswordPF.setText("");
+            loadProfile();   // refresh "Last Password Change" on the profile panel
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -3574,6 +3674,7 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
+        if (!labIdsValid(LabPatientTF.getText().trim(), LabDoctorTF.getText().trim())) return;
         try {
             adminHandler.saveLabRequest(labId, LabPatientTF.getText().trim(), LabDoctorTF.getText().trim(),
                     LabDateTF.getText().trim(), LabStatusCB.getSelectedItem().toString(),
@@ -3593,6 +3694,7 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Patient ID, Doctor ID and Report Type are required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        if (!labIdsValid(LabPatientTF.getText().trim(), LabDoctorTF.getText().trim())) return;
         try {
             String labId = adminHandler.generateLabId();
             adminHandler.saveLabRequest(labId, patient, doctor, reportType,
@@ -3834,6 +3936,15 @@ public class AdminFrame extends javax.swing.JFrame {
     private void GenerateInvoiceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateInvoiceBtnActionPerformed
         String patientId = JOptionPane.showInputDialog(this, "Patient ID (who is paying):");
         if (patientId == null || patientId.trim().isEmpty()) return;
+        try {
+            if (!Validator.userIdExists(patientId.trim())) {
+                JOptionPane.showMessageDialog(this, "Patient ID not found.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         String desc = JOptionPane.showInputDialog(this, "Payment description:");
         if (desc == null || desc.trim().isEmpty()) return;
         String category = (String) JOptionPane.showInputDialog(this, "Income category:",
@@ -3968,72 +4079,67 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AssetDeptCurrentTFActionPerformed
 
     private void AdminChangePasswordBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminChangePasswordBtnActionPerformed
-        setProfileEditMode(true);
+        change_password_dialog.pack();
+        change_password_dialog.setLocationRelativeTo(adminProfile);
+        change_password_dialog.setVisible(true);
     }//GEN-LAST:event_AdminChangePasswordBtnActionPerformed
 
     private void AdminUpdateProfileBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminUpdateProfileBtnActionPerformed
-        String name = AdminNameTF.getText();
-        String email = AdminEmailTF.getText();
-        String phoneNum = AdminPhoneTF.getText();
-        String biography = DepartmentTF.getText();
+        String name = AdminNameTF.getText().trim();
+        String email = AdminEmailTF.getText().trim();
+        String phone = AdminPhoneTF.getText().trim();
 
-        try{
-            boolean validInput = MedicalManager.updateProfile(currentManagerId, name, email, phoneNum, biography);
-            if (validInput == false) {
-                setProfileEditMode(true);
-                return;
+        if (!Validator.validateName(name, "Name")) return;
+        if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) return;
+
+        try {
+            // duplicate email check (other accounts only) — login matches by email
+            for (String[] u : FileManager.readFile(FilePath.USER.get())) {
+                if (u.length >= 13 && !u[0].equalsIgnoreCase(currentAdminId) && u[6].equalsIgnoreCase(email)) {
+                    JOptionPane.showMessageDialog(this, "Email is already used by another account.",
+                            "Duplicate Email", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
             }
-            displayProfile();
-
-        }catch(IOException e){
-            System.out.println("Error: " + e.getMessage());
+            if (adminHandler.updateAdminProfile(currentAdminId, name, email, phone)) {
+                currentAdmin = (Admin) LoginHandler.getUserData(currentAdminId); // re-sync in-memory model
+                loadProfile();
+                JOptionPane.showMessageDialog(this, "Profile updated successfully!");
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
-        setProfileEditMode(false);
     }//GEN-LAST:event_AdminUpdateProfileBtnActionPerformed
 
     private void AdminCancelChangesBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminCancelChangesBtnActionPerformed
-        setProfileEditMode(false);
-        try {
-            displayProfile();
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        loadProfile();   // discard edits, reload stored values
     }//GEN-LAST:event_AdminCancelChangesBtnActionPerformed
 
     private void UploadPhotoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UploadPhotoBtnActionPerformed
-        change_password_dialog.pack();
-        change_password_dialog.setLocationRelativeTo(profile);
-        showDialogWithOverlay(null, change_password_dialog);
+        pickProfilePhoto();
     }//GEN-LAST:event_UploadPhotoBtnActionPerformed
 
     private void PhotoLblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PhotoLblMouseClicked
-        JFileChooser fileChooser = new JFileChooser();
-        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
-        fileChooser.setFileFilter(filter);
-
-        int result = fileChooser.showOpenDialog(profile);
-
-        if (result == JFileChooser.APPROVE_OPTION) {
-            File selectedFile = fileChooser.getSelectedFile();
-            try {
-                File profileFolder = new File("src/images/profilePic");
-                if (!profileFolder.exists()) {
-                    profileFolder.mkdir();
-                }
-
-                String filename = selectedFile.getName();
-                String extension = filename.substring(filename.lastIndexOf("."));
-                File destination = new File(profileFolder, currentManagerId + extension);
-                Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
-
-                ProfilePicHandler profileHandler = new ProfilePicHandler();
-                profileHandler.uploadProfilePic(destination.getAbsolutePath(), PhotoLbl);
-                JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
-            } catch (Exception ex) {
-                System.out.println("Error: " + ex.getMessage());
-            }
-        }
+        pickProfilePhoto();
     }//GEN-LAST:event_PhotoLblMouseClicked
+
+    private void LabUploadBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabUploadBtnActionPerformed
+        String labId = LabIdTF.getText().trim();
+        if (labId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter("PDF Files", "pdf"));
+        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            adminHandler.saveLabResultPdf(labId, chooser.getSelectedFile().getAbsolutePath());
+            JOptionPane.showMessageDialog(this, "Result PDF uploaded for " + labId + ".\n"
+                    + "Dr can now open it from the Doctor module (" + labId + ".pdf).");
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Upload failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_LabUploadBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -4138,6 +4244,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel LabReportNav;
     private javax.swing.JButton LabSaveBtn;
     private javax.swing.JComboBox<String> LabStatusCB;
+    private javax.swing.JButton LabUploadBtn;
     private javax.swing.JLabel NewPassword;
     private javax.swing.JPasswordField NewPasswordPF;
     private javax.swing.JLabel OldPassword;
