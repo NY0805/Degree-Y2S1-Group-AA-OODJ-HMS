@@ -345,11 +345,7 @@ public class Appointment {
         }catch(Exception e){
             return false;
         }
-        
-        if(hasActiveAppointmentOnDate(appointmentDate)){
-            return false;
-        }
-        
+
         String[] appointmentData = {
             slot[0],
             appointmentDate,
@@ -571,10 +567,6 @@ public class Appointment {
         String[] firstSlot = requiredSlots.get(0);
         String newDate = firstSlot[3];
 
-        if(hasOtherActiveAppointmentOnDate(newDate,oldSlotId)){
-            return false;
-        }
-
         String[] existingNewAppointment = getAppointmentById(newSlotId);
 
         if(existingNewAppointment != null && (existingNewAppointment.length < 7 || !existingNewAppointment[6].equalsIgnoreCase("Cancelled"))) {
@@ -725,47 +717,6 @@ public class Appointment {
         return search.searchDataById();
     }
     
-    public boolean hasActiveAppointmentOnDate(String appointmentDate) throws IOException{
-        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
-        for(String[] appointment: appointments){
-            if(appointment.length <7){
-                continue;
-            }
-            
-            String storedDate = appointment[1];
-            String storedPatientId = appointment[2];
-            String storedStatus = appointment[6];
-            boolean samePatient = storedPatientId.equals(patientId);
-            boolean sameDate = storedDate.equals(appointmentDate);
-            boolean activeAppointment = !storedStatus.equalsIgnoreCase("Cancelled");
-            if(samePatient && sameDate && activeAppointment){
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    private boolean hasOtherActiveAppointmentOnDate(String appointmentDate, String excludedAppointmentId) throws IOException{
-        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
-        for(String[] appointment : appointments){
-            if(appointment.length < 7){
-                continue;
-            }
-
-            if (appointment[0].equals(excludedAppointmentId)) {
-                continue;
-            }
-
-            boolean samePatient = appointment[2].equals(patientId);
-            boolean sameDate = appointment[1].equals(appointmentDate);
-            boolean active = !appointment[6].equalsIgnoreCase("Cancelled");
-            if(samePatient && sameDate && active){
-                return true;
-            }
-        }
-        return false;
-    }
-    
     private ArrayList<String[]> getRequiredCheckupSlots(String startingSlotId, int requiredDuration) throws IOException{
         ArrayList<String[]> requiredSlots = new ArrayList<>();
         if(requiredDuration <= 0){
@@ -852,10 +803,6 @@ public class Appointment {
         
         String[] firstSlot = requiredSlots.get(0);
         String appointmentDate = firstSlot[3];
-        
-        if(hasActiveAppointmentOnDate(appointmentDate)){
-            return false;
-        }
         
         String patientName = getPatientName(patientId);
         

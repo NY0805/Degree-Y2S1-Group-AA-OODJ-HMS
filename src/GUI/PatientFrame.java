@@ -1967,8 +1967,7 @@ public class PatientFrame extends javax.swing.JFrame {
         txtCheckupDescription.setEditable(false);
         txtCheckupDescription.setBackground(new java.awt.Color(255, 255, 255));
         txtCheckupDescription.setColumns(20);
-        txtCheckupDescription.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        txtCheckupDescription.setForeground(new java.awt.Color(0, 102, 153));
+        txtCheckupDescription.setForeground(new java.awt.Color(0, 0, 0));
         txtCheckupDescription.setLineWrap(true);
         txtCheckupDescription.setRows(3);
         txtCheckupDescription.setWrapStyleWord(true);
@@ -1981,8 +1980,7 @@ public class PatientFrame extends javax.swing.JFrame {
         txtCheckupAssessments.setEditable(false);
         txtCheckupAssessments.setBackground(new java.awt.Color(255, 255, 255));
         txtCheckupAssessments.setColumns(20);
-        txtCheckupAssessments.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        txtCheckupAssessments.setForeground(new java.awt.Color(0, 102, 153));
+        txtCheckupAssessments.setForeground(new java.awt.Color(0, 0, 0));
         txtCheckupAssessments.setLineWrap(true);
         txtCheckupAssessments.setRows(3);
         txtCheckupAssessments.setWrapStyleWord(true);
@@ -2942,7 +2940,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(profileLayout.createSequentialGroup()
-                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 0, Short.MAX_VALUE)
+                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlAddressInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -3124,14 +3122,9 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
         int modelRow = tblAvailableSlots.convertRowIndexToModel(selectedRow);
-        String slotId = tblAvailableSlots.getValueAt(modelRow, 0).toString();
-        String appointmentDate = tblAvailableSlots.getModel().getValueAt(modelRow, 3).toString();
+        String slotId = tblAvailableSlots.getModel().getValueAt(modelRow, 0).toString();
         
         try{
-            if(appointmentObj.hasActiveAppointmentOnDate(appointmentDate)){
-                JOptionPane.showMessageDialog(this, "You already have an appointment on " + appointmentDate +".\nOnly one appointment can be booked per day.");
-                return;
-            }
             int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to book " + slotId +"?", "Booking Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
             if(choice != JOptionPane.YES_OPTION){
                 return;
@@ -3722,12 +3715,7 @@ public class PatientFrame extends javax.swing.JFrame {
         
         Checkup selectedCheckup = activeCheckups.get(selectedCheckupIndex -1);
         
-        try{
-            if(appointmentObj.hasActiveAppointmentOnDate(appointmentDate)){
-                JOptionPane.showMessageDialog(this, "You already have an appointment on this date.");
-                return;
-            }
-            
+        try{    
             int confirmation = JOptionPane.showConfirmDialog(
                     this,
                     "Checkup: " + selectedCheckup.getCheckupName()
