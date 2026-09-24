@@ -10,6 +10,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -560,6 +561,28 @@ public class AdminHandler {
 
     public List<String[]> getAllLabRequests() {
         try { return FileManager.readFile(LAB_FILE); } catch (IOException e) { return new ArrayList<>(); }
+    }
+    
+    // ADMIN AUDIT LOG — additional feature: tracks what was done, by whom, and when
+    private static final String[] ACTIVITY_HEADER = {"Timestamp", "Action", "Performed By"};
+
+    /** Appends one audit entry (newest at the bottom of the file; displayed newest-first). */
+    public void logActivity(String adminId, String action) {
+        try {
+            String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a"));
+            FileManager.updateData(false, null, ACTIVITY_HEADER,
+                    new String[]{ts, action, nameOf(getAllUsers(), adminId)},
+                    FilePath.ACTIVITY_LOG.get(), null, null);
+        } catch (IOException e) {
+            System.err.println("logActivity failed: " + e.getMessage());
+        }
+    }
+
+    /** Newest-first rows for the dashboard table. */
+    public List<String[]> getRecentActivity() throws IOException {
+        List<String[]> rows = FileManager.readFile(FilePath.ACTIVITY_LOG.get());
+        java.util.Collections.reverse(rows);
+        return rows;
     }
 
     public String generateLabId() throws IOException { return uniqueId("lab_request", LAB_FILE); }
