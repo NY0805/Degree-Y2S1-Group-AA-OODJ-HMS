@@ -19,11 +19,11 @@ Date: 2026-09-25
 Patient ID: PA369
 Patient Name: PARK JIN YOUNG
 Start Time: 03:30 PM
-End Time: 05:00 PM
-Status: Cancelled
-Appointment Type: Checkup
-Service ID: CH739
-Reserved Slot IDs: SL004, SL005, SL006
+End Time: 04:00 PM
+Status: Pending
+Appointment Type: Consultation
+Service ID: -
+Reserved Slot IDs: SL004
 --------------------------------------------------
 Slot ID: SL012
 Date: 2026-09-21
@@ -62,11 +62,11 @@ Status: Pending
 --------------------------------------------------
 Slot ID: SL002
 Date: 2026-09-25
-Patient ID: PA823
-Patient Name: WENDY SHON
+Patient ID: PA369
+Patient Name: PARK JIN YOUNG
 Start Time: 02:30 PM
 End Time: 03:00 PM
-Status: Cancelled
+Status: Pending
 Appointment Type: Consultation
 Service ID: -
 Reserved Slot IDs: SL002
@@ -114,4 +114,37 @@ Status: Pending
 Appointment Type: Consultation
 Service ID: -
 Reserved Slot IDs: SL064
+--------------------------------------------------
+Slot ID: SL003
+Date: 2026-09-25
+Patient ID: PA369
+Patient Name: PARK JIN YOUNG
+Start Time: 03:00 PM
+End Time: 03:30 PM
+Status: Cancelled
+Appointment Type: Consultation
+Service ID: -
+Reserved Slot IDs: SL003
+--------------------------------------------------
+Slot ID: SL053
+Date: 2026-09-26
+Patient ID: PA369
+Patient Name: PARK JIN YOUNG
+Start Time: 08:00 AM
+End Time: 08:50 AM
+Status: Pending
+Appointment Type: Checkup
+Service ID: CH349
+Reserved Slot IDs: SL053, SL054
+--------------------------------------------------
+Slot ID: SL058
+Date: 2026-09-26
+Patient ID: PA369
+Patient Name: PARK JIN YOUNG
+Start Time: 10:30 AM
+End Time: 11:20 AM
+Status: Pending
+Appointment Type: Checkup
+Service ID: CH349
+Reserved Slot IDs: SL058, SL059
 --------------------------------------------------

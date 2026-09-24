@@ -1,56 +1,56 @@
 Doctor ID: DT031
 Name: SARAH LIM
 Department: DP798
-Biography: -
-Qualifications: -
+Biography: Senior cardiologist with 8 years of clinical experience.
+Qualifications: MBBS (UM), MRCP (UK)
 Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT032
 Name: MICHAEL WONG
 Department: DP326
-Biography: -
-Qualifications: -
+Biography: Dermatologist specialising in paediatric skin conditions.
+Qualifications: MBBS (Monash), MD Dermatology
 Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT033
 Name: JERRY
 Department: DP797
-Biography: -
-Qualifications: -
+Biography: Emergency physician on rotational duty.
+Qualifications: MD (USM), ACLS Certified
 Manager ID: -
 --------------------------------------------------
 Doctor ID: DT034
 Name: WINNIE
-Department: DP798
-Biography: -
-Qualifications: -
+Department: -
+Biography: Awaiting department allocation.
+Qualifications: MB BCh BAO (Ireland)
 Manager ID: MA001
 --------------------------------------------------
 Doctor ID: DT035
 Name: JASON LEE
 Department: DP798
-Biography: -
-Qualifications: -
+Biography: Cardiology house officer.
+Qualifications: MBBS (AIMST)
 Manager ID: MA002
---------------------------------------------------
-Doctor ID: DT036
-Name: BEAN
-Department: -
-Biography: -
-Qualifications: -
-Manager ID: -
 --------------------------------------------------
 Doctor ID: DT037
 Name: TOM
 Department: -
-Biography: -
-Qualifications: -
+Biography: Newly registered, pending assignment.
+Qualifications: MBBS (SEGi)
 Manager ID: -
 --------------------------------------------------
 Doctor ID: DT386
 Name: DANIEL TAN
 Department: -
-Biography: -
-Qualifications: -
+Biography: Locum consultant.
+Qualifications: MBBS (India), FRCS
+Manager ID: -
+--------------------------------------------------
+Doctor ID: DT036
+Name: BEAN
+Department: DP798
+Biography: Cardiology medical officer.
+Qualifications: MD (UKM)
 Manager ID: -
 --------------------------------------------------

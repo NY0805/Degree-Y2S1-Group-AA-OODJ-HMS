@@ -12,7 +12,7 @@ Department: Cardiology
 Slot Time: 14:30 - 15:00
 Schedule Date: 25/09/2026, Friday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL003
 Doctor Name: SARAH LIM
@@ -28,7 +28,7 @@ Department: Cardiology
 Slot Time: 15:30 - 16:00
 Schedule Date: 25/09/2026, Friday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL005
 Doctor Name: SARAH LIM
@@ -420,7 +420,7 @@ Department: Dermatology
 Slot Time: 08:00 - 08:30
 Schedule Date: 26/09/2026, Saturday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL054
 Doctor Name: MICHAEL WONG
@@ -428,7 +428,7 @@ Department: Dermatology
 Slot Time: 08:30 - 09:00
 Schedule Date: 26/09/2026, Saturday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL055
 Doctor Name: MICHAEL WONG
@@ -460,7 +460,7 @@ Department: Dermatology
 Slot Time: 10:30 - 11:00
 Schedule Date: 26/09/2026, Saturday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL059
 Doctor Name: MICHAEL WONG
@@ -468,7 +468,7 @@ Department: Dermatology
 Slot Time: 11:00 - 11:30
 Schedule Date: 26/09/2026, Saturday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL060
 Doctor Name: MICHAEL WONG

@@ -54,3 +54,10 @@ Address: 35, Jalan Happy 3, Taman RV, 41200 Klang, Selangor
 Blood Type: -
 Allergies: -
 --------------------------------------------------
+Patient ID: PA281
+Name: LALADA
+Emergency Number: -
+Address: -
+Blood Type: -
+Allergies: -
+--------------------------------------------------
