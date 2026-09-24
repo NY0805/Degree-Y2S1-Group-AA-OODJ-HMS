@@ -274,24 +274,6 @@ public class LeaveRequest {
                 } else {
                     leaveApproveStatus.clearSelection();
                 }
-//                if (request[6].equals("Approved")) {
-//                    radioLeaveApprove.setSelected(true);
-//                    radioLeaveApprove.setEnabled(false);
-//                    radioLeaveReject.setEnabled(false);
-//                    btnSaveLeaveApproval.setVisible(false);
-//                    
-//                } else if (request[6].equals("Rejected")) {
-//                    btnSaveLeaveApproval.setVisible(false);
-//                    radioLeaveReject.setSelected(true);
-//                    radioLeaveApprove.setEnabled(false);
-//                    radioLeaveReject.setEnabled(false);
-//                    
-//                } else {
-//                    btnSaveLeaveApproval.setVisible(true);
-//                    leaveApproveStatus.clearSelection();
-//                    radioLeaveApprove.setEnabled(true);
-//                    radioLeaveReject.setEnabled(true);
-//                }
             }
         } catch (IOException ex) {
             System.getLogger(LeaveRequest.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);

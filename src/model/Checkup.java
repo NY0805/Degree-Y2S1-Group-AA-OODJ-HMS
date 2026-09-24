@@ -13,11 +13,14 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
-import model.FilePath;
 import util.FileManager;
+import util.SearchFunction;
 
 /**
  *
@@ -49,9 +52,9 @@ public class Checkup {
         this.checkupDuration = checkupDuration;
     }
     
-    public Checkup(JPanel panel, JLabel label, JLabel duration) {
+    public Checkup(JPanel panel, JLabel fee, JLabel duration) {
         this.panel = panel;
-        this.labelFee = label;
+        this.labelFee = fee;
         this.labelDuration = duration;
     }
     
@@ -146,8 +149,19 @@ public class Checkup {
         }
     }
     
+    private void setPanel(JPanel panel) {
+        this.panel = panel;
+    }
     
-        
+    private void setLabelFee(JLabel fee) {
+        this.labelFee = fee;
+    }
+    
+    private void setLabelDuration(JLabel duration) {
+        this.labelDuration = duration;
+    }
+    
+    //methods
     public boolean retrieveAssessment() throws IOException {
         panel.removeAll();
         ArrayList<String[]> dataList = FileManager.readFile(FilePath.ASSESSMENT.get());
@@ -280,5 +294,51 @@ public class Checkup {
             }
         }
         return null;
+    }
+    
+    public String selectTableRowToDisplay(JPanel assGrid, JLabel lbFee, JLabel lbDuration, JTextField tfCheckupName, JTextArea taCheckupDesc, 
+            JComboBox cbCheckupCategory, JRadioButton radioCheckupActive, JRadioButton radioCheckupInactive) {
+        
+        try {
+            SearchFunction selectedCheckup = new SearchFunction(FilePath.CHECKUP.get(), checkupTable);
+            String[] checkup = selectedCheckup.searchTableDataById();
+
+            if (checkup != null) {
+                setOriginalData(checkup);
+
+                tfCheckupName.setText(getCheckupName());
+                taCheckupDesc.setText(getCheckupDesc());
+                cbCheckupCategory.setSelectedItem(getCheckupCategory());
+                
+                setPanel(assGrid);
+                setLabelFee(lbFee);
+                setLabelDuration(lbDuration);
+                retrieveAssessment();
+
+                ArrayList<String> selectedAssessments = getCheckupAssessment();
+                for (Component chkboxContainer : assGrid.getComponents()) {
+                    if (chkboxContainer instanceof JPanel checkboxPanel) {
+                        for (Component chkbox : checkboxPanel.getComponents()) {
+                            if (chkbox instanceof JCheckBox checkBox) {
+                                for (String selected : selectedAssessments) {
+                                    if (checkBox.getText().equals(selected)) {
+                                        checkBox.setSelected(true);
+                                        break; //once the matching name is found, stop searching for that checkbox
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (getcheckupStatus().equals("Active")) {
+                    radioCheckupActive.setSelected(true);
+                } else {
+                    radioCheckupInactive.setSelected(true);
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return getCheckupId();
     }
 }

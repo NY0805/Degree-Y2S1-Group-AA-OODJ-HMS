@@ -195,6 +195,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         
+        departmentObj.updatePanelInfo(tf_dpt_name, dpt_name_title, lb_total_patient, lb_total_dpt, lb_dpt_total_doctor);
         updatePanelInfo();
         setProfileEditMode(false);
         selectTableRowToDisplay();      
@@ -301,54 +302,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 if (e.getClickCount() == 1) {
                     int selectedRow = table_checkup_list.rowAtPoint(e.getPoint());
                     if (selectedRow != -1) {
-                        try {
-                            SearchFunction selectedCheckup = new SearchFunction(FilePath.CHECKUP.get(), table_checkup_list);
-                            String[] checkup = selectedCheckup.searchTableDataById();
-
-                            if (checkup != null) {
-                                checkupObj.setOriginalData(checkup);
-
-                                selectedCheckupId = checkupObj.getCheckupId();
-                                tf_checkup_name1.setText(checkupObj.getCheckupName());
-                                ta_checkup_desc1.setText(checkupObj.getCheckupDesc());
-                                cb_checkup_category1.setSelectedItem(checkupObj.getCheckupCategory());
-
-                                Checkup checkupToModify = new Checkup(ass_grid1, lb_checkup_fee1, lb_checkup_duration1);
-                                try {
-                                    checkupToModify.retrieveAssessment();
-                                } catch (IOException ex) {
-                                    System.out.println("Error: " + ex.getMessage());
-                                }
-                                
-                                ArrayList<String> selectedAssessments = checkupObj.getCheckupAssessment();
-                                for (Component chkboxContainer : ass_grid1.getComponents()) {
-                                    if (chkboxContainer instanceof JPanel checkboxPanel) {
-                                        for (Component chkbox : checkboxPanel.getComponents()) {
-                                            if (chkbox instanceof JCheckBox checkBox) {
-                                                for (String selected : selectedAssessments) {
-                                                    if (checkBox.getText().equals(selected)) {
-                                                        checkBox.setSelected(true);
-                                                        break; //once the matching name is found, stop searching for that checkbox
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-
-                                if (checkupObj.getcheckupStatus().equals("Active")) {
-                                    radio_modify_checkup_active.setSelected(true);
-                                } else {
-                                    radio_modify_checkup_inactive.setSelected(true);
-                                }
-
-                                checkup_details_pane.setVisible(true);
-                                btn_save_modify_checkup.setVisible(true);
-                                btn_delete_checkup.setVisible(true);
-                                btn_cancel_modify_checkup.setVisible(true);
-                            }
-                        } catch (IOException ex) {
-                            System.out.println("Error: " + ex.getMessage());
+                        selectedCheckupId = checkupObj.selectTableRowToDisplay(ass_grid1, lb_checkup_fee1, lb_checkup_duration1, 
+                                tf_checkup_name1, ta_checkup_desc1, cb_checkup_category1, radio_modify_checkup_active, radio_modify_checkup_inactive);
+                        if (selectedCheckupId != null) {
+                            checkup_details_pane.setVisible(true);
+                            btn_save_modify_checkup.setVisible(true);
+                            btn_delete_checkup.setVisible(true);
+                            btn_cancel_modify_checkup.setVisible(true);
                         }
                     }
                 }
@@ -395,47 +355,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }
     
     private void updatePanelInfo() throws IOException {
-        // update department name title - Modidy Department Dialog
-        tf_dpt_name.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-
-            private void updateLabel() {
-                dpt_name_title.setText(tf_dpt_name.getText());
-            }
-            @Override
-            public void insertUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();                
-            }
-            @Override
-            public void removeUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();
-            }
-            @Override
-            public void changedUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();
-            }
-        });   
-        
-        //update total patients - Department tab
-        ArrayList<String[]> patientvisit = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
-        ArrayList<String[]> patientId = new ArrayList<>();
-        for (String[] history : patientvisit) {
-            if (!patientId.contains(history[1])) {                
-                patientId.add(history);
-            }
-        }
-        lb_total_patient.setText(String.valueOf(patientId.size()));
-        
-        //update total department - Department tab
-        lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
-
-        //update total doctor card - Department tab
-        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
-        int totalDoctors = 0;
-        for (int i = 0; i < doctors.size(); i++) {
-            totalDoctors += 1;
-        }
-        lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));
-        
         //update doctor's department based on doctor selection - Add Shift Dialog
         cb_add_shift_doctor_assigned.addActionListener(e -> {
             try {
@@ -5602,8 +5521,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 
                 //update total department panel
                 lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
-                lb_total_dpt.setText(String.valueOf(FileManager.readFile(FilePath.DEPARTMENT.get()).size()));
-
                 //reload table
                 loadTable("department");
             }
@@ -6210,13 +6127,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 }
             }
             loadTable("department");
+            radio_dpt_active.setSelected(true);
+            lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
             
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
-        radio_dpt_active.setSelected(true);
-        
     }//GEN-LAST:event_btn_delete_dptActionPerformed
 
     private void btn_delete_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_checkupActionPerformed
