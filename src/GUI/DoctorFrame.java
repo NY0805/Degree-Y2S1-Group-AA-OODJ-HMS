@@ -22,7 +22,7 @@ import java.io.IOException;
 import handler.DoctorAvailabilityHandler;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
-import handler.ProfileHandler;
+import handler.ProfilePicHandler;
 import java.awt.Color;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
@@ -33,7 +33,7 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import model.LabReport;
-import handler.LeaveRequestHandler;
+import model.LeaveRequest;
 import handler.MedicalHistoryHandler;
 import java.util.ArrayList;
 import javax.swing.SwingConstants;
@@ -195,7 +195,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         for (File file : files) {
             String filename = file.getName();
             if (filename.startsWith(currentDoctorId + ".")) {
-                ProfileHandler.uploadProfilePic(file.getAbsolutePath(), lblProfilePic);
+                ProfilePicHandler.uploadProfilePic(file.getAbsolutePath(), lblProfilePic);
                 found = true;
                 break;
             }
@@ -203,7 +203,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         if(!found) {
             File defaultImg = new File("src/images/default_profile_pic.png");
             if(defaultImg.exists()) {
-                ProfileHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lblProfilePic);
+                ProfilePicHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lblProfilePic);
             }
         }
        
@@ -2671,7 +2671,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
             String doctorInfo = currentDoctor.getUserId() + " - " + currentDoctor.getName();
 
-            LeaveRequestHandler.submitRequest(
+            LeaveRequest.submitRequest(
                     doctorInfo,
                     leaveType,
                     description,
@@ -3069,7 +3069,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 File destination = new File(profileFolder, currentDoctorId + extension);
                 Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                ProfileHandler profileHandler = new ProfileHandler();
+                ProfilePicHandler profileHandler = new ProfilePicHandler();
                 profileHandler.uploadProfilePic(destination.getAbsolutePath(), lblProfilePic);
 
                 JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");

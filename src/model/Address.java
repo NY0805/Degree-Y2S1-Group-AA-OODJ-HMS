@@ -67,4 +67,61 @@ public class Address {
     public String toString(){
         return "\n" + street + ",\n" + postcode + " " + city + ",\n" + state;
     }
+    
+    // Try to split the full address
+    public static String[] prefillAddress(String fullAddress){
+        
+        String street = fullAddress.trim();
+        String postcode = "";
+        String city = "";
+        String state = "";
+        
+        String[] addressParts = fullAddress.split(",");
+        
+        int postcodeIndex = -1;
+        
+        for(int i = 0; i < addressParts.length; i++){
+            
+            String currentPart = addressParts[i].trim();
+            
+            if(currentPart.matches("^\\d{5}.*")){
+                
+                postcodeIndex = i;
+                
+                String[] postcodeCity = currentPart.split("\\s+",2);
+                
+                postcode = postcodeCity[0];
+                
+                if(postcodeCity.length > 1){
+                    city = postcodeCity[1];
+                }
+                
+                break;
+            }
+        }
+        
+        if (postcodeIndex != -1){
+            street = "";
+            
+            for(int i = 0; i < postcodeIndex; i++){
+                
+                street += addressParts[i].trim();
+                
+                if (i < postcodeIndex - 1){
+                    street += ", ";
+                }
+            }
+            
+            if(postcodeIndex + 1 < addressParts.length){
+                state = addressParts[postcodeIndex + 1].trim();
+            }
+        }
+        
+        return new String[]{
+            street,
+            postcode,
+            city,
+            state
+        };
+    }
 }

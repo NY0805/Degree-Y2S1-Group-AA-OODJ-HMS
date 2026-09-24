@@ -63,6 +63,10 @@ public class Checkup {
         checkupTable.setRowSorter(checkupTableSorter);
     }
     
+    public Checkup(){
+        
+    }
+    
     //getter
     public String[] getCheckupHeader() {
         return headers;
@@ -108,6 +112,20 @@ public class Checkup {
         return checkupAssessment;
     }
     
+    public static ArrayList<String> getAssessmentFromCheckBox(JPanel gridPanel) {
+        ArrayList<String> assessmentArray = new ArrayList<>();
+        for (Component chkboxContainer : gridPanel.getComponents()) {
+            if (chkboxContainer instanceof JPanel checkboxPanel) {
+                for (Component chkbox : checkboxPanel.getComponents()) {
+                    if (chkbox instanceof JCheckBox checkBox && checkBox.isSelected()) {
+                        assessmentArray.add(checkBox.getText());                        
+                    }
+                }                
+            }
+        }
+        return assessmentArray;
+    }
+    
     public String[] getData() {
         return new String[] {this.getCheckupId(), this.getCheckupName(), this.getCheckupDesc(), 
             this.getCheckupCategory(), String.join(", ", this.checkupAssessment), String.format("%.2f", this.checkupFee), 
@@ -127,6 +145,8 @@ public class Checkup {
              this.checkupStatus = data[7];
         }
     }
+    
+    
         
     public boolean retrieveAssessment() throws IOException {
         panel.removeAll();
@@ -196,5 +216,69 @@ public class Checkup {
         cb_status.addItem("All Status"); //default  selection 
         cb_status.addItem("Active");
         cb_status.addItem("Inactive");
-    }    
+    }
+
+    public ArrayList<Checkup> getActiveCheckups() throws IOException{
+        ArrayList<String[]> records = FileManager.readFile(FilePath.CHECKUP.get());
+        ArrayList<Checkup> activeCheckups = new ArrayList<>();
+        
+        for(String[] record : records){
+            if(record.length < 8 || !record[7].equals("Active")){
+                continue;
+            }
+            
+            try{
+                ArrayList<String> assessments = new ArrayList<>(Arrays.asList(record[4].split(",\\s*")));
+                Checkup checkup = new Checkup(
+                        record[0],
+                        record[1],
+                        record[2],
+                        record[3],
+                        assessments,
+                        Double.parseDouble(record[5]),
+                        Integer.parseInt(record[6]),
+                        record[7]
+                );
+                
+                activeCheckups.add(checkup);
+            }catch(NumberFormatException e){
+                
+            }
+        }
+        
+        return activeCheckups;
+    }
+    
+    public Checkup getCheckupById(String checkupId) throws IOException{
+        ArrayList<String[]> records = FileManager.readFile(FilePath.CHECKUP.get());
+
+        for(String[] record : records){
+            if(record.length < 8){
+                continue;
+            }
+
+            if(!record[0].equals(checkupId)){
+                continue;
+            }
+
+            try{
+                ArrayList<String> assessments = new ArrayList<>(Arrays.asList(record[4].split(",\\s*")));
+
+                return new Checkup(
+                        record[0],
+                        record[1],
+                        record[2],
+                        record[3],
+                        assessments,
+                        Double.parseDouble(record[5]),
+                        Integer.parseInt(record[6]),
+                        record[7]
+                );
+                
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
 }

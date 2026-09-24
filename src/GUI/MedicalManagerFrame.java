@@ -6,7 +6,7 @@ package GUI;
 
 import model.MedicalManager;
 import model.ShiftRoster;
-import handler.LeaveRequestHandler;
+import model.LeaveRequest;
 import model.Department;
 import model.Checkup;
 import model.Assessment;
@@ -17,18 +17,13 @@ import FileExport.ShiftExporter;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.*;
 import java.awt.*;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.text.DecimalFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.text.*;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -57,7 +52,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private ShiftRoster shiftRosterObj;
     private Checkup checkupObj;
     private Assessment assessmentObj;
-    private LeaveRequestHandler leaveRequestObj;
+    private LeaveRequest leaveRequestObj;
     private ReportHandler reportHandler;
     
     private LocalDate today = LocalDate.now();
@@ -103,7 +98,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         shiftRosterObj = new ShiftRoster(table_shift_roster, lb_shift_week);
         checkupObj = new Checkup(table_checkup_list);
         assessmentObj = new Assessment(table_ass_list);
-        leaveRequestObj = new LeaveRequestHandler(table_leave_request_list);
+        leaveRequestObj = new LeaveRequest(table_leave_request_list);
         reportHandler = new ReportHandler(table_transaction_list);
         
         //initial table load
@@ -115,8 +110,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         loadTable("report");
         
         //initial load of chart
-        LeaveRequestHandler.leaveRequestStatusPieChart(pn_request_status_chart);
-        LeaveRequestHandler.leaveRequestTypeBarChart(pn_request_type_chart);
+        LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
+        LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
         ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
         ReportHandler.monthlyRevenueTrendLineChart(pn_monthly_revenue_trend_chart);
         ReportHandler.monthlyPatientVisitLineChart(pn_monthly_patient_visit_chart);
@@ -143,15 +138,14 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_cancel_modify_assessment.setVisible(false);
                
         //load selection into combobox
-        departmentObj.filterDptComboBox(cb_select_dpt_location, "location", currentManagerId); //department overview
-        shiftRosterObj.filterShiftDoctorComboBox(true, true, cb_select_shift_doctor, currentManagerId); //shift roster overview
-        departmentObj.filterDptComboBox(cb_export_shift_dpt, "department", currentManagerId); //export shift dialog
-        shiftRosterObj.filterShiftDoctorComboBox(true, false, cb_export_shift_doctor, currentManagerId); //export shift dialog
-        shiftRosterObj.filterShiftDoctorComboBox(false, false, cb_add_shift_doctor_assigned, currentManagerId); //add shift dialog
-        shiftRosterObj.filterShiftDoctorComboBox(false, false, cb_modify_shift_doctor_assigned, currentManagerId); //modify shift dialog
+        departmentObj.dptOverviewComboBox(cb_select_dpt_location, "location", currentManagerId); //department overview
+        shiftRosterObj.shiftDoctorComboBox(true, true, cb_select_shift_doctor, currentManagerId); //shift roster overview
+        departmentObj.dptOverviewComboBox(cb_export_shift_dpt, "department", currentManagerId); //export shift dialog
+        shiftRosterObj.shiftDoctorComboBox(true, false, cb_export_shift_doctor, currentManagerId); //export shift dialog
+        shiftRosterObj.shiftDoctorComboBox(false, false, cb_add_shift_doctor_assigned, currentManagerId); //add shift dialog
+        shiftRosterObj.shiftDoctorComboBox(false, false, cb_modify_shift_doctor_assigned, currentManagerId); //modify shift dialog
         checkupObj.filterCheckupComboBox(cb_checkup_dpt_category, cb_checkup_status, false); //checkup main panel
         checkupObj.filterCheckupComboBox(cb_checkup_category1, cb_checkup_status, true); //mofify checkup panel
-        assessmentObj.filterAssComboBox(cb_ass_status); //assessment main panel
         leaveRequestObj.filterLeaveComboBox(cb_leave_type, cb_leave_request_status); //leave request panel
         
         //search bar autosearch function
@@ -259,7 +253,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         for (File file : files) {
             String filename = file.getName();
             if (filename.startsWith(currentManagerId + ".")) {
-                ProfileHandler.uploadProfilePic(file.getAbsolutePath(), lb_profile_pic);
+                ProfilePicHandler.uploadProfilePic(file.getAbsolutePath(), lb_profile_pic);
                 found = true;
                 break;
             }
@@ -267,7 +261,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         if(!found) {
             File defaultImg = new File("src/images/default_profile_pic.png");
             if(defaultImg.exists()) {
-                ProfileHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lb_profile_pic);
+                ProfilePicHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lb_profile_pic);
             }
         }
        
@@ -309,7 +303,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                             if (departmentDisplay != null) {                                
                                 departmentObj.setOriginalData(departmentDisplay);
                                 
-                                departmentObj.filterDptDoctorComboBox(cb_HOD1, departmentObj.getDptId(), currentManagerId);
+                                departmentObj.departmentHODComboBox(cb_HOD1, departmentObj.getDptId(), currentManagerId);
                                 selectedDepartmentId = departmentObj.getDptId();
                                 lb_total_doctor.setText(departmentObj.getTotalDoctor() + " Doctor(s)");
                                 dpt_name_title.setText(departmentObj.getDptName());
@@ -4231,7 +4225,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         btn_save_modify_assessment.addActionListener(this::btn_save_modify_assessmentActionPerformed);
 
         cb_ass_status.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        cb_ass_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Status" }));
+        cb_ass_status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Status", "Active", "Inactive" }));
         cb_ass_status.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         cb_ass_status.setPreferredSize(new java.awt.Dimension(86, 31));
         cb_ass_status.addActionListener(this::cb_ass_statusActionPerformed);
@@ -5726,37 +5720,19 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String location = cb_location_block.getSelectedItem().toString() + ", " + cb_location_level.getSelectedItem().toString();
         String departmentStatus = radio_dpt_active.isSelected() ? radio_dpt_active.getText() : radio_dpt_inactive.getText();
         
-        if (!Validator.validateName(departmentName, "Department name")) {
-            return;
-        }
-        
-        if(departmentDesc == null || departmentDesc.trim().isEmpty()) {
-            departmentDesc= "-";
-        }
-        if (headOfDepartment.equals("Select Doctor")) {
-            headOfDepartment = "-";
-        }
-        
         try {
-            if (Validator.checkDuplicateDptName(null, departmentName)) {
-                JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
+            boolean departmentAdded = MedicalManager.addDepartment(departmentId, departmentName, departmentDesc, headOfDepartment, location, departmentStatus);
+            if (departmentAdded) {
+                add_department_dialog.dispose();
+                resetToDefaultSettings("department");
+                
+                //update total department panel
+                lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
+                lb_total_dpt.setText(String.valueOf(FileManager.readFile(FilePath.DEPARTMENT.get()).size()));
+
+                //reload table
+                loadTable("department");
             }
-            Department department = new Department(departmentId, departmentName, departmentDesc, headOfDepartment, location, departmentStatus);
-            
-            FileManager.updateData(false, department.getDptId(), department.getDepartmentHeader(), department.getData(), FilePath.DEPARTMENT.get(), null, "Department created successfully!");
-            add_department_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("department");
-            
-            //update total department panel
-            lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
-            lb_total_dpt.setText(String.valueOf(FileManager.readFile(FilePath.DEPARTMENT.get()).size()));
-            
-            //reload table
-            loadTable("department");
-            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }        
@@ -5779,45 +5755,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String departmentStatus = radio_dpt_active1.isSelected() ? radio_dpt_active1.getText() : radio_dpt_inactive1.getText();
 
         try {
-            if (!Validator.validateHOD(headOfDepartment, departmentObj.getData()[0])) {
-                return;
+            boolean departmentModified = MedicalManager.modifyDepartment(departmentObj, selectedDepartmentId, departmentName, 
+                    departmentDesc, headOfDepartment, location, lb_total_doctor.getText().replaceAll("\\D+", ""), departmentStatus);
+
+            if (departmentModified) {
+                modify_department_dialog.dispose();
+                btn_remove_department_doctor.setEnabled(false);
+
+                //reload table
+                loadTable("department");
             }
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }   
-        
-        if (headOfDepartment.equals("Select Doctor")) {
-            headOfDepartment = "-";
-        }
-        
-        String[] originalData = departmentObj.getData();
-        String[] departmentData = {selectedDepartmentId, departmentName, departmentDesc, headOfDepartment, 
-            location, lb_total_doctor.getText().replaceAll("\\D+", ""), departmentStatus};        
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, departmentData)) {
-            return;
-        }
-        if (!Validator.validateName(departmentName, "Department name")) {
-            return;
-        }
-        
-        if(departmentDesc == null || departmentDesc.trim().isEmpty()) {
-            departmentDesc= "-";
-        }
-        
-        try {
-            if (Validator.checkDuplicateDptName(selectedDepartmentId, departmentName)) {
-                JOptionPane.showMessageDialog(null, "Department name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            
-            FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), departmentData, FilePath.DEPARTMENT.get(), "Department updated successfully!", null);
-            modify_department_dialog.dispose();
-            btn_remove_department_doctor.setEnabled(false);
-            
-            //reload table
-            loadTable("department");
-            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -5837,32 +5784,22 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftDoctorAssigned = cb_add_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date.getValue());
-        if (!Validator.validateShiftTime(shiftScheduleDate)) {
-            return;
-        }
-        
-        String[] shiftData = {shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate}; 
-        
-        try {
-            if (Validator.checkDuplicateShift(shiftData)) {
-                JOptionPane.showMessageDialog(null, shiftDoctorAssigned + " is currently unavailable for this shift. Please select another time.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }           
-            
-            ShiftRoster shiftRoster = new ShiftRoster(shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate);            
-            FileManager.updateData(false, shiftRoster.getShiftId(), shiftRoster.getShiftHeader(), shiftRoster.getData(), FilePath.SHIFT_ROSTER.get(), null, "Shift created successfully!");
-            add_shift_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("shift");
-                        
-            //reload table
-            LocalDate addedDate = LocalDate.parse(shiftScheduleDate, DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
 
-            currentWeekStart = addedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
-            currentWeekEnd = currentWeekStart.plusDays(6);
-            shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
+        try {
+            boolean shiftAdded = MedicalManager.addShift(shiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHours, shiftScheduleDate);
+            if (shiftAdded) {
+                add_shift_dialog.dispose();
             
+                //clear all input
+                resetToDefaultSettings("shift");
+                LocalDate formattedScheduledDate = LocalDate.parse(shiftScheduleDate, DateTimeFormatter.ofPattern("dd/MM/yyyy, EEEE", Locale.ENGLISH));
+
+                //find sunday of current week
+                currentWeekStart = formattedScheduledDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
+                currentWeekEnd = currentWeekStart.plusDays(6);
+                //reload table
+                shiftRosterObj.loadCurrentWeek(currentWeekStart, currentWeekEnd, table_shift_roster, currentManagerId);
+            } 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -5907,21 +5844,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_save_add_assessmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_add_assessmentActionPerformed
         String assessmentId = IdGenerator.generateId("assessment");
         String assessmentName = TextFormatter.firstLetterUpper(tf_ass_name.getText());        
-        if (!Validator.validateName(assessmentName, "Assessment name")) {
-            return;
-        }
-        
         String assessmentDesc = ta_ass_desc.getText();
         double assessmentFee = Double.parseDouble(spinner_ass_fee.getValue().toString());
-        if (assessmentFee == 0) {
-            JOptionPane.showMessageDialog(null, "Please fill in assessment fee", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
         int assessmentDuration = Integer.parseInt(spinner_ass_duration.getValue().toString());
-        if (assessmentDuration == 0) {
-            JOptionPane.showMessageDialog(null, "Please fill in duration.", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
         String assessmentStatus = null;
         if (radio_ass_status_active.isSelected()) {
             assessmentStatus = "Active";
@@ -5930,21 +5855,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }     
         
         try {
-            if (Validator.checkDuplicateAssName(null, assessmentName)) {
-                JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+            boolean assessmentAdded = MedicalManager.addAssessment(assessmentId, assessmentName, 
+                    assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus);
+                    
+            if (assessmentAdded) {
+                add_assessment_dialog.dispose();
             
-            Assessment assessment = new Assessment(assessmentId, assessmentName, assessmentDesc, assessmentFee, assessmentDuration, assessmentStatus);
-            FileManager.updateData(false, assessmentId, assessment.getAssessmentHeader(), assessment.getData(), FilePath.ASSESSMENT.get(), null, "Assessment created successfully!");
-            add_assessment_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("assessment");
-                        
-            //reload table
-            loadTable("assessment");
-            
+                //clear all input
+                resetToDefaultSettings("assessment");
+
+                //reload table
+                loadTable("assessment");
+            } 
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -5969,44 +5891,23 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         } else if (radio_ass_status_inactive1.isSelected()) {
             assStatus = "Inactive";
         }
-        if (assFee.equals("0.00")) {
-            JOptionPane.showMessageDialog(null, "Assessment fee cannot be 0.", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        if (assDuration.equals("0")) {
-            JOptionPane.showMessageDialog(null, "Duration cannot be 0.", null, JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        String[] originalData = assessmentObj.getData();
-        String[] assessmentData = {selectedAssessmentId, assName, assDesc, assFee, assDuration, assStatus};        
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, assessmentData)) {
-            return;
-        }
-        if (!Validator.validateName(assName, "Assessment name")) {
-            return;
-        }
         
         try {            
-            if (Validator.checkDuplicateAssName(selectedAssessmentId, assName)) {
-                JOptionPane.showMessageDialog(null, "Assessment name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            FileManager.updateData(true, selectedAssessmentId, assessmentObj.getAssessmentHeader(), assessmentData, FilePath.ASSESSMENT.get(), "Assessment updated successfully!", null);
-            assessment_details_pane.setVisible(false);
-            btn_save_modify_assessment.setVisible(false);
-            btn_delete_assessment.setVisible(false);
-            btn_cancel_modify_assessment.setVisible(false);
+            boolean assessmentModified = MedicalManager.modoifyAssessment(assessmentObj, selectedAssessmentId, assName, 
+                    assDesc, assFee, assDuration, assStatus);
             
-            //reload table
-            loadTable("assessment");
-            
+            if (assessmentModified) {
+                assessment_details_pane.setVisible(false);
+                btn_save_modify_assessment.setVisible(false);
+                btn_delete_assessment.setVisible(false);
+                btn_cancel_modify_assessment.setVisible(false);
+                //reload table
+                loadTable("assessment");
+                assessment_scrollpane.getVerticalScrollBar().setValue(0);
+            }  
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
-        assessment_scrollpane.getVerticalScrollBar().setValue(0);
     }//GEN-LAST:event_btn_save_modify_assessmentActionPerformed
 
     private void btn_save_add_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_add_checkupActionPerformed
@@ -6014,17 +5915,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String checkupName = TextFormatter.firstLetterUpper(tf_checkup_name.getText());
         String checkupDesc = ta_checkup_desc.getText();        
         String checkupCategory = String.valueOf(cb_checkup_category.getSelectedItem());        
-        ArrayList<String> assessmentArray = new ArrayList<>();
-        for (Component chkboxContainer : ass_grid.getComponents()) {
-            if (chkboxContainer instanceof JPanel checkboxPanel) {
-                for (Component chkbox : checkboxPanel.getComponents()) {
-                    if (chkbox instanceof JCheckBox checkBox && checkBox.isSelected()) {
-                        assessmentArray.add(checkBox.getText());                        
-                    }
-                }                
-            }            
-        }        
-        
         double checkupFee = Double.parseDouble(lb_checkup_fee.getText());
         int checkupDuration = Integer.parseInt(lb_checkup_duration.getText());
         String checkupStatus = null;
@@ -6034,30 +5924,19 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             checkupStatus = "Inactive";
         }        
         
-        if (!Validator.validateName(checkupName, "Checkup name")) {
-            return;
-        }
-        if (assessmentArray.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Please select at least one assessment.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
         try {            
-            if (Validator.checkDuplicateCheckupName(null, checkupName)) {
-                JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
+            boolean checkupAdded = MedicalManager.addCheckup(checkupId, checkupName, checkupDesc, 
+                    checkupCategory, Checkup.getAssessmentFromCheckBox(ass_grid), checkupFee, checkupDuration, checkupStatus);
+            
+            if (checkupAdded) {
+                add_checkup_dialog.dispose();
+            
+                //clear all input
+                resetToDefaultSettings("checkup");
+
+                //reload table
+                loadTable("checkup");
             }
-            
-            Checkup checkup = new Checkup(checkupId, checkupName, checkupDesc, checkupCategory, assessmentArray, checkupFee, checkupDuration, checkupStatus);
-            FileManager.updateData(false, checkupId, checkup.getCheckupHeader(), checkup.getData(), FilePath.CHECKUP.get(), null, "Checkup created successfully!");
-            add_checkup_dialog.dispose();
-            
-            //clear all input
-            resetToDefaultSettings("checkup");
-                        
-            //reload table
-            loadTable("checkup");
-            
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -6072,18 +5951,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String checkupName = TextFormatter.firstLetterUpper(tf_checkup_name1.getText());
         String checkupDesc = ta_checkup_desc1.getText();        
         String checkupCategory = String.valueOf(cb_checkup_category1.getSelectedItem());
-        
-        ArrayList<String> assessmentArray = new ArrayList<>();
-        for (Component chkboxContainer : ass_grid1.getComponents()) {
-            if (chkboxContainer instanceof JPanel checkboxPanel) {
-                for (Component chkbox : checkboxPanel.getComponents()) {
-                    if (chkbox instanceof JCheckBox checkBox && checkBox.isSelected()) {
-                        assessmentArray.add(checkBox.getText());                        
-                    }
-                }                
-            }
-        }
-        String checkupAssessment = String.join(", ", assessmentArray);
+        String checkupAssessment = String.join(", ", Checkup.getAssessmentFromCheckBox(ass_grid1));
         String checkupFee = lb_checkup_fee1.getText();
         String checkupDuration = lb_checkup_duration1.getText();
         String checkupStatus = null;
@@ -6093,42 +5961,23 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             checkupStatus = "Inactive";
         }
         
-        String[] originalData = checkupObj.getData();
-        String[] checkupData = {selectedCheckupId, checkupName, checkupDesc, 
-            checkupCategory, checkupAssessment, checkupFee, checkupDuration, checkupStatus};
-        
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, checkupData)) {
-            return;
-        }
-        if (!Validator.validateName(checkupName, "Checkup name")) {
-            return;
-        }
-        if (assessmentArray.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Please select at least one assessment.", "Failed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }        
-        
         try {
-            if (Validator.checkDuplicateCheckupName(selectedCheckupId, checkupName)) {
-                JOptionPane.showMessageDialog(null, "Checkup name already exists.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            
-            FileManager.updateData(true, selectedCheckupId, checkupObj.getCheckupHeader(), checkupData, FilePath.CHECKUP.get(), "Checkup updated successfully!", null);
-            checkup_details_pane.setVisible(false);
-            btn_save_modify_checkup.setVisible(false);
-            btn_delete_checkup.setVisible(false);
-            btn_cancel_modify_checkup.setVisible(false);
-            
-            //reload table
-            loadTable("checkup");
-            
+            boolean checkupModified = MedicalManager.modifyCheckup(checkupObj, ass_grid1, selectedCheckupId, checkupName, 
+                    checkupDesc, checkupCategory, checkupAssessment, checkupFee, checkupDuration, checkupStatus);
+
+            if (checkupModified) {
+                checkup_details_pane.setVisible(false);
+                btn_save_modify_checkup.setVisible(false);
+                btn_delete_checkup.setVisible(false);
+                btn_cancel_modify_checkup.setVisible(false);
+
+                //reload table
+                loadTable("checkup");
+                assessment_scrollpane.getVerticalScrollBar().setValue(0);
+            }   
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
-        assessment_scrollpane.getVerticalScrollBar().setValue(0);
     }//GEN-LAST:event_btn_save_modify_checkupActionPerformed
 
     private void btn_back_leave_approval_departmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_leave_approval_departmentActionPerformed
@@ -6136,13 +5985,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_back_leave_approval_departmentActionPerformed
 
     private void btn_save_leave_approvalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_leave_approvalActionPerformed
-        TitledBorder border = (TitledBorder) pn_request_details.getBorder();
-        String applicantName = border.getTitle();
-        String leaveType = lb_leave_type.getText();
-        String requestDate = lb_request_date.getText();
-        String leaveDesc = ta_leave_desc.getText();
-        int days = Integer.parseInt(lb_days.getText());
-
         String requestStatus = null;
         if (radio_leave_approve.isSelected()) {
             requestStatus = "Approved";
@@ -6153,17 +5995,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         }        
                 
         try {
-            ArrayList<String[]> requests = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
-            for (String[] request : requests) {
-                if (request[0].equals(selectedRequestId)) {
-                    request[6] = requestStatus;
-                    
-                    FileManager.updateData(true, selectedRequestId, leaveRequestObj.getRequestHeader(), request, FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);                    
-                    break;
-                }
-            }
+            MedicalManager.approveRequest(leaveRequestObj, selectedRequestId, requestStatus);
             leave_approval_dialog.dispose();
-            LeaveRequestHandler.leaveRequestStatusPieChart(pn_request_status_chart);
+            LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
             
             //reload table
             loadTable("leave");
@@ -6327,29 +6161,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         String shiftDoctorAssigned = cb_modify_shift_doctor_assigned.getSelectedItem().toString().split("-")[1].trim();
         String shiftScheduleDate = new SimpleDateFormat("dd/MM/yyyy, EEEE").format(spinner_shift_schedule_date1.getValue());
         
-        String[] originalData = shiftRosterObj.getData();
-        String[] shiftData = {selectedShiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHour, shiftScheduleDate};
-        //if data is not modified, don't save
-        if (Arrays.equals(originalData, shiftData)) {
-            return;
-        }
-        if (shiftDoctorAssigned.equals("Select Doctor")) {
-            JOptionPane.showMessageDialog(null, "Please select a doctor to continue.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
-        }
-        
         try {
-            if (Validator.checkDuplicateShift(shiftData)) {
-                JOptionPane.showMessageDialog(null, shiftDoctorAssigned + " is currently unavailable for this shift. Please select another time.", "Failed", JOptionPane.ERROR_MESSAGE);
-                return;
+            boolean shiftModified = MedicalManager.modifyShift(shiftRosterObj, selectedShiftId, shiftType, shiftDepartment, shiftDoctorId, shiftDoctorAssigned, workingHour, shiftScheduleDate);
+            if (shiftModified) {
+                modify_shift_pane.setVisible(false);
+                //reload table
+                loadTable("shift");
             }
-
-            FileManager.updateData(true, selectedShiftId, shiftRosterObj.getShiftHeader(), shiftData, FilePath.SHIFT_ROSTER.get(), "Shift updated successfully!", null);
-            modify_shift_pane.setVisible(false);
-
-            //reload table
-            loadTable("shift");
-
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }  
@@ -6460,25 +6278,16 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_save_change_pwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_change_pwdActionPerformed
         String oldPassword = new String(tf_old_pwd.getPassword());
         String newPassword = new String(tf_new_pwd.getPassword());
-        boolean changePassword = currentManager.changePassword(oldPassword, newPassword);
-        if (!changePassword) {
-            return;
-        }
+        
         try {
-            ArrayList<String[]> managers = FileManager.readFile(FilePath.USER.get());
-            for (String[] manager : managers) {
-                if (manager[0].equals(currentManagerId)) {
-                        manager[8] = currentManager.getPassword();
-                        manager[11] = currentManager.getLastPwdChange();
-                    FileManager.updateData(true, currentManagerId, MedicalManager.getUserHeader(), manager, FilePath.USER.get(), "Password changed successfully!", null);
-                    break;
-                }
+            boolean passwordChanged = MedicalManager.changeManagerPassword(currentManager, currentManagerId, oldPassword, newPassword);
+            if (passwordChanged) {
+                change_password_dialog.dispose();
+                displayProfile();
+
+                tf_old_pwd.setText("");
+                tf_new_pwd.setText("");
             }
-            change_password_dialog.dispose();
-            displayProfile();
-            
-            tf_old_pwd.setText("");
-            tf_new_pwd.setText("");
         } catch (IOException ex) {
             System.out.println("Error: " + ex.getMessage());
         }
@@ -6666,7 +6475,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 File destination = new File(profileFolder, currentManagerId + extension);
                 Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                ProfileHandler profileHandler = new ProfileHandler();
+                ProfilePicHandler profileHandler = new ProfilePicHandler();
                 profileHandler.uploadProfilePic(destination.getAbsolutePath(), lb_profile_pic);
                 JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
             } catch (Exception ex) {
@@ -6780,7 +6589,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             
             loadTable("department doctor");
             loadTable("department");
-            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
+            departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
             add_doctor_to_department_dialog.dispose();
             loadDoctorsToAddIntoDepartment();
         } catch (IOException e) {
@@ -6816,7 +6625,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             loadTable("department doctor");
             loadTable("department");
             btn_remove_department_doctor.setEnabled(false);
-            departmentObj.filterDptDoctorComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
+            departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
             loadDoctorsToAddIntoDepartment();
             
         } catch (IOException e) {

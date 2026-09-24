@@ -4,18 +4,13 @@
  */
 package GUI;
 
-import handler.PatientProfileHandler;
 import model.Patient;
-import GUI.login_page;
 import com.formdev.flatlaf.FlatLightLaf;
-import handler.AppointmentHandler;
-import handler.FeedbackHandler;
 import handler.LoginHandler;
-import handler.MedicalHistoryHandler;
 import handler.NavigationHandler;
-import handler.ProfileHandler;
+import handler.ProfilePicHandler;
 import java.awt.CardLayout;
-import java.awt.Color;
+import java.awt.Color;      
 import java.awt.Point;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
@@ -34,6 +29,9 @@ import javax.swing.JPasswordField;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.plaf.basic.BasicProgressBarUI;
+import model.Appointment;
+import model.Checkup;
+import model.Feedback;
 import model.FilePath;
 import model.MedicalHistory;
 import util.FileManager;
@@ -52,6 +50,11 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private Patient currentPatient;
     private String currentPatientId;
+    private Appointment appointmentObj;
+    private MedicalHistory medicalHistoryObj;
+    private Feedback feedbackObj;
+    private Checkup checkupObj;
+    private ArrayList<Checkup> activeCheckups = new ArrayList<>();
     private ArrayList<String[]> historyDoctors = new ArrayList<>();
     private ArrayList<String[]> feedbackAppointments = new ArrayList<>();
     private ArrayList<String[]> clinicVisits = new ArrayList<>();
@@ -62,6 +65,11 @@ public class PatientFrame extends javax.swing.JFrame {
         initComponents();
         
         this.currentPatientId = patientId;
+        this.appointmentObj= new Appointment(patientId);
+        this.medicalHistoryObj = new MedicalHistory(patientId);
+        this.feedbackObj = new Feedback(patientId);
+        this.checkupObj = new Checkup();
+        
         //activate navigation tab
         this.navigationLabels = new JLabel[]{lblHome, lblAppointment, lblHistory, lblFeedback, lblProfile};
         
@@ -76,7 +84,8 @@ public class PatientFrame extends javax.swing.JFrame {
             }
         });
         
-        configureAppointmentDateSpinner();
+        configureBookingDateSpinner(spnAppointmentDate);
+        configureBookingDateSpinner(spnCheckupDate);
         configureHistoryDateSpinners();
         
         GroupLayout layout = (GroupLayout) pnlProfileCompletion.getLayout();
@@ -106,21 +115,24 @@ public class PatientFrame extends javax.swing.JFrame {
         tblMedicalHistory.getTableHeader().setReorderingAllowed(false);
         tblMedicalHistory.getTableHeader().setResizingAllowed(false);
         
+        loadProfile();
         loadProfileCompletion();  
         loadPendingFeedback();
         loadUpcomingAppointment();
         loadTotalVisits();
         loadLastVisits();
         loadLatestPrescription();
-        loadAppointmnetDoctors();
+        loadAppointmentDoctors();
+        loadActiveCheckups();
                 
         
         setEditMode(false);
+        btnCheckupBook.setEnabled(false);
         
         
     }
     
-    private void configureAppointmentDateSpinner(){
+    private void configureBookingDateSpinner(JSpinner spinner){
         Calendar todayCalendar = Calendar.getInstance();
         
         todayCalendar.set(Calendar.HOUR_OF_DAY, 0);
@@ -131,15 +143,48 @@ public class PatientFrame extends javax.swing.JFrame {
         
         SpinnerDateModel dateModel = new SpinnerDateModel(today, null, null, Calendar.DAY_OF_MONTH);
         
-        spnAppointmentDate.setModel(dateModel);
+        spinner.setModel(dateModel);
         
-        
-        JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spnAppointmentDate, "yyyy-MM-dd");
+        JSpinner.DateEditor dateEditor = new JSpinner.DateEditor(spinner, "yyyy-MM-dd");
         dateEditor.getFormat().setLenient(false);
         dateEditor.getTextField().setFocusLostBehavior(javax.swing.JFormattedTextField.PERSIST);
-        spnAppointmentDate.setEditor(dateEditor);
+        spinner.setEditor(dateEditor);
         dateEditor.getTextField().setEditable(true);
-        spnAppointmentDate.setEnabled(true);
+        spinner.setEnabled(true);
+    }
+    
+    private String getValidBookingDate(JSpinner spinner){
+        try{
+            spinner.commitEdit();
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(this, "Please enter a valid date.");
+            spinner.setValue(new Date());
+            return null;
+        }
+        
+        Date selectedDate = (Date) spinner.getValue();
+        
+        Calendar selectedCalendar = Calendar.getInstance();
+        selectedCalendar.setTime(selectedDate);
+        selectedCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        selectedCalendar.set(Calendar.MINUTE, 0);
+        selectedCalendar.set(Calendar.SECOND, 0);
+        selectedCalendar.set(Calendar.MILLISECOND, 0);
+
+        Calendar todayCalendar = Calendar.getInstance();
+        todayCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        todayCalendar.set(Calendar.MINUTE, 0);
+        todayCalendar.set(Calendar.SECOND, 0);
+        todayCalendar.set(Calendar.MILLISECOND, 0);
+        
+        if(selectedCalendar.before(todayCalendar)){
+            JOptionPane.showMessageDialog(this, "Past dates cannot be selected.");
+            spinner.setValue(new Date());
+            return null;
+        }
+        
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        return formatter.format(selectedDate);
     }
     private void loadProfile(){
         try{
@@ -210,8 +255,14 @@ public class PatientFrame extends javax.swing.JFrame {
     }
     
     private void loadProfileCompletion(){
+        if(currentPatient == null){
+            progressProfile.setValue(0);
+            progressProfile.setString("0% Complete");
+            return;
+        }
+        
         try{
-            int percentage = PatientProfileHandler.getProfileCompletion(currentPatientId);
+            int percentage = currentPatient.getProfileCompletion();
             progressProfile.setValue(percentage);
             progressProfile.setString(percentage + "% Complete");
             
@@ -234,7 +285,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadFeedbackAppointments(){
         try{
-            feedbackAppointments = FeedbackHandler.getCompletedAppointments(currentPatientId);
+            feedbackAppointments = feedbackObj.getCompletedAppointments();
             cmbAppointment.removeAllItems();
             cmbAppointment.addItem("Select Appointment");
             
@@ -250,7 +301,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadPendingFeedback(){
         try{
-            int pendingCount = FeedbackHandler.getPendingFeedbackCount(currentPatientId);
+            int pendingCount = feedbackObj.getPendingFeedbackCount();
             
             if(pendingCount == 0){
                 lblPendingFeedback.setText("You have no appointment waiting for feedback.");
@@ -269,7 +320,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadClinicVisits(){
         try{
-            clinicVisits = FeedbackHandler.getCompletedClinicVisits(currentPatientId);
+            clinicVisits = feedbackObj.getCompletedClinicVisits();
             cmbClinicVisit.removeAllItems();
             cmbClinicVisit.addItem("Select Visit");
             for(String[] visit : clinicVisits){
@@ -283,7 +334,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadAppointmentSpecialities(){
         try{
-            ArrayList<String> specialities = AppointmentHandler.getSpecialities();
+            ArrayList<String> specialities = appointmentObj.getSpecialities();
             cmbSpeciality.removeAllItems();
             cmbSpeciality.addItem("Select Speciality");
             
@@ -296,7 +347,7 @@ public class PatientFrame extends javax.swing.JFrame {
         }
     }
     
-    private void loadAppointmnetDoctors() throws IOException {
+    private void loadAppointmentDoctors() throws IOException {
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
         DefaultListModel<String> doctorListModel = new DefaultListModel<>();
         for (String[] doctor : doctors) {
@@ -331,9 +382,13 @@ public class PatientFrame extends javax.swing.JFrame {
         tableLoader.loadDataToTable(slots);
     }
     
+    private void displayCheckupSlots(ArrayList<String[]> slots){
+        TableLoader tableLoader = new TableLoader(FilePath.SLOT_AVAILABILITY.get(), tblCheckupSlots);
+        tableLoader.loadDataToTable(slots);
+    }
     private void loadAllAvailableSlots(){
         try{
-            ArrayList<String[]> slots = AppointmentHandler.getAvailableSlots();
+            ArrayList<String[]> slots = appointmentObj.getAvailableSlots();
             displayAvailableSlots(slots);
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load available slots", "Loading Error", JOptionPane.ERROR_MESSAGE);
@@ -343,7 +398,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadPatientAppointments(){
         try{
-            ArrayList<String[]> appointments = AppointmentHandler.getPatientAppointments(currentPatientId);
+            ArrayList<String[]> appointments = appointmentObj.getPatientAppointments();
             TableLoader tableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tblAppointments);
             tableLoader.loadDataToTable(appointments);
         }catch(IOException e){
@@ -353,21 +408,21 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadUpcomingAppointment(){
         try{
-            String[] appointment = AppointmentHandler.getUpcomingAppointment(currentPatientId);
+            String[] appointment = appointmentObj.getUpcomingAppointment();
             if(appointment == null){
-                lblAppointmentDate.setText("-");;
+                lblAppointmentDate.setText("-");
                 lblAppointmentTime.setText("-");
                 lblDoctorName.setText("-");
                 lblStatus.setText("None");
                 return;
             }
             
-            lblAppointmentDate.setText(appointment[0]);;
+            lblAppointmentDate.setText(appointment[0]);
             lblAppointmentTime.setText(appointment[1]);
             lblDoctorName.setText("DR. " + appointment[2]);
             lblStatus.setText(appointment[3]);
         }catch(IOException e){
-            lblAppointmentDate.setText("-");;
+            lblAppointmentDate.setText("-");
             lblAppointmentTime.setText("-");
             lblDoctorName.setText("-");
             lblStatus.setText("Unable to load");
@@ -416,7 +471,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadMedicalHistory(){
         try{
-            ArrayList<MedicalHistory> histories = MedicalHistoryHandler.getMedicalHistoryByPatientId(currentPatientId);
+            ArrayList<MedicalHistory> histories = medicalHistoryObj.getMedicalHistoryByPatientId();
             displayMedicalHistory(histories);
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load medical history", "Loading Error", JOptionPane.ERROR_MESSAGE);
@@ -425,7 +480,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadHistoryDoctors() {
         try{
-            historyDoctors = MedicalHistoryHandler.getHistoryDoctors(currentPatientId);
+            historyDoctors = medicalHistoryObj.getHistoryDoctors();
             cmbDoctorMH.removeAllItems();
             cmbDoctorMH.addItem("All Doctors");
 
@@ -444,7 +499,7 @@ public class PatientFrame extends javax.swing.JFrame {
         for(MedicalHistory history : histories){
             String[] row = {
                 history.getHistoryId(), 
-                MedicalHistoryHandler.getDoctorName(history.getDoctorId()),
+                history.getDoctorName(),
                 history.getDateTime().format(formatter),
                 history.getNotes()
             };
@@ -475,7 +530,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadTotalVisits(){
         try{
-            int totalVisits = MedicalHistoryHandler.getTotalVisits(currentPatientId);
+            int totalVisits = medicalHistoryObj.getTotalVisits();
             lblTotalVisits.setText(totalVisits + " completed visit(s)");
             lblTotalVisits.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         }catch(IOException e){
@@ -485,7 +540,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadLastVisits(){
         try{
-            MedicalHistory lastVisit = MedicalHistoryHandler.getLastVisit(currentPatientId);
+            MedicalHistory lastVisit = medicalHistoryObj.getLastVisit();
             if(lastVisit == null){
                 lblLastVisit.setText("No previous visit");
             }else{
@@ -501,7 +556,7 @@ public class PatientFrame extends javax.swing.JFrame {
     
     private void loadLatestPrescription(){
         try{
-            MedicalHistory prescription = MedicalHistoryHandler.getLatestPrescription(currentPatientId);
+            MedicalHistory prescription = medicalHistoryObj.getLatestPrescription();
             if(prescription == null){
                 lblPrescription.setText("No prescription");
             }else{
@@ -511,6 +566,21 @@ public class PatientFrame extends javax.swing.JFrame {
             lblPrescription.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         }catch(IOException e){
             lblPrescription.setText("Unable to load");
+        }
+    }
+    
+    private void loadActiveCheckups(){
+        try{
+            activeCheckups = checkupObj.getActiveCheckups();
+            cmbCheckup.removeAllItems();
+            cmbCheckup.addItem("Select Checkup");
+            
+            for(Checkup checkup : activeCheckups){
+                cmbCheckup.addItem(checkup.getCheckupName());
+            }
+            cmbCheckup.setSelectedIndex(0);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load available checkups.", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
     }
     
@@ -654,6 +724,29 @@ public class PatientFrame extends javax.swing.JFrame {
         tblAvailableSlots = new javax.swing.JTable();
         btnBook = new javax.swing.JButton();
         spnAppointmentDate = new javax.swing.JSpinner();
+        pnlBookCheckUp = new javax.swing.JPanel();
+        jLabel84 = new javax.swing.JLabel();
+        cmbCheckup = new javax.swing.JComboBox<>();
+        jLabel91 = new javax.swing.JLabel();
+        jScrollPane6 = new javax.swing.JScrollPane();
+        txtCheckupDescription = new javax.swing.JTextArea();
+        jLabel92 = new javax.swing.JLabel();
+        jScrollPane7 = new javax.swing.JScrollPane();
+        txtCheckupAssessments = new javax.swing.JTextArea();
+        jLabel93 = new javax.swing.JLabel();
+        lblCheckupCategory = new javax.swing.JLabel();
+        jLabel94 = new javax.swing.JLabel();
+        lblCheckupFee = new javax.swing.JLabel();
+        jLabel95 = new javax.swing.JLabel();
+        lblCheckupDuration = new javax.swing.JLabel();
+        jLabel96 = new javax.swing.JLabel();
+        cmbCheckupDoctor = new javax.swing.JComboBox<>();
+        jLabel97 = new javax.swing.JLabel();
+        spnCheckupDate = new javax.swing.JSpinner();
+        btnCheckupSearch = new javax.swing.JButton();
+        scrCheckupSlots = new javax.swing.JScrollPane();
+        tblCheckupSlots = new javax.swing.JTable();
+        btnCheckupBook = new javax.swing.JButton();
         pnDoctor = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel83 = new javax.swing.JLabel();
@@ -1663,20 +1756,20 @@ public class PatientFrame extends javax.swing.JFrame {
 
         tblAppointments.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Appointment ID", "Doctor", "Speciality", "Date", "Time", "Status"
+                "ID", "Doctor", "Speciality", "Date", "Time", "Status", "Type"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -1688,6 +1781,19 @@ public class PatientFrame extends javax.swing.JFrame {
             }
         });
         scrMyAppointment.setViewportView(tblAppointments);
+        if (tblAppointments.getColumnModel().getColumnCount() > 0) {
+            tblAppointments.getColumnModel().getColumn(0).setResizable(false);
+            tblAppointments.getColumnModel().getColumn(1).setResizable(false);
+            tblAppointments.getColumnModel().getColumn(2).setResizable(false);
+            tblAppointments.getColumnModel().getColumn(3).setResizable(false);
+            tblAppointments.getColumnModel().getColumn(3).setPreferredWidth(100);
+            tblAppointments.getColumnModel().getColumn(4).setResizable(false);
+            tblAppointments.getColumnModel().getColumn(4).setPreferredWidth(140);
+            tblAppointments.getColumnModel().getColumn(5).setResizable(false);
+            tblAppointments.getColumnModel().getColumn(5).setPreferredWidth(80);
+            tblAppointments.getColumnModel().getColumn(6).setResizable(false);
+            tblAppointments.getColumnModel().getColumn(6).setPreferredWidth(90);
+        }
 
         btnReschedule.setText("Reschedule");
         btnReschedule.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -1715,10 +1821,12 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addGap(251, 251, 251))
             .addGroup(pnlMyAppointmentLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addGroup(pnlMyAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel52, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(scrMyAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 721, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(14, Short.MAX_VALUE))
+                .addComponent(jLabel52, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(457, Short.MAX_VALUE))
+            .addGroup(pnlMyAppointmentLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(scrMyAppointment)
+                .addContainerGap())
         );
         pnlMyAppointmentLayout.setVerticalGroup(
             pnlMyAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1731,7 +1839,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addGroup(pnlMyAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnReschedule, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCancel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         tabbedAppointment.addTab("My Appointment", pnlMyAppointment);
@@ -1809,7 +1917,7 @@ public class PatientFrame extends javax.swing.JFrame {
                             .addComponent(spnAppointmentDate))
                         .addGap(18, 18, 18)
                         .addComponent(btnSearch)
-                        .addContainerGap(350, Short.MAX_VALUE))
+                        .addContainerGap(344, Short.MAX_VALUE))
                     .addGroup(pnlBookAppointmentLayout.createSequentialGroup()
                         .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(btnBook, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1833,13 +1941,226 @@ public class PatientFrame extends javax.swing.JFrame {
                     .addComponent(btnSearch)
                     .addComponent(spnAppointmentDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(scrAvailableSlots, javax.swing.GroupLayout.DEFAULT_SIZE, 347, Short.MAX_VALUE)
+                .addComponent(scrAvailableSlots, javax.swing.GroupLayout.DEFAULT_SIZE, 358, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(btnBook)
                 .addGap(31, 31, 31))
         );
 
         tabbedAppointment.addTab("Book Appointment", pnlBookAppointment);
+
+        pnlBookCheckUp.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel84.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel84.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel84.setText("Checkup:");
+
+        cmbCheckup.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Checkup" }));
+        cmbCheckup.addActionListener(this::cmbCheckupActionPerformed);
+
+        jLabel91.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel91.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel91.setText("Description:");
+
+        txtCheckupDescription.setEditable(false);
+        txtCheckupDescription.setBackground(new java.awt.Color(255, 255, 255));
+        txtCheckupDescription.setColumns(20);
+        txtCheckupDescription.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        txtCheckupDescription.setForeground(new java.awt.Color(0, 102, 153));
+        txtCheckupDescription.setLineWrap(true);
+        txtCheckupDescription.setRows(3);
+        txtCheckupDescription.setWrapStyleWord(true);
+        jScrollPane6.setViewportView(txtCheckupDescription);
+
+        jLabel92.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel92.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel92.setText("Assessments:");
+
+        txtCheckupAssessments.setEditable(false);
+        txtCheckupAssessments.setBackground(new java.awt.Color(255, 255, 255));
+        txtCheckupAssessments.setColumns(20);
+        txtCheckupAssessments.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        txtCheckupAssessments.setForeground(new java.awt.Color(0, 102, 153));
+        txtCheckupAssessments.setLineWrap(true);
+        txtCheckupAssessments.setRows(3);
+        txtCheckupAssessments.setWrapStyleWord(true);
+        jScrollPane7.setViewportView(txtCheckupAssessments);
+
+        jLabel93.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel93.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel93.setText("Category:");
+
+        lblCheckupCategory.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCheckupCategory.setForeground(new java.awt.Color(0, 102, 153));
+        lblCheckupCategory.setText("-");
+
+        jLabel94.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel94.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel94.setText("Fee: ");
+
+        lblCheckupFee.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCheckupFee.setForeground(new java.awt.Color(0, 102, 153));
+        lblCheckupFee.setText("-");
+
+        jLabel95.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel95.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel95.setText("Duration:");
+
+        lblCheckupDuration.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCheckupDuration.setForeground(new java.awt.Color(0, 102, 153));
+        lblCheckupDuration.setText("-");
+
+        jLabel96.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel96.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel96.setText("Doctor:");
+
+        cmbCheckupDoctor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Doctor" }));
+
+        jLabel97.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel97.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel97.setText("Date:");
+
+        btnCheckupSearch.setText("Search");
+        btnCheckupSearch.addActionListener(this::btnCheckupSearchActionPerformed);
+
+        tblCheckupSlots.setBackground(new java.awt.Color(255, 255, 255));
+        tblCheckupSlots.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Slot ID", "Doctor", "Speciality", "Date", "Time"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblCheckupSlots.getTableHeader().setResizingAllowed(false);
+        tblCheckupSlots.getTableHeader().setReorderingAllowed(false);
+        scrCheckupSlots.setViewportView(tblCheckupSlots);
+        if (tblCheckupSlots.getColumnModel().getColumnCount() > 0) {
+            tblCheckupSlots.getColumnModel().getColumn(0).setResizable(false);
+            tblCheckupSlots.getColumnModel().getColumn(1).setResizable(false);
+            tblCheckupSlots.getColumnModel().getColumn(2).setResizable(false);
+            tblCheckupSlots.getColumnModel().getColumn(3).setResizable(false);
+            tblCheckupSlots.getColumnModel().getColumn(4).setResizable(false);
+        }
+
+        btnCheckupBook.setText("Book");
+        btnCheckupBook.addActionListener(this::btnCheckupBookActionPerformed);
+
+        javax.swing.GroupLayout pnlBookCheckUpLayout = new javax.swing.GroupLayout(pnlBookCheckUp);
+        pnlBookCheckUp.setLayout(pnlBookCheckUpLayout);
+        pnlBookCheckUpLayout.setHorizontalGroup(
+            pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrCheckupSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 720, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                        .addComponent(jLabel95, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblCheckupDuration, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                        .addComponent(jLabel94, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblCheckupFee, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                        .addComponent(jLabel92, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 615, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                        .addComponent(jLabel91, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 615, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                        .addComponent(jLabel84, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbCheckup, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                        .addComponent(jLabel93, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblCheckupCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                        .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                                .addComponent(jLabel97, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(spnCheckupDate))
+                            .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                                .addComponent(jLabel96, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cmbCheckupDoctor, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCheckupSearch)))
+                .addContainerGap(10, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBookCheckUpLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnCheckupBook)
+                .addGap(39, 39, 39))
+        );
+        pnlBookCheckUpLayout.setVerticalGroup(
+            pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBookCheckUpLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel84)
+                    .addComponent(cmbCheckup, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel91)
+                    .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel93)
+                    .addComponent(lblCheckupCategory))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel92)
+                    .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(4, 4, 4)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel94)
+                    .addComponent(lblCheckupFee))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel95)
+                    .addComponent(lblCheckupDuration))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel96)
+                    .addComponent(cmbCheckupDoctor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlBookCheckUpLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel97)
+                    .addComponent(spnCheckupDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCheckupSearch))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrCheckupSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnCheckupBook)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        tabbedAppointment.addTab("Book Checkup", pnlBookCheckUp);
+
+        pnDoctor.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        pnDoctor.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -1861,7 +2182,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel83, javax.swing.GroupLayout.PREFERRED_SIZE, 278, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 705, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1870,7 +2191,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addComponent(jLabel83, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 422, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(36, Short.MAX_VALUE))
+                .addContainerGap(317, Short.MAX_VALUE))
         );
 
         pnDoctor.setViewportView(jPanel2);
@@ -1881,17 +2202,17 @@ public class PatientFrame extends javax.swing.JFrame {
         appointment.setLayout(appointmentLayout);
         appointmentLayout.setHorizontalGroup(
             appointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(appointmentLayout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 755, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(25, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, appointmentLayout.createSequentialGroup()
+                .addContainerGap(18, Short.MAX_VALUE)
+                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 749, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(33, 33, 33))
         );
         appointmentLayout.setVerticalGroup(
             appointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, appointmentLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(46, 46, 46))
+            .addGroup(appointmentLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(tabbedAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 569, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(45, Short.MAX_VALUE))
         );
 
         card_layout_container.add(appointment, "appointment");
@@ -2620,7 +2941,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(profileLayout.createSequentialGroup()
-                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 0, Short.MAX_VALUE)
+                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlAddressInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -2690,6 +3011,7 @@ public class PatientFrame extends javax.swing.JFrame {
         loadAppointmentSpecialities();
         loadAllAvailableSlots();
         loadPatientAppointments();
+        loadActiveCheckups();
         CardLayout appointmentCard = (CardLayout) card_layout_container.getLayout();
         appointmentCard.show(card_layout_container, "appointment");
         NavigationHandler.activeLabel(lblAppointment, navigationLabels);
@@ -2722,7 +3044,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String historyId = tblMedicalHistory.getModel().getValueAt(modelRow, 0).toString();
 
         try{
-            MedicalHistory history = MedicalHistoryHandler.getMedicalHistoryByRecordId(historyId);
+            MedicalHistory history = medicalHistoryObj.getMedicalHistoryByRecordId(historyId);
             if(history == null) {
                 JOptionPane.showMessageDialog(this, "Medical history record cannot be found.");
                 return;
@@ -2731,7 +3053,7 @@ public class PatientFrame extends javax.swing.JFrame {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
             lblHistoryId.setText(history.getHistoryId());
-            lblDoctor.setText(MedicalHistoryHandler.getDoctorName(history.getDoctorId()));
+            lblDoctor.setText(history.getDoctorName());
             lblDate.setText(history.getDateTime().format(formatter));
             
             lblBloodPressure.setText(history.getBloodPressure());
@@ -2779,7 +3101,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String allergies = txtAllergies.getText();
         
         try{
-            PatientProfileHandler.updateProfile(currentPatientId, name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
+            currentPatient.updateProfile(name, email, phoneNum, emergencyPhoneNum, street, postcode, city, state, bloodType, allergies);
             loadProfile();
             loadProfileCompletion();
             setEditMode(false);
@@ -2800,14 +3122,21 @@ public class PatientFrame extends javax.swing.JFrame {
             return;
         }
         
-        String slotId = tblAvailableSlots.getValueAt(selectedRow, 0).toString();
-        int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to book " + slotId +"?", "Booking Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        if(choice != JOptionPane.YES_OPTION){
-            return;
-        }
+        int modelRow = tblAvailableSlots.convertRowIndexToModel(selectedRow);
+        String slotId = tblAvailableSlots.getValueAt(modelRow, 0).toString();
+        String appointmentDate = tblAvailableSlots.getModel().getValueAt(modelRow, 3).toString();
         
         try{
-            boolean booked = AppointmentHandler.bookAppointment(slotId, currentPatientId);
+            if(appointmentObj.hasActiveAppointmentOnDate(appointmentDate)){
+                JOptionPane.showMessageDialog(this, "You already have an appointment on " + appointmentDate +".\nOnly one appointment can be booked per day.");
+                return;
+            }
+            int choice = JOptionPane.showConfirmDialog(this, "Are you sure you want to book " + slotId +"?", "Booking Confirmation", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+            if(choice != JOptionPane.YES_OPTION){
+                return;
+            }
+            
+            boolean booked = appointmentObj.bookAppointment(slotId);
             if(booked){
                 JOptionPane.showMessageDialog(this, "Appointment booked successfully");
                 loadAllAvailableSlots();
@@ -2837,7 +3166,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String appointmentId = feedbackAppointments.get(selectedIndex -1)[0];
         
         try{
-            String doctorName = FeedbackHandler.getDoctorNameByAppointment(appointmentId);
+            String doctorName = feedbackObj.getDoctorNameByAppointment(appointmentId);
             if(doctorName == null){
                 lblDoctorFeedback.setText("Unavailable");
             }else{
@@ -2865,7 +3194,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String comment = txtDoctorComment.getText();
         
         try{
-            boolean submitted = FeedbackHandler.submitDoctorFeedback(currentPatientId, appointmentId, rating, comment);
+            boolean submitted = feedbackObj.submitDoctorFeedback(appointmentId, rating, comment);
             if(submitted){
                 clearDoctorFeedbackForm();
                 loadFeedbackAppointments();
@@ -2928,7 +3257,7 @@ public class PatientFrame extends javax.swing.JFrame {
         int rating = Integer.parseInt(cmbClinicRating.getSelectedItem().toString());
         String comment = txtClinicComment.getText();
         try{
-            boolean submitted = FeedbackHandler.submitClinicVisitFeedback(currentPatientId, appointmentId, rating, comment);
+            boolean submitted = feedbackObj.submitClinicVisitFeedback(appointmentId, rating, comment);
             if(submitted){
                 clearClinicFeedbackForm();
                 loadClinicVisits();
@@ -2950,7 +3279,7 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
         try{
-            ArrayList<String[]> doctors = AppointmentHandler.getDoctorsBySpeciality(selectedSpeciality);
+            ArrayList<String[]> doctors = appointmentObj.getDoctorsBySpeciality(selectedSpeciality);
             for(String[] doctor : doctors){
                 cmbDoctor.addItem(doctor[1]);
             }
@@ -3006,7 +3335,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String formattedDate = formatter.format(selectedDate);
         
         try{
-            ArrayList<String[]> slots = AppointmentHandler.searchAvailableSlots(selectedSpeciality, selectedDoctor, formattedDate);
+            ArrayList<String[]> slots = appointmentObj.searchAvailableSlots(selectedSpeciality, selectedDoctor, formattedDate);
             displayAvailableSlots(slots);
             if(slots.isEmpty()){
                 JOptionPane.showMessageDialog(this, "No available slots found for the selected filters.");
@@ -3032,13 +3361,14 @@ public class PatientFrame extends javax.swing.JFrame {
         String date = tblAppointments.getModel().getValueAt(modelRow, 3).toString();
         String time = tblAppointments.getModel().getValueAt(modelRow, 4).toString();
         String status = tblAppointments.getModel().getValueAt(modelRow, 5).toString();
+        String appointmentType = tblAppointments.getModel().getValueAt(modelRow, 6).toString();
 
        if (!status.equalsIgnoreCase("Pending")){
            JOptionPane.showMessageDialog(this,"Only pending appointments can be rescheduled.");
            return;
        }
-
-       RescheduleDialog dialog = new RescheduleDialog(this, true, currentPatientId, oldSlotId, doctor, date, time);
+       
+       RescheduleDialog dialog = new RescheduleDialog(this, true, currentPatientId, oldSlotId, doctor, date, time,appointmentType);
        dialog.setVisible(true);
        if(dialog.isRescheduled()){
            loadAllAvailableSlots();
@@ -3083,7 +3413,7 @@ public class PatientFrame extends javax.swing.JFrame {
         }
         
         try{
-            boolean cancelled = AppointmentHandler.cancelAppointment(slotId, currentPatientId);
+            boolean cancelled = appointmentObj.cancelAppointment(slotId);
             if(cancelled){
                 JOptionPane.showMessageDialog(this, "Appointment cancelled successfully.");
                 loadPatientAppointments();
@@ -3118,8 +3448,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 doctorId = historyDoctors.get(selectedIndex - 1)[0];
             }
             
-            ArrayList<MedicalHistory> results = MedicalHistoryHandler.searchMedicalHistory(
-                currentPatientId,
+            ArrayList<MedicalHistory> results = medicalHistoryObj.searchMedicalHistory(
                 fromDate,
                 toDate,
                 doctorId
@@ -3182,7 +3511,7 @@ public class PatientFrame extends javax.swing.JFrame {
 
     private void btnViewPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewPrescriptionActionPerformed
         try{
-            MedicalHistory prescription = MedicalHistoryHandler.getLatestPrescription(currentPatientId);
+            MedicalHistory prescription = medicalHistoryObj.getLatestPrescription();
             if(prescription == null){
                 JOptionPane.showMessageDialog(this, "You have no prescription.", "Prescription", JOptionPane.INFORMATION_MESSAGE);
                 return;
@@ -3193,7 +3522,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 "Date: "
                 + prescription.getDateTime().format(formatter)
                 + "\nDoctor: "
-                + MedicalHistoryHandler.getDoctorName(prescription.getDoctorId())
+                + prescription.getDoctorName()
                 + "\n\nRx: "
                 + prescription.getRx()
                 + "\nSig: "
@@ -3243,7 +3572,7 @@ public class PatientFrame extends javax.swing.JFrame {
         String newPassword = new String(txtNewPassword.getPassword());
         
         try{
-            boolean changed = PatientProfileHandler.changePassword(currentPatientId, oldPassword, newPassword);
+            boolean changed = currentPatient.changeAndSavePassword(oldPassword, newPassword);
             if(!changed){
                 return;
             }
@@ -3253,6 +3582,7 @@ public class PatientFrame extends javax.swing.JFrame {
             txtOldPassword.setText("");
             txtNewPassword.setText("");
             loadProfile();
+            
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -3304,7 +3634,7 @@ public class PatientFrame extends javax.swing.JFrame {
                                 for (File file : files) {
                                     String filename = file.getName();
                                     if (filename.startsWith(doctor[0] + ".")) {
-                                        ProfileHandler.uploadProfilePic(file.getAbsolutePath(), lblAppDoctorPic);
+                                        ProfilePicHandler.uploadProfilePic(file.getAbsolutePath(), lblAppDoctorPic);
                                         found = true;
                                         break;
                                     }
@@ -3312,7 +3642,7 @@ public class PatientFrame extends javax.swing.JFrame {
                                 if(!found) {
                                     File defaultImg = new File("src/images/default_profile_pic.png");
                                     if(defaultImg.exists()) {
-                                        ProfileHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lblAppDoctorPic);
+                                        ProfilePicHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lblAppDoctorPic);
                                     }
                                 }
                             }
@@ -3329,6 +3659,146 @@ public class PatientFrame extends javax.swing.JFrame {
             
         }
     }//GEN-LAST:event_doctorListValueChanged
+
+    private void btnCheckupSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckupSearchActionPerformed
+        displayCheckupSlots(new ArrayList<>());
+        btnCheckupBook.setEnabled(false);
+        int selectedIndex = cmbCheckup.getSelectedIndex();
+        if(selectedIndex <= 0){
+            JOptionPane.showMessageDialog(this, "Please select a checkup.");
+            return;
+        }
+        
+        String selectedDoctor = (String) cmbCheckupDoctor.getSelectedItem();
+        if(selectedDoctor == null || selectedDoctor.equals("Select Doctor")){
+            JOptionPane.showMessageDialog(this, "Please select a doctor.");
+            return;
+        }
+        
+        String selectedDate = getValidBookingDate(spnCheckupDate);
+        if(selectedDate == null){
+            return;
+        }
+        
+        Checkup selectedCheckup = activeCheckups.get(selectedIndex - 1);
+        try{
+            ArrayList<String[]> slots = appointmentObj.searchAvailableCheckupSlots(
+                    selectedCheckup.getCheckupCategory(),
+                    selectedDoctor,
+                    selectedDate,
+                    selectedCheckup.getCheckupDuration()
+            );
+            displayCheckupSlots(slots);
+            btnCheckupBook.setEnabled(!slots.isEmpty());
+            
+            if(slots.isEmpty()){
+                JOptionPane.showMessageDialog(this, "No suitable slots were found for this checkup.");
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to search for checkup slots.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnCheckupSearchActionPerformed
+
+    private void btnCheckupBookActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckupBookActionPerformed
+        int selectedRow = tblCheckupSlots.getSelectedRow();
+        
+        if(selectedRow == -1){
+            JOptionPane.showMessageDialog(this, "Please select a checkup time.");
+            return;
+        }
+        
+        int selectedCheckupIndex = cmbCheckup.getSelectedIndex();
+        if(selectedCheckupIndex <= 0){
+            JOptionPane.showMessageDialog(this, "Please select a checkup.");
+            return;
+        }
+        
+        int modelRow = tblCheckupSlots.convertRowIndexToModel(selectedRow);
+        String startingSlotId = tblCheckupSlots.getModel().getValueAt(modelRow, 0).toString();
+        String doctor = tblCheckupSlots.getModel().getValueAt(modelRow, 1).toString();
+        String appointmentDate = tblCheckupSlots.getModel().getValueAt(modelRow, 3).toString();
+        String appointmentTime = tblCheckupSlots.getModel().getValueAt(modelRow, 4).toString();        
+        
+        Checkup selectedCheckup = activeCheckups.get(selectedCheckupIndex -1);
+        
+        try{
+            if(appointmentObj.hasActiveAppointmentOnDate(appointmentDate)){
+                JOptionPane.showMessageDialog(this, "You already have an appointment on this date.");
+                return;
+            }
+            
+            int confirmation = JOptionPane.showConfirmDialog(
+                    this,
+                    "Checkup: " + selectedCheckup.getCheckupName()
+                    + "\nDoctor: " + doctor
+                    + "\nDate: " + appointmentDate
+                    + "\nTime: " + appointmentTime
+                    + "\nDuration: " + selectedCheckup.getCheckupDuration() + " minutes"
+                    + "\nFee: " + String.format("RM %.2f", selectedCheckup.getCheckupFee())
+                    + "\n\nConfirm this booking?",
+                    "Confirm Checkup Booking",
+                    JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE
+            );
+            
+            if(confirmation != JOptionPane.YES_OPTION){
+                return;
+            }
+            
+            boolean booked = appointmentObj.bookCheckup(startingSlotId, selectedCheckup);
+            if(!booked){
+                JOptionPane.showMessageDialog(this, "The required slots are no longer available.");
+                displayCheckupSlots(new ArrayList<>());
+                btnCheckupBook.setEnabled(false);
+                return;
+            }
+            
+            JOptionPane.showMessageDialog(this, "Checkup booked successfully.");
+            
+            loadAllAvailableSlots();
+            loadPatientAppointments();
+            loadUpcomingAppointment();
+            
+            cmbCheckup.setSelectedIndex(0);
+            displayCheckupSlots(new ArrayList<>());
+            btnCheckupBook.setEnabled(false);
+            tabbedAppointment.setSelectedIndex(0);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to book the checkup.", "Booking Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnCheckupBookActionPerformed
+
+    private void cmbCheckupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCheckupActionPerformed
+        int selectedIndex = cmbCheckup.getSelectedIndex();
+        
+        txtCheckupDescription.setText("");
+        txtCheckupAssessments.setText("");
+        lblCheckupCategory.setText("-");
+        lblCheckupFee.setText("-");
+        lblCheckupDuration.setText("-");
+        cmbCheckupDoctor.removeAllItems();
+        cmbCheckupDoctor.addItem("Select Doctor");
+        
+        displayCheckupSlots(new ArrayList<>());
+        btnCheckupBook.setEnabled(false);
+        if(selectedIndex <= 0){
+            return;
+        }
+        
+        Checkup selectedCheckup = activeCheckups.get(selectedIndex - 1);
+        txtCheckupDescription.setText(selectedCheckup.getCheckupDesc());
+        txtCheckupAssessments.setText(String.join(", ", selectedCheckup.getCheckupAssessment()));
+        lblCheckupCategory.setText(selectedCheckup.getCheckupCategory());
+        lblCheckupFee.setText(String.format("RM %.2f", selectedCheckup.getCheckupFee()));
+        lblCheckupDuration.setText(selectedCheckup.getCheckupDuration() + " minutes");
+        try{
+            ArrayList<String[]> doctors = appointmentObj.getDoctorsBySpeciality(selectedCheckup.getCheckupCategory());
+            for(String[] doctor : doctors){
+                cmbCheckupDoctor.addItem(doctor[1]);
+            }
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load doctors for this checkup.", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }   
+    }//GEN-LAST:event_cmbCheckupActionPerformed
 
     
     /**
@@ -3365,6 +3835,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnCancelChanges;
     private javax.swing.JButton btnCancelPassword;
     private javax.swing.JButton btnChangePw;
+    private javax.swing.JButton btnCheckupBook;
+    private javax.swing.JButton btnCheckupSearch;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnClearClinicFeedback;
     private javax.swing.JButton btnClearDocFeedback;
@@ -3383,6 +3855,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JPanel card_layout_container;
     private javax.swing.JComboBox<String> cmbAppointment;
     private javax.swing.JComboBox<String> cmbBloodType;
+    private javax.swing.JComboBox<String> cmbCheckup;
+    private javax.swing.JComboBox<String> cmbCheckupDoctor;
     private javax.swing.JComboBox<String> cmbClinicRating;
     private javax.swing.JComboBox<String> cmbClinicVisit;
     private javax.swing.JComboBox<String> cmbDoctor;
@@ -3452,6 +3926,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel81;
     private javax.swing.JLabel jLabel82;
     private javax.swing.JLabel jLabel83;
+    private javax.swing.JLabel jLabel84;
     private javax.swing.JLabel jLabel85;
     private javax.swing.JLabel jLabel86;
     private javax.swing.JLabel jLabel87;
@@ -3459,6 +3934,13 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel89;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JLabel jLabel90;
+    private javax.swing.JLabel jLabel91;
+    private javax.swing.JLabel jLabel92;
+    private javax.swing.JLabel jLabel93;
+    private javax.swing.JLabel jLabel94;
+    private javax.swing.JLabel jLabel95;
+    private javax.swing.JLabel jLabel96;
+    private javax.swing.JLabel jLabel97;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel25;
@@ -3468,6 +3950,8 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
+    private javax.swing.JScrollPane jScrollPane6;
+    private javax.swing.JScrollPane jScrollPane7;
     private javax.swing.JLabel lb_HMS;
     private javax.swing.JLabel lb_logout;
     private javax.swing.JLabel lb_new_pwd_icon;
@@ -3483,6 +3967,9 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblAppointmentDate;
     private javax.swing.JLabel lblAppointmentTime;
     private javax.swing.JLabel lblBloodPressure;
+    private javax.swing.JLabel lblCheckupCategory;
+    private javax.swing.JLabel lblCheckupDuration;
+    private javax.swing.JLabel lblCheckupFee;
     private javax.swing.JLabel lblClinic;
     private javax.swing.JLabel lblDOB;
     private javax.swing.JLabel lblDate;
@@ -3520,6 +4007,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane pnDoctor;
     private javax.swing.JPanel pnlAddressInfo;
     private javax.swing.JPanel pnlBookAppointment;
+    private javax.swing.JPanel pnlBookCheckUp;
     private javax.swing.JPanel pnlClinicFeedback;
     private javax.swing.JPanel pnlContactInfo;
     private javax.swing.JPanel pnlDoctorFeedback6;
@@ -3536,12 +4024,14 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JPanel profile;
     private javax.swing.JProgressBar progressProfile;
     private javax.swing.JScrollPane scrAvailableSlots;
+    private javax.swing.JScrollPane scrCheckupSlots;
     private javax.swing.JScrollPane scrHistoryDetails;
     private javax.swing.JScrollPane scrMedicalHisotry;
     private javax.swing.JScrollPane scrMyAppointment;
     private javax.swing.JScrollPane scrNotes;
     private javax.swing.JPanel side_nav;
     private javax.swing.JSpinner spnAppointmentDate;
+    private javax.swing.JSpinner spnCheckupDate;
     private javax.swing.JSpinner spnFromDate;
     private javax.swing.JSpinner spnToDate;
     private javax.swing.JTextArea taAppDoctorQualifications;
@@ -3549,8 +4039,11 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JTabbedPane tabbedFeedback;
     private javax.swing.JTable tblAppointments;
     private javax.swing.JTable tblAvailableSlots;
+    private javax.swing.JTable tblCheckupSlots;
     private javax.swing.JTable tblMedicalHistory;
     private javax.swing.JTextField txtAllergies;
+    private javax.swing.JTextArea txtCheckupAssessments;
+    private javax.swing.JTextArea txtCheckupDescription;
     private javax.swing.JTextField txtCity;
     private javax.swing.JTextArea txtClinicComment;
     private javax.swing.JTextArea txtDoctorComment;

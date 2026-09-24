@@ -28,7 +28,6 @@ public class AdminHandler {
     private static final String[] MANAGER_HEADER = {"Manager ID", "Name", "Biography", "Qualifications"};
 
     private static final String[] CLAIMS_HEADER  = {"Claim ID", "User ID", "Amount", "Status"};
-    private static final String[] ASSETS_HEADER  = {"Asset ID", "Asset Name", "Type", "Category", "Status"};
     private static final String USERS_FILE    = FilePath.USER.get();
     private static final String PATIENTS_FILE = FilePath.PATIENT.get();
     private static final String DOCTOR_FILE   = FilePath.DOCTOR.get();
@@ -187,11 +186,11 @@ public class AdminHandler {
         } catch (IOException e) { return 0; }
     }
 
-    public int getAvailableAssetsCount() {
+        public int getAvailableAssetsCount() {
         try {
             int count = 0;
             for (String[] rec : FileManager.readFile(ASSETS_FILE)) {
-                if (rec.length >= 5 && "Available".equalsIgnoreCase(rec[4].trim())) count++;
+                if (rec.length >= 7 && "Available".equalsIgnoreCase(rec[5].trim())) count++;
             }
             return count;
         } catch (IOException e) { return 0; }
@@ -262,7 +261,9 @@ public class AdminHandler {
     private static final String SETTINGS_FILE   = FilePath.SETTINGS.get();
     private static final String BASE_FEE_ID     = "BASE_FEE";
 
-    // ASSETS
+    // ASSETS — ID, Type, Name/Number, Location, Department, Status, Capacity
+    private static final String[] ASSETS_HEADER = {"Asset ID", "Asset Type", "Name/Number", "Location", "Department", "Status", "Capacity"};
+
     public List<String[]> getAllAssets() {
         try { return FileManager.readFile(ASSETS_FILE); } catch (IOException e) { return new ArrayList<>(); }
     }
@@ -283,26 +284,61 @@ public class AdminHandler {
         return false;
     }
 
-    /** Adds the asset, or updates it if the ID already exists. */
-    public boolean saveAsset(String assetId, String name, String type, String category, String status) throws IOException {
-        boolean exists = recordExistsIn(ASSETS_FILE, assetId);
-        FileManager.updateData(exists, assetId, ASSETS_HEADER,
-                new String[]{assetId, nz(name), nz(type), nz(category), nz(status)}, ASSETS_FILE, null, null);
-        return true;
+    public String[] getAssetById(String assetId) throws IOException {
+        for (String[] a : FileManager.readFile(ASSETS_FILE)) {
+            if (a.length >= 7 && a[0].equalsIgnoreCase(assetId)) return a;
+        }
+        return null;
     }
 
-    public boolean setAssetStatus(String assetId, String status) throws IOException {
-        for (String[] rec : FileManager.readFile(ASSETS_FILE)) {
-            if (rec.length >= 5 && rec[0].equalsIgnoreCase(assetId)) {
-                rec[4] = status;
-                FileManager.updateData(true, assetId, ASSETS_HEADER, rec, ASSETS_FILE, null, null);
-                return true;
-            }
+    /** Checks a department NAME exists in department.txt (allocation target validation). */
+    public boolean departmentExists(String departmentName) throws IOException {
+        if (departmentName == null || departmentName.trim().isEmpty() || "-".equals(departmentName.trim())) return false;
+        for (String[] d : FileManager.readFile(FilePath.DEPARTMENT.get())) {
+            if (d.length >= 2 && d[1].equalsIgnoreCase(departmentName.trim())) return true;
         }
         return false;
     }
 
-    /** Permanently deletes an asset (complete CRUD). Frame displays the dialog. */
+    /**
+     * Creates or updates an asset (leader's spec).
+     * - Status "Allocated" requires a valid department NAME from department.txt (recorded in the
+     *   Department field = single source of truth for the allocation).
+     * - Status "Available"/"Maintenance" stores "-" in Department (released/unassigned).
+     * - Reallocation guard enforced here AND in the frame: an already-Allocated asset must be
+     *   Released before it can be allocated to another department.
+     * Returns false if the name is empty or the allocated department is invalid.
+     */
+    public boolean saveAsset(String assetId, String type, String nameNumber, String location,
+                             String department, String status, String capacity) throws IOException {
+        if (nameNumber == null || nameNumber.trim().isEmpty()) return false;
+
+        boolean isAllocated = "Allocated".equalsIgnoreCase(status);
+        if (isAllocated && !departmentExists(department)) return false;
+
+        String deptField = isAllocated ? nz(department) : "-";
+
+        boolean exists = recordExistsIn(ASSETS_FILE, assetId);
+        FileManager.updateData(exists, assetId, ASSETS_HEADER,
+                new String[]{nz(assetId), nz(type), nz(nameNumber), nz(location),
+                             deptField, isAllocated ? "Allocated" : nz(status), nz(capacity)},
+                ASSETS_FILE, null, null);
+        return true;
+    }
+
+    /** Releases an asset: Department → "-", Status → "Available". Can then be allocated elsewhere. */
+    public boolean releaseAsset(String assetId) throws IOException {
+        String[] asset = getAssetById(assetId);
+        if (asset == null) return false;
+        String[] updated = (asset.length >= 7)
+                ? asset.clone()
+                : new String[]{asset[0], asset[1], asset[2], asset[3], "-", asset[4], "-"};
+        updated[4] = "-";
+        updated[5] = "Available";
+        FileManager.updateData(true, assetId, ASSETS_HEADER, updated, ASSETS_FILE, null, null);
+        return true;
+    }
+    
     public boolean deleteAsset(String assetId) throws IOException {
         if (!recordExistsIn(ASSETS_FILE, assetId)) return false;
         FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, "Asset deleted.");

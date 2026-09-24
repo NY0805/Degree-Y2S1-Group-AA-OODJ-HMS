@@ -20,7 +20,7 @@ import javax.swing.*;
 import javax.swing.table.TableRowSorter;
 import javax.swing.table.DefaultTableModel;
 import util.FileManager;
-import handler.ProfileHandler;
+import handler.ProfilePicHandler;
 import util.TextFormatter;
 import java.io.File;
 import handler.FinanceHandler;
@@ -107,7 +107,7 @@ public class AdminFrame extends javax.swing.JFrame {
         // load saved profile photo so it persists across logins
         File savedPhoto = new File("src/images/profilePic/" + currentAdminId + ".jpg");
         if (savedPhoto.exists()) {
-            ProfileHandler.uploadProfilePic(savedPhoto.getPath(), PhotoLbl);
+            ProfilePicHandler.uploadProfilePic(savedPhoto.getPath(), PhotoLbl);
         }
     }
     
@@ -188,10 +188,14 @@ public class AdminFrame extends javax.swing.JFrame {
     // Fills the profile fields from the logged-in admin's loaded data.
     private void loadProfile() {
         AdminIdTF.setText(currentAdmin.getUserId());
-        AdminNameTF.setText(currentAdmin.getName());
+        s.setText(currentAdmin.getName());
         AdminEmailTF.setText(currentAdmin.getEmail());
         AdminPhoneTF.setText(currentAdmin.getPhoneNum());
         AdminAccessLevelTF.setText(currentAdmin.getAccessLevel());
+        lblAccStatus.setText(currentAdmin.getAccountStatus());
+        lblLastLogin.setText(currentAdmin.getLastLogin());
+        lblLastPwd.setText(currentAdmin.getLastPwdChange());
+        lblAccCreated.setText(currentAdmin.getAccountCreated());
     }
     
     /** Role-based access: Super Admin gets permanent deletes and invoice generation (financial
@@ -261,16 +265,24 @@ public class AdminFrame extends javax.swing.JFrame {
     
     // ===== ASSET MANAGEMENT =====
     private void loadAssetPage() {
-        AssetTypeCB.setModel(new DefaultComboBoxModel<>(new String[]{"Equipment", "Furniture", "Vehicle", "Consumable", "Other"}));
-        AssetCategoryCB.setModel(new DefaultComboBoxModel<>(new String[]{"Medical", "IT", "Office", "Ward", "Other"}));
+        AssetTypeCB.setModel(new DefaultComboBoxModel<>(new String[]{
+            "Consultation Room", "Inpatient Ward", "Laboratory", "X-Ray Room",
+            "Equipment", "Furniture", "Other"}));
+        // allocation target: department names from department.txt
+        try {
+            ArrayList<String> depts = new ArrayList<>();
+            depts.add("-"); // "-" = unallocated
+            for (String[] d : FileManager.readFile(FilePath.DEPARTMENT.get())) depts.add(d[1]);
+            AssetDeptCB.setModel(new DefaultComboBoxModel<>(depts.toArray(new String[0])));
+        } catch (IOException ex) {
+            System.err.println("Dept load failed: " + ex.getMessage());
+        }
         loadAssetTable();
     }
 
     private void loadAssetTable() {
-        AssetTypeCB.setModel(new DefaultComboBoxModel<>(new String[]{"Equipment", "Furniture", "Vehicle", "Consumable", "Other"}));
-        AssetCategoryCB.setModel(new DefaultComboBoxModel<>(new String[]{"Medical", "IT", "Office", "Ward", "Other"}));
         try {
-            new TableLoader(FilePath.ASSET.get(), AssetsTbl).loadDataToTable(null, 0, 1, 2, 3, 4);
+            new TableLoader(FilePath.ASSET.get(), AssetsTbl).loadDataToTable(null, 0, 1, 2, 3, 4, 5, 6);
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "Error loading assets: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -343,7 +355,6 @@ public class AdminFrame extends javax.swing.JFrame {
         lblUpcomingAppointment2 = new javax.swing.JLabel();
         RegisterNewUserBtn = new javax.swing.JButton();
         AssignDoctorToManagerBtn = new javax.swing.JButton();
-        TriggerEmergencySurgeBtn = new javax.swing.JButton();
         jPanel17 = new javax.swing.JPanel();
         ActiveDoctorsLbl1 = new javax.swing.JLabel();
         IncomeValueLbl = new javax.swing.JLabel();
@@ -421,17 +432,22 @@ public class AdminFrame extends javax.swing.JFrame {
         AssetIdTF = new javax.swing.JTextField();
         jLabel28 = new javax.swing.JLabel();
         jLabel29 = new javax.swing.JLabel();
-        AssetTypeCB = new javax.swing.JComboBox<>();
         AssetNameTF = new javax.swing.JTextField();
-        jLabel30 = new javax.swing.JLabel();
-        AssetStatusCB = new javax.swing.JComboBox<>();
-        jLabel31 = new javax.swing.JLabel();
-        AssetCategoryCB = new javax.swing.JComboBox<>();
+        jLabel33 = new javax.swing.JLabel();
+        AssetLocationTF = new javax.swing.JTextField();
+        jLabel34 = new javax.swing.JLabel();
+        AssetCapacityTF = new javax.swing.JTextField();
+        AssetTypeCB = new javax.swing.JComboBox<>();
         jButton11 = new javax.swing.JButton();
         ReleaseAssetBtn = new javax.swing.JButton();
         AssetClearFormBtn = new javax.swing.JButton();
         DeleteAssetBtn = new javax.swing.JButton();
-        AssetTriggerEmergencySurgeBtn = new javax.swing.JButton();
+        AssetStatusCB = new javax.swing.JComboBox<>();
+        jLabel31 = new javax.swing.JLabel();
+        jLabel35 = new javax.swing.JLabel();
+        AssetDeptCB = new javax.swing.JComboBox<>();
+        jLabelDeptCurrent = new javax.swing.JLabel();
+        AssetDeptCurrentTF = new javax.swing.JTextField();
         billingInsurance = new javax.swing.JPanel();
         dashboard4 = new javax.swing.JPanel();
         lblUpcomingAppointment5 = new javax.swing.JLabel();
@@ -473,30 +489,40 @@ public class AdminFrame extends javax.swing.JFrame {
         GenerateInvoiceBtn = new javax.swing.JButton();
         UpdateConsultationFeeBtn = new javax.swing.JButton();
         adminProfile = new javax.swing.JPanel();
-        dashboard5 = new javax.swing.JPanel();
-        lblWelcome5 = new javax.swing.JLabel();
-        jPanel14 = new javax.swing.JPanel();
-        lblWelcome6 = new javax.swing.JLabel();
-        AdminChangePasswordBtn = new javax.swing.JButton();
-        lblWelcome7 = new javax.swing.JLabel();
-        PhotoLbl = new javax.swing.JLabel();
-        UploadPhotoBtn = new javax.swing.JButton();
-        modify_shift_pane10 = new javax.swing.JPanel();
-        lb_working_hour6 = new javax.swing.JLabel();
-        jPanel15 = new javax.swing.JPanel();
-        jLabel37 = new javax.swing.JLabel();
-        AdminIdTF = new javax.swing.JTextField();
+        profile_scrollpane = new javax.swing.JScrollPane();
+        jPanel26 = new javax.swing.JPanel();
+        jPanel21 = new javax.swing.JPanel();
+        jLabel69 = new javax.swing.JLabel();
+        jLabel70 = new javax.swing.JLabel();
+        jLabel71 = new javax.swing.JLabel();
+        jLabel76 = new javax.swing.JLabel();
+        jLabel77 = new javax.swing.JLabel();
+        lb_profile_role = new javax.swing.JLabel();
+        lb_profile_last_login = new javax.swing.JLabel();
+        lb_profile_last_pwd_change = new javax.swing.JLabel();
+        lb_profile_acc_status = new javax.swing.JLabel();
+        lb_profile_acc_created = new javax.swing.JLabel();
+        jPanel28 = new javax.swing.JPanel();
+        jLabel80 = new javax.swing.JLabel();
+        AdminAccessLevelTF = new javax.swing.JLabel();
+        jLabel84 = new javax.swing.JLabel();
+        jScrollPane9 = new javax.swing.JScrollPane();
+        DepartmentTF = new javax.swing.JTextArea();
+        jLabel78 = new javax.swing.JLabel();
+        AdminIdTF = new javax.swing.JLabel();
+        jLabel79 = new javax.swing.JLabel();
         AdminNameTF = new javax.swing.JTextField();
-        jLabel38 = new javax.swing.JLabel();
-        jLabel39 = new javax.swing.JLabel();
+        jLabel88 = new javax.swing.JLabel();
         AdminEmailTF = new javax.swing.JTextField();
-        DepartmentTF = new javax.swing.JTextField();
-        jLabel40 = new javax.swing.JLabel();
-        jLabel41 = new javax.swing.JLabel();
+        jLabel86 = new javax.swing.JLabel();
         AdminPhoneTF = new javax.swing.JTextField();
-        AdminAccessLevelTF = new javax.swing.JTextField();
-        jLabel42 = new javax.swing.JLabel();
+        AdminChangePasswordBtn = new javax.swing.JButton();
         AdminUpdateProfileBtn = new javax.swing.JButton();
+        AdminCancelChangesBtn = new javax.swing.JButton();
+        UploadPhotoBtn = new javax.swing.JButton();
+        jLabel55 = new javax.swing.JLabel();
+        PhotoLbl = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
         labReports = new javax.swing.JPanel();
         dashboard6 = new javax.swing.JPanel();
         jPanel19 = new javax.swing.JPanel();
@@ -886,7 +912,7 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGap(6, 6, 6)
                         .addComponent(ActiveDoctorsValueLbl))
                     .addComponent(ActiveDoctorsLbl))
-                .addContainerGap(28, Short.MAX_VALUE))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -921,7 +947,6 @@ public class AdminFrame extends javax.swing.JFrame {
         ActivityLogTbl.setGridColor(new java.awt.Color(203, 203, 203));
         ActivityLogTbl.setRowHeight(25);
         ActivityLogTbl.setSelectionBackground(new java.awt.Color(195, 229, 221));
-        ActivityLogTbl.setSelectionForeground(new java.awt.Color(0, 0, 0));
         ActivityLogTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         ActivityLogTbl.getTableHeader().setReorderingAllowed(false);
         ActivityLogTbl.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -983,12 +1008,6 @@ public class AdminFrame extends javax.swing.JFrame {
         AssignDoctorToManagerBtn.setText("Assign Doctor to Manager");
         AssignDoctorToManagerBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AssignDoctorToManagerBtn.addActionListener(this::AssignDoctorToManagerBtnActionPerformed);
-
-        TriggerEmergencySurgeBtn.setBackground(new java.awt.Color(255, 153, 153));
-        TriggerEmergencySurgeBtn.setForeground(new java.awt.Color(0, 0, 0));
-        TriggerEmergencySurgeBtn.setText("Trigger Emergency Surge");
-        TriggerEmergencySurgeBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        TriggerEmergencySurgeBtn.addActionListener(this::TriggerEmergencySurgeBtnActionPerformed);
 
         jPanel17.setPreferredSize(new java.awt.Dimension(170, 85));
 
@@ -1064,34 +1083,31 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGap(31, 31, 31)
                 .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblUpcomingAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addGroup(dashboardLayout.createSequentialGroup()
-                                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jPanel18, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, dashboardLayout.createSequentialGroup()
-                                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jPanel17, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addComponent(lblWelcome1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(lblUpcomingAppointment1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(dashboardLayout.createSequentialGroup()
+                        .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(lblUpcomingAppointment2, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(ScrollActivityLog, javax.swing.GroupLayout.PREFERRED_SIZE, 731, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGroup(dashboardLayout.createSequentialGroup()
-                                    .addGap(562, 562, 562)
-                                    .addComponent(TriggerEmergencySurgeBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(jPanel18, javax.swing.GroupLayout.DEFAULT_SIZE, 173, Short.MAX_VALUE))
+                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, dashboardLayout.createSequentialGroup()
+                                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(jPanel17, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(lblWelcome1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 405, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblUpcomingAppointment1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
                         .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(RegisterNewUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 169, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(AssignDoctorToManagerBtn))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(AssignDoctorToManagerBtn)))
+                    .addGroup(dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(lblUpcomingAppointment2, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(ScrollActivityLog, javax.swing.GroupLayout.PREFERRED_SIZE, 731, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(36, 36, Short.MAX_VALUE))
         );
         dashboardLayout.setVerticalGroup(
             dashboardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1114,12 +1130,10 @@ public class AdminFrame extends javax.swing.JFrame {
                             .addGroup(dashboardLayout.createSequentialGroup()
                                 .addComponent(lblUpcomingAppointment2)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(TriggerEmergencySurgeBtn)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(AssignDoctorToManagerBtn)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(RegisterNewUserBtn)))
-                        .addGap(18, 18, 18)
+                                .addComponent(RegisterNewUserBtn)
+                                .addGap(35, 35, 35)))
                         .addComponent(lblUpcomingAppointment))
                     .addGroup(dashboardLayout.createSequentialGroup()
                         .addComponent(lblUpcomingAppointment1)
@@ -1129,7 +1143,7 @@ public class AdminFrame extends javax.swing.JFrame {
                             .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(ScrollActivityLog, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(70, Short.MAX_VALUE))
+                .addContainerGap(88, Short.MAX_VALUE))
         );
 
         card_layout_container.add(dashboard, "dashboard");
@@ -1152,7 +1166,6 @@ public class AdminFrame extends javax.swing.JFrame {
         UsersTbl.setGridColor(new java.awt.Color(203, 203, 203));
         UsersTbl.setRowHeight(25);
         UsersTbl.setSelectionBackground(new java.awt.Color(195, 229, 221));
-        UsersTbl.setSelectionForeground(new java.awt.Color(0, 0, 0));
         UsersTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         UsersTbl.getTableHeader().setReorderingAllowed(false);
         UsersTbl.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1200,15 +1213,12 @@ public class AdminFrame extends javax.swing.JFrame {
         modify_shift_pane4.setMinimumSize(new java.awt.Dimension(721, 233));
 
         jPanel6.setBackground(new java.awt.Color(202, 219, 231));
-        jPanel6.setForeground(new java.awt.Color(0, 0, 0));
 
-        jLabel18.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel18.setText("Full Name");
 
-        jLabel19.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel19.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel19.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel19.setText("Role");
 
@@ -1218,32 +1228,27 @@ public class AdminFrame extends javax.swing.JFrame {
 
         UserContactTF.addActionListener(this::UserContactTFActionPerformed);
 
-        jLabel20.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel20.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel20.setText("Email");
 
-        jLabel21.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel21.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel21.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel21.setText("Contact");
 
         UserPasswordTF.addActionListener(this::UserPasswordTFActionPerformed);
 
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel22.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel22.setText("Password");
 
-        jLabel23.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel23.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel23.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel23.setText("Status");
 
         UserStatusTF.addActionListener(this::UserStatusTFActionPerformed);
 
-        jLabel43.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel43.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel43.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel43.setText("IC Number");
 
@@ -1343,8 +1348,7 @@ public class AdminFrame extends javax.swing.JFrame {
         DeleteUserBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DeleteUserBtn.addActionListener(this::DeleteUserBtnActionPerformed);
 
-        jLabelQuals.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabelQuals.setForeground(new java.awt.Color(0, 0, 0));
+        jLabelQuals.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabelQuals.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabelQuals.setText("Qualifications");
 
@@ -1352,13 +1356,11 @@ public class AdminFrame extends javax.swing.JFrame {
 
         cmbDocDept.addActionListener(this::cmbDocDeptActionPerformed);
 
-        jLabelDept.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabelDept.setForeground(new java.awt.Color(0, 0, 0));
+        jLabelDept.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabelDept.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabelDept.setText("Department");
 
-        jLabelAccess.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabelAccess.setForeground(new java.awt.Color(0, 0, 0));
+        jLabelAccess.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabelAccess.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabelAccess.setText("Access Level");
 
@@ -1455,7 +1457,7 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGap(139, 139, 139)
                         .addComponent(AddNewUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(modify_shift_pane4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         dashboard2Layout.setVerticalGroup(
             dashboard2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1524,19 +1526,16 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jPanel8.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel9.setText("Assignment ID");
 
         AssignmentIdTF.setText("Asgn ID");
         AssignmentIdTF.addActionListener(this::AssignmentIdTFActionPerformed);
 
-        jLabel24.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel24.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel24.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel24.setText("Select Doctor");
 
-        jLabel25.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel25.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel25.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel25.setText("Select Manager");
 
         SelectManagerCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -1545,8 +1544,7 @@ public class AdminFrame extends javax.swing.JFrame {
         DoctorAssignmentDateTF.setText("Date");
         DoctorAssignmentDateTF.addActionListener(this::DoctorAssignmentDateTFActionPerformed);
 
-        jLabel26.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel26.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel26.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel26.setText("Date");
 
         SelectDoctorCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -1656,7 +1654,6 @@ public class AdminFrame extends javax.swing.JFrame {
         DoctorAssignmentTbl.setGridColor(new java.awt.Color(203, 203, 203));
         DoctorAssignmentTbl.setRowHeight(25);
         DoctorAssignmentTbl.setSelectionBackground(new java.awt.Color(195, 229, 221));
-        DoctorAssignmentTbl.setSelectionForeground(new java.awt.Color(0, 0, 0));
         DoctorAssignmentTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         DoctorAssignmentTbl.getTableHeader().setReorderingAllowed(false);
         DoctorAssignmentTbl.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1732,13 +1729,12 @@ public class AdminFrame extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Asset ID", "Asset Name", "Type", "Category", "Status"
+                "Asset ID", "Type", "Name", "Location", "Department", "Status", "Capacity"
             }
         ));
         AssetsTbl.setGridColor(new java.awt.Color(203, 203, 203));
         AssetsTbl.setRowHeight(25);
         AssetsTbl.setSelectionBackground(new java.awt.Color(195, 229, 221));
-        AssetsTbl.setSelectionForeground(new java.awt.Color(0, 0, 0));
         AssetsTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         AssetsTbl.getTableHeader().setReorderingAllowed(false);
         AssetsTbl.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1776,61 +1772,53 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jPanel10.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel27.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel27.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel27.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel27.setText("Asset ID");
 
         AssetIdTF.setText("Asgn ID");
         AssetIdTF.addActionListener(this::AssetIdTFActionPerformed);
 
-        jLabel28.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel28.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel28.setText("Asset Name");
+        jLabel28.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel28.setText("Name");
 
-        jLabel29.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel29.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel29.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel29.setText("Type");
+
+        AssetNameTF.addActionListener(this::AssetNameTFActionPerformed);
+
+        jLabel33.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel33.setText("Location");
+
+        AssetLocationTF.addActionListener(this::AssetLocationTFActionPerformed);
+
+        jLabel34.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel34.setText("Capacity");
+
+        AssetCapacityTF.addActionListener(this::AssetCapacityTFActionPerformed);
 
         AssetTypeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         AssetTypeCB.addActionListener(this::AssetTypeCBActionPerformed);
-
-        AssetNameTF.setText("Name");
-        AssetNameTF.addActionListener(this::AssetNameTFActionPerformed);
-
-        jLabel30.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel30.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel30.setText("Category");
-
-        AssetStatusCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Available", "Allocated", "Maintenance" }));
-        AssetStatusCB.addActionListener(this::AssetStatusCBActionPerformed);
-
-        jLabel31.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel31.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel31.setText("Status");
-
-        AssetCategoryCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-        AssetCategoryCB.addActionListener(this::AssetCategoryCBActionPerformed);
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
         jPanel10Layout.setHorizontalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel10Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
+                .addGap(32, 32, 32)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel30)
+                    .addComponent(jLabel34)
+                    .addComponent(jLabel33)
                     .addComponent(jLabel27)
                     .addComponent(jLabel28)
-                    .addComponent(jLabel29)
-                    .addComponent(jLabel31))
+                    .addComponent(jLabel29))
                 .addGap(50, 50, 50)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(AssetIdTF)
-                    .addComponent(AssetTypeCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(AssetNameTF)
-                    .addComponent(AssetStatusCB, 0, 218, Short.MAX_VALUE)
-                    .addComponent(AssetCategoryCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(48, Short.MAX_VALUE))
+                    .addComponent(AssetIdTF)
+                    .addComponent(AssetLocationTF)
+                    .addComponent(AssetTypeCB, 0, 205, Short.MAX_VALUE)
+                    .addComponent(AssetCapacityTF))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1849,13 +1837,13 @@ public class AdminFrame extends javax.swing.JFrame {
                     .addComponent(AssetTypeCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel30)
-                    .addComponent(AssetCategoryCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel33)
+                    .addComponent(AssetLocationTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel31)
-                    .addComponent(AssetStatusCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(23, Short.MAX_VALUE))
+                    .addComponent(jLabel34)
+                    .addComponent(AssetCapacityTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         jButton11.setText("Allocate Asset");
@@ -1874,6 +1862,24 @@ public class AdminFrame extends javax.swing.JFrame {
         DeleteAssetBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         DeleteAssetBtn.addActionListener(this::DeleteAssetBtnActionPerformed);
 
+        AssetStatusCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Available", "Allocated", "Maintenance" }));
+        AssetStatusCB.addActionListener(this::AssetStatusCBActionPerformed);
+
+        jLabel31.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel31.setText("Status");
+
+        jLabel35.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel35.setText("Department");
+
+        AssetDeptCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        AssetDeptCB.addActionListener(this::AssetDeptCBActionPerformed);
+
+        jLabelDeptCurrent.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabelDeptCurrent.setText("Current Dept.");
+
+        AssetDeptCurrentTF.setEditable(false);
+        AssetDeptCurrentTF.addActionListener(this::AssetDeptCurrentTFActionPerformed);
+
         javax.swing.GroupLayout modify_shift_pane6Layout = new javax.swing.GroupLayout(modify_shift_pane6);
         modify_shift_pane6.setLayout(modify_shift_pane6Layout);
         modify_shift_pane6Layout.setHorizontalGroup(
@@ -1881,39 +1887,61 @@ public class AdminFrame extends javax.swing.JFrame {
             .addGroup(modify_shift_pane6Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButton11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(ReleaseAssetBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(AssetClearFormBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(DeleteAssetBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(14, 14, 14))
+                    .addGroup(modify_shift_pane6Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jButton11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(ReleaseAssetBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(AssetClearFormBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(DeleteAssetBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(modify_shift_pane6Layout.createSequentialGroup()
+                        .addGap(28, 28, 28)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel35)
+                            .addComponent(jLabel31)
+                            .addComponent(jLabelDeptCurrent))
+                        .addGap(30, 30, 30)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(AssetStatusCB, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(AssetDeptCurrentTF)
+                            .addGroup(modify_shift_pane6Layout.createSequentialGroup()
+                                .addComponent(AssetDeptCB, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addGap(27, 27, 27))
         );
         modify_shift_pane6Layout.setVerticalGroup(
             modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(modify_shift_pane6Layout.createSequentialGroup()
-                .addGap(6, 6, 6)
-                .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(modify_shift_pane6Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(modify_shift_pane6Layout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel35)
+                            .addComponent(AssetDeptCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabelDeptCurrent)
+                            .addComponent(AssetDeptCurrentTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel31)
+                            .addComponent(AssetStatusCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jButton11)
+                            .addComponent(DeleteAssetBtn))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(ReleaseAssetBtn)
+                            .addComponent(AssetClearFormBtn))))
                 .addContainerGap(16, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, modify_shift_pane6Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton11)
-                    .addComponent(DeleteAssetBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(modify_shift_pane6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ReleaseAssetBtn)
-                    .addComponent(AssetClearFormBtn))
-                .addGap(31, 31, 31))
         );
-
-        AssetTriggerEmergencySurgeBtn.setBackground(new java.awt.Color(255, 153, 153));
-        AssetTriggerEmergencySurgeBtn.setForeground(new java.awt.Color(0, 0, 0));
-        AssetTriggerEmergencySurgeBtn.setText("Trigger Emergency Surge");
-        AssetTriggerEmergencySurgeBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        AssetTriggerEmergencySurgeBtn.addActionListener(this::AssetTriggerEmergencySurgeBtnActionPerformed);
 
         javax.swing.GroupLayout dashboard3Layout = new javax.swing.GroupLayout(dashboard3);
         dashboard3.setLayout(dashboard3Layout);
@@ -1922,12 +1950,10 @@ public class AdminFrame extends javax.swing.JFrame {
             .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(dashboard3Layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addGroup(dashboard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(AssetTriggerEmergencySurgeBtn)
-                    .addGroup(dashboard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(modify_shift_pane6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblUpcomingAppointment4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 725, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGroup(dashboard3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(modify_shift_pane6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblUpcomingAppointment4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 725, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         dashboard3Layout.setVerticalGroup(
@@ -1940,9 +1966,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(modify_shift_pane6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(AssetTriggerEmergencySurgeBtn)
-                .addGap(122, 122, 122))
+                .addGap(157, 157, 157))
         );
 
         javax.swing.GroupLayout assetManagementLayout = new javax.swing.GroupLayout(assetManagement);
@@ -1952,13 +1976,13 @@ public class AdminFrame extends javax.swing.JFrame {
             .addGap(0, 800, Short.MAX_VALUE)
             .addGroup(assetManagementLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(assetManagementLayout.createSequentialGroup()
-                    .addGap(0, 1, Short.MAX_VALUE)
+                    .addGap(0, 0, Short.MAX_VALUE)
                     .addComponent(dashboard3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 2, Short.MAX_VALUE)))
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         assetManagementLayout.setVerticalGroup(
             assetManagementLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 686, Short.MAX_VALUE)
+            .addGap(0, 688, Short.MAX_VALUE)
             .addGroup(assetManagementLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(assetManagementLayout.createSequentialGroup()
                     .addGap(0, 0, Short.MAX_VALUE)
@@ -1987,7 +2011,6 @@ public class AdminFrame extends javax.swing.JFrame {
         InsuranceProvidersTbl.setGridColor(new java.awt.Color(203, 203, 203));
         InsuranceProvidersTbl.setRowHeight(25);
         InsuranceProvidersTbl.setSelectionBackground(new java.awt.Color(195, 229, 221));
-        InsuranceProvidersTbl.setSelectionForeground(new java.awt.Color(0, 0, 0));
         InsuranceProvidersTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         InsuranceProvidersTbl.getTableHeader().setReorderingAllowed(false);
         InsuranceProvidersTbl.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2038,7 +2061,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel32)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(ConsultationFeeTF, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
         jPanel12Layout.setVerticalGroup(
             jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2063,23 +2086,19 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jPanel24.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel75.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel75.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel75.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel75.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel75.setText("Provider ID:");
 
-        jLabel72.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel72.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel72.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel72.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel72.setText("Provider Name:");
 
-        jLabel73.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel73.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel73.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel73.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel73.setText("Contact:");
 
-        jLabel74.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel74.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel74.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel74.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel74.setText("Coverage Type:");
 
@@ -2194,20 +2213,17 @@ public class AdminFrame extends javax.swing.JFrame {
 
         jPanel13.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel44.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel44.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel44.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel44.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel44.setText("Finance Type:");
 
-        jLabel45.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel45.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel45.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel45.setText("Finance Desc:");
 
         FinanceAmountTF.addActionListener(this::FinanceAmountTFActionPerformed);
 
-        jLabel46.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel46.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel46.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel46.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel46.setText("Amount:");
 
@@ -2216,8 +2232,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         FinanceDescTF.addActionListener(this::FinanceDescTFActionPerformed);
 
-        jLabel47.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel47.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel47.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel47.setText("Category:");
 
@@ -2382,260 +2397,314 @@ public class AdminFrame extends javax.swing.JFrame {
 
         adminProfile.setBackground(new java.awt.Color(202, 219, 231));
 
-        dashboard5.setBackground(new java.awt.Color(202, 219, 231));
+        profile_scrollpane.setBorder(null);
+        profile_scrollpane.setHorizontalScrollBar(null);
 
-        lblWelcome5.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblWelcome5.setForeground(new java.awt.Color(13, 59, 102));
-        lblWelcome5.setText("Security Settings");
+        jPanel26.setBackground(new java.awt.Color(202, 219, 231));
 
-        lblWelcome6.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblWelcome6.setForeground(new java.awt.Color(13, 59, 102));
-        lblWelcome6.setText("Admin Profile Settings");
+        jPanel21.setBackground(new java.awt.Color(202, 219, 231));
+        jPanel21.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Account Information ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
+        jPanel21.setForeground(new java.awt.Color(31, 78, 121));
+        jPanel21.setPreferredSize(new java.awt.Dimension(353, 242));
 
-        javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
-        jPanel14.setLayout(jPanel14Layout);
-        jPanel14Layout.setHorizontalGroup(
-            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel14Layout.createSequentialGroup()
-                .addGap(28, 28, 28)
-                .addComponent(lblWelcome6)
+        jLabel69.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel69.setText("Account Status:");
+
+        jLabel70.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel70.setText("Role:");
+
+        jLabel71.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel71.setText("Last Login:");
+
+        jLabel76.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel76.setText("Account Created:");
+
+        jLabel77.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel77.setText("Last Password Change:");
+
+        lb_profile_role.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        lb_profile_last_login.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        lb_profile_last_pwd_change.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        lb_profile_acc_status.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        lb_profile_acc_created.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        javax.swing.GroupLayout jPanel21Layout = new javax.swing.GroupLayout(jPanel21);
+        jPanel21.setLayout(jPanel21Layout);
+        jPanel21Layout.setHorizontalGroup(
+            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel21Layout.createSequentialGroup()
+                .addGap(11, 11, 11)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel70, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel69, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel71, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel76, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel77, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lb_profile_acc_status, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lb_profile_last_login, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lb_profile_last_pwd_change, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lb_profile_acc_created, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lb_profile_role, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(31, Short.MAX_VALUE))
+        );
+        jPanel21Layout.setVerticalGroup(
+            jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel21Layout.createSequentialGroup()
+                .addContainerGap(18, Short.MAX_VALUE)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel70, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lb_profile_role, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel69, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lb_profile_acc_status, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lb_profile_last_login, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel71, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel77, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lb_profile_last_pwd_change, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel21Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lb_profile_acc_created, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel76, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(21, 21, 21))
+        );
+
+        jPanel28.setBackground(new java.awt.Color(202, 219, 231));
+        jPanel28.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), " Professional Information ", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
+        jPanel28.setForeground(new java.awt.Color(31, 78, 121));
+
+        jLabel80.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel80.setText("Access Level:");
+
+        AdminAccessLevelTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        jLabel84.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel84.setText("Department:");
+
+        jScrollPane9.setBorder(null);
+
+        DepartmentTF.setBackground(new java.awt.Color(228, 238, 245));
+        DepartmentTF.setColumns(20);
+        DepartmentTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        DepartmentTF.setLineWrap(true);
+        DepartmentTF.setRows(1);
+        DepartmentTF.setWrapStyleWord(true);
+        DepartmentTF.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 5, 3, 5));
+        DepartmentTF.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        jScrollPane9.setViewportView(DepartmentTF);
+
+        jLabel78.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel78.setText("Employee ID:");
+
+        AdminIdTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        jLabel79.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel79.setText("Full Name:");
+
+        AdminNameTF.setBackground(new java.awt.Color(228, 238, 245));
+        AdminNameTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        AdminNameTF.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
+
+        jLabel88.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel88.setText("Email:");
+
+        AdminEmailTF.setBackground(new java.awt.Color(228, 238, 245));
+        AdminEmailTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        AdminEmailTF.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
+
+        jLabel86.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel86.setText("Phone Number:");
+
+        AdminPhoneTF.setBackground(new java.awt.Color(228, 238, 245));
+        AdminPhoneTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        AdminPhoneTF.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 7, 3, 7));
+
+        javax.swing.GroupLayout jPanel28Layout = new javax.swing.GroupLayout(jPanel28);
+        jPanel28.setLayout(jPanel28Layout);
+        jPanel28Layout.setHorizontalGroup(
+            jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel28Layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(jPanel28Layout.createSequentialGroup()
+                        .addComponent(jLabel80, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(AdminAccessLevelTF, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel28Layout.createSequentialGroup()
+                        .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel28Layout.createSequentialGroup()
+                                .addComponent(jLabel84, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel28Layout.createSequentialGroup()
+                                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel79, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel78, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel88, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel86, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(86, 86, 86)))
+                        .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane9, javax.swing.GroupLayout.DEFAULT_SIZE, 465, Short.MAX_VALUE)
+                            .addComponent(AdminNameTF, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(AdminIdTF, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(AdminEmailTF)
+                            .addComponent(AdminPhoneTF))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel14Layout.setVerticalGroup(
-            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel14Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblWelcome6, javax.swing.GroupLayout.DEFAULT_SIZE, 48, Short.MAX_VALUE)
-                .addContainerGap())
+        jPanel28Layout.setVerticalGroup(
+            jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel28Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel78, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(AdminIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel79, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(AdminNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel88, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(AdminEmailTF, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel86, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(AdminPhoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, Short.MAX_VALUE)
+                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel84)
+                    .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel80)
+                    .addComponent(AdminAccessLevelTF, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(60, 60, 60))
         );
 
+        AdminChangePasswordBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         AdminChangePasswordBtn.setText("Change Password");
+        AdminChangePasswordBtn.setBorderPainted(false);
         AdminChangePasswordBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        AdminChangePasswordBtn.setFocusPainted(false);
+        AdminChangePasswordBtn.setPreferredSize(new java.awt.Dimension(130, 31));
         AdminChangePasswordBtn.addActionListener(this::AdminChangePasswordBtnActionPerformed);
 
-        lblWelcome7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblWelcome7.setForeground(new java.awt.Color(13, 59, 102));
-        lblWelcome7.setText("Admin Profile Details");
-
-        PhotoLbl.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        PhotoLbl.setForeground(new java.awt.Color(13, 59, 102));
-        PhotoLbl.setMaximumSize(new java.awt.Dimension(133, 133));
-        PhotoLbl.setMinimumSize(new java.awt.Dimension(133, 133));
-        PhotoLbl.setPreferredSize(new java.awt.Dimension(133, 133));
-
-        UploadPhotoBtn.setText("Upload Photo");
-        UploadPhotoBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        UploadPhotoBtn.addActionListener(this::UploadPhotoBtnActionPerformed);
-
-        modify_shift_pane10.setBackground(new java.awt.Color(202, 219, 231));
-        modify_shift_pane10.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 102, 153), 2, true), "Update Profile", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(13, 59, 102))); // NOI18N
-        modify_shift_pane10.setForeground(new java.awt.Color(31, 78, 121));
-        modify_shift_pane10.setMinimumSize(new java.awt.Dimension(721, 233));
-
-        lb_working_hour6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-
-        jPanel15.setBackground(new java.awt.Color(202, 219, 231));
-
-        jLabel37.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel37.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel37.setText("Admin ID:");
-
-        AdminIdTF.setText("ID");
-        AdminIdTF.addActionListener(this::AdminIdTFActionPerformed);
-
-        AdminNameTF.setText("Name");
-        AdminNameTF.addActionListener(this::AdminNameTFActionPerformed);
-
-        jLabel38.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel38.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel38.setText("Full Name:");
-
-        jLabel39.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel39.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel39.setText("Email:");
-
-        AdminEmailTF.setText("-");
-        AdminEmailTF.addActionListener(this::AdminEmailTFActionPerformed);
-
-        DepartmentTF.setText("-");
-        DepartmentTF.addActionListener(this::DepartmentTFActionPerformed);
-
-        jLabel40.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel40.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel40.setText("Phone:");
-
-        jLabel41.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel41.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel41.setText("Department:");
-
-        AdminPhoneTF.setText("-");
-        AdminPhoneTF.addActionListener(this::AdminPhoneTFActionPerformed);
-
-        AdminAccessLevelTF.setText("Super Admin");
-        AdminAccessLevelTF.addActionListener(this::AdminAccessLevelTFActionPerformed);
-
-        jLabel42.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel42.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel42.setText("Access Level:");
-
-        javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
-        jPanel15.setLayout(jPanel15Layout);
-        jPanel15Layout.setHorizontalGroup(
-            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel15Layout.createSequentialGroup()
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel15Layout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel15Layout.createSequentialGroup()
-                                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel37)
-                                    .addComponent(jLabel38)
-                                    .addComponent(jLabel39))
-                                .addGap(50, 50, 50)
-                                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(AdminIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(AdminPhoneTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(AdminEmailTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(AdminNameTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel15Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel42)
-                            .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jLabel40)
-                                .addComponent(jLabel41)))
-                        .addGap(50, 50, 50)
-                        .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(DepartmentTF, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(AdminAccessLevelTF, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(265, 265, 265))
-        );
-        jPanel15Layout.setVerticalGroup(
-            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel15Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel37)
-                    .addComponent(AdminIdTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(AdminNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel38))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(AdminEmailTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel39))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel40)
-                    .addComponent(AdminPhoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(DepartmentTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel41))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(AdminAccessLevelTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel42))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        AdminUpdateProfileBtn.setText("Update Profile Details");
+        AdminUpdateProfileBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        AdminUpdateProfileBtn.setText("Save Changes");
+        AdminUpdateProfileBtn.setBorderPainted(false);
         AdminUpdateProfileBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        AdminUpdateProfileBtn.setFocusPainted(false);
+        AdminUpdateProfileBtn.setPreferredSize(new java.awt.Dimension(130, 31));
         AdminUpdateProfileBtn.addActionListener(this::AdminUpdateProfileBtnActionPerformed);
 
-        javax.swing.GroupLayout modify_shift_pane10Layout = new javax.swing.GroupLayout(modify_shift_pane10);
-        modify_shift_pane10.setLayout(modify_shift_pane10Layout);
-        modify_shift_pane10Layout.setHorizontalGroup(
-            modify_shift_pane10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(modify_shift_pane10Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, 362, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, Short.MAX_VALUE)
-                .addGroup(modify_shift_pane10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lb_working_hour6, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(AdminUpdateProfileBtn))
-                .addContainerGap())
+        AdminCancelChangesBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        AdminCancelChangesBtn.setText("Cancel Changes");
+        AdminCancelChangesBtn.setBorderPainted(false);
+        AdminCancelChangesBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        AdminCancelChangesBtn.setFocusPainted(false);
+        AdminCancelChangesBtn.setPreferredSize(new java.awt.Dimension(130, 31));
+        AdminCancelChangesBtn.addActionListener(this::AdminCancelChangesBtnActionPerformed);
+
+        UploadPhotoBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        UploadPhotoBtn.setText("Upload Photo");
+        UploadPhotoBtn.setBorderPainted(false);
+        UploadPhotoBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        UploadPhotoBtn.setFocusPainted(false);
+        UploadPhotoBtn.setPreferredSize(new java.awt.Dimension(130, 31));
+        UploadPhotoBtn.addActionListener(this::UploadPhotoBtnActionPerformed);
+
+        jLabel55.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        jLabel55.setForeground(new java.awt.Color(31, 78, 121));
+        jLabel55.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel55.setText("Profile");
+
+        PhotoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/default_profile_pic.png"))); // NOI18N
+        PhotoLbl.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        PhotoLbl.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                PhotoLblMouseClicked(evt);
+            }
+        });
+
+        jSeparator1.setForeground(new java.awt.Color(170, 169, 169));
+
+        javax.swing.GroupLayout jPanel26Layout = new javax.swing.GroupLayout(jPanel26);
+        jPanel26.setLayout(jPanel26Layout);
+        jPanel26Layout.setHorizontalGroup(
+            jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel26Layout.createSequentialGroup()
+                .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel26Layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(jPanel28, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jPanel21, javax.swing.GroupLayout.PREFERRED_SIZE, 729, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel26Layout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addComponent(AdminChangePasswordBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(51, 51, 51)
+                                .addComponent(AdminUpdateProfileBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(50, 50, 50)
+                                .addComponent(AdminCancelChangesBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(53, 53, 53)
+                                .addComponent(UploadPhotoBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel26Layout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addComponent(jLabel55, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(206, 206, 206)
+                        .addComponent(PhotoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
-        modify_shift_pane10Layout.setVerticalGroup(
-            modify_shift_pane10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, modify_shift_pane10Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, modify_shift_pane10Layout.createSequentialGroup()
-                .addGap(6, 6, 6)
-                .addComponent(lb_working_hour6, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(AdminUpdateProfileBtn)
-                .addGap(26, 26, 26))
+        jPanel26Layout.setVerticalGroup(
+            jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel26Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel26Layout.createSequentialGroup()
+                        .addComponent(jLabel55)
+                        .addGap(135, 135, 135))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel26Layout.createSequentialGroup()
+                        .addComponent(PhotoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)))
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, Short.MAX_VALUE)
+                .addGroup(jPanel26Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(AdminChangePasswordBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(AdminUpdateProfileBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(AdminCancelChangesBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(UploadPhotoBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(22, 22, 22)
+                .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, 306, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jPanel21, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(52, 52, 52))
         );
 
-        javax.swing.GroupLayout dashboard5Layout = new javax.swing.GroupLayout(dashboard5);
-        dashboard5.setLayout(dashboard5Layout);
-        dashboard5Layout.setHorizontalGroup(
-            dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(dashboard5Layout.createSequentialGroup()
-                .addGap(35, 35, 35)
-                .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(PhotoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dashboard5Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(UploadPhotoBtn)
-                        .addGap(12, 12, 12)))
-                .addGap(26, 26, 26)
-                .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblWelcome5)
-                    .addComponent(lblWelcome7)
-                    .addGroup(dashboard5Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(AdminChangePasswordBtn)
-                            .addComponent(modify_shift_pane10, javax.swing.GroupLayout.PREFERRED_SIZE, 560, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(39, Short.MAX_VALUE))
-        );
-        dashboard5Layout.setVerticalGroup(
-            dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(dashboard5Layout.createSequentialGroup()
-                .addComponent(jPanel14, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(dashboard5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(dashboard5Layout.createSequentialGroup()
-                        .addComponent(PhotoLbl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(UploadPhotoBtn))
-                    .addGroup(dashboard5Layout.createSequentialGroup()
-                        .addComponent(lblWelcome7, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(modify_shift_pane10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addComponent(lblWelcome5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(AdminChangePasswordBtn)
-                .addContainerGap(112, Short.MAX_VALUE))
-        );
+        profile_scrollpane.setViewportView(jPanel26);
 
         javax.swing.GroupLayout adminProfileLayout = new javax.swing.GroupLayout(adminProfile);
         adminProfile.setLayout(adminProfileLayout);
         adminProfileLayout.setHorizontalGroup(
             adminProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 800, Short.MAX_VALUE)
-            .addGroup(adminProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(adminProfileLayout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(dashboard5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, adminProfileLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(profile_scrollpane, javax.swing.GroupLayout.DEFAULT_SIZE, 786, Short.MAX_VALUE)
+                .addContainerGap())
         );
         adminProfileLayout.setVerticalGroup(
             adminProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
-            .addGroup(adminProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(adminProfileLayout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(dashboard5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addComponent(profile_scrollpane, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
         );
 
         card_layout_container.add(adminProfile, "adminProfile");
@@ -2695,7 +2764,6 @@ public class AdminFrame extends javax.swing.JFrame {
         jPanel20.setBackground(new java.awt.Color(202, 219, 231));
 
         jLabel48.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel48.setForeground(new java.awt.Color(0, 0, 0));
         jLabel48.setText("Lab ID:");
 
         LabIdTF.addActionListener(this::LabIdTFActionPerformed);
@@ -2703,27 +2771,22 @@ public class AdminFrame extends javax.swing.JFrame {
         LabPatientTF.addActionListener(this::LabPatientTFActionPerformed);
 
         jLabel49.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel49.setForeground(new java.awt.Color(0, 0, 0));
         jLabel49.setText("Patient:");
 
         jLabel50.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel50.setForeground(new java.awt.Color(0, 0, 0));
         jLabel50.setText("Doctor:");
 
         LabDoctorTF.addActionListener(this::LabDoctorTFActionPerformed);
 
         jLabel51.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel51.setForeground(new java.awt.Color(0, 0, 0));
         jLabel51.setText("Report Type:");
 
         jLabel52.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel52.setForeground(new java.awt.Color(0, 0, 0));
         jLabel52.setText("Priority:");
 
         LabDateTF.addActionListener(this::LabDateTFActionPerformed);
 
         jLabel53.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel53.setForeground(new java.awt.Color(0, 0, 0));
         jLabel53.setText("Remark:");
 
         LabStatusCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Normal", "High", "Urgent" }));
@@ -2731,7 +2794,6 @@ public class AdminFrame extends javax.swing.JFrame {
         cmbLabStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pending", "Processing", "Completed" }));
 
         jLabel54.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel54.setForeground(new java.awt.Color(0, 0, 0));
         jLabel54.setText("Status:");
 
         LabRemarkTF.addActionListener(this::LabRemarkTFActionPerformed);
@@ -3256,10 +3318,6 @@ public class AdminFrame extends javax.swing.JFrame {
         loadAssignmentPage();
     }//GEN-LAST:event_AssignDoctorToManagerBtnActionPerformed
 
-    private void TriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TriggerEmergencySurgeBtnActionPerformed
-        JOptionPane.showMessageDialog(this, "Emergency Surge Alert triggered across system!", "Emergency Surge", JOptionPane.WARNING_MESSAGE);
-    }//GEN-LAST:event_TriggerEmergencySurgeBtnActionPerformed
-
     private void DoctorAssignmentTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentTblMouseClicked
         int viewRow = DoctorAssignmentTbl.getSelectedRow();
         if (viewRow == -1) {
@@ -3284,84 +3342,21 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_AssetStatusCBActionPerformed
 
     private void AssetsTblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AssetsTblMouseClicked
-        int row = AssetsTbl.getSelectedRow();
-        if (row != -1) {
-            AssetIdTF.setText(AssetsTbl.getValueAt(row, 0).toString());
-            AssetNameTF.setText(AssetsTbl.getValueAt(row, 1).toString());
-            AssetTypeCB.setSelectedItem(AssetsTbl.getValueAt(row, 2).toString());
-            AssetCategoryCB.setSelectedItem(AssetsTbl.getValueAt(row, 3).toString());
-            AssetStatusCB.setSelectedItem(AssetsTbl.getValueAt(row, 4).toString());
-        }
+        int viewRow = AssetsTbl.getSelectedRow();
+        if (viewRow == -1) return;
+        int row = AssetsTbl.convertRowIndexToModel(viewRow);
+        javax.swing.table.TableModel model = AssetsTbl.getModel();   // read via MODEL (sorter-safe)
+
+        AssetIdTF.setText(model.getValueAt(row, 0).toString());
+        AssetNameTF.setText(model.getValueAt(row, 2).toString());   // Name/Number
+        AssetTypeCB.setSelectedItem(model.getValueAt(row, 1).toString());
+        AssetLocationTF.setText(model.getValueAt(row, 3).toString());
+        AssetDeptCB.setSelectedItem(model.getValueAt(row, 4).toString());
+        AssetStatusCB.setSelectedItem(model.getValueAt(row, 5).toString());
+        AssetCapacityTF.setText(model.getValueAt(row, 6).toString());
+        AssetDeptCurrentTF.setText(model.getValueAt(row, 4).toString());
     }//GEN-LAST:event_AssetsTblMouseClicked
-
-    private void AdminIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminIdTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AdminIdTFActionPerformed
-
-    private void AdminNameTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminNameTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AdminNameTFActionPerformed
-
-    private void AdminEmailTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminEmailTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AdminEmailTFActionPerformed
-
-    private void AdminPhoneTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminPhoneTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AdminPhoneTFActionPerformed
-
-    private void DepartmentTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DepartmentTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_DepartmentTFActionPerformed
-
-    private void AdminAccessLevelTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminAccessLevelTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AdminAccessLevelTFActionPerformed
-
-    private void AdminChangePasswordBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminChangePasswordBtnActionPerformed
-        OldPasswordPF.setText("");   // clear any leftover text before showing
-        NewPasswordPF.setText("");
-        change_password_dialog.pack();
-        change_password_dialog.setLocationRelativeTo(adminProfile);
-        change_password_dialog.setVisible(true);
-    }//GEN-LAST:event_AdminChangePasswordBtnActionPerformed
     
-    private void AdminUpdateProfileBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminUpdateProfileBtnActionPerformed
-        String name = AdminNameTF.getText().trim();
-        String email = AdminEmailTF.getText().trim();
-        String phone = AdminPhoneTF.getText().trim();
-
-        if (!Validator.validateName(name, "Name") || !Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
-            return; // Validator shows its own error dialog
-        }
-
-        try {
-            ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
-            for (String[] user : users) {
-                if (user.length >= 13 && user[0].equals(currentAdminId)) {
-                    user[2] = name.toUpperCase();
-                    user[6] = email.trim();
-                    user[7] = TextFormatter.finalPhoneNum(phone);
-                    FileManager.updateData(true, currentAdminId, User.getUserHeader(), user, FilePath.USER.get(), null, null);
-                    break;
-                }
-            }
-            ArrayList<String[]> admins = FileManager.readFile(FilePath.ADMIN.get());
-            for (String[] admin : admins) {
-                if (admin.length >= 3 && admin[0].equals(currentAdminId)) {
-                    admin[1] = name.toUpperCase();
-                    FileManager.updateData(true, currentAdminId, Admin.getAdminHeader(), admin, FilePath.ADMIN.get(), "Profile updated successfully!", null);
-                    break;
-                }
-            }
-            // re-load the in-memory object from file so it matches what we just saved
-            currentAdmin = (Admin) LoginHandler.getUserData(currentAdminId);
-            loadProfile();
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_AdminUpdateProfileBtnActionPerformed
-
     private void AssetIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetIdTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_AssetIdTFActionPerformed
@@ -3374,24 +3369,52 @@ public class AdminFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_AssetTypeCBActionPerformed
 
-    private void AssetCategoryCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetCategoryCBActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AssetCategoryCBActionPerformed
-
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         String name = AssetNameTF.getText().trim();
+        String type = AssetTypeCB.getSelectedItem().toString();
+        String location = AssetLocationTF.getText().trim();
+        String capacity = AssetCapacityTF.getText().trim();
+        String status = AssetStatusCB.getSelectedItem().toString();
+        String department = AssetDeptCB.getSelectedItem() == null ? "-" : AssetDeptCB.getSelectedItem().toString();
+
         if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Asset Name is required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Name/Number is required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        if (location.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Location is required (e.g. Block A, Level 1).", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        if (capacity.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Capacity is required (e.g. 2).", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
         try {
             String assetId = AssetIdTF.getText().trim();
-            if (assetId.isEmpty()) assetId = adminHandler.generateAssetId(); // leader rule: ID generated in save
-            adminHandler.saveAsset(assetId, name,
-                    AssetTypeCB.getSelectedItem().toString(),
-                    AssetCategoryCB.getSelectedItem().toString(),
-                    AssetStatusCB.getSelectedItem().toString());
-            JOptionPane.showMessageDialog(this, "Asset saved as " + assetId + "!");
+            boolean isEdit = !assetId.isEmpty();
+
+            // reallocation guard: an already-Allocated asset must be Released before moving
+            String[] existing = isEdit ? adminHandler.getAssetById(assetId) : null;
+            if (existing != null && existing.length >= 7
+                    && "Allocated".equalsIgnoreCase(existing[5])
+                    && !"Allocated".equalsIgnoreCase(status)) {
+                JOptionPane.showMessageDialog(this,
+                        assetId + " is currently Allocated to " + existing[4]
+                        + ".\nRelease it first before changing allocation.",
+                        "Reallocate Not Allowed", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            String finalId = isEdit ? assetId : adminHandler.generateAssetId(); // leader rule: ID generated on save
+            boolean ok = adminHandler.saveAsset(finalId, type, name, location, department, status, capacity);
+            if (!ok) {
+                JOptionPane.showMessageDialog(this,
+                        "Allocated assets must have a valid Department (from department.txt).",
+                        "Validation Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            JOptionPane.showMessageDialog(this, "Asset saved as " + finalId + "!");
             AssetClearFormBtnActionPerformed(evt);
             loadAssetTable();
             refreshDashboardMetrics();
@@ -3409,7 +3432,7 @@ public class AdminFrame extends javax.swing.JFrame {
         int confirm = JOptionPane.showConfirmDialog(this, "Release asset " + id + " (status -> Available)?", "Confirm", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
-            if (adminHandler.setAssetStatus(id, "Available")) {
+            if (adminHandler.releaseAsset(id)) {
                 JOptionPane.showMessageDialog(this, "Asset released.");
                 AssetClearFormBtnActionPerformed(evt);
                 loadAssetTable();
@@ -3422,17 +3445,13 @@ public class AdminFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_ReleaseAssetBtnActionPerformed
 
-    private void AssetTriggerEmergencySurgeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetTriggerEmergencySurgeBtnActionPerformed
-        JOptionPane.showMessageDialog(this,
-            "Emergency Surge Alert triggered across system!",
-            "Emergency Surge", JOptionPane.WARNING_MESSAGE);
-    }//GEN-LAST:event_AssetTriggerEmergencySurgeBtnActionPerformed
-
     private void AssetClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetClearFormBtnActionPerformed
         AssetIdTF.setText("");
         AssetNameTF.setText("");
+        AssetLocationTF.setText("");
+        AssetCapacityTF.setText("");
         if (AssetTypeCB.getItemCount() > 0) AssetTypeCB.setSelectedIndex(0);
-        if (AssetCategoryCB.getItemCount() > 0) AssetCategoryCB.setSelectedIndex(0);
+        if (AssetDeptCB.getItemCount() > 0) AssetDeptCB.setSelectedIndex(0);
         if (AssetStatusCB.getItemCount() > 0) AssetStatusCB.setSelectedIndex(0);
     }//GEN-LAST:event_AssetClearFormBtnActionPerformed
 
@@ -3480,19 +3499,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private void RoleFilterTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RoleFilterTxtActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_RoleFilterTxtActionPerformed
-
-    private void UploadPhotoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UploadPhotoBtnActionPerformed
-        JFileChooser chooser = new JFileChooser();
-        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
-        try {
-            File dest = new File("src/images/profilePic/" + currentAdminId + ".jpg");
-            java.nio.file.Files.copy(chooser.getSelectedFile().toPath(), dest.toPath(),
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            ProfileHandler.uploadProfilePic(dest.getPath(), PhotoLbl);
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Could not save image.", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_UploadPhotoBtnActionPerformed
 
     private void SaveChangePwdBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SaveChangePwdBtnActionPerformed
         String oldPassword = new String(OldPasswordPF.getPassword());
@@ -3945,6 +3951,90 @@ public class AdminFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbAccessLevelActionPerformed
 
+    private void AssetLocationTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetLocationTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AssetLocationTFActionPerformed
+
+    private void AssetCapacityTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetCapacityTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AssetCapacityTFActionPerformed
+
+    private void AssetDeptCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetDeptCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AssetDeptCBActionPerformed
+
+    private void AssetDeptCurrentTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetDeptCurrentTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AssetDeptCurrentTFActionPerformed
+
+    private void AdminChangePasswordBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminChangePasswordBtnActionPerformed
+        setProfileEditMode(true);
+    }//GEN-LAST:event_AdminChangePasswordBtnActionPerformed
+
+    private void AdminUpdateProfileBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminUpdateProfileBtnActionPerformed
+        String name = AdminNameTF.getText();
+        String email = AdminEmailTF.getText();
+        String phoneNum = AdminPhoneTF.getText();
+        String biography = DepartmentTF.getText();
+
+        try{
+            boolean validInput = MedicalManager.updateProfile(currentManagerId, name, email, phoneNum, biography);
+            if (validInput == false) {
+                setProfileEditMode(true);
+                return;
+            }
+            displayProfile();
+
+        }catch(IOException e){
+            System.out.println("Error: " + e.getMessage());
+        }
+        setProfileEditMode(false);
+    }//GEN-LAST:event_AdminUpdateProfileBtnActionPerformed
+
+    private void AdminCancelChangesBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AdminCancelChangesBtnActionPerformed
+        setProfileEditMode(false);
+        try {
+            displayProfile();
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }//GEN-LAST:event_AdminCancelChangesBtnActionPerformed
+
+    private void UploadPhotoBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UploadPhotoBtnActionPerformed
+        change_password_dialog.pack();
+        change_password_dialog.setLocationRelativeTo(profile);
+        showDialogWithOverlay(null, change_password_dialog);
+    }//GEN-LAST:event_UploadPhotoBtnActionPerformed
+
+    private void PhotoLblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PhotoLblMouseClicked
+        JFileChooser fileChooser = new JFileChooser();
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
+        fileChooser.setFileFilter(filter);
+
+        int result = fileChooser.showOpenDialog(profile);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            try {
+                File profileFolder = new File("src/images/profilePic");
+                if (!profileFolder.exists()) {
+                    profileFolder.mkdir();
+                }
+
+                String filename = selectedFile.getName();
+                String extension = filename.substring(filename.lastIndexOf("."));
+                File destination = new File(profileFolder, currentManagerId + extension);
+                Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+                ProfilePicHandler profileHandler = new ProfilePicHandler();
+                profileHandler.uploadProfilePic(destination.getAbsolutePath(), PhotoLbl);
+                JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
+            } catch (Exception ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        }
+    }//GEN-LAST:event_PhotoLblMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -3988,20 +4078,23 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JButton AddNewUserBtn;
     private javax.swing.JButton AddProviderBtn;
     private javax.swing.JButton AddUserBtn;
-    private javax.swing.JTextField AdminAccessLevelTF;
+    private javax.swing.JLabel AdminAccessLevelTF;
+    private javax.swing.JButton AdminCancelChangesBtn;
     private javax.swing.JButton AdminChangePasswordBtn;
     private javax.swing.JTextField AdminEmailTF;
-    private javax.swing.JTextField AdminIdTF;
+    private javax.swing.JLabel AdminIdTF;
     private javax.swing.JTextField AdminNameTF;
     private javax.swing.JTextField AdminPhoneTF;
     private javax.swing.JButton AdminUpdateProfileBtn;
-    private javax.swing.JComboBox<String> AssetCategoryCB;
+    private javax.swing.JTextField AssetCapacityTF;
     private javax.swing.JButton AssetClearFormBtn;
+    private javax.swing.JComboBox<String> AssetDeptCB;
+    private javax.swing.JTextField AssetDeptCurrentTF;
     private javax.swing.JTextField AssetIdTF;
+    private javax.swing.JTextField AssetLocationTF;
     private javax.swing.JLabel AssetManagementNav;
     private javax.swing.JTextField AssetNameTF;
     private javax.swing.JComboBox<String> AssetStatusCB;
-    private javax.swing.JButton AssetTriggerEmergencySurgeBtn;
     private javax.swing.JComboBox<String> AssetTypeCB;
     private javax.swing.JTable AssetsTbl;
     private javax.swing.JButton AssignDoctorBtn;
@@ -4019,7 +4112,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JButton DeactivateBtn;
     private javax.swing.JButton DeleteAssetBtn;
     private javax.swing.JButton DeleteUserBtn;
-    private javax.swing.JTextField DepartmentTF;
+    private javax.swing.JTextArea DepartmentTF;
     private javax.swing.JButton DoctorAssignmentClearFormBtn;
     private javax.swing.JTextField DoctorAssignmentDateTF;
     private javax.swing.JLabel DoctorAssignmentNav;
@@ -4067,7 +4160,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> SelectManagerCB;
     private javax.swing.JLabel TotalUsersLbl;
     private javax.swing.JLabel TotalUsersValueLbl;
-    private javax.swing.JButton TriggerEmergencySurgeBtn;
     private javax.swing.JButton UnassignBtn;
     private javax.swing.JButton UpdateConsultationFeeBtn;
     private javax.swing.JButton UpdateProviderBtn;
@@ -4093,7 +4185,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JPanel dashboard2;
     private javax.swing.JPanel dashboard3;
     private javax.swing.JPanel dashboard4;
-    private javax.swing.JPanel dashboard5;
     private javax.swing.JPanel dashboard6;
     private javax.swing.JPanel doctorAssignment;
     private javax.swing.JButton jButton11;
@@ -4110,15 +4201,11 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel37;
-    private javax.swing.JLabel jLabel38;
-    private javax.swing.JLabel jLabel39;
-    private javax.swing.JLabel jLabel40;
-    private javax.swing.JLabel jLabel41;
-    private javax.swing.JLabel jLabel42;
+    private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel34;
+    private javax.swing.JLabel jLabel35;
     private javax.swing.JLabel jLabel43;
     private javax.swing.JLabel jLabel44;
     private javax.swing.JLabel jLabel45;
@@ -4131,28 +4218,42 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel52;
     private javax.swing.JLabel jLabel53;
     private javax.swing.JLabel jLabel54;
+    private javax.swing.JLabel jLabel55;
+    private javax.swing.JLabel jLabel69;
+    private javax.swing.JLabel jLabel70;
+    private javax.swing.JLabel jLabel71;
     private javax.swing.JLabel jLabel72;
     private javax.swing.JLabel jLabel73;
     private javax.swing.JLabel jLabel74;
     private javax.swing.JLabel jLabel75;
+    private javax.swing.JLabel jLabel76;
+    private javax.swing.JLabel jLabel77;
+    private javax.swing.JLabel jLabel78;
+    private javax.swing.JLabel jLabel79;
+    private javax.swing.JLabel jLabel80;
+    private javax.swing.JLabel jLabel84;
+    private javax.swing.JLabel jLabel86;
+    private javax.swing.JLabel jLabel88;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JLabel jLabelAccess;
     private javax.swing.JLabel jLabelDept;
+    private javax.swing.JLabel jLabelDeptCurrent;
     private javax.swing.JLabel jLabelQuals;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
-    private javax.swing.JPanel jPanel14;
-    private javax.swing.JPanel jPanel15;
     private javax.swing.JPanel jPanel16;
     private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel20;
+    private javax.swing.JPanel jPanel21;
     private javax.swing.JPanel jPanel24;
+    private javax.swing.JPanel jPanel26;
+    private javax.swing.JPanel jPanel28;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
@@ -4165,15 +4266,21 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
+    private javax.swing.JScrollPane jScrollPane9;
+    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JPanel labReports;
     private javax.swing.JLabel lb_HMS;
     private javax.swing.JLabel lb_logout2;
+    private javax.swing.JLabel lb_profile_acc_created;
+    private javax.swing.JLabel lb_profile_acc_status;
+    private javax.swing.JLabel lb_profile_last_login;
+    private javax.swing.JLabel lb_profile_last_pwd_change;
+    private javax.swing.JLabel lb_profile_role;
     private javax.swing.JLabel lb_working_hour1;
     private javax.swing.JLabel lb_working_hour2;
     private javax.swing.JLabel lb_working_hour3;
     private javax.swing.JLabel lb_working_hour4;
     private javax.swing.JLabel lb_working_hour5;
-    private javax.swing.JLabel lb_working_hour6;
     private javax.swing.JLabel lblUpcomingAppointment;
     private javax.swing.JLabel lblUpcomingAppointment1;
     private javax.swing.JLabel lblUpcomingAppointment2;
@@ -4185,21 +4292,18 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblWelcome2;
     private javax.swing.JLabel lblWelcome3;
     private javax.swing.JLabel lblWelcome4;
-    private javax.swing.JLabel lblWelcome5;
-    private javax.swing.JLabel lblWelcome6;
-    private javax.swing.JLabel lblWelcome7;
     private javax.swing.JLabel lblWelcome9;
     private javax.swing.JLabel logo;
     private javax.swing.JPanel logo_panel;
     private javax.swing.JLabel logout_icon2;
     private javax.swing.JPanel main_bg;
     private javax.swing.JPanel modify_shift_pane;
-    private javax.swing.JPanel modify_shift_pane10;
     private javax.swing.JPanel modify_shift_pane4;
     private javax.swing.JPanel modify_shift_pane5;
     private javax.swing.JPanel modify_shift_pane6;
     private javax.swing.JPanel modify_shift_pane7;
     private javax.swing.JPanel modify_shift_pane8;
+    private javax.swing.JScrollPane profile_scrollpane;
     private javax.swing.JPanel side_nav2;
     private javax.swing.JTable tblLab;
     private javax.swing.JTextField txtQuals;

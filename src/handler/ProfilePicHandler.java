@@ -17,7 +17,7 @@ import javax.swing.JLabel;
  *
  * @author user
  */
-public class ProfileHandler {
+public class ProfilePicHandler {
     
     public static void uploadProfilePic(String imagePath, JLabel label) {
         try {
@@ -35,20 +35,24 @@ public class ProfileHandler {
                 return;
             }
 
-            // Scale image so it completely fills the label
+            //calculate how much width and height should scale
+            //use max() to select the larger value (width or height)
+            //Scale image so it completely fills the label
             double scale = Math.max((double) labelWidth / originalImage.getWidth(), (double) labelHeight / originalImage.getHeight());
 
             int newWidth = (int) (originalImage.getWidth() * scale);
             int newHeight = (int) (originalImage.getHeight() * scale);
 
+            //create a resized version of image
             Image scaledImage = originalImage.getScaledInstance(newWidth, newHeight, Image.SCALE_SMOOTH);
+            //create a blank canva that same size to the label, prepare to draw the image
             BufferedImage result = new BufferedImage(labelWidth, labelHeight, BufferedImage.TYPE_INT_RGB);
 
             Graphics2D g2 = result.createGraphics();
-            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR); //make the image smoother
+            g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY); //prioritize quality over speed
 
-            // Center the image
+            //center the image
             int x = (labelWidth - newWidth) / 2;
             int y = (labelHeight - newHeight) / 2;
 

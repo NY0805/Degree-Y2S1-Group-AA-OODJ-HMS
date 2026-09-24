@@ -4,8 +4,6 @@
  */
 package model;
 
-import java.io.IOException;
-import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
@@ -94,14 +92,5 @@ public class Assessment {
              this.assessmentDuration = Integer.parseInt(data[4]);
              this.assessmentStatus = data[5];
         }
-    }
-    
-    public void filterAssComboBox(JComboBox cb_assessment) throws IOException {
-
-        cb_assessment.removeAllItems();
-
-        cb_assessment.addItem("All Status"); //default  selection
-        cb_assessment.addItem("Active");
-        cb_assessment.addItem("Inactive");
     }
 }

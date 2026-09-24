@@ -22,6 +22,7 @@ public enum FilePath {
     ASSET("src/data/assets.txt"),
     APPOINTMENT("src/data/appointment.txt"),
     FINANCE("src/data/finance.txt"),
+    INVOICE("src/data/invoice.txt"),
     ASSIGNMENT("src/data/assignment.txt"),
     INSURANCE("src/data/insurance.txt"),
     SETTINGS("src/data/settings.txt"),
