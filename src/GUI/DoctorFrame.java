@@ -64,14 +64,13 @@ public class DoctorFrame extends javax.swing.JFrame {
     public static final int FRAME_WIDTH = 1028;
     public static final int FRAME_HEIGHT = 620;    
     
+    private Doctor currentDoctor;
+    private String currentPatientId,currentPatientName,currentDoctorId;
+    
     private JLabel[] navigationLabels;
-
+        
     private MedicalHistory medicalHistoryObj;
     private SlotAvailability slotAvailabilityObj;
-    private Doctor currentDoctor;
-    private String currentPatientId;
-    private String currentPatientName;
-    private String currentDoctorId;
 
     private static DoctorFrame instance;
     private CardLayout cardLayout;
@@ -81,34 +80,37 @@ public class DoctorFrame extends javax.swing.JFrame {
     public DoctorFrame(String id) throws IOException {         
         initComponents();
         
-        tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
-        @Override
-        public void mouseClicked(java.awt.event.MouseEvent evt) {
-            tableAppointmentListMouseClicked(evt);
-        }
-    });
-        
-        instance = this;
-        cardLayout = (CardLayout) card_layout_container.getLayout();
-        this.currentDoctorId = id;
-        currentDoctor = (Doctor)LoginHandler.getUserData(id);
-        this.medicalHistoryObj = new MedicalHistory(currentPatientId);
-        this.slotAvailabilityObj = new SlotAvailability();
-        
-        //activate_navigation tab
-        this.navigationLabels = new JLabel[]{lblAppointment, lblLabReport, lblLeaveRequest, lblProfile};
-        
         //set window icon
         ImageIcon icon = new ImageIcon(getClass().getResource("/images/logo.png"));
         setIconImage(icon.getImage());
         
-        setLocationRelativeTo(null); // set the window to center
+        // set the window to center
+        setLocationRelativeTo(null); 
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         
-        // Set header background color
-        tblRequestLeave.getTableHeader().setBackground(new Color(13,59,102));
-        tblRequestLeave.getTableHeader().setForeground(Color.WHITE);
+        //Fix the position of JFrame
+        Point fixedLocation = getLocation();
+        addComponentListener(new ComponentAdapter(){
+            @Override
+            public void componentMoved(ComponentEvent e){
+                setLocation(fixedLocation);
+            }
+        });
+
+        //activate_navigation tab
+        this.navigationLabels = new JLabel[]{lblAppointment, lblLabReport, lblLeaveRequest, lblProfile};  
         
+        instance = this;
+        cardLayout = (CardLayout) card_layout_container.getLayout();
+        currentDoctor = (Doctor)LoginHandler.getUserData(id);
+        
+        //Initialize current doctor
+        this.currentDoctorId = id;
+        
+        //Initialize objects
+        this.medicalHistoryObj = new MedicalHistory(currentPatientId);
+        this.slotAvailabilityObj = new SlotAvailability();      
+
         //load data to table
         TableLoader appointmentTableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tableAppointmentList);
         appointmentTableLoader.loadDataToTable(null, 0, 1, 2, 3, 4, 5, 6);
@@ -118,9 +120,35 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         TableLoader medicalHistoryTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tblMedicalHistory);
         medicalHistoryTableLoader.loadDataToTable(currentPatientId, 0, 1, 3, 7);
+     
+        // Set header background color
+        tblRequestLeave.getTableHeader().setBackground(new Color(13,59,102));
+        tblRequestLeave.getTableHeader().setForeground(Color.WHITE);
+
+        //call to update appointment status
+        updateAppointmentStatus();
+        
+        // Populate combo boxes
+        loadLeaveRequest();
+        loadDoctorShifts(currentDoctorId);
+        
+        // Table sorter
+        setTableSorting();
+        
+        // Make content of table in the center
+        centerTableColumns(tableAppointmentList);
+        centerTableColumns(tblRequestLeave);
+            
+        setEditMode(false);        
         
         
-        
+        tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override
+        public void mouseClicked(java.awt.event.MouseEvent evt) {
+            tableAppointmentListMouseClicked(evt);
+            }
+        });
+ 
         //status of appointment list
         String[] status = {"Pending","Completed","Cancelled"};
         
@@ -135,26 +163,112 @@ public class DoctorFrame extends javax.swing.JFrame {
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(model);
         tableAppointmentList.setRowSorter(sorter);
 
-        
-        //call to update appointment status
-        updateAppointmentStatus();
-        
-        // Populate combo boxes
-        loadLeaveRequest();
-        loadDoctorShifts(currentDoctorId);
-        
-        // Table sorter
-        setTableSorting();
-        
-        // Make content of table in the center
-        centerTableColumns(tableAppointmentList);
-        centerTableColumns(tblRequestLeave);
-        
-        
-        setEditMode(false);
     }
     
     //methods
+    
+    //Adjust the contents to middle of columns
+    private void centerTableColumns(JTable table) {
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < table.getColumnCount(); i++) {
+            table.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+        }
+    }
+    
+    //Edit Mode
+    private void setEditMode (boolean editing){
+        Color editableColor = Color.WHITE;
+        Color viewColor = new Color(228,238,245);
+        
+        Color bg = editing ? editableColor : viewColor;
+        
+        tfEmail.setBackground(bg);
+        tfPhoneNum.setBackground(bg);
+        ta_biography.setBackground(bg);
+                
+        
+        tfEmail.setFocusable(editing);
+        tfPhoneNum.setFocusable(editing);
+        ta_biography.setFocusable(editing);
+        
+        tfEmail.setEditable(editing);
+        tfPhoneNum.setEditable(editing);
+        ta_biography.setEditable(editing);
+        
+        btn_edit_profile.setVisible(!editing);
+        btn_cancel_profile.setVisible(editing);
+    }    
+    
+    //To ensure all data is filled
+    private boolean allFieldsFilled(String section){
+        switch(section){
+            
+            case "Vital Sign":{
+                DefaultTableModel vitalSignModel = (DefaultTableModel) tableVitalSigns.getModel();
+
+                boolean vitalSignsLogged = vitalSignModel.getRowCount() > 0;
+                boolean notesFilled = ! taConsultationNotes.getText().trim().isEmpty();
+                boolean prescriptionFilled = !taRx.getText().trim().isEmpty() || taSig.getText().trim().isEmpty() || tfDisp.getText().trim().isEmpty() 
+                    || tfRf.getText().trim().isEmpty();
+
+                return vitalSignsLogged && notesFilled && prescriptionFilled;
+            }
+            
+            case "Request Report":{
+                String reportType = (String) cbReportType.getSelectedItem();
+                String remarks = taRemarks.getText().trim();
+
+                boolean reportTypeSelected = reportType != null && !reportType.isEmpty();
+                boolean remarksFilled = !remarks.isEmpty();
+
+                return reportTypeSelected && remarksFilled;
+            }
+            
+            case "Leave Request":{ 
+                String description = (String) taDescription.getText().trim();
+                String days = (String) txtDays.getText().trim();
+                String leaveType = (String) cbLeaveType.getSelectedItem();
+                
+                boolean descriptionFilled = !description.isEmpty();
+                boolean daysFilled = !days.isEmpty();
+                boolean leaveTypeSelected = leaveType != null & !leaveType.isEmpty();
+                
+                return descriptionFilled && daysFilled && leaveTypeSelected;
+            }
+            
+            default:
+                return false;
+            
+        }
+    }    
+    
+    private void clearAllFields() {
+    // Clear Vital Sign input fields
+    tfSystolic.setText("");
+    tfDiastolic.setText("");
+    tfTemperature.setText("");
+    tfHeartRate.setText("");
+
+    // Clear Vital Sign table
+    DefaultTableModel vitalModel = (DefaultTableModel) tableVitalSigns.getModel();
+    vitalModel.setRowCount(0);
+
+    // Clear Consultation Notes
+    taConsultationNotes.setText("");
+
+    // Clear Prescription fields
+    taRx.setText("");
+    taSig.setText("");
+    tfDisp.setText("");
+    tfRf.setText("");
+
+    // Clear Leave Request fields
+    txtDays.setText("");
+    taDescription.setText("");
+    }    
+    
     private void displayProfile() throws IOException {
         currentDoctor = (Doctor)LoginHandler.getUserData(currentDoctorId);
         
@@ -183,90 +297,10 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblLastPasswordChange.setText(currentDoctor.getLastPwdChange());
         lblAccCreated.setText(currentDoctor.getAccountCreated());
         
-        //profile picture        
-        File profileFolder = new File("src/images/profilePic");
-        File[] files = profileFolder.listFiles();
-        
-        if(files == null) {
-            return;
-        }
-        boolean found = false;
-        
-        for (File file : files) {
-            String filename = file.getName();
-            if (filename.startsWith(currentDoctorId + ".")) {
-                ProfilePicHandler.uploadProfilePic(file.getAbsolutePath(), lblProfilePic);
-                found = true;
-                break;
-            }
-        }
-        if(!found) {
-            File defaultImg = new File("src/images/default_profile_pic.png");
-            if(defaultImg.exists()) {
-                ProfilePicHandler.uploadProfilePic(defaultImg.getAbsolutePath(), lblProfilePic);
-            }
-        }
-       
+        ProfilePicHandler.loadProfilePic(currentDoctorId, lblProfilePic);
     }
-    
-    private void setEditMode (boolean editing){
-        Color editableColor = Color.WHITE;
-        Color viewColor = new Color(228,238,245);
-        
-        Color bg = editing ? editableColor : viewColor;
-        
-        tfEmail.setBackground(bg);
-        tfPhoneNum.setBackground(bg);
-        ta_biography.setBackground(bg);
-                
-        
-        tfEmail.setFocusable(editing);
-        tfPhoneNum.setFocusable(editing);
-        ta_biography.setFocusable(editing);
-        
-        tfEmail.setEditable(editing);
-        tfPhoneNum.setEditable(editing);
-        ta_biography.setEditable(editing);
-        
-        btn_edit_profile.setVisible(!editing);
-        btn_cancel_profile.setVisible(editing);
-    }
-    
-    private void loadLeaveRequest()throws IOException{
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        
-        lblDoctorId.setText(String.valueOf(currentDoctorId));
-        lblDoctorName.setText(String.valueOf(currentDoctor.getName()));
-        lblRequestDate.setText(LocalDate.now().format(formatter));
-        
-    }
-    
-    private void displayMedicalHistory(ArrayList<MedicalHistory> histories) throws IOException{
-        DefaultTableModel tableModel = (DefaultTableModel) tblMedicalHistory.getModel();
-        tableModel.setRowCount(0);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-        
-        for(MedicalHistory history : histories){
-            tableModel.addRow(new Object[]{
-                history.getHistoryId(),
-                history.getDoctorName(),
-                history.getDateTime().format(formatter),
-                history.getNotes()
-            });
-        }
-    }
-    
-    private void loadMedicalHistory(){
-        try{
-            ArrayList<MedicalHistory> histories = medicalHistoryObj.getMedicalHistoryByPatientId();
-            displayMedicalHistory(histories);
-        }catch(IOException e){
-            JOptionPane.showMessageDialog(this, "Unable to load medical history", "Loading Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    
-        
-    //update appointment status method
+     
+    //Appointment
     private void updateAppointmentStatus(){
         DefaultTableModel model = (DefaultTableModel) tableAppointmentList.getModel();
         
@@ -301,7 +335,33 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
         });
     }
+    
+    // Medical History
+    private void displayMedicalHistory(ArrayList<MedicalHistory> histories) throws IOException{
+        DefaultTableModel tableModel = (DefaultTableModel) tblMedicalHistory.getModel();
+        tableModel.setRowCount(0);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        
+        for(MedicalHistory history : histories){
+            tableModel.addRow(new Object[]{
+                history.getHistoryId(),
+                history.getDoctorName(),
+                history.getDateTime().format(formatter),
+                history.getNotes()
+            });
+        }
+    }
+    
+    private void loadMedicalHistory(){
+        try{
+            ArrayList<MedicalHistory> histories = medicalHistoryObj.getMedicalHistoryByPatientId();
+            displayMedicalHistory(histories);
+        }catch(IOException e){
+            JOptionPane.showMessageDialog(this, "Unable to load medical history", "Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }    
 
+    //Doctor Shift
     private void loadDoctorShifts(String doctorId) {
         cbShiftSelection.removeAllItems();
         shiftIds.clear();
@@ -410,49 +470,17 @@ public class DoctorFrame extends javax.swing.JFrame {
         return false; 
     }
     
-    //To ensure all data is filled
-    private boolean allFieldsFilled(String section){
-        switch(section){
-            
-            case "Vital Sign":{
-                DefaultTableModel vitalSignModel = (DefaultTableModel) tableVitalSigns.getModel();
-
-                boolean vitalSignsLogged = vitalSignModel.getRowCount() > 0;
-                boolean notesFilled = ! taConsultationNotes.getText().trim().isEmpty();
-                boolean prescriptionFilled = !taRx.getText().trim().isEmpty() || taSig.getText().trim().isEmpty() || tfDisp.getText().trim().isEmpty() 
-                    || tfRf.getText().trim().isEmpty();
-
-                return vitalSignsLogged && notesFilled && prescriptionFilled;
-            }
-            
-            case "Request Report":{
-                String reportType = (String) cbReportType.getSelectedItem();
-                String remarks = taRemarks.getText().trim();
-
-                boolean reportTypeSelected = reportType != null && !reportType.isEmpty();
-                boolean remarksFilled = !remarks.isEmpty();
-
-                return reportTypeSelected && remarksFilled;
-            }
-            
-            case "Leave Request":{ 
-                String description = (String) taDescription.getText().trim();
-                String days = (String) txtDays.getText().trim();
-                String leaveType = (String) cbLeaveType.getSelectedItem();
-                
-                boolean descriptionFilled = !description.isEmpty();
-                boolean daysFilled = !days.isEmpty();
-                boolean leaveTypeSelected = leaveType != null & !leaveType.isEmpty();
-                
-                return descriptionFilled && daysFilled && leaveTypeSelected;
-            }
-            
-            default:
-                return false;
-            
-        }
+    //Leave Request
+    private void loadLeaveRequest()throws IOException{
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        
+        lblDoctorId.setText(String.valueOf(currentDoctorId));
+        lblDoctorName.setText(String.valueOf(currentDoctor.getName()));
+        lblRequestDate.setText(LocalDate.now().format(formatter));
+        
     }
-    
+       
+    //Appointment List filter
     private void applyFilters() {
 
         Date calDate = calendarAppointment.getDate();
@@ -493,32 +521,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         });
     }   
 
-    private void clearAllFields() {
-    // Clear Vital Sign input fields
-    tfSystolic.setText("");
-    tfDiastolic.setText("");
-    tfTemperature.setText("");
-    tfHeartRate.setText("");
-    
-    // Clear Vital Sign table
-    DefaultTableModel vitalModel = (DefaultTableModel) tableVitalSigns.getModel();
-    vitalModel.setRowCount(0);
-    
-    // Clear Consultation Notes
-    taConsultationNotes.setText("");
-    
-    // Clear Prescription fields
-    taRx.setText("");
-    taSig.setText("");
-    tfDisp.setText("");
-    tfRf.setText("");
-    
-    // Clear Leave Request fields
-    txtDays.setText("");
-    taDescription.setText("");
-    
-}
-
     public JTable getTablerequestLeave() {
         return tblRequestLeave;
     }
@@ -535,15 +537,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         sorter.setSortable(0, true); 
         sorter.setSortable(6, true); 
     }
-    
-    private void centerTableColumns(JTable table) {
-        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
-        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
-
-        for (int i = 0; i < table.getColumnCount(); i++) {
-            table.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
-        }
-    }
+   
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -556,6 +550,17 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         fc = new javax.swing.JScrollPane();
         fileChooser = new javax.swing.JFileChooser();
+        jPasswordField3 = new javax.swing.JPasswordField();
+        ChangePwdDialog = new javax.swing.JDialog();
+        ChangePwDialog = new javax.swing.JPanel();
+        DoctorID1 = new javax.swing.JLabel();
+        DoctorID2 = new javax.swing.JLabel();
+        DoctorID3 = new javax.swing.JLabel();
+        tfNewPwd = new javax.swing.JPasswordField();
+        tfOldPwd = new javax.swing.JPasswordField();
+        btnChangePwd = new javax.swing.JButton();
+        tfConfirmPwd = new javax.swing.JPasswordField();
+        btnChangePwd1 = new javax.swing.JButton();
         main_bg = new javax.swing.JPanel();
         side_nav = new javax.swing.JPanel();
         logout_icon = new javax.swing.JLabel();
@@ -704,7 +709,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         DOB = new javax.swing.JLabel();
         lblGender1 = new javax.swing.JLabel();
         lblName = new javax.swing.JLabel();
-        jLabel36 = new javax.swing.JLabel();
+        lblChangePwd = new javax.swing.JLabel();
         btn_edit_profile = new javax.swing.JButton();
         jPanel29 = new javax.swing.JPanel();
         jLabel90 = new javax.swing.JLabel();
@@ -741,6 +746,118 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblAccCreated = new javax.swing.JLabel();
         btn_save_profile = new javax.swing.JButton();
         btn_cancel_profile = new javax.swing.JButton();
+        jPanel6 = new javax.swing.JPanel();
+
+        jPasswordField3.setText("jPasswordField1");
+
+        ChangePwDialog.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Change Password", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 20), new java.awt.Color(31, 78, 121))); // NOI18N
+        ChangePwDialog.setForeground(new java.awt.Color(31, 78, 121));
+
+        DoctorID1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        DoctorID1.setForeground(new java.awt.Color(31, 78, 121));
+        DoctorID1.setText("Old Password:");
+
+        DoctorID2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        DoctorID2.setForeground(new java.awt.Color(31, 78, 121));
+        DoctorID2.setText("New Password:");
+
+        DoctorID3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        DoctorID3.setForeground(new java.awt.Color(31, 78, 121));
+        DoctorID3.setText("Confirm Password:");
+
+        tfNewPwd.setText("jPasswordField1");
+
+        tfOldPwd.setText("jPasswordField1");
+
+        btnChangePwd.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnChangePwd.setForeground(new java.awt.Color(0, 102, 153));
+        btnChangePwd.setText("Change");
+        btnChangePwd.setBorderPainted(false);
+        btnChangePwd.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnChangePwd.setFocusPainted(false);
+        btnChangePwd.setPreferredSize(new java.awt.Dimension(130, 31));
+        btnChangePwd.addItemListener(this::btnChangePwdItemStateChanged);
+        btnChangePwd.addActionListener(this::btnChangePwdActionPerformed);
+
+        tfConfirmPwd.setText("jPasswordField1");
+
+        btnChangePwd1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnChangePwd1.setForeground(new java.awt.Color(0, 102, 153));
+        btnChangePwd1.setText("Cancel");
+        btnChangePwd1.setBorderPainted(false);
+        btnChangePwd1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnChangePwd1.setFocusPainted(false);
+        btnChangePwd1.setPreferredSize(new java.awt.Dimension(130, 31));
+        btnChangePwd1.addItemListener(this::btnChangePwd1ItemStateChanged);
+        btnChangePwd1.addActionListener(this::btnChangePwd1ActionPerformed);
+
+        javax.swing.GroupLayout ChangePwDialogLayout = new javax.swing.GroupLayout(ChangePwDialog);
+        ChangePwDialog.setLayout(ChangePwDialogLayout);
+        ChangePwDialogLayout.setHorizontalGroup(
+            ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ChangePwDialogLayout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(DoctorID1, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(DoctorID2, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(DoctorID3))
+                .addGap(18, 18, 18)
+                .addGroup(ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(ChangePwDialogLayout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(tfOldPwd, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(106, 106, 106))
+                    .addGroup(ChangePwDialogLayout.createSequentialGroup()
+                        .addGroup(ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tfNewPwd, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(tfConfirmPwd, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ChangePwDialogLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(btnChangePwd1, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnChangePwd, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(22, 22, 22))
+        );
+        ChangePwDialogLayout.setVerticalGroup(
+            ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, ChangePwDialogLayout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addGroup(ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(DoctorID1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfOldPwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(DoctorID2, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfNewPwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(DoctorID3, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(tfConfirmPwd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
+                .addGroup(ChangePwDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnChangePwd1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnChangePwd, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(17, 17, 17))
+        );
+
+        javax.swing.GroupLayout ChangePwdDialogLayout = new javax.swing.GroupLayout(ChangePwdDialog.getContentPane());
+        ChangePwdDialog.getContentPane().setLayout(ChangePwdDialogLayout);
+        ChangePwdDialogLayout.setHorizontalGroup(
+            ChangePwdDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(ChangePwdDialogLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(ChangePwDialog, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(38, 38, 38))
+        );
+        ChangePwdDialogLayout.setVerticalGroup(
+            ChangePwdDialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(ChangePwdDialogLayout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(ChangePwDialog, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png")).getImage());
@@ -2130,11 +2247,11 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblName.setForeground(new java.awt.Color(31, 78, 121));
         lblName.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-        jLabel36.setForeground(new java.awt.Color(0, 102, 153));
-        jLabel36.setText("Change Password");
-        jLabel36.addMouseListener(new java.awt.event.MouseAdapter() {
+        lblChangePwd.setForeground(new java.awt.Color(0, 102, 153));
+        lblChangePwd.setText("Change Password");
+        lblChangePwd.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jLabel36MouseClicked(evt);
+                lblChangePwdMouseClicked(evt);
             }
         });
 
@@ -2479,7 +2596,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                                 .addComponent(lblDOB, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 367, Short.MAX_VALUE)
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel36, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblChangePwd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
                                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -2502,7 +2619,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGap(8, 8, 8)
-                .addComponent(jLabel36)
+                .addComponent(lblChangePwd)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGap(13, 13, 13)
@@ -2548,6 +2665,21 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         card_layout_container.add(Profile, "Profile");
 
+        jPanel6.setBackground(new java.awt.Color(202, 219, 231));
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 800, Short.MAX_VALUE)
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 620, Short.MAX_VALUE)
+        );
+
+        card_layout_container.add(jPanel6, "card8");
+
         javax.swing.GroupLayout main_bgLayout = new javax.swing.GroupLayout(main_bg);
         main_bg.setLayout(main_bgLayout);
         main_bgLayout.setHorizontalGroup(
@@ -2579,7 +2711,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(main_bg, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(0, 0, 0))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -2967,9 +3099,15 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tfPhoneNumFocusLost
 
-    private void jLabel36MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel36MouseClicked
+    private void lblChangePwdMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblChangePwdMouseClicked
+        tfOldPwd.setText("");
+        tfNewPwd.setText("");
+        tfConfirmPwd.setText("");
 
-    }//GEN-LAST:event_jLabel36MouseClicked
+        ChangePwdDialog.pack();
+        ChangePwdDialog.setLocationRelativeTo(Profile);
+        ChangePwdDialog.setVisible(true);
+    }//GEN-LAST:event_lblChangePwdMouseClicked
 
     private void btn_edit_profileMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_edit_profileMouseClicked
         setEditMode(true);
@@ -3051,8 +3189,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_tblRequestLeaveMouseMoved
 
     private void calendarAppointmentPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_calendarAppointmentPropertyChange
-        System.out.println("Changed: " + evt.getPropertyName());
-
         if ("date".equals(evt.getPropertyName())) {
             applyFilters();
         }
@@ -3162,6 +3298,65 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btn_cancel_profileMouseClicked
 
+    private void btnChangePwdItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btnChangePwdItemStateChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnChangePwdItemStateChanged
+
+    private void btnChangePwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChangePwdActionPerformed
+        String oldPassword = new String(tfOldPwd.getPassword());
+        String newPassword = new String(tfNewPwd.getPassword());
+        String confirmPassword = new String(tfConfirmPwd.getPassword());
+        
+        if (oldPassword.isEmpty() || newPassword.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill in both fields.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (newPassword.length() < 6) {
+            JOptionPane.showMessageDialog(this, "New password must be at least 6 characters.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        if (oldPassword.equals(newPassword)) {
+            JOptionPane.showMessageDialog(this, "New password must be different from old password.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        if (!newPassword.equals(confirmPassword)){
+            JOptionPane.showMessageDialog(this, "Neww password and confirm password does not match.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+        try {
+            boolean changed = currentDoctor.changeAndSavePassword(oldPassword, newPassword);
+            if (!changed) {
+                JOptionPane.showMessageDialog(this, "Old password is incorrect.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            JOptionPane.showMessageDialog(this, "Password changed successfully.");
+            tfOldPwd.setText("");
+            tfNewPwd.setText("");
+            tfConfirmPwd.setText("");
+            this.dispose();
+
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnChangePwdActionPerformed
+
+    private void btnChangePwd1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_btnChangePwd1ItemStateChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnChangePwd1ItemStateChanged
+
+    private void btnChangePwd1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnChangePwd1ActionPerformed
+        ChangePwdDialog.dispose();
+        tfOldPwd.setText("");
+        tfNewPwd.setText("");
+        tfConfirmPwd.setText("");
+        
+        this.dispose();
+    }//GEN-LAST:event_btnChangePwd1ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -3197,14 +3392,21 @@ public class DoctorFrame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Appoinment;
+    private javax.swing.JPanel ChangePwDialog;
+    private javax.swing.JDialog ChangePwdDialog;
     private javax.swing.JLabel DOB;
     private javax.swing.JLabel DoctorID;
+    private javax.swing.JLabel DoctorID1;
+    private javax.swing.JLabel DoctorID2;
+    private javax.swing.JLabel DoctorID3;
     private javax.swing.JScrollPane LabReportPanel;
     private javax.swing.JPanel Leave_Request;
     private javax.swing.JScrollPane MedicalHistory;
     private javax.swing.JPanel MedicalHistory1;
     private javax.swing.JScrollPane Profile;
     private javax.swing.JButton btnAddVitalSigns;
+    private javax.swing.JButton btnChangePwd;
+    private javax.swing.JButton btnChangePwd1;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnClose;
     private javax.swing.JButton btnGenerateSlot;
@@ -3253,7 +3455,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel34;
     private javax.swing.JLabel jLabel35;
-    private javax.swing.JLabel jLabel36;
     private javax.swing.JLabel jLabel37;
     private javax.swing.JLabel jLabel38;
     private javax.swing.JLabel jLabel39;
@@ -3295,6 +3496,8 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPasswordField jPasswordField3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane10;
     private javax.swing.JScrollPane jScrollPane11;
@@ -3321,6 +3524,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblAccStatus;
     private javax.swing.JLabel lblAppointment;
     private javax.swing.JLabel lblBloodPressure;
+    private javax.swing.JLabel lblChangePwd;
     private javax.swing.JLabel lblDOB;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblDepartment;
@@ -3372,10 +3576,13 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JTable tableVitalSigns;
     private javax.swing.JTable tblMedicalHistory;
     private javax.swing.JTable tblRequestLeave;
+    private javax.swing.JPasswordField tfConfirmPwd;
     private javax.swing.JTextField tfDiastolic;
     private javax.swing.JTextField tfDisp;
     private javax.swing.JTextField tfEmail;
     private javax.swing.JTextField tfHeartRate;
+    private javax.swing.JPasswordField tfNewPwd;
+    private javax.swing.JPasswordField tfOldPwd;
     private javax.swing.JTextField tfPatientId;
     private javax.swing.JTextField tfPhoneNum;
     private javax.swing.JTextField tfRf;
