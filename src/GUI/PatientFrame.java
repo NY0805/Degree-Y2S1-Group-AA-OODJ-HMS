@@ -1783,9 +1783,7 @@ public class PatientFrame extends javax.swing.JFrame {
         scrMyAppointment.setViewportView(tblAppointments);
         if (tblAppointments.getColumnModel().getColumnCount() > 0) {
             tblAppointments.getColumnModel().getColumn(0).setResizable(false);
-            tblAppointments.getColumnModel().getColumn(0).setPreferredWidth(40);
             tblAppointments.getColumnModel().getColumn(1).setResizable(false);
-            tblAppointments.getColumnModel().getColumn(1).setPreferredWidth(80);
             tblAppointments.getColumnModel().getColumn(2).setResizable(false);
             tblAppointments.getColumnModel().getColumn(3).setResizable(false);
             tblAppointments.getColumnModel().getColumn(3).setPreferredWidth(100);
@@ -2025,6 +2023,7 @@ public class PatientFrame extends javax.swing.JFrame {
         btnCheckupSearch.setText("Search");
         btnCheckupSearch.addActionListener(this::btnCheckupSearchActionPerformed);
 
+        tblCheckupSlots.setBackground(new java.awt.Color(255, 255, 255));
         tblCheckupSlots.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -2942,7 +2941,7 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(profileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(profileLayout.createSequentialGroup()
-                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.DEFAULT_SIZE, 0, Short.MAX_VALUE)
+                        .addComponent(pnlContactInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnpMedicalInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(pnlAddressInfo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
