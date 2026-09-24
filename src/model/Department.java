@@ -6,8 +6,11 @@ package model;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.TreeSet;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
@@ -289,6 +292,26 @@ public class Department {
             lbTotalDoctor.setText(String.valueOf(totalDoctors));
         } catch (IOException ex) {
             System.getLogger(Department.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+    
+    public void loadDoctorsToAddIntoDepartment(JPanel pnAddDoctorCheckbox, JButton btnAddDptDoctor, String currentManagerId) {
+        pnAddDoctorCheckbox.removeAll();
+
+        try {
+            for (String[] doctor : getDoctorsWithoutDepartement(currentManagerId)) {
+                JCheckBox checkBox = new JCheckBox(doctor[1]);
+                checkBox.putClientProperty("doctorId", doctor[0]);
+                pnAddDoctorCheckbox.add(checkBox);
+            }
+
+            pnAddDoctorCheckbox.revalidate();
+            pnAddDoctorCheckbox.repaint();  
+            
+            btnAddDptDoctor.setEnabled(pnAddDoctorCheckbox.getComponentCount() > 0);
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
