@@ -70,11 +70,11 @@ public class DoctorFrame extends javax.swing.JFrame {
     private JLabel[] navigationLabels;
         
     private MedicalHistory medicalHistoryObj;
-    private SlotAvailability slotAvailabilityObj;
+    private final SlotAvailability slotAvailabilityObj;
 
     private static DoctorFrame instance;
-    private CardLayout cardLayout;
-    private ArrayList<String> shiftIds = new ArrayList<>();
+    private final CardLayout cardLayout;
+    private final ArrayList<String> shiftIds = new ArrayList<>();
 
     
     public DoctorFrame(String id) throws IOException {         
@@ -244,30 +244,34 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
     }    
     
-    private void clearAllFields() {
-    // Clear Vital Sign input fields
-    tfSystolic.setText("");
-    tfDiastolic.setText("");
-    tfTemperature.setText("");
-    tfHeartRate.setText("");
-
-    // Clear Vital Sign table
-    DefaultTableModel vitalModel = (DefaultTableModel) tableVitalSigns.getModel();
-    vitalModel.setRowCount(0);
-
-    // Clear Consultation Notes
-    taConsultationNotes.setText("");
-
-    // Clear Prescription fields
-    taRx.setText("");
-    taSig.setText("");
-    tfDisp.setText("");
-    tfRf.setText("");
-
-    // Clear Leave Request fields
-    txtDays.setText("");
-    taDescription.setText("");
-    }    
+    private void clearAllFields(String section) {
+        switch (section){
+            case "Vital Sign": {
+                tfSystolic.setText("");
+                tfDiastolic.setText("");
+                tfTemperature.setText("");
+                tfHeartRate.setText("");   
+                DefaultTableModel vitalModel = (DefaultTableModel) tableVitalSigns.getModel();
+                vitalModel.setRowCount(0);
+            }
+            
+            case "Consultation Notes": {
+                taConsultationNotes.setText("");        
+            }
+            
+            case "Prescription": {
+                taRx.setText("");
+                taSig.setText("");
+                tfDisp.setText("");
+                tfRf.setText("");
+            }
+            
+            case "Leave Request": {
+                txtDays.setText("");
+                taDescription.setText("");
+            }
+        }
+    }
     
     private void displayProfile() throws IOException {
         currentDoctor = (Doctor)LoginHandler.getUserData(currentDoctorId);
@@ -377,9 +381,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
                 String shiftId = record[0];
                 String shiftType = record[1];
-                String department = record[2];
                 String recordDoctorId = record[3];
-                String doctorAssigned = record[4];
                 String workingHours = record[5];
                 String scheduleDate = record[6];
 
@@ -1006,7 +1008,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         Appoinment.setBackground(new java.awt.Color(202, 219, 231));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 23)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 25)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(13, 59, 102));
         jLabel6.setText("Appointment List");
 
@@ -1096,7 +1098,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                         .addComponent(calendarAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(28, 28, 28)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 348, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(134, Short.MAX_VALUE))
+                .addContainerGap(132, Short.MAX_VALUE))
         );
 
         card_layout_container.add(Appoinment, "Appointment");
@@ -2835,7 +2837,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             
             TableLoader leaveRequestTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), tblRequestLeave);
             leaveRequestTableLoader.loadLeaveRequestToTable(currentDoctorId, 0, 3, 2, 5, 4, 6);            
-            clearAllFields();
+            clearAllFields("Leave Request");
 
             
         } catch (NumberFormatException ex) {
@@ -2856,8 +2858,6 @@ public class DoctorFrame extends javax.swing.JFrame {
             login_page login = new login_page();
             login.selectRole("staff");
             login.setVisible(true);
-        } else {
-            return;
         }
     }//GEN-LAST:event_lb_logoutMouseClicked
 
@@ -2886,7 +2886,10 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return;
             }
 
-            clearAllFields();
+            clearAllFields("Vital Sign");
+            clearAllFields("Prescription");
+            clearAllFields("Consultation Notes");
+            
 
             this.currentPatientId = selectedPatientId;
             this.currentPatientName = selectedPatientName;
@@ -2961,7 +2964,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Medical history saved successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
             loadMedicalHistory();
-            clearAllFields();
+//            clearAllFields();
 
             CardLayout cardLayout = (CardLayout) card_layout_container.getLayout();
             cardLayout.show(card_layout_container, "Appointment");
@@ -3081,8 +3084,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         try {
             if(!email.isEmpty() && !Validator.validateEmail(email) && !Validator.emailExists(email)){
                 tfEmail.setBackground(java.awt.Color.PINK);
-            }else{
-                return;
             }
         } catch (IOException ex) {
             System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
@@ -3094,8 +3095,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         if(!phoneNum.isEmpty() && !Validator.validatePhoneNum(phoneNum)){
             tfPhoneNum.setBackground(java.awt.Color.PINK);
-        }else{
-            return;
         }
     }//GEN-LAST:event_tfPhoneNumFocusLost
 
