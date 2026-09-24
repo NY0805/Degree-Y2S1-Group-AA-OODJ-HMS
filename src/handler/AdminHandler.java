@@ -497,7 +497,7 @@ public class AdminHandler {
 
         for (String[] a : assignments) {
             if (a.length < 4) continue;
-            String active = "-";
+            String active = "Ended";
             if (a[0].equals(latestPerDoctor.get(a[1])[0])) {
                 // this is the doctor's latest assignment — active only if doctor.txt still points at this manager
                 for (String[] d : doctors) {
