@@ -224,8 +224,6 @@ public class AdminFrame extends javax.swing.JFrame {
         lb_profile_last_login.setText(currentAdmin.getLastLogin());
         lb_profile_last_pwd_change.setText(currentAdmin.getLastPwdChange());
         lb_profile_acc_created.setText(currentAdmin.getAccountCreated());
-        DepartmentTF.setText("-");          // Admin has no department — display-only placeholder
-        DepartmentTF.setEditable(false);
     }
     
     /** Role-based access: Super Admin gets permanent deletes and invoice generation (financial
@@ -267,6 +265,35 @@ public class AdminFrame extends javax.swing.JFrame {
         cmbAccessLevel.setVisible(false);
         jLabelAccess.setVisible(false);
         cmbAccessLevel.setEnabled(true); // reset; RoleCB listener re-evaluates visibility
+    }
+    
+    /** Tab-switch hygiene: every card returns to a clean default when navigated (null evt is
+     *  safe — the clear methods don't use their ActionEvent parameter). */
+    private void resetTabDefaults(String tab) {
+        switch (tab) {
+            case "userManagement" -> {
+                clearUserForm();
+                SearchTxt.setText("");
+                RoleFilterTxt.setSelectedIndex(0);
+                loadUsersTable();
+                jScrollPane2.getVerticalScrollBar().setValue(0);
+            }
+            case "doctorAssignment" -> DoctorAssignmentClearFormBtnActionPerformed(null);
+            case "assetManagement" -> {
+                AssetClearFormBtnActionPerformed(null);
+                jScrollPane4.getVerticalScrollBar().setValue(0);
+            }
+            case "billingInsurance" -> {
+                ClearFormProviderBtnActionPerformed(null);
+                FinanceDescTF.setText("");
+                FinanceAmountTF.setText("");
+                jScrollPane5.getVerticalScrollBar().setValue(0);
+            }
+            case "labReports" -> {
+                LabClearBtnActionPerformed(null);
+                jScrollPane6.getVerticalScrollBar().setValue(0);
+            }
+        }
     }
     
    // ===== DOCTOR ASSIGNMENT =====
@@ -551,9 +578,6 @@ public class AdminFrame extends javax.swing.JFrame {
         jPanel28 = new javax.swing.JPanel();
         jLabel80 = new javax.swing.JLabel();
         AdminAccessLevelTF = new javax.swing.JLabel();
-        jLabel84 = new javax.swing.JLabel();
-        jScrollPane9 = new javax.swing.JScrollPane();
-        DepartmentTF = new javax.swing.JTextArea();
         jLabel78 = new javax.swing.JLabel();
         AdminIdTF = new javax.swing.JLabel();
         jLabel79 = new javax.swing.JLabel();
@@ -2535,21 +2559,6 @@ public class AdminFrame extends javax.swing.JFrame {
 
         AdminAccessLevelTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        jLabel84.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel84.setText("Department:");
-
-        jScrollPane9.setBorder(null);
-
-        DepartmentTF.setBackground(new java.awt.Color(228, 238, 245));
-        DepartmentTF.setColumns(20);
-        DepartmentTF.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        DepartmentTF.setLineWrap(true);
-        DepartmentTF.setRows(1);
-        DepartmentTF.setWrapStyleWord(true);
-        DepartmentTF.setBorder(javax.swing.BorderFactory.createEmptyBorder(3, 5, 3, 5));
-        DepartmentTF.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        jScrollPane9.setViewportView(DepartmentTF);
-
         jLabel78.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel78.setText("Employee ID:");
 
@@ -2588,20 +2597,14 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(AdminAccessLevelTF, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel28Layout.createSequentialGroup()
-                        .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel28Layout.createSequentialGroup()
-                                .addComponent(jLabel84, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel28Layout.createSequentialGroup()
-                                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel79, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel78, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel88, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel86, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(86, 86, 86)))
+                        .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel79, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel78, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel88, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel86, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(86, 86, 86)
                         .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jScrollPane9, javax.swing.GroupLayout.DEFAULT_SIZE, 465, Short.MAX_VALUE)
-                            .addComponent(AdminNameTF, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(AdminNameTF, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 465, Short.MAX_VALUE)
                             .addComponent(AdminIdTF, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(AdminEmailTF)
                             .addComponent(AdminPhoneTF))))
@@ -2626,15 +2629,11 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel86, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(AdminPhoneTF, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, Short.MAX_VALUE)
-                .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel84)
-                    .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
                 .addGroup(jPanel28Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel80)
                     .addComponent(AdminAccessLevelTF, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(60, 60, 60))
+                .addGap(20, 20, 20))
         );
 
         AdminChangePasswordBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -2732,7 +2731,7 @@ public class AdminFrame extends javax.swing.JFrame {
                     .addComponent(AdminCancelChangesBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(UploadPhotoBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(22, 22, 22)
-                .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, 306, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jPanel28, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jPanel21, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(52, 52, 52))
@@ -3070,6 +3069,7 @@ public class AdminFrame extends javax.swing.JFrame {
         NavigationHandler.activeLabel(ProfileNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav, ProfileNav);
         switchCard("adminProfile");
+        loadProfile();
     }//GEN-LAST:event_ProfileNavMouseClicked
 
     private void AssetManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AssetManagementNavMouseClicked
@@ -3077,6 +3077,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
         switchCard("assetManagement");
         loadAssetPage();
+        resetTabDefaults("assetManagement");
     }//GEN-LAST:event_AssetManagementNavMouseClicked
 
     private void BillingNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BillingNavMouseClicked
@@ -3084,6 +3085,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
         switchCard("billingInsurance");
         loadBillingPage();
+        resetTabDefaults("billingInsurance");
     }//GEN-LAST:event_BillingNavMouseClicked
 
     private void DoctorAssignmentNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_DoctorAssignmentNavMouseClicked
@@ -3091,12 +3093,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
         switchCard("doctorAssignment");
         loadAssignmentPage();
+        resetTabDefaults("doctorAssignment");
     }//GEN-LAST:event_DoctorAssignmentNavMouseClicked
 
     private void UserManagementNavMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_UserManagementNavMouseClicked
         NavigationHandler.activeLabel(UserManagementNav, jLabel1, UserManagementNav,
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
         switchCard("userManagement");
+        resetTabDefaults("userManagement");
     }//GEN-LAST:event_UserManagementNavMouseClicked
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
@@ -3636,6 +3640,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 DoctorAssignmentNav, AssetManagementNav, BillingNav, LabReportNav,  ProfileNav);
         switchCard("labReports");
         loadLabPage();
+        resetTabDefaults("labReports");
     }//GEN-LAST:event_LabReportNavMouseClicked
 
     private void LabDeleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabDeleteBtnActionPerformed
@@ -4218,7 +4223,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JButton DeactivateBtn;
     private javax.swing.JButton DeleteAssetBtn;
     private javax.swing.JButton DeleteUserBtn;
-    private javax.swing.JTextArea DepartmentTF;
     private javax.swing.JButton DoctorAssignmentClearFormBtn;
     private javax.swing.JTextField DoctorAssignmentDateTF;
     private javax.swing.JLabel DoctorAssignmentNav;
@@ -4338,7 +4342,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel78;
     private javax.swing.JLabel jLabel79;
     private javax.swing.JLabel jLabel80;
-    private javax.swing.JLabel jLabel84;
     private javax.swing.JLabel jLabel86;
     private javax.swing.JLabel jLabel88;
     private javax.swing.JLabel jLabel9;
@@ -4373,7 +4376,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
-    private javax.swing.JScrollPane jScrollPane9;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JPanel labReports;
     private javax.swing.JLabel lb_HMS;
