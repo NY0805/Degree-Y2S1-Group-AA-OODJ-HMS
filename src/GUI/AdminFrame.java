@@ -224,6 +224,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
     // Fills the profile fields from the logged-in admin's loaded data.
     private void loadProfile() {
+        lblWelcome1.setText("Welcome Back, " + currentAdmin.getName() + "!");
         AdminIdTF.setText(currentAdmin.getUserId());
         AdminNameTF.setText(currentAdmin.getName());
         AdminEmailTF.setText(currentAdmin.getEmail());
@@ -1927,7 +1928,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addContainerGap(25, Short.MAX_VALUE))
         );
 
-        jButton11.setText("Allocate Asset");
+        jButton11.setText("Save Asset");
         jButton11.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButton11.addActionListener(this::jButton11ActionPerformed);
 
@@ -2827,10 +2828,10 @@ public class AdminFrame extends javax.swing.JFrame {
         LabPatientTF.addActionListener(this::LabPatientTFActionPerformed);
 
         jLabel49.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel49.setText("Patient:");
+        jLabel49.setText("Patient ID:");
 
         jLabel50.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        jLabel50.setText("Doctor:");
+        jLabel50.setText("Doctor ID:");
 
         LabDoctorTF.addActionListener(this::LabDoctorTFActionPerformed);
 
