@@ -1,5 +1,6 @@
 package handler;
 
+import java.io.File;
 import model.Admin;
 import model.FilePath;
 import model.User;
@@ -7,6 +8,7 @@ import util.FileManager;
 import util.IdGenerator;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -574,6 +576,24 @@ public class AdminHandler {
     public boolean deleteLabRequest(String labId) throws IOException {
         if (!recordExistsIn(LAB_FILE, labId)) return false;
         FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, "Lab request deleted.");
+        return true;
+    }
+    
+    // LAB RESULT PDFs — shared with the doctor module (doctor opens <LabRequestID>.pdf)
+    public static final String LAB_RESULTS_DIR = "src/lab_results";
+
+    /** True if an uploaded result PDF exists for this lab request. */
+    public boolean labResultExists(String labId) {
+        return new File(LAB_RESULTS_DIR, labId + ".pdf").exists();
+    }
+
+    /** Copies the chosen PDF into the shared results folder as <labId>.pdf (replaces any old one). */
+    public boolean saveLabResultPdf(String labId, String sourcePath) throws IOException {
+        File dir = new File(LAB_RESULTS_DIR);
+        if (!dir.exists()) dir.mkdirs();
+        Files.copy(new File(sourcePath).toPath(),
+                new File(dir, labId + ".pdf").toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         return true;
     }
 
