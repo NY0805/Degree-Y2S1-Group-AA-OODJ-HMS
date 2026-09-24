@@ -52,6 +52,17 @@ public class MedicalManager extends User {
         return qualifications;
     }
     
+    public String getTotalManagedDoctor(String currentManagerId) throws IOException {
+        int doctorManagedNum = 0;
+        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+        for (String[] doctor : doctors) {
+            if (doctor[5].equals(currentManagerId)) {
+                doctorManagedNum += 1;
+            }
+        }
+        return String.valueOf(doctorManagedNum);
+    }
+        
     //methods
     public static boolean updateProfile(String id, String name, String email, String phoneNum, String biography) throws IOException {
         ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
@@ -334,4 +345,5 @@ public class MedicalManager extends User {
         
         return true;
     }
+
 }

@@ -102,3 +102,11 @@ Doctor Assigned: WINNIE
 Working Hours: 06:00 - 14:00
 Schedule Date: 22/09/2026, Tuesday
 --------------------------------------------------
+Shift ID: SR355
+Shift Type: Afternoon
+Department: Dermatology
+Doctor ID: DT032
+Doctor Assigned: MICHAEL WONG
+Working Hours: 14:00 - 22:00
+Schedule Date: 26/09/2026, Saturday
+--------------------------------------------------

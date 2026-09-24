@@ -9,15 +9,71 @@ import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
  * @author user
  */
 public class ProfilePicHandler {
+    
+    public static void loadProfilePic(String currentUserId, JLabel lbProfilePic) {
+        File profileFolder = new File("src/images/profilePic");
+        File[] files = profileFolder.listFiles();
+        
+        if(files == null) {
+            return;
+        }
+        boolean found = false;
+        
+        for (File file : files) {
+            String filename = file.getName();
+            if (filename.startsWith(currentUserId + ".")) {
+                uploadProfilePic(file.getAbsolutePath(), lbProfilePic);
+                found = true;
+                break;
+            }
+        }
+        if(!found) {
+            File defaultImg = new File("src/images/default_profile_pic.png");
+            if(defaultImg.exists()) {
+                uploadProfilePic(defaultImg.getAbsolutePath(), lbProfilePic);
+            }
+        }
+    }
+    
+    public static void selectProfilePic(JPanel currentPanel, String currentUserId, JLabel lbProfilePic) throws IOException {
+        JFileChooser fileChooser = new JFileChooser();
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
+        fileChooser.setFileFilter(filter);
+
+        int result = fileChooser.showOpenDialog(currentPanel);
+
+        if (result == JFileChooser.APPROVE_OPTION) {
+            File selectedFile = fileChooser.getSelectedFile();
+            File profileFolder = new File("src/images/profilePic");
+            if (!profileFolder.exists()) {
+                profileFolder.mkdir();
+            }
+
+            String filename = selectedFile.getName();
+            String extension = filename.substring(filename.lastIndexOf("."));
+            File destination = new File(profileFolder, currentUserId + extension);
+            Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            uploadProfilePic(destination.getAbsolutePath(), lbProfilePic);
+            JOptionPane.showMessageDialog(null, "Profile picture uploaded successfully.");
+        } 
+    }
     
     public static void uploadProfilePic(String imagePath, JLabel label) {
         try {
