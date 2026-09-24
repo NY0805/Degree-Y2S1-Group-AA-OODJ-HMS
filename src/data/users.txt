@@ -22,7 +22,7 @@ Email: emily@gmail.com
 Phone Number: +60123456733
 Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
 Status: Active
-Last Login: 24/09/2026, 10:34:48 PM
+Last Login: 24/09/2026, 11:58:25 PM
 Last Password Change: 13/09/2026, 07:00:45 PM
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -319,4 +319,60 @@ Status: Active
 Last Login: 23/09/2026, 01:33:48 pm
 Last Password Change: -
 Account Created At: 22/09/2026, 11:32:27 am
+--------------------------------------------------
+User ID: AD280
+Role: Admin
+Name: FARAH AZIZ
+IC Number: 190823-02-0324
+Gender: FEMALE
+Date of Birth: 2019-08-23
+Email: faz@gmail.comom
+Phone Number: +60123879840
+Password: bc78e58d55cde1346e68f8e5fe588dedf62fa457aa646a500a53347faff6ee24
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 24/09/2026, 11:59:45 PM
+--------------------------------------------------
+User ID: AD081
+Role: Admin
+Name: GOH WEI MING
+IC Number: 000923-03-8492
+Gender: FEMALE
+Date of Birth: 2000-09-23
+Email: gwm@gmail.com
+Phone Number: +60193821093
+Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 25/09/2026, 12:01:38 AM
+--------------------------------------------------
+User ID: AD398
+Role: Admin
+Name: HUDA RAHMAN
+IC Number: 981128-01-0531
+Gender: MALE
+Date of Birth: 1998-11-28
+Email: hur@gmail.com
+Phone Number: +60185379052
+Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 25/09/2026, 12:02:48 AM
+--------------------------------------------------
+User ID: PA281
+Role: Patient
+Name: LALADA
+IC Number: 970315-01-3293
+Gender: MALE
+Date of Birth: 1997-03-15
+Email: lld@gmail.com
+Phone Number: +60167349381
+Password: d4c7380eafe36bef4d436592956f99921b79cb23ecf17f0965c03eee339e3957
+Status: Active
+Last Login: 25/09/2026, 12:06:04 AM
+Last Password Change: -
+Account Created At: 25/09/2026, 12:04:57 AM
 --------------------------------------------------
