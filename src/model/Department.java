@@ -188,4 +188,19 @@ public class Department {
             cb_HOD.addItem(doctor);
         }
     }
+    
+    public static String getDepartmentNamebyId(String deptID){
+        try{
+            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+            
+            for(String[] row : departments){
+                if (row[0].equals(deptID)){
+                    return row[1];
+                }
+            }
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+        return "Department not found.";
+    }
 }
