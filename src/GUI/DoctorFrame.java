@@ -922,6 +922,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tableAppointmentList.setColumnSelectionAllowed(true);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         tableAppointmentList.getTableHeader().setReorderingAllowed(false);
@@ -2734,9 +2735,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
 
             clearAllFields();
-            
 
-            
             this.currentPatientId = selectedPatientId;
             this.currentPatientName = selectedPatientName;
             this.medicalHistoryObj = new MedicalHistory(this.currentPatientId);
