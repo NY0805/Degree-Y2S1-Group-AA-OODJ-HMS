@@ -7,20 +7,27 @@ package model;
 import java.awt.Color;
 import java.awt.Component;
 import java.io.IOException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Locale;
 import java.util.TreeSet;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 import model.FilePath;
 import util.FileManager;
+import util.SearchFunction;
 import util.TableLoader;
+import util.Validator;
 
 /**
  *
@@ -117,6 +124,7 @@ public class ShiftRoster {
         }
     }
     
+    //methods
     public void loadCurrentWeek(LocalDate currentWeekStart, LocalDate currentWeekEnd, JTable table, String currentManagerId) {
         TableLoader loadWeekTable = new TableLoader(FilePath.SHIFT_ROSTER.get(), table);
         try {
@@ -158,7 +166,6 @@ public class ShiftRoster {
         }                
     }
     
-    //combobox settings
     public void shiftDoctorComboBox(boolean isExport, boolean forShiftTable, JComboBox cb_add_shift_doctor_assigned, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
@@ -189,5 +196,33 @@ public class ShiftRoster {
         for (String doctor : doctors) {
             cb_add_shift_doctor_assigned.addItem(doctor);
         }
+    }
+    
+    public String selectTableRowToDisplay(JComboBox cbShiftType, JLabel lbWorkingHour, JSpinner shiftScheduleDate, 
+            JLabel modifyShiftDepartment, JComboBox cbModifyShiftDoctorAssigned, JButton btnSaveModifyShift, JButton btnDeleteShift) {
+        try {
+            SearchFunction selectedShift = new SearchFunction(FilePath.SHIFT_ROSTER.get(), shiftRosterTable);                        
+            String[] shift = selectedShift.searchShiftTableDataById();
+
+            if (shift != null) {
+                setOriginalData(shift);
+
+                cbShiftType.setSelectedItem(getShiftType());
+                lbWorkingHour.setText(getShiftHours().replace("–", "-"));
+                SimpleDateFormat scheduleDateFormat = new SimpleDateFormat("dd/MM/yyyy, EEEE");
+                Date scheduleDate = scheduleDateFormat.parse(getShiftScheduleDate());                        
+                shiftScheduleDate.setValue(scheduleDate);
+                modifyShiftDepartment.setText(getShiftDepartment());
+                cbModifyShiftDoctorAssigned.setSelectedItem(getShiftDoctorId() + " - " + getShiftDoctorAssigned());
+
+                boolean shiftStarted = Validator.validateShiftTypeTime(getShiftScheduleDate(), getShiftType());
+                btnSaveModifyShift.setEnabled(shiftStarted);
+                btnDeleteShift.setEnabled(shiftStarted);
+            }
+        } catch (IOException | ParseException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
+        
+        return getShiftId();
     }
 }

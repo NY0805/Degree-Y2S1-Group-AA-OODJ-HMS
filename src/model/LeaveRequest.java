@@ -11,16 +11,22 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.RowSorter;
 import javax.swing.SortOrder;
+import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
-import model.FilePath;
 import util.FileManager;
 import util.IdGenerator;
+import util.SearchFunction;
 
 /**
  *
@@ -234,5 +240,63 @@ public class LeaveRequest {
                 null,
                 "Leave request submitted successfully!"
         );
+    }
+    
+    public String selectTableRowToDisplay(JPanel pnRequestDetails, JLabel lbLeaveType, JLabel lbLeaveReqeustDate, 
+            JTextArea taLeaveDesc, JLabel lbDays, JRadioButton radioLeaveApprove, JRadioButton radioLeaveReject, 
+            JButton btnSaveLeaveApproval, ButtonGroup leaveApproveStatus) {
+        
+        String selectedRequestId = null;
+        try {
+            SearchFunction selectedRequest = new SearchFunction(FilePath.LEAVE_REQUEST.get(), leaveRequestTable);
+            String[] request = selectedRequest.searchTableDataById();
+            
+            if (request != null) {
+                selectedRequestId = request[0];
+                TitledBorder border = (TitledBorder) pnRequestDetails.getBorder();
+                border.setTitle(" " + request[1] + " ");
+                lbLeaveType.setText(request[2]);
+                lbLeaveReqeustDate.setText(request[3]);
+                taLeaveDesc.setText(request[4]);
+                lbDays.setText(request[5]);
+                
+                String status = request[6];
+                boolean isPending = status.equals("Pending");
+
+                btnSaveLeaveApproval.setVisible(isPending);
+                radioLeaveApprove.setEnabled(isPending);
+                radioLeaveReject.setEnabled(isPending);
+
+                if (status.equals("Approved")) {
+                    radioLeaveApprove.setSelected(true);
+                } else if (status.equals("Rejected")) {
+                    radioLeaveReject.setSelected(true);
+                } else {
+                    leaveApproveStatus.clearSelection();
+                }
+//                if (request[6].equals("Approved")) {
+//                    radioLeaveApprove.setSelected(true);
+//                    radioLeaveApprove.setEnabled(false);
+//                    radioLeaveReject.setEnabled(false);
+//                    btnSaveLeaveApproval.setVisible(false);
+//                    
+//                } else if (request[6].equals("Rejected")) {
+//                    btnSaveLeaveApproval.setVisible(false);
+//                    radioLeaveReject.setSelected(true);
+//                    radioLeaveApprove.setEnabled(false);
+//                    radioLeaveReject.setEnabled(false);
+//                    
+//                } else {
+//                    btnSaveLeaveApproval.setVisible(true);
+//                    leaveApproveStatus.clearSelection();
+//                    radioLeaveApprove.setEnabled(true);
+//                    radioLeaveReject.setEnabled(true);
+//                }
+            }
+        } catch (IOException ex) {
+            System.getLogger(LeaveRequest.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        
+        return selectedRequestId;
     }
 }

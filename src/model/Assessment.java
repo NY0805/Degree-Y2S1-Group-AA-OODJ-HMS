@@ -4,9 +4,15 @@
  */
 package model;
 
+import java.io.IOException;
+import javax.swing.JRadioButton;
+import javax.swing.JSpinner;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
+import util.SearchFunction;
 
 /**
  *
@@ -92,5 +98,33 @@ public class Assessment {
              this.assessmentDuration = Integer.parseInt(data[4]);
              this.assessmentStatus = data[5];
         }
+    }
+    
+    //methods
+    public String selectTableRowToDisplay(JTextField tfAssName, JTextArea taAssDesc, JSpinner spinnerAssFee, JSpinner spinnerAssDuration, 
+            JRadioButton radioAssStatusActive,JRadioButton radioAssStatusInactive) {
+        
+        try {
+            SearchFunction selectedAssessment = new SearchFunction(FilePath.ASSESSMENT.get(), assessmentTable);
+            String[] assessment = selectedAssessment.searchTableDataById();
+
+            if (assessment != null) {
+                setOriginalData(assessment);
+
+                tfAssName.setText(getAssName());
+                taAssDesc.setText(getAssDesc());
+                spinnerAssFee.setValue(getAssFee());
+                spinnerAssDuration.setValue(getAssDuration());
+                if (getAssStatus().equals("Active")) {
+                    radioAssStatusActive.setSelected(true);
+                } else {
+                    radioAssStatusInactive.setSelected(true);
+                }
+            }            
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        
+        return getAssId();
     }
 }
