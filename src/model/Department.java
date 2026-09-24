@@ -27,7 +27,6 @@ public class Department {
     private TableRowSorter<DefaultTableModel> dptTableSorter;
     
     //constructor
-    //public Department() {};
     public Department(String id, String dptName, String dptDesc, String HOD, String location, String dptStatus) {
         this.id = id;
         this.departmentName = dptName;
@@ -244,5 +243,52 @@ public class Department {
         }
         
         return getDptId();
+    }
+    
+    public void updatePanelInfo(JTextField tfDptName, JLabel titleLabel, JLabel lbTotalPatient, JLabel lbTotalDpt, JLabel lbTotalDoctor) {
+        try {
+            // update department name title - Modidy Department Dialog
+            tfDptName.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+                
+                private void updateTitleLabel() {
+                    titleLabel.setText(tfDptName.getText());
+                }
+                @Override
+                public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                    updateTitleLabel();
+                }
+                @Override
+                public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                    updateTitleLabel();
+                }
+                @Override
+                public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                    updateTitleLabel();
+                }
+            });
+            
+            //update total patients - Department tab
+            ArrayList<String[]> patientvisit = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+            ArrayList<String[]> patientId = new ArrayList<>();
+            for (String[] history : patientvisit) {
+                if (!patientId.contains(history[1])) {
+                    patientId.add(history);
+                }
+            }
+            lbTotalPatient.setText(String.valueOf(patientId.size()));
+            
+            //update total department - Department tab
+            lbTotalDpt.setText(String.valueOf(departmentTable.getRowCount()));
+            
+            //update total doctor card - Department tab
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            int totalDoctors = 0;
+            for (int i = 0; i < doctors.size(); i++) {
+                totalDoctors += 1;
+            }
+            lbTotalDoctor.setText(String.valueOf(totalDoctors));
+        } catch (IOException ex) {
+            System.getLogger(Department.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
 }
