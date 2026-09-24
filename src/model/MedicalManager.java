@@ -4,11 +4,15 @@
  */
 package model;
 
+import java.awt.Component;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import model.FilePath;
 import model.User;
 import util.FileManager;
@@ -157,6 +161,88 @@ public class MedicalManager extends User {
 
         FileManager.updateData(true, selectedDepartmentId, department.getDepartmentHeader(), 
                 currentData, FilePath.DEPARTMENT.get(), "Department updated successfully!", null);
+        
+        return true;
+    }
+    
+    public static boolean addDptDoctor(JPanel pnAddDoctorCheckbox, Department department, String selectedDepartmentId, 
+            JLabel lbTotalDoctor, String currentManagerId, JLabel lbTotalDptDoctor) {
+        try {
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            String doctorId = "";
+            for (Component component : pnAddDoctorCheckbox.getComponents()) {
+                JCheckBox checkBox = (JCheckBox) component;
+                if (checkBox.isSelected()) {
+                    doctorId = (String) checkBox.getClientProperty("doctorId");
+                    for (String[] doctor : doctors) {
+                        if (doctor[0].equals(doctorId)) {
+                            doctor[2] = selectedDepartmentId;
+                            
+                            FileManager.updateData(true, doctorId, Doctor.getDoctorHeader(), doctor, 
+                                    FilePath.DOCTOR.get(), null, null);
+                            break;
+                        }
+                    }
+                }
+            }
+            if (doctorId.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Please select at least one doctor.");
+                return false;
+            }
+            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+            for (String[] dpt : departments) {
+                if (dpt[0].equals(selectedDepartmentId)) {
+                    int doctorCount = 0;
+                    for (String[] doctor : doctors) {
+                        if (doctor[2].equals(selectedDepartmentId) && doctor[5].equals(currentManagerId)) {
+                            doctorCount++;
+                        }
+                    }
+                    dpt[5] = String.valueOf(doctorCount);
+
+                    lbTotalDptDoctor.setText(String.valueOf(dpt[5]) + " Doctor(s)");
+                    FileManager.updateData(true, selectedDepartmentId, department.getDepartmentHeader(), dpt, FilePath.DEPARTMENT.get(), "Doctor(s) successfully added to department.", null);
+                    break;
+                }
+            }
+        } catch (IOException ex) {
+            System.getLogger(MedicalManager.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        
+        return true;
+    }
+    
+    public static boolean removeDptDoctor(JTable tableDptDoctorList, Department department, String selectedDepartmentId, JLabel lbTotalDoctor) {
+        try {
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+            
+            int selectedDoctorRow = tableDptDoctorList.getSelectedRow();
+            String selectedDoctorId = tableDptDoctorList.getValueAt(selectedDoctorRow, 0).toString();
+            for (String[] doctor : doctors) {
+                if (doctor[0].equals(selectedDoctorId)) {
+                    int removeDoctor = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove doctor " + doctor[1] + "?", "Remove Doctor", JOptionPane.YES_NO_OPTION);
+                    if (removeDoctor != JOptionPane.YES_OPTION) {
+                        return false;
+                    }
+                    doctor[2] = "-";
+                    FileManager.updateData(true, selectedDoctorId, Doctor.getDoctorHeader(), doctor, 
+                            FilePath.DOCTOR.get(), doctor[1] + " successfully removed from " + department.getDptName(), null);
+                    break;
+                }
+            }
+            for (String[] dpt : departments) {
+                if (dpt[0].equals(selectedDepartmentId)) {
+                    dpt[5] = String.valueOf(Integer.parseInt(dpt[5]) - 1);
+
+                    lbTotalDoctor.setText(String.valueOf(dpt[5]) + " Doctor(s)");
+                    FileManager.updateData(true, selectedDepartmentId, department.getDepartmentHeader(), dpt, FilePath.DEPARTMENT.get(), null, null);
+                    break;
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
         
         return true;
     }

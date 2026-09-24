@@ -28,7 +28,8 @@ public enum FilePath {
     SETTINGS("src/data/settings.txt"),
     SLOT_AVAILABILITY("src/data/slot_availability.txt"),
     LAB_REPORT("src/data/lab_report.txt"),
-    LAB_REQUEST("src/data/lab_request.txt");
+    LAB_REQUEST("src/data/lab_request.txt"),
+    ACTIVITY_LOG("src/data/activity_log.txt");
     
     private final String path;
     

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package handler;
+package model;
 
 import util.ChartCreator;
 import java.awt.Color;
@@ -26,13 +26,13 @@ import util.FileManager;
  *
  * @author user
  */
-public class ReportHandler {
+public class Report {
     
     private JTable transactionTable;
     private DefaultTableModel transactionTableModel;
     private TableRowSorter<DefaultTableModel> transactionTableSorter;
     
-    public ReportHandler(JTable transactionTable) {
+    public Report(JTable transactionTable) {
         this.transactionTable = transactionTable;
         
         this.transactionTableModel = (DefaultTableModel) transactionTable.getModel();
@@ -442,5 +442,29 @@ public class ReportHandler {
         );
     }
     
-    
+    public void updateInfo(JLabel lbTodayPatient, JLabel lbTodayAppointment) {
+        try {
+            //update today's patient - Hospital Metrics
+            ArrayList<String[]> medicalHistory = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+            int patient = 0;
+            for (String[] history : medicalHistory) {
+                if (history[3].equals(LocalDate.now().toString())) {                
+                    patient += 1;
+                }
+            }
+            lbTodayPatient.setText(String.valueOf(patient));
+
+            //update today's appointments - Hospital Metrics
+            ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+            int todayAppointments = 0;
+            for (String[] appointment : appointments) {            
+                if (appointment[1].equals(String.valueOf(LocalDate.now()))) {
+                    todayAppointments += 1;
+                }
+            }
+            lbTodayAppointment.setText(String.valueOf(todayAppointments));
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
 }

@@ -225,4 +225,58 @@ public class ShiftRoster {
         
         return getShiftId();
     }
+    
+    public void updateInfo(JComboBox cbAddShiftDoctorAssigned, JLabel lbAddShiftDepartment,
+            JComboBox cbModifyShiftDoctorAssigned, JLabel lbModifyShiftDepartment) {
+        //update doctor's department based on doctor selection - Add Shift Dialog
+        cbAddShiftDoctorAssigned.addActionListener(e -> {
+            try {
+                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+                ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+                for (String[] doctor : doctorList) {
+                    String selectedDoctor = cbAddShiftDoctorAssigned.getSelectedItem().toString();
+                    if (selectedDoctor.equals("Select Doctor")) {
+                        lbAddShiftDepartment.setText("-");
+                    } else {
+                        if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
+                            for (String[] dpt : departments) {
+                                if (doctor[2].equals(dpt[0])) {
+                                    lbAddShiftDepartment.setText(dpt[1]);
+                                    break;
+                                }
+                            }
+                            
+                        }
+                    }
+                }
+            } catch (IOException ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        });
+        
+        //update doctor's department based on doctor selection - Modify Shift Panel
+        cbModifyShiftDoctorAssigned.addActionListener(e -> {
+            try {
+                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
+                ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
+                for (String[] doctor : doctorList) {
+                    String selectedDoctor = cbModifyShiftDoctorAssigned.getSelectedItem().toString();
+                    if (selectedDoctor.equals("Select Doctor")) {
+                        lbModifyShiftDepartment.setText("-");
+                    } else {
+                        if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
+                            for (String[] dpt : departments) {
+                                if (doctor[2].equals(dpt[0])) {
+                                    lbModifyShiftDepartment.setText(dpt[1]);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (IOException ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        });
+    }
 }

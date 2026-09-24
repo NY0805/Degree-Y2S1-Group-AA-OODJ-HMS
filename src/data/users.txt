@@ -8,7 +8,7 @@ Email: jyp@gmail.com
 Phone Number: +60123456789
 Password: 231ecc7d178da5f22983bc579599396d6c139a457987ae1ee0026d88432d6a72
 Status: Active
-Last Login: 24/09/2026, 02:14:11 PM
+Last Login: 25/09/2026, 12:41:26 am
 Last Password Change: 17/09/2026, 02:00:18 am
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -22,7 +22,7 @@ Email: emily@gmail.com
 Phone Number: +60123456733
 Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
 Status: Active
-Last Login: 23/09/2026, 02:21:54 PM
+Last Login: 24/09/2026, 11:58:25 PM
 Last Password Change: 13/09/2026, 07:00:45 PM
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -71,7 +71,7 @@ Account Created At: 07/09/2026, 09:35:31 pm
 User ID: DT033
 Role: Doctor
 Name: JERRY
-IC Number: 011022-07-0183
+IC Number: 011022-07-0191
 Gender: MALE
 Date of Birth: 2001-10-22
 Email: jerry@gmail.com
@@ -99,7 +99,7 @@ Account Created At: 07/09/2026, 09:35:31 pm
 User ID: DT035
 Role: Doctor
 Name: JASON LEE
-IC Number: 011022-07-0183
+IC Number: 011022-07-0175
 Gender: MALE
 Date of Birth: 2001-10-22
 Email: jasonlee@gmail.com
@@ -127,7 +127,7 @@ Account Created At: 07/09/2026, 09:35:31 pm
 User ID: DT037
 Role: Doctor
 Name: TOM
-IC Number: 011022-07-0183
+IC Number: 990305-10-2426
 Gender: MALE
 Date of Birth: 2001-10-22
 Email: tom@gmail.com
@@ -159,7 +159,7 @@ IC Number: 870204-12-9185
 Gender: FEMALE
 Date of Birth: 1987-02-04
 Email: olivia@gmail.com
-Phone Number: 012-3456789
+Phone Number: +60163456789
 Password: 568f0b45c255f8235fdaebf150733beef7f384d0f975031892a538ea3c9215c2
 Status: Active
 Last Login: 22/09/2026, 02:40:30 PM
@@ -319,4 +319,60 @@ Status: Active
 Last Login: 24/09/2026, 07:17:40 pm
 Last Password Change: -
 Account Created At: 22/09/2026, 11:32:27 am
+--------------------------------------------------
+User ID: AD280
+Role: Admin
+Name: FARAH AZIZ
+IC Number: 190823-02-0324
+Gender: FEMALE
+Date of Birth: 2019-08-23
+Email: faz@gmail.comom
+Phone Number: +60123879840
+Password: bc78e58d55cde1346e68f8e5fe588dedf62fa457aa646a500a53347faff6ee24
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 24/09/2026, 11:59:45 PM
+--------------------------------------------------
+User ID: AD081
+Role: Admin
+Name: GOH WEI MING
+IC Number: 000923-03-8492
+Gender: FEMALE
+Date of Birth: 2000-09-23
+Email: gwm@gmail.com
+Phone Number: +60193821093
+Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 25/09/2026, 12:01:38 AM
+--------------------------------------------------
+User ID: AD398
+Role: Admin
+Name: HUDA RAHMAN
+IC Number: 981128-01-0531
+Gender: MALE
+Date of Birth: 1998-11-28
+Email: hur@gmail.com
+Phone Number: +60185379052
+Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
+Status: Active
+Last Login: -
+Last Password Change: -
+Account Created At: 25/09/2026, 12:02:48 AM
+--------------------------------------------------
+User ID: PA281
+Role: Patient
+Name: LALADA
+IC Number: 970315-01-3293
+Gender: MALE
+Date of Birth: 1997-03-15
+Email: lld@gmail.com
+Phone Number: +60167349381
+Password: d4c7380eafe36bef4d436592956f99921b79cb23ecf17f0965c03eee339e3957
+Status: Active
+Last Login: 25/09/2026, 12:06:04 AM
+Last Password Change: -
+Account Created At: 25/09/2026, 12:04:57 AM
 --------------------------------------------------

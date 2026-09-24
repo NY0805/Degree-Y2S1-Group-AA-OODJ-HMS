@@ -6,8 +6,11 @@ package model;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.TreeSet;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
@@ -27,7 +30,6 @@ public class Department {
     private TableRowSorter<DefaultTableModel> dptTableSorter;
     
     //constructor
-    //public Department() {};
     public Department(String id, String dptName, String dptDesc, String HOD, String location, String dptStatus) {
         this.id = id;
         this.departmentName = dptName;
@@ -244,5 +246,72 @@ public class Department {
         }
         
         return getDptId();
+    }
+    
+    public void updatePanelInfo(JTextField tfDptName, JLabel titleLabel, JLabel lbTotalPatient, JLabel lbTotalDpt, JLabel lbTotalDoctor) {
+        try {
+            // update department name title - Modidy Department Dialog
+            tfDptName.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+                
+                private void updateTitleLabel() {
+                    titleLabel.setText(tfDptName.getText());
+                }
+                @Override
+                public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                    updateTitleLabel();
+                }
+                @Override
+                public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                    updateTitleLabel();
+                }
+                @Override
+                public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                    updateTitleLabel();
+                }
+            });
+            
+            //update total patients - Department tab
+            ArrayList<String[]> patientvisit = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+            ArrayList<String[]> patientId = new ArrayList<>();
+            for (String[] history : patientvisit) {
+                if (!patientId.contains(history[1])) {
+                    patientId.add(history);
+                }
+            }
+            lbTotalPatient.setText(String.valueOf(patientId.size()));
+            
+            //update total department - Department tab
+            lbTotalDpt.setText(String.valueOf(departmentTable.getRowCount()));
+            
+            //update total doctor card - Department tab
+            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
+            int totalDoctors = 0;
+            for (int i = 0; i < doctors.size(); i++) {
+                totalDoctors += 1;
+            }
+            lbTotalDoctor.setText(String.valueOf(totalDoctors));
+        } catch (IOException ex) {
+            System.getLogger(Department.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+    
+    public void loadDoctorsToAddIntoDepartment(JPanel pnAddDoctorCheckbox, JButton btnAddDptDoctor, String currentManagerId) {
+        pnAddDoctorCheckbox.removeAll();
+
+        try {
+            for (String[] doctor : getDoctorsWithoutDepartement(currentManagerId)) {
+                JCheckBox checkBox = new JCheckBox(doctor[1]);
+                checkBox.putClientProperty("doctorId", doctor[0]);
+                pnAddDoctorCheckbox.add(checkBox);
+            }
+
+            pnAddDoctorCheckbox.revalidate();
+            pnAddDoctorCheckbox.repaint();  
+            
+            btnAddDptDoctor.setEnabled(pnAddDoctorCheckbox.getComponentCount() > 0);
+
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }

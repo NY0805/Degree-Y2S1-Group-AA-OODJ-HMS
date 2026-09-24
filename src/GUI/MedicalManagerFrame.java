@@ -10,9 +10,8 @@ import model.LeaveRequest;
 import model.Department;
 import model.Checkup;
 import model.Assessment;
-import model.Doctor;
 import FileExport.ReportExporter;
-import handler.ReportHandler;
+import model.Report;
 import FileExport.ShiftExporter;
 import com.formdev.flatlaf.FlatLightLaf;
 import handler.*;
@@ -48,7 +47,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private Checkup checkupObj;
     private Assessment assessmentObj;
     private LeaveRequest leaveRequestObj;
-    private ReportHandler reportHandler;
+    private Report reportHandler;
     
     private LocalDate today = LocalDate.now();
     private LocalDate currentWeekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY));
@@ -94,7 +93,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         checkupObj = new Checkup(table_checkup_list);
         assessmentObj = new Assessment(table_ass_list);
         leaveRequestObj = new LeaveRequest(table_leave_request_list);
-        reportHandler = new ReportHandler(table_transaction_list);
+        reportHandler = new Report(table_transaction_list);
         
         //initial table load
         loadTable("department");
@@ -107,13 +106,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         //initial load of chart
         LeaveRequest.leaveRequestStatusPieChart(pn_request_status_chart);
         LeaveRequest.leaveRequestTypeBarChart(pn_request_type_chart);
-        ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
-        ReportHandler.monthlyRevenueTrendLineChart(pn_monthly_revenue_trend_chart);
-        ReportHandler.monthlyPatientVisitLineChart(pn_monthly_patient_visit_chart);
-        ReportHandler.appointmentStatusBarChart(pn_appointment_status_chart);
-        ReportHandler.ratingOverviewPieChart(pn_rating_overview_chart);
-        ReportHandler.doctorPerformanceBarChart(pn_doctor_performance_chart, currentManagerId);
-        ReportHandler.patientDistributionBarChart(pn_patient_distribution_chart);
+        Report.revenueSummaryBarChart(pn_summary_chart, true);
+        Report.monthlyRevenueTrendLineChart(pn_monthly_revenue_trend_chart);
+        Report.monthlyPatientVisitLineChart(pn_monthly_patient_visit_chart);
+        Report.appointmentStatusBarChart(pn_appointment_status_chart);
+        Report.ratingOverviewPieChart(pn_rating_overview_chart);
+        Report.doctorPerformanceBarChart(pn_doctor_performance_chart, currentManagerId);
+        Report.patientDistributionBarChart(pn_patient_distribution_chart);
 
         // time spinner settings       
         spinner_shift_schedule_date.setEditor(new JSpinner.DateEditor(spinner_shift_schedule_date, "dd/MM/yyyy, EEEE"));
@@ -157,7 +156,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         report_container.addChangeListener(e -> {
             resetToDefaultSettings("report");
             try {
-                ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
+                Report.revenueSummaryBarChart(pn_summary_chart, true);
             } catch (IOException ex) {
                 System.out.println("Error: " + ex.getMessage());
             }
@@ -195,7 +194,9 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
         });
         
-        updatePanelInfo();
+        departmentObj.updatePanelInfo(tf_dpt_name, dpt_name_title, lb_total_patient, lb_total_dpt, lb_dpt_total_doctor);
+        shiftRosterObj.updateInfo(cb_add_shift_doctor_assigned, lb_add_shift_department, cb_modify_shift_doctor_assigned, lb_modify_shift_department);
+        reportHandler.updateInfo(lb_today_patients, lb_today_appointment);
         setProfileEditMode(false);
         selectTableRowToDisplay();      
     }
@@ -265,7 +266,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                         try {
                             if (selectedDepartmentId != null) {
                                 loadTable("department doctor");
-                                loadDoctorsToAddIntoDepartment();  //add doctor to department dialog
+                                departmentObj.loadDoctorsToAddIntoDepartment(pn_add_doctor_checkbox, btn_add_department_doctor, currentManagerId);
                                 modify_department_dialog.pack();
                                 modify_department_dialog.setVisible(true);
                             }
@@ -301,54 +302,13 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 if (e.getClickCount() == 1) {
                     int selectedRow = table_checkup_list.rowAtPoint(e.getPoint());
                     if (selectedRow != -1) {
-                        try {
-                            SearchFunction selectedCheckup = new SearchFunction(FilePath.CHECKUP.get(), table_checkup_list);
-                            String[] checkup = selectedCheckup.searchTableDataById();
-
-                            if (checkup != null) {
-                                checkupObj.setOriginalData(checkup);
-
-                                selectedCheckupId = checkupObj.getCheckupId();
-                                tf_checkup_name1.setText(checkupObj.getCheckupName());
-                                ta_checkup_desc1.setText(checkupObj.getCheckupDesc());
-                                cb_checkup_category1.setSelectedItem(checkupObj.getCheckupCategory());
-
-                                Checkup checkupToModify = new Checkup(ass_grid1, lb_checkup_fee1, lb_checkup_duration1);
-                                try {
-                                    checkupToModify.retrieveAssessment();
-                                } catch (IOException ex) {
-                                    System.out.println("Error: " + ex.getMessage());
-                                }
-                                
-                                ArrayList<String> selectedAssessments = checkupObj.getCheckupAssessment();
-                                for (Component chkboxContainer : ass_grid1.getComponents()) {
-                                    if (chkboxContainer instanceof JPanel checkboxPanel) {
-                                        for (Component chkbox : checkboxPanel.getComponents()) {
-                                            if (chkbox instanceof JCheckBox checkBox) {
-                                                for (String selected : selectedAssessments) {
-                                                    if (checkBox.getText().equals(selected)) {
-                                                        checkBox.setSelected(true);
-                                                        break; //once the matching name is found, stop searching for that checkbox
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-
-                                if (checkupObj.getcheckupStatus().equals("Active")) {
-                                    radio_modify_checkup_active.setSelected(true);
-                                } else {
-                                    radio_modify_checkup_inactive.setSelected(true);
-                                }
-
-                                checkup_details_pane.setVisible(true);
-                                btn_save_modify_checkup.setVisible(true);
-                                btn_delete_checkup.setVisible(true);
-                                btn_cancel_modify_checkup.setVisible(true);
-                            }
-                        } catch (IOException ex) {
-                            System.out.println("Error: " + ex.getMessage());
+                        selectedCheckupId = checkupObj.selectTableRowToDisplay(ass_grid1, lb_checkup_fee1, lb_checkup_duration1, 
+                                tf_checkup_name1, ta_checkup_desc1, cb_checkup_category1, radio_modify_checkup_active, radio_modify_checkup_inactive);
+                        if (selectedCheckupId != null) {
+                            checkup_details_pane.setVisible(true);
+                            btn_save_modify_checkup.setVisible(true);
+                            btn_delete_checkup.setVisible(true);
+                            btn_cancel_modify_checkup.setVisible(true);
                         }
                     }
                 }
@@ -392,120 +352,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                     }
                 }
             });        
-    }
-    
-    private void updatePanelInfo() throws IOException {
-        // update department name title - Modidy Department Dialog
-        tf_dpt_name.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-
-            private void updateLabel() {
-                dpt_name_title.setText(tf_dpt_name.getText());
-            }
-            @Override
-            public void insertUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();                
-            }
-            @Override
-            public void removeUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();
-            }
-            @Override
-            public void changedUpdate(javax.swing.event.DocumentEvent e) {
-                updateLabel();
-            }
-        });   
-        
-        //update total patients - Department tab
-        ArrayList<String[]> patientvisit = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
-        ArrayList<String[]> patientId = new ArrayList<>();
-        for (String[] history : patientvisit) {
-            if (!patientId.contains(history[1])) {                
-                patientId.add(history);
-            }
-        }
-        lb_total_patient.setText(String.valueOf(patientId.size()));
-        
-        //update total department - Department tab
-        lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
-
-        //update total doctor card - Department tab
-        ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
-        int totalDoctors = 0;
-        for (int i = 0; i < doctors.size(); i++) {
-            totalDoctors += 1;
-        }
-        lb_dpt_total_doctor.setText(String.valueOf(totalDoctors));
-        
-        //update doctor's department based on doctor selection - Add Shift Dialog
-        cb_add_shift_doctor_assigned.addActionListener(e -> {
-            try {
-                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
-                ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
-                for (String[] doctor : doctorList) {
-                    String selectedDoctor = cb_add_shift_doctor_assigned.getSelectedItem().toString();
-                    if (selectedDoctor.equals("Select Doctor")) {
-                        lb_add_shift_department.setText("-");
-                    } else {
-                        if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
-                            for (String[] dpt : departments) {
-                                if (doctor[2].equals(dpt[0])) {
-                                    lb_add_shift_department.setText(dpt[1]);
-                                    break;
-                                }
-                            }
-                            
-                        }
-                    }
-                }
-            } catch (IOException ex) {
-                System.out.println("Error: " + ex.getMessage());
-            }
-        });
-        
-        //update doctor's department based on doctor selection - Modify Shift Panel
-        cb_modify_shift_doctor_assigned.addActionListener(e -> {
-            try {
-                ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
-                ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
-                for (String[] doctor : doctorList) {
-                    String selectedDoctor = cb_modify_shift_doctor_assigned.getSelectedItem().toString();
-                    if (selectedDoctor.equals("Select Doctor")) {
-                        lb_modify_shift_department.setText("-");
-                    } else {
-                        if (doctor[1].equals(selectedDoctor.split("-")[1].trim())) {
-                            for (String[] dpt : departments) {
-                                if (doctor[2].equals(dpt[0])) {
-                                    lb_modify_shift_department.setText(dpt[1]);
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-            } catch (IOException ex) {
-                System.out.println("Error: " + ex.getMessage());
-            }
-        });
-        
-        //update today's patient - Hospital Metrics
-        ArrayList<String[]> medicalHistory = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
-        int patient = 0;
-        for (String[] history : medicalHistory) {
-            if (history[3].equals(LocalDate.now().toString())) {                
-                patient += 1;
-            }
-        }
-        lb_today_patients.setText(String.valueOf(patient));
-        
-        //update today's appointments - Hospital Metrics
-        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
-        int todayAppointments = 0;
-        for (String[] appointment : appointments) {            
-            if (appointment[1].equals(String.valueOf(today))) {
-                todayAppointments += 1;
-            }
-        }
-        lb_today_appointment.setText(String.valueOf(todayAppointments));
     }
     
     private void pwdIconVisibility(JPasswordField passwordField, JLabel iconLabel) {
@@ -613,11 +459,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 checkbox_revenue_summary.setSelected(true);
                 checkbox_monthly_revenue_trend.setSelected(true);
             try {
-                ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
+                Report.revenueSummaryBarChart(pn_summary_chart, true);
             } catch (IOException e) {
                 System.out.println("Error: " + e.getMessage());
             }
             }
+
         }
     }
     
@@ -658,25 +505,26 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }
     
     //add doctor to department dialog
-    private void loadDoctorsToAddIntoDepartment() {
-        pn_add_doctor_checkbox.removeAll();
-
-        try {
-            for (String[] doctor : departmentObj.getDoctorsWithoutDepartement(currentManagerId)) {
-                JCheckBox checkBox = new JCheckBox(doctor[1]);
-                checkBox.putClientProperty("doctorId", doctor[0]);
-                pn_add_doctor_checkbox.add(checkBox);
-            }
-
-            pn_add_doctor_checkbox.revalidate();
-            pn_add_doctor_checkbox.repaint();  
-            
-            btn_add_department_doctor.setEnabled(pn_add_doctor_checkbox.getComponentCount() > 0);
-
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-    }
+//    private void loadDoctorsToAddIntoDepartment() {
+//        pn_add_doctor_checkbox.removeAll();
+//
+//        try {
+//            for (String[] doctor : departmentObj.getDoctorsWithoutDepartement(currentManagerId)) {
+//                JCheckBox checkBox = new JCheckBox(doctor[1]);
+//                checkBox.putClientProperty("doctorId", doctor[0]);
+//                pn_add_doctor_checkbox.add(checkBox);
+//            }
+//
+//            pn_add_doctor_checkbox.revalidate();
+//            pn_add_doctor_checkbox.repaint();  
+//            
+//            btn_add_department_doctor.setEnabled(pn_add_doctor_checkbox.getComponentCount() > 0);
+//
+//        } catch (IOException e) {
+//            System.out.println("Error: " + e.getMessage());
+//        }
+//    }
+    
     
     private void showDialogWithOverlay(JDialog parentDialog, JDialog dialog) {
         
@@ -5519,8 +5367,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         report_container.setSelectedComponent(transaction);
         
         try {
-            ReportHandler.updateRevenue(lb_revenue_to_date, lb_revenue_today, lb_expenses_to_date);
-            ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
+            Report.updateRevenue(lb_revenue_to_date, lb_revenue_today, lb_expenses_to_date);
+            Report.revenueSummaryBarChart(pn_summary_chart, true);
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -5602,8 +5450,6 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 
                 //update total department panel
                 lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
-                lb_total_dpt.setText(String.valueOf(FileManager.readFile(FilePath.DEPARTMENT.get()).size()));
-
                 //reload table
                 loadTable("department");
             }
@@ -5883,18 +5729,18 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_save_leave_approvalActionPerformed
 
     private void btn_toggle_revenueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_toggle_revenueActionPerformed
-        ReportHandler.updateRevenueToggleColor(btn_toggle_revenue, btn_toggle_expenses);
+        Report.updateRevenueToggleColor(btn_toggle_revenue, btn_toggle_expenses);
         try {
-            ReportHandler.revenueSummaryBarChart(pn_summary_chart, true);
+            Report.revenueSummaryBarChart(pn_summary_chart, true);
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }//GEN-LAST:event_btn_toggle_revenueActionPerformed
 
     private void btn_toggle_expensesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_toggle_expensesActionPerformed
-        ReportHandler.updateRevenueToggleColor(btn_toggle_revenue, btn_toggle_expenses);
+        Report.updateRevenueToggleColor(btn_toggle_revenue, btn_toggle_expenses);
         try {
-            ReportHandler.revenueSummaryBarChart(pn_summary_chart, false);
+            Report.revenueSummaryBarChart(pn_summary_chart, false);
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -6210,13 +6056,12 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 }
             }
             loadTable("department");
+            radio_dpt_active.setSelected(true);
+            lb_total_dpt.setText(String.valueOf(table_department_list.getRowCount()));
             
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-        
-        radio_dpt_active.setSelected(true);
-        
     }//GEN-LAST:event_btn_delete_dptActionPerformed
 
     private void btn_delete_checkupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_delete_checkupActionPerformed
@@ -6392,7 +6237,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         add_doctor_to_department_dialog.pack();
         add_doctor_to_department_dialog.setLocationRelativeTo(modify_department_dialog);   
         
-        loadDoctorsToAddIntoDepartment();
+        departmentObj.loadDoctorsToAddIntoDepartment(pn_add_doctor_checkbox, btn_add_department_doctor, currentManagerId);
         showDialogWithOverlay(modify_department_dialog, add_doctor_to_department_dialog);
     }//GEN-LAST:event_btn_add_department_doctorActionPerformed
 
@@ -6402,87 +6247,33 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_confirm_add_doctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_confirm_add_doctorActionPerformed
         try {
-            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
-            String doctorId = "";
-            for (Component component : pn_add_doctor_checkbox.getComponents()) {
-                JCheckBox checkBox = (JCheckBox) component;
-                if (checkBox.isSelected()) {
-                    doctorId = (String) checkBox.getClientProperty("doctorId");
-                    for (String[] doctor : doctors) {
-                        if (doctor[0].equals(doctorId)) {
-                            doctor[2] = selectedDepartmentId;
-                            
-                            FileManager.updateData(true, doctorId, Doctor.getDoctorHeader(), doctor, 
-                                    FilePath.DOCTOR.get(), null, null);
-                            break;
-                        }
-                    }
-                }
-            }
-            if (doctorId.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Please select at least one doctor.");
-                return;
-            }
-            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
-            for (String[] department : departments) {
-                if (department[0].equals(selectedDepartmentId)) {
-                    int doctorCount = 0;
-                    for (String[] doctor : doctors) {
-                        if (doctor[2].equals(selectedDepartmentId) && doctor[5].equals(currentManagerId)) {
-                            doctorCount++;
-                        }
-                    }
-                    department[5] = String.valueOf(doctorCount);
-
-                    lb_total_doctor.setText(String.valueOf(department[5]) + " Doctor(s)");
-                    FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), department, FilePath.DEPARTMENT.get(), "Doctor(s) successfully added to department.", null);
-                    break;
-                }
+            boolean doctorAdded = MedicalManager.addDptDoctor(pn_add_doctor_checkbox, departmentObj, selectedDepartmentId, 
+                    lb_total_doctor, currentManagerId, lb_total_doctor);
+            if (doctorAdded) {
+                loadTable("department doctor");
+                loadTable("department");
+                departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
+                add_doctor_to_department_dialog.dispose();
+                departmentObj.loadDoctorsToAddIntoDepartment(pn_add_doctor_checkbox, btn_add_department_doctor, currentManagerId);
             }
             
-            loadTable("department doctor");
-            loadTable("department");
-            departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
-            add_doctor_to_department_dialog.dispose();
-            loadDoctorsToAddIntoDepartment();
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
     }//GEN-LAST:event_btn_confirm_add_doctorActionPerformed
 
     private void btn_remove_department_doctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_remove_department_doctorActionPerformed
-        try {
-            ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
-            ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
-            int selectedDoctorRow = table_dpt_doctor_list.getSelectedRow();
-            String selectedDoctorId = table_dpt_doctor_list.getValueAt(selectedDoctorRow, 0).toString();
-            for (String[] doctor : doctors) {
-                if (doctor[0].equals(selectedDoctorId)) {
-                    doctor[2] = "-";                    
-                    
-                    FileManager.updateData(true, selectedDoctorId, Doctor.getDoctorHeader(), doctor, 
-                            FilePath.DOCTOR.get(), doctor[1] + " successfully remove from " + departmentObj.getDptName(), null);
-                    break;
-                }
+        boolean doctorRemoved = MedicalManager.removeDptDoctor(table_dpt_doctor_list, departmentObj, selectedDepartmentId, lb_total_doctor);
+        if (doctorRemoved) {
+            try {
+                loadTable("department doctor");
+                loadTable("department");
+                btn_remove_department_doctor.setEnabled(false);
+                departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
+                departmentObj.loadDoctorsToAddIntoDepartment(pn_add_doctor_checkbox, btn_add_department_doctor, currentManagerId);
+            } catch (IOException e) {
+                System.out.println("Error: " + e.getMessage());
             }
-            for (String[] department : departments) {
-                if (department[0].equals(selectedDepartmentId)) {
-                    department[5] = String.valueOf(Integer.parseInt(department[5]) - 1);
-                    
-                    lb_total_doctor.setText(String.valueOf(department[5]) + " Doctor(s)");
-                    FileManager.updateData(true, selectedDepartmentId, departmentObj.getDepartmentHeader(), department, FilePath.DEPARTMENT.get(), null, null);
-                    break;
-                }
-            }
-            
-            loadTable("department doctor");
-            loadTable("department");
-            btn_remove_department_doctor.setEnabled(false);
-            departmentObj.departmentHODComboBox(cb_HOD1, selectedDepartmentId, currentManagerId);
-            loadDoctorsToAddIntoDepartment();
-            
-        } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
         }
     }//GEN-LAST:event_btn_remove_department_doctorActionPerformed
 

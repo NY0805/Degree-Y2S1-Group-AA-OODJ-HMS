@@ -12,7 +12,7 @@ import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.properties.TextAlignment;
 import com.itextpdf.layout.properties.UnitValue;
 import handler.FinanceHandler;
-import handler.ReportHandler;
+import model.Report;
 import java.awt.Desktop;
 import javax.swing.JCheckBox;
 import javax.swing.JLabel;
@@ -66,10 +66,10 @@ public class ReportExporter extends Exporter {
         }
         
         if (checkRevenueSummary.isSelected()) {
-            ReportHandler.revenueSummaryBarChart(revenueSummary, true);
+            Report.revenueSummaryBarChart(revenueSummary, true);
             addPanelToPdf("Income Summary", revenueSummary);
             
-            ReportHandler.revenueSummaryBarChart(revenueSummary, false);
+            Report.revenueSummaryBarChart(revenueSummary, false);
             addPanelToPdf("Expenses Summary", revenueSummary);
         }
         

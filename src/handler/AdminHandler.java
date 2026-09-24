@@ -1,5 +1,6 @@
 package handler;
 
+import java.io.File;
 import model.Admin;
 import model.FilePath;
 import model.User;
@@ -7,10 +8,14 @@ import util.FileManager;
 import util.IdGenerator;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import model.Asset;
+import util.TextFormatter;
 
 public class AdminHandler {
 
@@ -251,6 +256,31 @@ public class AdminHandler {
         }
         return admins;
     }
+    
+    /** Updates the logged-in admin's own profile: users.txt Name/Email/Phone, plus the
+    *  Name sync into admin.txt so getAllAdmins()/getUserData() stay consistent. */
+    public boolean updateAdminProfile(String adminId, String name, String email, String phone) throws IOException {
+        boolean userUpdated = false;
+        for (String[] u : FileManager.readFile(USERS_FILE)) {
+            if (u.length >= 13 && u[0].equalsIgnoreCase(adminId)) {
+                u[2] = nz(name).toUpperCase();
+                u[6] = nz(email);
+                u[7] = TextFormatter.finalPhoneNum(phone);
+                FileManager.updateData(true, adminId, USER_HEADER, u, USERS_FILE, null, null);
+                userUpdated = true;
+                break;
+            }
+        }
+        if (!userUpdated) return false;
+        for (String[] a : FileManager.readFile(ADMIN_FILE)) {
+            if (a.length >= 3 && a[0].equalsIgnoreCase(adminId)) {
+                a[1] = nz(name).toUpperCase();
+                FileManager.updateData(true, adminId, ADMIN_HEADER, a, ADMIN_FILE, null, null);
+                break;
+            }
+        }
+        return true;
+    }
 
     // ASSETS / PROVIDERS / ASSIGNMENTS / BASE FEE
     private static final String[] ASSIGNMENT_HEADER = {"Assign ID", "Doctor ID", "Manager ID", "Date Assigned"};
@@ -299,6 +329,27 @@ public class AdminHandler {
         }
         return false;
     }
+    
+    /** doctor.txt[2] stores the department ID (the Department module, AppointmentHandler and
+    *  ReportHandler all match on department.txt[0]); the admin combo displays names — translate
+    *  at this boundary. Returns the matching ID, "-" for blank, or null if the name is not found. */
+    public String getDepartmentIdByName(String departmentName) throws IOException {
+        if (departmentName == null || departmentName.trim().isEmpty() || "-".equals(departmentName.trim())) return "-";
+        for (String[] d : FileManager.readFile(FilePath.DEPARTMENT.get())) {
+            if (d.length >= 2 && d[1].equalsIgnoreCase(departmentName.trim())) return d[0];
+        }
+        return null;
+    }
+
+    /** Inverse lookup — prefills the admin's name-based combo from doctor.txt[2] (an ID).
+    *  Never returns null, so setSelectedItem is always safe. */
+    public String getDepartmentNameById(String departmentId) throws IOException {
+        if (departmentId == null || departmentId.trim().isEmpty() || "-".equals(departmentId.trim())) return "-";
+        for (String[] d : FileManager.readFile(FilePath.DEPARTMENT.get())) {
+            if (d.length >= 2 && d[0].equalsIgnoreCase(departmentId.trim())) return d[1];
+        }
+        return "-";
+    }
 
     /**
      * Creates or updates an asset (leader's spec).
@@ -315,13 +366,22 @@ public class AdminHandler {
 
         boolean isAllocated = "Allocated".equalsIgnoreCase(status);
         if (isAllocated && !departmentExists(department)) return false;
+        
+        // Reallocation guard (leader spec) — backstop for the frame check: an already-Allocated
+        // asset must be Released before its status OR department can change.
+        String[] existing = getAssetById(assetId);
+        if (existing != null && existing.length >= 7 && "Allocated".equalsIgnoreCase(existing[5])) {
+            boolean statusChanged = !isAllocated;
+            boolean deptChanged = !existing[4].equalsIgnoreCase(nz(department));
+            if (statusChanged || deptChanged) return false;
+        }
 
         String deptField = isAllocated ? nz(department) : "-";
 
         boolean exists = recordExistsIn(ASSETS_FILE, assetId);
-        FileManager.updateData(exists, assetId, ASSETS_HEADER,
-                new String[]{nz(assetId), nz(type), nz(nameNumber), nz(location),
-                             deptField, isAllocated ? "Allocated" : nz(status), nz(capacity)},
+        Asset asset = new Asset(assetId, type, nameNumber, location, deptField,
+                isAllocated ? "Allocated" : status, capacity);
+        FileManager.updateData(exists, assetId, Asset.getAssetHeader(), asset.getData(),
                 ASSETS_FILE, null, null);
         return true;
     }
@@ -439,7 +499,7 @@ public class AdminHandler {
 
         for (String[] a : assignments) {
             if (a.length < 4) continue;
-            String active = "-";
+            String active = "Ended";
             if (a[0].equals(latestPerDoctor.get(a[1])[0])) {
                 // this is the doctor's latest assignment — active only if doctor.txt still points at this manager
                 for (String[] d : doctors) {
@@ -502,6 +562,28 @@ public class AdminHandler {
     public List<String[]> getAllLabRequests() {
         try { return FileManager.readFile(LAB_FILE); } catch (IOException e) { return new ArrayList<>(); }
     }
+    
+    // ADMIN AUDIT LOG — additional feature: tracks what was done, by whom, and when
+    private static final String[] ACTIVITY_HEADER = {"Timestamp", "Action", "Performed By"};
+
+    /** Appends one audit entry (newest at the bottom of the file; displayed newest-first). */
+    public void logActivity(String adminId, String action) {
+        try {
+            String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a"));
+            FileManager.updateData(false, null, ACTIVITY_HEADER,
+                    new String[]{ts, action, nameOf(getAllUsers(), adminId)},
+                    FilePath.ACTIVITY_LOG.get(), null, null);
+        } catch (IOException e) {
+            System.err.println("logActivity failed: " + e.getMessage());
+        }
+    }
+
+    /** Newest-first rows for the dashboard table. */
+    public List<String[]> getRecentActivity() throws IOException {
+        List<String[]> rows = FileManager.readFile(FilePath.ACTIVITY_LOG.get());
+        java.util.Collections.reverse(rows);
+        return rows;
+    }
 
     public String generateLabId() throws IOException { return uniqueId("lab_request", LAB_FILE); }
 
@@ -518,6 +600,24 @@ public class AdminHandler {
     public boolean deleteLabRequest(String labId) throws IOException {
         if (!recordExistsIn(LAB_FILE, labId)) return false;
         FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, "Lab request deleted.");
+        return true;
+    }
+    
+    // LAB RESULT PDFs — shared with the doctor module (doctor opens <LabRequestID>.pdf)
+    public static final String LAB_RESULTS_DIR = "src/lab_results";
+
+    /** True if an uploaded result PDF exists for this lab request. */
+    public boolean labResultExists(String labId) {
+        return new File(LAB_RESULTS_DIR, labId + ".pdf").exists();
+    }
+
+    /** Copies the chosen PDF into the shared results folder as <labId>.pdf (replaces any old one). */
+    public boolean saveLabResultPdf(String labId, String sourcePath) throws IOException {
+        File dir = new File(LAB_RESULTS_DIR);
+        if (!dir.exists()) dir.mkdirs();
+        Files.copy(new File(sourcePath).toPath(),
+                new File(dir, labId + ".pdf").toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         return true;
     }
 
