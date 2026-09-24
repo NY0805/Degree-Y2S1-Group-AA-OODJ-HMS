@@ -11,7 +11,9 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
+import javax.swing.JTable;
 import util.FileManager;
+import util.IdGenerator;
 
 public class MedicalHistory {
     
@@ -269,4 +271,28 @@ public class MedicalHistory {
         return searchMedicalHistory(fromDate, toDate, doctorId);
     }
       
+    public static void saveMedicalHistory(String doctorId, String patientId,
+            JTable tableVitalSigns, String notes, String rx, String sig,
+            String disp, String rf) throws IOException {
+
+        for (int i = 0; i < tableVitalSigns.getRowCount(); i++) {
+
+            String dateTime = tableVitalSigns.getValueAt(i, 0).toString();
+            String bloodPressure = tableVitalSigns.getValueAt(i, 1).toString();
+            String temperature = tableVitalSigns.getValueAt(i, 2).toString();
+            String heartRate = tableVitalSigns.getValueAt(i, 3).toString();
+
+            String historyId = IdGenerator.generateId("medicalHistory");
+
+            String[] medicalHistoryData = {
+                historyId, doctorId, patientId, dateTime, bloodPressure,
+                temperature, heartRate, notes, rx, sig, disp, rf
+            };
+
+            FileManager.updateData(
+                    false, historyId, headers, medicalHistoryData,
+                    FilePath.MEDICAL_HISTORY.get(), null, null
+            );
+        }
+    }   
 }

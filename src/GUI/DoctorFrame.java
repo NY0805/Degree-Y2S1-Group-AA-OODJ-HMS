@@ -20,6 +20,7 @@ import javax.swing.JOptionPane;
 import util.TableLoader;
 import java.io.IOException;
 import handler.DoctorAvailabilityHandler;
+import handler.MedicalHistoryHandler;
 import java.time.format.DateTimeFormatter;
 import model.ShiftRoster;
 import handler.ProfilePicHandler;
@@ -34,7 +35,7 @@ import javax.swing.JLabel;
 import javax.swing.JTable;
 import model.LabReport;
 import model.LeaveRequest;
-import handler.MedicalHistoryHandler;
+import model.MedicalHistory;
 import java.util.ArrayList;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -67,6 +68,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     
     private JLabel[] navigationLabels;
 
+    private MedicalHistory medicalHistoryObj;
     private Doctor currentDoctor;
     private String currentPatientId;
     private String currentPatientName;
@@ -92,6 +94,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         cardLayout = (CardLayout) card_layout_container.getLayout();
         this.currentDoctorId = id;
         currentDoctor = (Doctor)LoginHandler.getUserData(id);
+        this.medicalHistoryObj = new MedicalHistory(currentPatientId);
         
         //activate_navigation tab
         this.navigationLabels = new JLabel[]{lblAppointment, lblLabReport, lblLeaveRequest, lblProfile};
@@ -111,14 +114,12 @@ public class DoctorFrame extends javax.swing.JFrame {
         TableLoader appointmentTableLoader = new TableLoader(FilePath.APPOINTMENT.get(), tableAppointmentList);
         appointmentTableLoader.loadDataToTable(null, 0, 1, 2, 3, 4, 5, 6);
         
-        TableLoader vitalSignsTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tableVitalSigns);
-        vitalSignsTableLoader.loadDataToTable(currentPatientId, 3, 4, 5, 6);
-        
         TableLoader leaveRequestTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), tblRequestLeave);
         leaveRequestTableLoader.loadLeaveRequestToTable(currentDoctorId, 0, 3, 2, 5, 4, 6);
         
         TableLoader medicalHistoryTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tblMedicalHistory);
         medicalHistoryTableLoader.loadDataToTable(currentPatientId, 0, 1, 3, 7);
+        
         
         
         //status of appointment list
@@ -246,7 +247,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         for(MedicalHistory history : histories){
             tableModel.addRow(new Object[]{
                 history.getHistoryId(),
-                MedicalHistoryHandler.getDoctorName(history.getDoctorId()),
+                history.getDoctorName(),
                 history.getDateTime().format(formatter),
                 history.getNotes()
             });
@@ -255,12 +256,13 @@ public class DoctorFrame extends javax.swing.JFrame {
     
     private void loadMedicalHistory(){
         try{
-            ArrayList<MedicalHistory> histories = MedicalHistoryHandler.getMedicalHistoryByPatientId(currentPatientId);
+            ArrayList<MedicalHistory> histories = medicalHistoryObj.getMedicalHistoryByPatientId();
             displayMedicalHistory(histories);
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load medical history", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
     }
+    
         
     //update appointment status method
     private void updateAppointmentStatus(){
@@ -993,17 +995,17 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         tableVitalSigns.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Date Time", "Systolic", "Diastolic", "Temperature", "Heart Rate"
+                "Date Time", "Blood Pressure", "Temperature", "Heart Rate"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, true, false, false, false
+                false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -2589,7 +2591,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
         
         if (!Validator.validateDiastolic(diastolicStr)) {
-            JOptionPane.showMessageDialog(this, "Diastolic value out of range! Please enter again", null, JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Diastolic value out of range! Please enter again.", null, JOptionPane.WARNING_MESSAGE);
             tfDiastolic.requestFocus();
             return;
         }
@@ -2604,7 +2606,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
 
         if (!Validator.validateTemperature(temperatureStr)) {
-            JOptionPane.showMessageDialog(this, "Temperature must be between 30.0°C and 45.0 °C.", null, JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Temperature is invalid! Please enter again.", null, JOptionPane.WARNING_MESSAGE);
             tfTemperature.requestFocus();
             return;
         }
@@ -2617,13 +2619,14 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         double temperature = Double.parseDouble(temperatureStr);
         int heartRate = Integer.parseInt(heartRateStr);
+        String bloodPressure = systolic + "/" + diastolic;
 
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         String formattedDateTime = now.format(formatter);
 
         DefaultTableModel model = (DefaultTableModel) tableVitalSigns.getModel();
-        model.addRow(new Object[]{formattedDateTime, systolic, diastolic, temperature, heartRate});
+        model.addRow(new Object[]{formattedDateTime, bloodPressure, temperature, heartRate});
     }//GEN-LAST:event_btnAddVitalSignsActionPerformed
 
     private void lblAppointmentMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblAppointmentMouseClicked
@@ -2722,15 +2725,36 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return;
             }
             
+
+            String selectedPatientId = patientIdObj.toString().trim();
+            String selectedPatientName = patientNameObj.toString().trim();
+
+            if (selectedPatientId.isEmpty() || selectedPatientName.isEmpty()) {
+                return;
+            }
+
+            clearAllFields();
+            
+
+            
+            this.currentPatientId = selectedPatientId;
+            this.currentPatientName = selectedPatientName;
+            this.medicalHistoryObj = new MedicalHistory(this.currentPatientId);
+            
             currentPatientName = model.getValueAt(selectedRow, 3).toString();
             currentPatientId = patientIdObj.toString();   
             clearAllFields();
+            
+            this.currentPatientId = selectedPatientId;
             
             lblPatientId.setText(currentPatientId);
             lblPrescriptionName.setText(currentPatientName);
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
             lblPrescriptionDateTime.setText(now.format(formatter));
+            
+            TableLoader vitalSignsTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tableVitalSigns);
+            vitalSignsTableLoader.loadVitalSignsToTable(currentPatientId);
             
             cardLayout.show(card_layout_container, "VitalSign");
         }   
@@ -2778,7 +2802,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         String rf    = tfRf.getText().trim();
 
         try {
-            MedicalHistoryHandler.saveMedicalHistory(
+            medicalHistoryObj.saveMedicalHistory(
                 currentDoctorId,
                 currentPatientId,
                 tableVitalSigns,
@@ -2955,8 +2979,8 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnGenerateSlotItemStateChanged
 
     private void lblMedicalHistoryMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblMedicalHistoryMouseClicked
-        loadMedicalHistory();
         cardLayout.show(card_layout_container, "Medical History");
+        loadMedicalHistory();        
     }//GEN-LAST:event_lblMedicalHistoryMouseClicked
 
     private void btnViewMedicalHistoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewMedicalHistoryActionPerformed
@@ -2974,7 +2998,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         String historyId = tblMedicalHistory.getModel().getValueAt(modelRow, 0).toString();
 
         try{
-            MedicalHistory history = MedicalHistoryHandler.getMedicalHistoryByRecordId(historyId);
+            MedicalHistory history = medicalHistoryObj.getMedicalHistoryByRecordId(historyId);
             if(history == null) {
                 JOptionPane.showMessageDialog(this, "Medical history record cannot be found.");
                 return;
@@ -2983,7 +3007,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
             lblHistoryId.setText(history.getHistoryId());
-            lblDoctor.setText(MedicalHistoryHandler.getDoctorName(history.getDoctorId()));
+            lblDoctor.setText(history.getDoctorName());
             lblDate.setText(history.getDateTime().format(formatter));
             
             lblBloodPressure.setText(history.getBloodPressure());

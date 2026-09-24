@@ -265,8 +265,14 @@ public class Validator {
         if (temperature == null || temperature.trim().isEmpty()) {
             return false;
         }
+        
+        String temp = temperature.trim(); 
+        if (!temp.matches("\\d+(\\.\\d)?")) {
+            return false;
+        }        
+        
         try {
-            double value = Double.parseDouble(temperature.trim());
+            double value = Double.parseDouble(temp);
             return value >= 30.0 && value <= 45.0;
         } catch (NumberFormatException e) {
             return false;

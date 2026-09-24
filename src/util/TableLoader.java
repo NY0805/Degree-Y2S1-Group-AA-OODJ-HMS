@@ -225,4 +225,28 @@ public class TableLoader {
             model.addRow(row);
         }
     }
+    
+    public void loadVitalSignsToTable(String patientId) {
+        try {
+            ArrayList<String[]> data = FileManager.readFile(FilePath.MEDICAL_HISTORY.get());
+            
+            DefaultTableModel model = (DefaultTableModel) table.getModel();
+            model.setRowCount(0);
+
+            for (String[] row : data) {
+                if (row.length >= 7) {
+                    if (row[2].trim().equals(patientId.trim())) {
+                        model.addRow(new Object[]{
+                            row[3], 
+                            row[4], 
+                            row[5], 
+                            row[6]  
+                        });
+                    }
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }    
 }

@@ -36,4 +36,4 @@ Rx: Dextromethorphan 15 mg/5 mL syrup
 Sig: Take 10 mL by mouth three times daily as needed for cough.
 Disp: 100 ml
 Rf: 0
---------------------------------------------------
+
