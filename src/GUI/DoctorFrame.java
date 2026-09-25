@@ -123,7 +123,10 @@ public class DoctorFrame extends javax.swing.JFrame {
         // Set header background color
         tblRequestLeave.getTableHeader().setBackground(new Color(13,59,102));
         tblRequestLeave.getTableHeader().setForeground(Color.WHITE);
-
+        
+        tblMedicalHistory.getTableHeader().setBackground(new Color(13,59,102));
+        tblMedicalHistory.getTableHeader().setForeground(Color.WHITE);
+        
         //call to update appointment status
         updateAppointmentStatus();
         
@@ -137,6 +140,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         // Make content of table in the center
         centerTableColumns(tableAppointmentList);
         centerTableColumns(tblRequestLeave);
+        centerTableColumns(tblMedicalHistory);
             
         setEditMode(false);        
         
@@ -748,7 +752,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblAccCreated = new javax.swing.JLabel();
         btn_save_profile = new javax.swing.JButton();
         btn_cancel_profile = new javax.swing.JButton();
-        jPanel6 = new javax.swing.JPanel();
 
         jPasswordField3.setText("jPasswordField1");
 
@@ -1105,7 +1108,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                         .addComponent(calendarAppointment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(28, 28, 28)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 348, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(133, Short.MAX_VALUE))
+                .addContainerGap(131, Short.MAX_VALUE))
         );
 
         card_layout_container.add(Appoinment, "Appointment");
@@ -2681,21 +2684,6 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         card_layout_container.add(Profile, "Profile");
 
-        jPanel6.setBackground(new java.awt.Color(202, 219, 231));
-
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 800, Short.MAX_VALUE)
-        );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
-        );
-
-        card_layout_container.add(jPanel6, "card8");
-
         javax.swing.GroupLayout main_bgLayout = new javax.swing.GroupLayout(main_bg);
         main_bg.setLayout(main_bgLayout);
         main_bgLayout.setHorizontalGroup(
@@ -3072,7 +3060,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         if(!allFieldsFilled("Request Report")){
             JOptionPane.showMessageDialog(null, "Please fill in all the details!");
-            return;
+            
         }else{
             try {
                 LabReport.saveLabRequest(currentPatientId, currentDoctorId, reportType, priority, remarks);
@@ -3351,6 +3339,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             tfNewPwd.setText("");
             tfConfirmPwd.setText("");
             this.dispose();
+            displayProfile();
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -3509,7 +3498,6 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
     private javax.swing.JPasswordField jPasswordField3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane10;
