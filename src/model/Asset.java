@@ -13,7 +13,7 @@ public class Asset {
     private String assetId, assetType, nameNumber, location, department, status, capacity;
 
     private static final String[] assetHeader =
-            {"Asset ID", "Asset Type", "Name/Number", "Location", "Department", "Status", "Capacity"};
+            {"Asset ID", "Asset Type", "Name", "Location", "Department", "Status", "Capacity"};
 
     public Asset(String assetId, String assetType, String nameNumber, String location,
                  String department, String status, String capacity) {
