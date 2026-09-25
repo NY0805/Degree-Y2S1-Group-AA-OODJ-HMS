@@ -74,7 +74,7 @@ Slot ID: SL010
 Doctor Name: SARAH LIM
 Department: Cardiology
 Slot Time: 18:30 - 19:00
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -388,7 +388,7 @@ Department: Dermatology
 Slot Time: 06:00 - 06:30
 Schedule Date: 26/09/2026, Saturday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL050
 Doctor Name: MICHAEL WONG
@@ -396,7 +396,7 @@ Department: Dermatology
 Slot Time: 06:30 - 07:00
 Schedule Date: 26/09/2026, Saturday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL051
 Doctor Name: MICHAEL WONG
@@ -770,23 +770,23 @@ Slot ID: SL097
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 14:00 - 14:30
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL098
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 14:30 - 15:00
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
-Status: Available
+Status: Booked
 --------------------------------------------------
 Slot ID: SL099
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 15:00 - 15:30
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -794,7 +794,7 @@ Slot ID: SL100
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 15:30 - 16:00
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -802,7 +802,7 @@ Slot ID: SL101
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 16:00 - 16:30
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -810,7 +810,7 @@ Slot ID: SL102
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 16:30 - 17:00
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -818,7 +818,7 @@ Slot ID: SL103
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 17:00 - 17:30
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -826,7 +826,7 @@ Slot ID: SL104
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 17:30 - 18:00
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -834,7 +834,7 @@ Slot ID: SL105
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 18:00 - 18:30
-Schedule Date: 23/09/2026, Monday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------
@@ -842,447 +842,7 @@ Slot ID: SL106
 Doctor Name: MICHAEL WONG
 Department: Dermatology
 Slot Time: 18:30 - 19:00
-Schedule Date: 23/09/2026, Monday
-Duration: 30
-Status: Booked
---------------------------------------------------
-Slot ID: SL107
-Doctor Name: MICHAEL WONG
-Department: Dermatology
-Slot Time: 19:00 - 19:30
-Schedule Date: 23/09/2026, Monday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL108
-Doctor Name: MICHAEL WONG
-Department: Dermatology
-Slot Time: 19:30 - 20:00
-Schedule Date: 23/09/2026, Monday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL109
-Doctor Name: MICHAEL WONG
-Department: Dermatology
-Slot Time: 20:00 - 20:30
-Schedule Date: 23/09/2026, Monday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL110
-Doctor Name: MICHAEL WONG
-Department: Dermatology
-Slot Time: 20:30 - 21:00
-Schedule Date: 23/09/2026, Monday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL111
-Doctor Name: MICHAEL WONG
-Department: Dermatology
-Slot Time: 21:00 - 21:30
-Schedule Date: 23/09/2026, Monday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL112
-Doctor Name: MICHAEL WONG
-Department: Dermatology
-Slot Time: 21:30 - 22:00
-Schedule Date: 23/09/2026, Monday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL113
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 13:30 - 13:45
-Schedule Date: 23/09/2026, Sunday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL114
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 06:00 - 06:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL115
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 06:15 - 06:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL116
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 06:30 - 06:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL117
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 06:45 - 07:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL118
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 07:00 - 07:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL119
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 07:15 - 07:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL120
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 07:30 - 07:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL121
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 07:45 - 08:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL122
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 08:00 - 08:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL123
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 08:15 - 08:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL124
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 08:30 - 08:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL125
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 08:45 - 09:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL126
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 09:00 - 09:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL127
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 09:15 - 09:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL128
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 09:30 - 09:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL129
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 09:45 - 10:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL130
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 10:00 - 10:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL131
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 10:15 - 10:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL132
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 10:30 - 10:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL133
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 10:45 - 11:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL134
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 11:00 - 11:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL135
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 11:15 - 11:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL136
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 11:30 - 11:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL137
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 11:45 - 12:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL138
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 12:00 - 12:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL139
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 12:15 - 12:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL140
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 12:30 - 12:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL141
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 12:45 - 13:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL142
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 13:00 - 13:15
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL143
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 13:15 - 13:30
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL144
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 13:30 - 13:45
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL145
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 13:45 - 14:00
-Schedule Date: 22/09/2026, Tuesday
-Duration: 15
-Status: Available
---------------------------------------------------
-Slot ID: SL071
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 06:00 - 06:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL069
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 06:30 - 07:00
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL417
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 07:00 - 07:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL436
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 07:30 - 08:00
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL105
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 08:00 - 08:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL954
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 08:30 - 09:00
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL174
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 09:00 - 09:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL665
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 09:30 - 10:00
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL723
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 10:00 - 10:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL921
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 10:30 - 11:00
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL431
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 11:00 - 11:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL765
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 11:30 - 12:00
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL280
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 12:00 - 12:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL357
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 12:30 - 13:00
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL432
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 13:00 - 13:30
-Schedule Date: 23/09/2026, Wednesday
-Duration: 30
-Status: Available
---------------------------------------------------
-Slot ID: SL398
-Doctor Name: SARAH LIM
-Department: Cardiology
-Slot Time: 13:30 - 14:00
-Schedule Date: 23/09/2026, Wednesday
+Schedule Date: 27/09/2026, Monday
 Duration: 30
 Status: Available
 --------------------------------------------------

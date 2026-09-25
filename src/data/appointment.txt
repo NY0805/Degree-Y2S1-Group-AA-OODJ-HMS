@@ -82,17 +82,6 @@ Appointment Type: Checkup
 Service ID: CH739
 Reserved Slot IDs: SL013, SL014, SL015
 --------------------------------------------------
-Slot ID: SL049
-Date: 2026-09-26
-Patient ID: PA823
-Patient Name: WENDY SHON
-Start Time: 06:00 AM
-End Time: 06:50 AM
-Status: Cancelled
-Appointment Type: Checkup
-Service ID: CH349
-Reserved Slot IDs: SL049, SL050
---------------------------------------------------
 Slot ID: SL051
 Date: 2026-09-26
 Patient ID: PA823
@@ -103,17 +92,6 @@ Status: Pending
 Appointment Type: Checkup
 Service ID: CH349
 Reserved Slot IDs: SL051, SL052
---------------------------------------------------
-Slot ID: SL064
-Date: 2026-09-26
-Patient ID: PA207
-Patient Name: test
-Start Time: 01:30 PM
-End Time: 02:00 PM
-Status: Pending
-Appointment Type: Consultation
-Service ID: -
-Reserved Slot IDs: SL064
 --------------------------------------------------
 Slot ID: SL003
 Date: 2026-09-25
@@ -147,4 +125,26 @@ Status: Pending
 Appointment Type: Checkup
 Service ID: CH349
 Reserved Slot IDs: SL058, SL059
+--------------------------------------------------
+Slot ID: SL050
+Date: 2026-09-26
+Patient ID: PA207
+Patient Name: test
+Start Time: 06:30 AM
+End Time: 07:00 AM
+Status: Pending
+Appointment Type: Consultation
+Service ID: -
+Reserved Slot IDs: SL050
+--------------------------------------------------
+Slot ID: SL097
+Date: 2026-09-27
+Patient ID: PA207
+Patient Name: test
+Start Time: 02:00 PM
+End Time: 02:50 PM
+Status: Pending
+Appointment Type: Checkup
+Service ID: CH349
+Reserved Slot IDs: SL097, SL098
 --------------------------------------------------

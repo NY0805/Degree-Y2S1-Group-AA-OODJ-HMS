@@ -40,6 +40,19 @@ public class Appointment {
     public String getPatientId(){return patientId;}
     public String getPatientName(){return patientName;}
     public String getStatus(){return status;}
+    public double getConsultationBaseFee() {
+        try {
+            ArrayList<String[]> settings = FileManager.readFile(FilePath.SETTINGS.get());
+            for (String[] setting : settings) {
+                if (setting[0].equals("BASE_FEE")) {
+                    return Double.parseDouble(setting[1]);
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return 0;
+    }
     
     //Setters
     public void setStatus(String status){this.status = status;}
@@ -363,6 +376,16 @@ public class Appointment {
         String[] updatedSlot = slot.clone();
         updatedSlot[6] = "Booked";
         FileManager.updateData(true, slotId, SlotAvailability.HEADERS, updatedSlot, FilePath.SLOT_AVAILABILITY.get(), null, null);
+        
+        Invoice invoice = new Invoice(
+                patientId, 
+                slotId, 
+                "-",
+                "Consultation",
+                getConsultationBaseFee(),
+                appointmentDate
+        );        
+        invoice.saveInvoice();
         
         return true;
     }
