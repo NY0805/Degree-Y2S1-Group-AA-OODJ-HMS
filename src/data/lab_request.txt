@@ -46,3 +46,11 @@ Priority: Urgent
 Status: Processing
 Remarks: Repeat test required
 --------------------------------------------------
+Lab Request ID: LT242
+Patient ID: PA207
+Requested By: DT031
+Report Type: X-Ray
+Priority: Normal
+Status: Pending
+Remarks: test lab
+--------------------------------------------------
