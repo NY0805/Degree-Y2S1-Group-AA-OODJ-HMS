@@ -212,7 +212,8 @@ public class MedicalManager extends User {
         return true;
     }
     
-    public static boolean removeDptDoctor(JTable tableDptDoctorList, Department department, String selectedDepartmentId, JLabel lbTotalDoctor) {
+    public static boolean removeDptDoctor(JTable tableDptDoctorList, Department department, 
+            String selectedDepartmentId, JLabel lbTotalDoctor, String currentManagerId) {
         try {
             ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
             ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
@@ -221,14 +222,20 @@ public class MedicalManager extends User {
             String selectedDoctorId = tableDptDoctorList.getValueAt(selectedDoctorRow, 0).toString();
             for (String[] doctor : doctors) {
                 if (doctor[0].equals(selectedDoctorId)) {
-                    int removeDoctor = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove doctor " + doctor[1] + "?", "Remove Doctor", JOptionPane.YES_NO_OPTION);
-                    if (removeDoctor != JOptionPane.YES_OPTION) {
+                    if (doctor[5].equals(currentManagerId)) {
+                        int removeDoctor = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove doctor " + doctor[1] + "?", "Remove Doctor", JOptionPane.YES_NO_OPTION);
+                        if (removeDoctor != JOptionPane.YES_OPTION) {
+                            return false;
+                        }
+                        doctor[2] = "-";
+                        FileManager.updateData(true, selectedDoctorId, Doctor.getDoctorHeader(), doctor, 
+                                FilePath.DOCTOR.get(), doctor[1] + " successfully removed from " + department.getDptName(), null);
+                        break;
+                    } else {
+                        JOptionPane.showMessageDialog(null, doctor[1] + " is not assigned to you. You cannot remove this doctor.");
                         return false;
                     }
-                    doctor[2] = "-";
-                    FileManager.updateData(true, selectedDoctorId, Doctor.getDoctorHeader(), doctor, 
-                            FilePath.DOCTOR.get(), doctor[1] + " successfully removed from " + department.getDptName(), null);
-                    break;
+                    
                 }
             }
             for (String[] dpt : departments) {

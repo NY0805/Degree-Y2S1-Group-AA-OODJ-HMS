@@ -503,29 +503,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             } 
         }
     }
-    
-    //add doctor to department dialog
-//    private void loadDoctorsToAddIntoDepartment() {
-//        pn_add_doctor_checkbox.removeAll();
-//
-//        try {
-//            for (String[] doctor : departmentObj.getDoctorsWithoutDepartement(currentManagerId)) {
-//                JCheckBox checkBox = new JCheckBox(doctor[1]);
-//                checkBox.putClientProperty("doctorId", doctor[0]);
-//                pn_add_doctor_checkbox.add(checkBox);
-//            }
-//
-//            pn_add_doctor_checkbox.revalidate();
-//            pn_add_doctor_checkbox.repaint();  
-//            
-//            btn_add_department_doctor.setEnabled(pn_add_doctor_checkbox.getComponentCount() > 0);
-//
-//        } catch (IOException e) {
-//            System.out.println("Error: " + e.getMessage());
-//        }
-//    }
-    
-    
+
     private void showDialogWithOverlay(JDialog parentDialog, JDialog dialog) {
         
         Point location = getContentPane().getLocationOnScreen(); //get position of MedicalManagerFrame
@@ -6263,7 +6241,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_confirm_add_doctorActionPerformed
 
     private void btn_remove_department_doctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_remove_department_doctorActionPerformed
-        boolean doctorRemoved = MedicalManager.removeDptDoctor(table_dpt_doctor_list, departmentObj, selectedDepartmentId, lb_total_doctor);
+        boolean doctorRemoved = MedicalManager.removeDptDoctor(table_dpt_doctor_list, departmentObj, 
+                selectedDepartmentId, lb_total_doctor, currentManagerId);
         if (doctorRemoved) {
             try {
                 loadTable("department doctor");

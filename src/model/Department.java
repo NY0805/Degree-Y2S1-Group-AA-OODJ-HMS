@@ -89,7 +89,7 @@ public class Department {
         
         for(String[] assign : assignments) {
             for (String[] doctor : doctorList) {
-                if (assign[1].equals(doctor[0]) && doctor[5].equals(currentManagerId)) {
+                if (assign[1].equals(doctor[0]) && assign[2].equals(currentManagerId) && doctor[5].equals(currentManagerId)) {
                     for (String[] user : users ) {
                         if (doctor[0].equals(user[0]) && !user[9].equals("Inactive") && doctor[2].equals("-")) {
                             doctors.add(doctor);

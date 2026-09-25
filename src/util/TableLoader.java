@@ -68,7 +68,7 @@ public class TableLoader {
         for (String[] doctor : doctorList) {
             if (doctor[2].equalsIgnoreCase(departmentId)) {
                 for (String[] user : userList) {                    
-                    if (doctor[0].equals(user[0]) && doctor[5].equals(currentManagerId)) {
+                    if (doctor[0].equals(user[0])) {
                         String[] selectedRow = new String[selectedColumns.length];
                         for (int i = 0; i < selectedColumns.length; i++) {
                             if (selectedColumns[i] < user.length) {
