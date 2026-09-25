@@ -4,7 +4,10 @@
  */
 package model;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import model.User;
+import util.FileManager;
 import util.Validator;
 /**
  *
@@ -60,6 +63,27 @@ public class Doctor extends User{
         }
 
         this.department = department.trim();
+    }
+
+    public boolean changeAndSavePassword(String oldPassword, String newPassword) throws IOException{
+        
+        if(!changePassword(oldPassword,newPassword)){
+            return false;
+        }
+        
+        ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+        for(String[] user : users){
+            if(user.length >= 13 && user[0].equals(getUserId()) && user[1].equals("Doctor")){
+                user[8] = getPassword();
+                user[11] = getLastPwdChange();
+                
+                FileManager.updateData(true, getUserId(), Doctor.getUserHeader(), user, FilePath.USER.get(),null, null);
+                
+                return true;
+            }
+        }
+        
+        throw new IOException("User record not found");
     }
 
 }

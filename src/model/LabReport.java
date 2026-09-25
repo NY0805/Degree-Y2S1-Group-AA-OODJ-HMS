@@ -17,7 +17,7 @@ public class LabReport {
             doctorId,
             reportType,
             priority,
-            "Pending",   // new requests start Pending; admin updates status via Lab Reports page
+            "Pending", 
             remarks
         };
 
