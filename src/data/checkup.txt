@@ -8,7 +8,7 @@ Checkup Duration (minutes): 155
 Status: Inactive
 --------------------------------------------------
 Checkup ID: CH739
-Checkup Name: Chest Pain Evluation
+Checkup Name: Chest Pain Evaluation
 Description: Evaluates chest pain and related symptoms to identify possible heart-related conditions.
 Checkup Category: Cardiology
 Assessment(s): Electrocardiogram, Cardiac Stress Test

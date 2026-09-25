@@ -19,18 +19,20 @@ import javax.swing.JOptionPane;
  */
 public class InvoiceExporter extends Exporter {
 
-    private final String invoiceNo, patientId, category, description, date;
-    private final double amount;
+    private final String invoiceNo, patientId, date, sst, amount, provider, coverAmount;
+    private final String[] invoiceItems;
 
     public InvoiceExporter(String filename, String invoiceNo, String patientId,
-                           String category, String description, String date, double amount) {
+                           String[] invoiceItems, String date, String sst, String amount, String provider, String coverAmount) {
         super(filename);
         this.invoiceNo = invoiceNo;
         this.patientId = patientId;
-        this.category = category;
-        this.description = description;
+        this.invoiceItems = invoiceItems;
         this.date = date;
         this.amount = amount;
+        this.sst = sst;
+        this.provider = provider;
+        this.coverAmount = coverAmount;
     }
 
     public void exportInvoicePdf() throws Exception {
@@ -44,7 +46,7 @@ public class InvoiceExporter extends Exporter {
         document.add(title);
 
         document.add(new Paragraph("Invoice No: " + invoiceNo
-                + "    Date: " + date
+                + "    Generated Date: " + date
                 + "    Patient ID: " + patientId));
         document.add(new Paragraph(" "));
 
@@ -52,11 +54,21 @@ public class InvoiceExporter extends Exporter {
         t.setWidth(UnitValue.createPercentValue(100));
         t.addHeaderCell(new Cell().add(new Paragraph("Description").setBold()));
         t.addHeaderCell(new Cell().add(new Paragraph("Amount (RM)").setBold()));
-        t.addCell(new Cell().add(new Paragraph(category + " - " + description)));
-        t.addCell(new Cell().add(new Paragraph(String.format("%.2f", amount))));
+        
+        for (String item : invoiceItems) {
+            String itemName = item.split(" - ")[0];
+            String itemFee = item.split(" - ")[1];
+            t.addCell(new Cell().add(new Paragraph(itemName)));
+            t.addCell(new Cell().add(new Paragraph(itemFee)));
+        }
+        
         document.add(t);
-
-        document.add(new Paragraph("Total: RM " + String.format("%,.2f", amount)).setBold());
+        document.add(new Paragraph(" "));
+        if (!provider.equals("None")) {
+            document.add(new Paragraph("Insurance Provider: " + provider + "    Cover Amount: RM " + coverAmount).setBold());
+        }
+        document.add(new Paragraph("SST (6%): RM " + sst).setBold());
+        document.add(new Paragraph("Total: RM " + amount).setBold());
 
         document.close(); // flush the PDF
 

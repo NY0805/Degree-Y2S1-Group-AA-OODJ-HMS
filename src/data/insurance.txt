@@ -2,29 +2,35 @@ Provider ID: IN001
 Name: Prudential BSN
 Contact: 1-800-88-1010
 Coverage Type: Medical & Surgical
+Cover Amount (RM): 100.00
 --------------------------------------------------
 Provider ID: IN002
 Name: Great Eastern
 Contact: 1-800-88-2020
 Coverage Type: Hospital & Surgical
+Cover Amount (RM): 2000.00
 --------------------------------------------------
 Provider ID: IN003
 Name: AIA Malaysia
 Contact: 1-800-88-3030
 Coverage Type: Medical Card
+Cover Amount (RM): 500.00
 --------------------------------------------------
 Provider ID: IN004
 Name: Allianz
 Contact: 1-300-88-4040
 Coverage Type: Inpatient Care
+Cover Amount (RM): 100.00
 --------------------------------------------------
 Provider ID: IN005
 Name: Etiqa
 Contact: 1-300-88-5050
 Coverage Type: Outpatient & Specialist
+Cover Amount (RM): 800.00
 --------------------------------------------------
 Provider ID: IN006
 Name: AXA Affin
 Contact: 1-800-88-6060
 Coverage Type: Maternity Coverage
+Cover Amount (RM): 500.00
 --------------------------------------------------

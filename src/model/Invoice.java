@@ -5,10 +5,14 @@
 package model;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.TreeSet;
+import javax.swing.JComboBox;
+import javax.swing.JOptionPane;
 import util.FileManager;
 import util.IdGenerator;
 
@@ -59,6 +63,10 @@ public class Invoice {
     
     public String getPatientId(){
         return patientId;
+    }
+    
+    public static String[] getInvoiceHeader() {
+        return HEADERS;
     }
     
     public String getAppointmentId(){
@@ -178,4 +186,45 @@ public class Invoice {
         }
         return false;
     }
+    
+    public static void loadPatientComboBox(JComboBox patientCB) {
+        try {
+            ArrayList<String[]> invoices = FileManager.readFile(FilePath.INVOICE.get());
+            ArrayList<String[]> patients = FileManager.readFile(FilePath.PATIENT.get());
+            TreeSet<String> unpaidPatients = new TreeSet<>();
+            
+            patientCB.removeAllItems();
+            patientCB.addItem("Select Patient");
+            for (String[] invoice : invoices) {
+                for (String[] patient : patients) {
+                    if (invoice[1].equals(patient[0]) && invoice[8].equalsIgnoreCase("Pending") && !LocalDate.parse(invoice[6]).isAfter(LocalDate.now())) {
+                        unpaidPatients.add(patient[0] + " " + patient[1]);
+                    }
+                }
+            }
+            
+            for (String unpaidPatient : unpaidPatients) {
+                patientCB.addItem(unpaidPatient);
+            }
+        } catch (IOException e) {            
+            JOptionPane.showMessageDialog(null, "Unable to load patients");
+        }
+    }
+    
+    public static ArrayList<String[]> loadInsuranceProvider(JComboBox insuranceProviderCB) {
+        ArrayList<String[]> providers = new ArrayList<>();
+        try {
+            providers = FileManager.readFile(FilePath.INSURANCE.get());
+            insuranceProviderCB.removeAllItems();
+            insuranceProviderCB.addItem("None");
+            for (String[] provider : providers) {
+                insuranceProviderCB.addItem(provider[1]);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(null, "Unable to load insurance providers");
+        }
+        
+        return providers;
+    }
+
 }

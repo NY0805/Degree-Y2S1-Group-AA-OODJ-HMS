@@ -12,6 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Locale;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import model.FilePath;
@@ -78,6 +79,29 @@ public class TableLoader {
                     }
                 }
             }
+        }
+    }
+    
+    //ADMIN GENERATE INVOICE DIALOG
+    public void loadInvoiceTable(String patientID) {
+        try {
+            ArrayList<String[]> invoices = FileManager.readFile(FilePath.INVOICE.get());
+            DefaultTableModel model = (DefaultTableModel) table.getModel();
+
+            model.setRowCount(0);
+
+            for (String[] invoice : invoices) {
+
+                LocalDate invoiceDate = LocalDate.parse(invoice[6]);
+                if (invoice[1].equals(patientID) && invoiceDate.isBefore(LocalDate.now()) && invoice[8].equals("Pending")) {
+                    String[] selectedRow = {invoice[0], invoice[4], invoice[5]
+                    };
+
+                    model.addRow(selectedRow);
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(null, "Error loading invoice items: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
     

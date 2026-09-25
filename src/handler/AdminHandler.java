@@ -284,7 +284,7 @@ public class AdminHandler {
 
     // ASSETS / PROVIDERS / ASSIGNMENTS / BASE FEE
     private static final String[] ASSIGNMENT_HEADER = {"Assign ID", "Doctor ID", "Manager ID", "Date Assigned"};
-    private static final String[] PROVIDERS_HEADER  = {"Provider ID", "Name", "Contact", "Coverage Type"};
+    private static final String[] PROVIDERS_HEADER  = {"Provider ID", "Name", "Contact", "Coverage Type","Cover Amount (RM)"};
     private static final String[] SETTINGS_HEADER   = {"Fee ID", "Amount (RM)"};
     private static final String ASSIGNMENT_FILE = FilePath.ASSIGNMENT.get();
     private static final String PROVIDERS_FILE  = FilePath.INSURANCE.get();
@@ -410,10 +410,10 @@ public class AdminHandler {
         try { return FileManager.readFile(PROVIDERS_FILE); } catch (IOException e) { return new ArrayList<>(); }
     }
 
-    public boolean saveProvider(String providerId, String name, String contact, String coverage) throws IOException {
+    public boolean saveProvider(String providerId, String name, String contact, String coverage, String coverAmount) throws IOException {
         boolean exists = recordExistsIn(PROVIDERS_FILE, providerId);
         FileManager.updateData(exists, providerId, PROVIDERS_HEADER,
-                new String[]{providerId, nz(name), nz(contact), nz(coverage)}, PROVIDERS_FILE, null, null);
+                new String[]{providerId, nz(name), nz(contact), nz(coverage), coverAmount}, PROVIDERS_FILE, null, null);
         return true;
     }
 
