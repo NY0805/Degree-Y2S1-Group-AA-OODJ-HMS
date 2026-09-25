@@ -259,7 +259,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private void GenerateFinanceReport() {
         try {
             FinanceExporter financeExporter = new FinanceExporter("Hospital Finance Report.pdf");
-            if (financeExporter.createPdf(false)) {
+            if (financeExporter.createPdf()) {
                 financeExporter.exportFinancePdf("Hospital Finance Report");
             }
         } catch (Exception ex) {
@@ -4432,7 +4432,7 @@ public class AdminFrame extends javax.swing.JFrame {
             String coverAmount = coverAmountLB.getText();
             FileExport.InvoiceExporter exporter = new FileExport.InvoiceExporter(
                     "invoice_" + txId + ".pdf", txId, patientId.trim(), invoiceItems,LocalDate.now().toString(), sst, amount, provider, coverAmount);
-            if (exporter.createPdf(true)) {
+            if (exporter.createPdf()) {
                 exporter.exportInvoicePdf();                
             }
             

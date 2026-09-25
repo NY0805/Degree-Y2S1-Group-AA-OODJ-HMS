@@ -47,7 +47,8 @@ public class Exporter {
         );
     }
     
-    public boolean createPdf(boolean isInvoice) throws Exception {
+    public boolean createPdf() throws Exception {
+        
         
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Save PDF");
@@ -56,7 +57,7 @@ public class Exporter {
         if (fileChooser.showSaveDialog(null) != JFileChooser.APPROVE_OPTION) {
             return false;
         }
-        
+
         File file = fileChooser.getSelectedFile();        
         if (file.exists()) {
             int result = JOptionPane.showConfirmDialog(
@@ -77,7 +78,7 @@ public class Exporter {
         PdfDocument pdf = new PdfDocument(writer);
         document = new Document(pdf);
         document.setMargins(40, 40, 40, 40);
-
+        
         return true;
     }
     

@@ -230,7 +230,7 @@ public class Invoice {
         return providers;
     }
     
-    public boolean saveLabResultPdf(String invoiceId, String sourcePath) throws IOException {
+    public boolean saveInvoicePdf(String invoiceId, String sourcePath) throws IOException {
         File dir = new File(INVOICE_DIR);
         if (!dir.exists()) dir.mkdirs();
         Files.copy(new File(sourcePath).toPath(),
