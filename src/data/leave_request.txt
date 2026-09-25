@@ -1,33 +1,45 @@
-Request ID: LR638
+Request ID: LR127
 Applicant: DT031 - SARAH LIM
 Leave Type: Annual
-Request Date: 18/09/2026
-Description: I need to attend my daughter's graduation ceremony in China.
-Days: 3
-Status: Approved
---------------------------------------------------
-Request ID: LR358
-Applicant: DT031 - SARAH LIM
-Leave Type: Medical
-Request Date: 18/09/2026
-Description: I have a scheduled medical appointment and require one day of rest after the treatment.
-Days: 1
-Status: Rejected
---------------------------------------------------
-Request ID: LR003
-Applicant: DT031 - SARAH LIM
-Leave Type: Annual
-Request Date: 18/09/2026
-Description: Family vacation planned in advance.
-Days: 5
-Status: Approved
---------------------------------------------------
-Request ID: LR828
-Applicant: DT032 - MICHAEL WONG
-Leave Type: Medical
-Request Date: 21/09/2026
-Description: I am experiencing health issues and have been advised to take medical leave.
-Days: 3
+Request Date: 26/09/2026
+Description: I would like to use my annual leave for personal rest and travel.
+Start Date: 2026-09-26
+End Date: 2026-09-30
 Status: Pending
 --------------------------------------------------
-
+Request ID: LR280
+Applicant: DT032 - MICHAEL WONG
+Leave Type: Medical
+Request Date: 26/09/2026
+Description: I am feeling unwell and need time to rest and recover.
+Start Date: 2026-09-26
+End Date: 2026-09-27
+Status: Pending
+--------------------------------------------------
+Request ID: LR316
+Applicant: DT033 - JERRY
+Leave Type: Medical
+Request Date: 26/09/2026
+Description: I have a scheduled medical appointment that requires me to take leave.
+Start Date: 2026-09-27
+End Date: 2026-09-27
+Status: Pending
+--------------------------------------------------
+Request ID: LR614
+Applicant: DT034 - WINNIE
+Leave Type: Annual
+Request Date: 26/09/2026
+Description: I would like to request leave to attend a family wedding
+Start Date: 2026-09-27
+End Date: 2026-09-28
+Status: Pending
+--------------------------------------------------
+Request ID: LR502
+Applicant: DT034 - WINNIE
+Leave Type: Medical
+Request Date: 26/09/2026
+Description: I am experiencing health issues and require medical leave to seek treatment and recover.
+Start Date: 2026-09-26
+End Date: 2026-09-26
+Status: Pending
+--------------------------------------------------

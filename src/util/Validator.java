@@ -210,6 +210,19 @@ public class Validator {
         return now.isBefore(shiftStart); //check whether current time is before shift start
     }
     
+    public static boolean validateLeaveDate(LocalDate leaveStart, LocalDate leaveEnd){
+        if(leaveStart == null || leaveEnd == null){
+            return false;
+        }
+        if(leaveStart.isBefore(LocalDate.now())){
+            return false;
+        }
+        if(leaveEnd.isBefore(leaveStart)){
+            return false;
+        }
+        return true;
+    }
+    
     public static boolean validateDepartment(String department){
         if(department == null || department.trim().isEmpty()){
             JOptionPane.showMessageDialog(null, "Department cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);

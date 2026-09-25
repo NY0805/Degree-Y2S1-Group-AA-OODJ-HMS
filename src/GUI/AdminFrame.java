@@ -141,6 +141,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 return false;
             }
             boolean isDoctor = false;
+            
             for (String[] u : adminHandler.getAllUsers()) {
                 if (u[0].equalsIgnoreCase(doctorId) && "Doctor".equalsIgnoreCase(u[1])) { isDoctor = true; break; }
             }
@@ -2415,7 +2416,7 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jLabel32)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(ConsultationFeeTF, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 147, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 143, Short.MAX_VALUE)
                 .addComponent(UpdateConsultationFeeBtn)
                 .addGap(21, 21, 21))
         );

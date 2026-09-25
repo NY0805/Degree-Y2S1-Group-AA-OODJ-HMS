@@ -34,20 +34,23 @@ import util.SearchFunction;
  */
 public class LeaveRequest {
     private String id, applicant, leaveType, requestDate, description, status;
-    private int days;
-    private static final String[] headers = {"Request ID", "Applicant", "Leave Type", "Request Date", "Description", "Days", "Status"};
+    private LocalDate leaveStart, leaveEnd;
+    private static final String[] headers = {"Request ID", "Applicant", "Leave Type", "Request Date", "Description", 
+        "Start Date", "End Date", "Status"};
     private JTable leaveRequestTable;    
     private DefaultTableModel model;
     private TableRowSorter<DefaultTableModel> leaveRequestTableSorter; 
 
     //constructor
-    public LeaveRequest(String id, String applicant, String leaveType, String requestDate, String description, int days, String status) {
+    public LeaveRequest(String id, String applicant, String leaveType, String requestDate, String description, 
+            LocalDate leaveStart, LocalDate leaveEnd, String status) {
         this.id = id;
         this.applicant = applicant;
         this.leaveType = leaveType;
         this.requestDate = requestDate;
         this.description = description;
-        this.days = days;
+        this.leaveStart = leaveStart;
+        this.leaveEnd = leaveEnd;
         this.status = status;
     }
     
@@ -92,9 +95,13 @@ public class LeaveRequest {
         return description;
     }
     
-    public int getDays() {
-        return days;
+    public LocalDate getLeaveStart() {
+        return leaveStart;
     }
+ 
+    public LocalDate getLeaveEnd() {
+        return leaveEnd;
+    }    
     
     public String getStatus() {
         return status;
@@ -102,7 +109,8 @@ public class LeaveRequest {
     
     public String[] getData() {
         return new String[] {this.getLeaveId(), this.getApplicant(), this.getLeaveType(), 
-            this.getRequestDate(), this.getDescription(), String.valueOf(this.getDays()), this.getStatus()};
+            this.getRequestDate(), this.getDescription(), this.getLeaveStart().toString(), 
+            this.getLeaveEnd().toString(), this.getStatus()};
     }
     
     private int statusOrder(String status) {        
@@ -153,11 +161,11 @@ public class LeaveRequest {
             int pending = 0;
 
             for (String[] row : data) {
-                if (row[6].equals("Approved")) {
+                if (row[7].equals("Approved")) {
                     approve ++;
-                } else if (row[6].equals("Rejected")) {
+                } else if (row[7].equals("Rejected")) {
                     reject ++;
-                } else if (row[6].equals("Pending")) {
+                } else if (row[7].equals("Pending")) {
                     pending ++;
                 }
             }
@@ -215,7 +223,7 @@ public class LeaveRequest {
         }
     }
  
-    public static void submitRequest(String doctorName, String leaveType, String description, int days) throws IOException {
+    public static void submitRequest(String doctorName, String leaveType, String description, LocalDate leaveStart, LocalDate leaveEnd) throws IOException {
         String requestId = IdGenerator.generateId("leave_request");
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String requestDate = LocalDate.now().format(formatter);
@@ -227,7 +235,8 @@ public class LeaveRequest {
                 leaveType,
                 requestDate,
                 description,
-                String.valueOf(days),
+                leaveStart.toString(),
+                leaveEnd.toString(),
                 status
         };
 
@@ -260,7 +269,7 @@ public class LeaveRequest {
                 taLeaveDesc.setText(request[4]);
                 lbDays.setText(request[5]);
                 
-                String status = request[6];
+                String status = request[7];
                 boolean isPending = status.equals("Pending");
 
                 btnSaveLeaveApproval.setVisible(isPending);
