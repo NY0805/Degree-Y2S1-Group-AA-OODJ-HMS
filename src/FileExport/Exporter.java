@@ -47,7 +47,7 @@ public class Exporter {
         );
     }
     
-    public boolean createPdf() throws Exception {
+    public boolean createPdf(boolean isInvoice) throws Exception {
         
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.setDialogTitle("Save PDF");

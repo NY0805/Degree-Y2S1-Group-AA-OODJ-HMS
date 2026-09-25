@@ -6152,7 +6152,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "No shift data found.", "Export Shift", JOptionPane.INFORMATION_MESSAGE);
                 return;
             }
-            if(!shiftExporter.createPdf()) {
+            if(!shiftExporter.createPdf(false)) {
                 return;
             };
             shiftExporter.exportShiftPdf(currentManagerId, shiftType, doctor, department, startDate, endDate);
@@ -6206,7 +6206,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_confirm_report_exportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_confirm_report_exportActionPerformed
         ReportExporter reportExporter = new ReportExporter("Financial Report.pdf");
         try {
-            if (!reportExporter.createPdf()) {
+            if (!reportExporter.createPdf(false)) {
                 return;
             };
             reportExporter.exportRevenueExpensesPdf(checkbox_transaction_records, checkbox_revenue_summary, 
@@ -6222,7 +6222,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_export_hospital_metricsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_export_hospital_metricsActionPerformed
         ReportExporter reportExporter = new ReportExporter("Hospital Metrics.pdf");
         try {
-            if (!reportExporter.createPdf()) {
+            if (!reportExporter.createPdf(false)) {
                 return;
             };
             reportExporter.exportHospitalMetricsPdf(lb_today_patients, lb_today_appointment, pn_monthly_patient_visit_chart,
