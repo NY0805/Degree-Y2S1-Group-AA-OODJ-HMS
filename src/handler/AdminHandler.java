@@ -291,9 +291,6 @@ public class AdminHandler {
     private static final String SETTINGS_FILE   = FilePath.SETTINGS.get();
     private static final String BASE_FEE_ID     = "BASE_FEE";
 
-    // ASSETS — ID, Type, Name/Number, Location, Department, Status, Capacity
-    private static final String[] ASSETS_HEADER = {"Asset ID", "Asset Type", "Name/Number", "Location", "Department", "Status", "Capacity"};
-
     public List<String[]> getAllAssets() {
         try { return FileManager.readFile(ASSETS_FILE); } catch (IOException e) { return new ArrayList<>(); }
     }
@@ -395,13 +392,13 @@ public class AdminHandler {
                 : new String[]{asset[0], asset[1], asset[2], asset[3], "-", asset[4], "-"};
         updated[4] = "-";
         updated[5] = "Available";
-        FileManager.updateData(true, assetId, ASSETS_HEADER, updated, ASSETS_FILE, null, null);
+        FileManager.updateData(true, assetId, Asset.getAssetHeader(), updated, ASSETS_FILE, null, null);
         return true;
     }
     
     public boolean deleteAsset(String assetId) throws IOException {
         if (!recordExistsIn(ASSETS_FILE, assetId)) return false;
-        FileManager.deleteData(ASSETS_FILE, ASSETS_HEADER, assetId, "Asset deleted.");
+        FileManager.deleteData(ASSETS_FILE, Asset.getAssetHeader(), assetId, "Asset deleted.");
         return true;
     }
 

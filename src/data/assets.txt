@@ -1,6 +1,6 @@
 Asset ID: AT001
 Asset Type: Consultation Room
-Name/Number: Room 101
+Name: Room 101
 Location: Block A, Level 3
 Department: Cardiology
 Status: Allocated
@@ -8,7 +8,7 @@ Capacity: 2
 --------------------------------------------------
 Asset ID: AT002
 Asset Type: Consultation Room
-Name/Number: Room 102
+Name: Room 102
 Location: Block A, Level 6
 Department: Neurology
 Status: Allocated
@@ -16,15 +16,15 @@ Capacity: 2
 --------------------------------------------------
 Asset ID: AT003
 Asset Type: Inpatient Ward
-Name/Number: Ward A
+Name: Ward A
 Location: Block B, Level 4
-Department: Oncology
+Department: Dermatology
 Status: Allocated
 Capacity: 6
 --------------------------------------------------
 Asset ID: AT004
 Asset Type: X-Ray Room
-Name/Number: X-Ray 01
+Name: X-Ray 01
 Location: Block C, Level 3
 Department: -
 Status: Available
@@ -32,7 +32,7 @@ Capacity: 1
 --------------------------------------------------
 Asset ID: AT005
 Asset Type: Laboratory
-Name/Number: Lab 1
+Name: Lab 1
 Location: Block A, Level 3
 Department: -
 Status: Available
@@ -40,7 +40,7 @@ Capacity: 4
 --------------------------------------------------
 Asset ID: AT006
 Asset Type: Equipment
-Name/Number: Ultrasound Machine A-12
+Name: Ultrasound Machine A-12
 Location: Block C, Level 3
 Department: -
 Status: Maintenance
@@ -48,7 +48,7 @@ Capacity: 1
 --------------------------------------------------
 Asset ID: AT007
 Asset Type: Consultation Room
-Name/Number: Room 103
+Name: Room 103
 Location: Block A, Level 3
 Department: -
 Status: Available
