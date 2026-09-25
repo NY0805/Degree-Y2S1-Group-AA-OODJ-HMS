@@ -56,8 +56,8 @@ Slot ID: SL106
 Date: 2026-09-21
 Patient ID: PA566
 Patient Name: BAE JOOHYUN
-Start Time: 06:30 PM
-End Time: 07:00 PM
+Start Time: 06:30 PM - 07:00 PM
+End Time: Cancelled
 Status: Pending
 --------------------------------------------------
 Slot ID: SL002
@@ -86,8 +86,8 @@ Slot ID: SL051
 Date: 2026-09-26
 Patient ID: PA823
 Patient Name: WENDY SHON
-Start Time: 07:00 AM
-End Time: 07:50 AM
+Start Time: 07:00 AM - 07:50 AM
+End Time: Completed
 Status: Pending
 Appointment Type: Checkup
 Service ID: CH349
@@ -108,8 +108,8 @@ Slot ID: SL053
 Date: 2026-09-26
 Patient ID: PA369
 Patient Name: PARK JIN YOUNG
-Start Time: 08:00 AM
-End Time: 08:50 AM
+Start Time: 08:00 AM - 08:50 AM
+End Time: Pending
 Status: Pending
 Appointment Type: Checkup
 Service ID: CH349
@@ -130,8 +130,8 @@ Slot ID: SL050
 Date: 2026-09-26
 Patient ID: PA207
 Patient Name: test
-Start Time: 06:30 AM
-End Time: 07:00 AM
+Start Time: 06:30 AM - 07:00 AM
+End Time: Completed
 Status: Pending
 Appointment Type: Consultation
 Service ID: -

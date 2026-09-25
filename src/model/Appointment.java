@@ -928,4 +928,51 @@ public class Appointment {
         Checkup checkup = new Checkup();
         return checkup.getCheckupById(checkupId);
     }
+
+    public ArrayList<String[]> getDoctorAppointments(String doctorName) throws IOException {
+        ArrayList<String[]> appointments = FileManager.readFile(FilePath.APPOINTMENT.get());
+        ArrayList<String[]> doctorAppointments = new ArrayList<>();
+
+        for (String[] appointment : appointments) {
+            if (appointment.length < 7) {
+                continue;
+            }
+
+            String[] slot = getSlotById(appointment[0]);
+            if (slot == null || slot.length < 3) {
+                continue;
+            }
+
+            String slotDoctorName = slot[1]; 
+
+            if (!slotDoctorName.equalsIgnoreCase(doctorName)) {
+                continue;
+            }
+
+            String speciality = slot[2];
+
+            String appointmentType = "Consultation";
+            if (appointment.length >= 8 && appointment[7] != null && !appointment[7].isBlank()) {
+                appointmentType = appointment[7];
+            }
+
+            String time = appointment[4] + " - " + appointment[5];
+
+            String[] displayData = {
+                appointment[0],   // Slot ID
+                appointment[2],   // Patient ID
+                appointment[3],   // Patient Name
+                speciality,
+                appointment[1],   // Date
+                time,
+                appointment[6],   // Status
+                appointmentType   
+            };
+
+            doctorAppointments.add(displayData);
+        }
+
+        doctorAppointments.sort((first, second) -> first[4].compareToIgnoreCase(second[4]));
+        return doctorAppointments;
+    }    
 }

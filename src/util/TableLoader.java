@@ -272,5 +272,22 @@ public class TableLoader {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+    
+    public void loadAppointmentList(ArrayList<String[]> dataList, int... selectedColumns) {
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.setRowCount(0);
+
+        for (String[] row : dataList) {
+            String[] selectedRow = new String[selectedColumns.length];
+
+            for (int i = 0; i < selectedColumns.length; i++) {
+                if (selectedColumns[i] < row.length) {
+                    selectedRow[i] = row[selectedColumns[i]];
+                }
+            }
+
+            model.addRow(selectedRow);
+        }
     }    
 }
