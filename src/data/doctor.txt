@@ -45,7 +45,7 @@ Name: DANIEL TAN
 Department: -
 Biography: Locum consultant.
 Qualifications: MBBS (India), FRCS
-Manager ID: -
+Manager ID: MA781
 --------------------------------------------------
 Doctor ID: DT036
 Name: BEAN

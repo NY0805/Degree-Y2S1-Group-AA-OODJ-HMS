@@ -58,7 +58,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
     public AdminFrame(String adminId) throws IOException {
         initComponents();
-        
+
         setSize(FRAME_WIDTH, FRAME_HEIGHT);
         setLocationRelativeTo(null);
         //fix the position of JFrame

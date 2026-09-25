@@ -166,7 +166,7 @@ public class MedicalManager extends User {
     }
     
     public static boolean addDptDoctor(JPanel pnAddDoctorCheckbox, Department department, String selectedDepartmentId, 
-            JLabel lbTotalDoctor, String currentManagerId, JLabel lbTotalDptDoctor) {
+            JLabel lbTotalDoctor, String currentManagerId) {
         try {
             ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
             String doctorId = "";
@@ -200,7 +200,7 @@ public class MedicalManager extends User {
                     }
                     dpt[5] = String.valueOf(doctorCount);
 
-                    lbTotalDptDoctor.setText(String.valueOf(dpt[5]) + " Doctor(s)");
+                    lbTotalDoctor.setText(String.valueOf(dpt[5]) + " Doctor(s)");
                     FileManager.updateData(true, selectedDepartmentId, department.getDepartmentHeader(), dpt, FilePath.DEPARTMENT.get(), "Doctor(s) successfully added to department.", null);
                     break;
                 }

@@ -42,7 +42,7 @@ public class AdminHandler {
     private static final String ASSETS_FILE   = FilePath.ASSET.get();
 
     // ROLE-FILE WRITES (used on registration role-changes via updateUser)
-
+    
     private boolean appendRoleRecord(String userId, String name, String role,
                                      String extra1, String extra2, String extra3) {
         try {

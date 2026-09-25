@@ -6248,7 +6248,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     private void btn_confirm_add_doctorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_confirm_add_doctorActionPerformed
         try {
             boolean doctorAdded = MedicalManager.addDptDoctor(pn_add_doctor_checkbox, departmentObj, selectedDepartmentId, 
-                    lb_total_doctor, currentManagerId, lb_total_doctor);
+                    lb_total_doctor, currentManagerId);
             if (doctorAdded) {
                 loadTable("department doctor");
                 loadTable("department");
