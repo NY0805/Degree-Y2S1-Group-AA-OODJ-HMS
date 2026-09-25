@@ -206,6 +206,8 @@ public class AdminFrame extends javax.swing.JFrame {
     /** Team-consistent table look: dark header, centered cells (leader's design standard). */
     private void styleTable(javax.swing.JTable t) {
         t.setRowHeight(25);
+        t.setSelectionBackground(new java.awt.Color(195, 229, 221));   // team green
+        t.setSelectionForeground(new java.awt.Color(0, 0, 0));         // ← ADD: black text on selection
         t.getTableHeader().setBackground(new java.awt.Color(31, 78, 121));
         t.getTableHeader().setForeground(new java.awt.Color(187, 214, 233));
         t.getTableHeader().setFont(t.getTableHeader().getFont().deriveFont(java.awt.Font.BOLD));
@@ -518,10 +520,12 @@ public class AdminFrame extends javax.swing.JFrame {
         jLabel29 = new javax.swing.JLabel();
         AssetNameTF = new javax.swing.JTextField();
         jLabel33 = new javax.swing.JLabel();
-        AssetLocationTF = new javax.swing.JTextField();
         jLabel34 = new javax.swing.JLabel();
         AssetCapacityTF = new javax.swing.JTextField();
         AssetTypeCB = new javax.swing.JComboBox<>();
+        AssetLocationBlockCB = new javax.swing.JComboBox<>();
+        AssetLocationLevelCB = new javax.swing.JComboBox<>();
+        jLabel36 = new javax.swing.JLabel();
         jButton11 = new javax.swing.JButton();
         ReleaseAssetBtn = new javax.swing.JButton();
         AssetClearFormBtn = new javax.swing.JButton();
@@ -1869,9 +1873,7 @@ public class AdminFrame extends javax.swing.JFrame {
         AssetNameTF.addActionListener(this::AssetNameTFActionPerformed);
 
         jLabel33.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel33.setText("Location");
-
-        AssetLocationTF.addActionListener(this::AssetLocationTFActionPerformed);
+        jLabel33.setText("Block");
 
         jLabel34.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel34.setText("Capacity");
@@ -1880,6 +1882,15 @@ public class AdminFrame extends javax.swing.JFrame {
 
         AssetTypeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         AssetTypeCB.addActionListener(this::AssetTypeCBActionPerformed);
+
+        AssetLocationBlockCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Block A", "Block B", "Block C", "Block D" }));
+        AssetLocationBlockCB.addActionListener(this::AssetLocationBlockCBActionPerformed);
+
+        AssetLocationLevelCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Level 3", "Level 4", "Level 5", "Level 6" }));
+        AssetLocationLevelCB.addActionListener(this::AssetLocationLevelCBActionPerformed);
+
+        jLabel36.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel36.setText("Level");
 
         javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
         jPanel10.setLayout(jPanel10Layout);
@@ -1892,15 +1903,17 @@ public class AdminFrame extends javax.swing.JFrame {
                     .addComponent(jLabel33)
                     .addComponent(jLabel27)
                     .addComponent(jLabel28)
-                    .addComponent(jLabel29))
+                    .addComponent(jLabel29)
+                    .addComponent(jLabel36))
                 .addGap(50, 50, 50)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(AssetNameTF)
                     .addComponent(AssetIdTF)
-                    .addComponent(AssetLocationTF)
                     .addComponent(AssetTypeCB, 0, 205, Short.MAX_VALUE)
-                    .addComponent(AssetCapacityTF))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(AssetCapacityTF)
+                    .addComponent(AssetLocationBlockCB, 0, 205, Short.MAX_VALUE)
+                    .addComponent(AssetLocationLevelCB, 0, 205, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1920,12 +1933,15 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel33)
-                    .addComponent(AssetLocationTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(AssetLocationBlockCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(AssetLocationLevelCB, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel36))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel34)
-                    .addComponent(AssetCapacityTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(25, Short.MAX_VALUE))
+                    .addComponent(AssetCapacityTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
         jButton11.setText("Save Asset");
@@ -2064,7 +2080,7 @@ public class AdminFrame extends javax.swing.JFrame {
         );
         assetManagementLayout.setVerticalGroup(
             assetManagementLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 688, Short.MAX_VALUE)
+            .addGap(0, 691, Short.MAX_VALUE)
             .addGroup(assetManagementLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(assetManagementLayout.createSequentialGroup()
                     .addGap(0, 0, Short.MAX_VALUE)
@@ -3447,9 +3463,11 @@ public class AdminFrame extends javax.swing.JFrame {
         javax.swing.table.TableModel model = AssetsTbl.getModel();   // read via MODEL (sorter-safe)
 
         AssetIdTF.setText(model.getValueAt(row, 0).toString());
-        AssetNameTF.setText(model.getValueAt(row, 2).toString());   // Name/Number
+        AssetNameTF.setText(model.getValueAt(row, 2).toString());   // Name
         AssetTypeCB.setSelectedItem(model.getValueAt(row, 1).toString());
-        AssetLocationTF.setText(model.getValueAt(row, 3).toString());
+        String[] locParts = model.getValueAt(row, 3).toString().split(", ");
+        AssetLocationBlockCB.setSelectedItem(locParts[0]);
+        if (locParts.length > 1) AssetLocationLevelCB.setSelectedItem(locParts[1]);
         AssetDeptCB.setSelectedItem(model.getValueAt(row, 4).toString());
         AssetStatusCB.setSelectedItem(model.getValueAt(row, 5).toString());
         AssetCapacityTF.setText(model.getValueAt(row, 6).toString());
@@ -3471,17 +3489,18 @@ public class AdminFrame extends javax.swing.JFrame {
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         String name = AssetNameTF.getText().trim();
         String type = AssetTypeCB.getSelectedItem().toString();
-        String location = AssetLocationTF.getText().trim();
+        String location = AssetLocationBlockCB.getSelectedItem().toString() + ", "
+                        + AssetLocationLevelCB.getSelectedItem().toString();
         String capacity = AssetCapacityTF.getText().trim();
         String status = AssetStatusCB.getSelectedItem().toString();
         String department = AssetDeptCB.getSelectedItem() == null ? "-" : AssetDeptCB.getSelectedItem().toString();
 
         if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Name/Number is required.", "Validation Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Name is required (e.g. Room 101).", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
-        if (location.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Location is required (e.g. Block A, Level 1).", "Validation Error", JOptionPane.ERROR_MESSAGE);
+        if (!name.matches(".*[a-zA-Z].*")) {
+            JOptionPane.showMessageDialog(this, "Name must contain letters (e.g. Room 101), not only numbers.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         if (capacity.isEmpty()) {
@@ -3556,7 +3575,8 @@ public class AdminFrame extends javax.swing.JFrame {
     private void AssetClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetClearFormBtnActionPerformed
         AssetIdTF.setText("");
         AssetNameTF.setText("");
-        AssetLocationTF.setText("");
+        if (AssetLocationBlockCB.getItemCount() > 0) AssetLocationBlockCB.setSelectedIndex(0);
+        if (AssetLocationLevelCB.getItemCount() > 0) AssetLocationLevelCB.setSelectedIndex(0);
         AssetCapacityTF.setText("");
         if (AssetTypeCB.getItemCount() > 0) AssetTypeCB.setSelectedIndex(0);
         if (AssetDeptCB.getItemCount() > 0) AssetDeptCB.setSelectedIndex(0);
@@ -4084,10 +4104,6 @@ public class AdminFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbAccessLevelActionPerformed
 
-    private void AssetLocationTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetLocationTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AssetLocationTFActionPerformed
-
     private void AssetCapacityTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetCapacityTFActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_AssetCapacityTFActionPerformed
@@ -4165,6 +4181,14 @@ public class AdminFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_LabUploadBtnActionPerformed
 
+    private void AssetLocationBlockCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetLocationBlockCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AssetLocationBlockCBActionPerformed
+
+    private void AssetLocationLevelCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetLocationLevelCBActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AssetLocationLevelCBActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -4221,7 +4245,8 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> AssetDeptCB;
     private javax.swing.JTextField AssetDeptCurrentTF;
     private javax.swing.JTextField AssetIdTF;
-    private javax.swing.JTextField AssetLocationTF;
+    private javax.swing.JComboBox<String> AssetLocationBlockCB;
+    private javax.swing.JComboBox<String> AssetLocationLevelCB;
     private javax.swing.JLabel AssetManagementNav;
     private javax.swing.JTextField AssetNameTF;
     private javax.swing.JComboBox<String> AssetStatusCB;
@@ -4336,6 +4361,7 @@ public class AdminFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel34;
     private javax.swing.JLabel jLabel35;
+    private javax.swing.JLabel jLabel36;
     private javax.swing.JLabel jLabel43;
     private javax.swing.JLabel jLabel44;
     private javax.swing.JLabel jLabel45;
