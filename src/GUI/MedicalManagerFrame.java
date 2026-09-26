@@ -6304,13 +6304,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
         //</editor-fold>
         FlatLightLaf.setup();
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {
-            try {
-                new MedicalManagerFrame("MA001").setVisible(true);
-            } catch (IOException ex) {
-                System.getLogger(MedicalManagerFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
-        });
+        java.awt.EventQueue.invokeLater(() -> new login_page().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
