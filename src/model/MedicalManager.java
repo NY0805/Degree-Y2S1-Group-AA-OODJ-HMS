@@ -167,6 +167,7 @@ public class MedicalManager extends User {
     
     public static boolean addDptDoctor(JPanel pnAddDoctorCheckbox, Department department, String selectedDepartmentId, 
             JLabel lbTotalDoctor, String currentManagerId) {
+        int doctorCount = 0;
         try {
             ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
             String doctorId = "";
@@ -177,6 +178,7 @@ public class MedicalManager extends User {
                     for (String[] doctor : doctors) {
                         if (doctor[0].equals(doctorId)) {
                             doctor[2] = selectedDepartmentId;
+                            doctorCount += 1;
                             
                             FileManager.updateData(true, doctorId, Doctor.getDoctorHeader(), doctor, 
                                     FilePath.DOCTOR.get(), null, null);
@@ -192,21 +194,16 @@ public class MedicalManager extends User {
             ArrayList<String[]> departments = FileManager.readFile(FilePath.DEPARTMENT.get());
             for (String[] dpt : departments) {
                 if (dpt[0].equals(selectedDepartmentId)) {
-                    int doctorCount = 0;
-                    for (String[] doctor : doctors) {
-                        if (doctor[2].equals(selectedDepartmentId) && doctor[5].equals(currentManagerId)) {
-                            doctorCount++;
-                        }
-                    }
-                    dpt[5] = String.valueOf(doctorCount);
+                    int originalTotalDoctor = Integer.parseInt(dpt[5]);
+                    dpt[5] = String.valueOf(originalTotalDoctor + doctorCount);
 
                     lbTotalDoctor.setText(String.valueOf(dpt[5]) + " Doctor(s)");
                     FileManager.updateData(true, selectedDepartmentId, department.getDepartmentHeader(), dpt, FilePath.DEPARTMENT.get(), "Doctor(s) successfully added to department.", null);
                     break;
                 }
             }
-        } catch (IOException ex) {
-            System.getLogger(MedicalManager.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
         }
         
         return true;
@@ -223,7 +220,8 @@ public class MedicalManager extends User {
             for (String[] doctor : doctors) {
                 if (doctor[0].equals(selectedDoctorId)) {
                     if (doctor[5].equals(currentManagerId)) {
-                        int removeDoctor = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove doctor " + doctor[1] + "?", "Remove Doctor", JOptionPane.YES_NO_OPTION);
+                        int removeDoctor = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove doctor " + doctor[1] + "?", 
+                                "Remove Doctor", JOptionPane.YES_NO_OPTION);
                         if (removeDoctor != JOptionPane.YES_OPTION) {
                             return false;
                         }
@@ -232,7 +230,8 @@ public class MedicalManager extends User {
                                 FilePath.DOCTOR.get(), doctor[1] + " successfully removed from " + department.getDptName(), null);
                         break;
                     } else {
-                        JOptionPane.showMessageDialog(null, doctor[1] + " is not assigned to you. You cannot remove this doctor.");
+                        JOptionPane.showMessageDialog(null, doctor[1] + " is not assigned to you. You cannot remove this doctor.", 
+                                "Warning", JOptionPane.WARNING_MESSAGE);
                         return false;
                     }
                     
@@ -413,7 +412,7 @@ public class MedicalManager extends User {
         ArrayList<String[]> requests = FileManager.readFile(FilePath.LEAVE_REQUEST.get());
         for (String[] request : requests) {
             if (request[0].equals(selectedRequestId)) {
-                request[6] = requestStatus;
+                request[7] = requestStatus;
 
                 FileManager.updateData(true, selectedRequestId, leaveRequest.getRequestHeader(), request, FilePath.LEAVE_REQUEST.get(), "Request updated successfully!", null);                    
                 break;

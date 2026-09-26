@@ -110,3 +110,11 @@ Doctor Assigned: MICHAEL WONG
 Working Hours: 14:00 - 22:00
 Schedule Date: 26/09/2026, Saturday
 --------------------------------------------------
+Shift ID: SR970
+Shift Type: Night
+Department: Cardiology
+Doctor ID: DT034
+Doctor Assigned: WINNIE
+Working Hours: 22:00 - 06:00
+Schedule Date: 26/09/2026, Saturday
+--------------------------------------------------

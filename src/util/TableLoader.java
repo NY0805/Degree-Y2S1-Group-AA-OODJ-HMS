@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -49,7 +50,14 @@ public class TableLoader {
             String[] selectedRow = new String[selectedColumns.length];
 
             for (int i = 0; i < selectedColumns.length; i++) {
-                if (selectedColumns[i] < row.length) {
+                //for manager leave request table
+                if (selectedColumns[i] == -1) {
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+                    LocalDate startDate = LocalDate.parse(row[5], formatter);
+                    LocalDate endDate = LocalDate.parse(row[6], formatter);
+
+                    selectedRow[i] = String.valueOf(ChronoUnit.DAYS.between(startDate, endDate));
+                } else if (selectedColumns[i] < row.length) {
                     selectedRow[i] = row[selectedColumns[i]];
                 }                
             }

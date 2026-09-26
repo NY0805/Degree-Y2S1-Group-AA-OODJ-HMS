@@ -5,7 +5,7 @@ Request Date: 26/09/2026
 Description: I would like to use my annual leave for personal rest and travel.
 Start Date: 2026-09-26
 End Date: 2026-09-30
-Status: Pending
+Status: Approved
 --------------------------------------------------
 Request ID: LR280
 Applicant: DT032 - MICHAEL WONG

@@ -9,6 +9,7 @@ import java.awt.Color;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.ButtonGroup;
@@ -267,7 +268,11 @@ public class LeaveRequest {
                 lbLeaveType.setText(request[2]);
                 lbLeaveReqeustDate.setText(request[3]);
                 taLeaveDesc.setText(request[4]);
-                lbDays.setText(request[5]);
+                
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+                LocalDate startDate = LocalDate.parse(request[5], formatter);
+                LocalDate endDate = LocalDate.parse(request[6], formatter);
+                lbDays.setText(String.valueOf(ChronoUnit.DAYS.between(startDate, endDate)));
                 
                 String status = request[7];
                 boolean isPending = status.equals("Pending");

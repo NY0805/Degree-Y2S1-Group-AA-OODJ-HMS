@@ -193,8 +193,9 @@ public class Department {
     public void departmentHODComboBox(JComboBox cb_HOD, String departmentId, String currentManagerId) throws IOException {
         ArrayList<String[]> doctorList = FileManager.readFile(FilePath.DOCTOR.get());
         ArrayList<String[]> userList = FileManager.readFile(FilePath.USER.get());
-        
         TreeSet<String> doctors = new TreeSet<>();
+        
+        String selectedDoctor = cb_HOD.getSelectedItem().toString();
 
         cb_HOD.removeAllItems();
         cb_HOD.addItem("Select Doctor");
@@ -212,6 +213,7 @@ public class Department {
         for (String doctor : doctors) {
             cb_HOD.addItem(doctor);
         }
+        cb_HOD.setSelectedItem(selectedDoctor);
     }
     
     public String selectTableRowToDisplay(String currentManagerId, JComboBox cbHOD, JLabel lbTotalDoctor, 
@@ -313,5 +315,5 @@ public class Department {
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
         }
-    }
+    }    
 }

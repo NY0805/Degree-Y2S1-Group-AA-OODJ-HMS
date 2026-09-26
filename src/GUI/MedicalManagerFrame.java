@@ -345,7 +345,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                                     btn_save_leave_approval, leave_approval_status);
                             if (selectedRequestId != null) {
                                 leave_approval_dialog.pack();
-                                leave_approval_dialog.setLocationRelativeTo(leave_request);                            
+                                leave_approval_dialog.setLocationRelativeTo(null);                            
                                 showDialogWithOverlay(null, leave_approval_dialog);
                             }  
                         }
@@ -388,6 +388,8 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
                 lb_working_hour.setText("-");
                 cb_add_shift_doctor_assigned.setSelectedIndex(0);
                 spinner_shift_schedule_date.setValue(new Date());
+                cb_select_shift_doctor.setSelectedIndex(0);
+                cb_select_shift_type.setSelectedIndex(0);
                 
                 shift_search.setText("");
                 modify_shift_pane.setVisible(false);
@@ -494,7 +496,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
             }
             case "leave" -> {
                 TableLoader leaveTableLoader = new TableLoader(FilePath.LEAVE_REQUEST.get(), table_leave_request_list);
-                leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, 5, 6);
+                leaveTableLoader.loadDataToTable(null, 0, 1, 2, 3, -1, 7);
                 leaveRequestObj.sortLeaveRequestTable(table_leave_request_list);
             }
             case "report" -> {
@@ -5386,7 +5388,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_add_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_add_shiftActionPerformed
         add_shift_dialog.pack(); // autocalculate size based on its content
-        add_shift_dialog.setLocationRelativeTo(shift_roster);
+        add_shift_dialog.setLocationRelativeTo(null);
         
         if (cb_shift_type.getSelectedItem().equals("Leave")) {
             lb_working_hour.setText("-");
@@ -5408,7 +5410,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_create_dptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_create_dptActionPerformed
         add_department_dialog.pack();
-        add_department_dialog.setLocationRelativeTo(dpt_base_pane);
+        add_department_dialog.setLocationRelativeTo(null);
         showDialogWithOverlay(null, add_department_dialog);
     }//GEN-LAST:event_btn_create_dptActionPerformed
 
@@ -5437,8 +5439,24 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_save_add_dptActionPerformed
 
     private void btn_back_modify_dpt_departmentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_back_modify_dpt_departmentActionPerformed
-        modify_department_dialog.dispose();
-        radio_dpt_active.setSelected(true);
+        String HOD = String.valueOf(cb_HOD1.getSelectedItem()).equals("Select Doctor") ? "-" : String.valueOf(cb_HOD1.getSelectedItem());
+        String location = cb_location_block1.getSelectedItem() + ", " + cb_location_level.getSelectedItem();
+        String totalDoctor = lb_total_doctor.getText().replaceAll("\\D+", "");
+        String status = radio_dpt_active1.isSelected() ? radio_dpt_active1.getText() : radio_dpt_inactive1.getText();
+        String[] currentData = {departmentObj.getDptId(), tf_dpt_name1.getText(), ta_dpt_desc1.getText(), HOD, location, totalDoctor, status};
+        
+        if (Arrays.equals(currentData, departmentObj.getData())) {
+            modify_department_dialog.dispose();
+        } else {
+            int confirmBack = JOptionPane.showConfirmDialog(null, "You have unsaved changes. Stil leave without saving?", 
+                    "Unsaved Changes", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (confirmBack == JOptionPane.YES_OPTION) {
+                modify_department_dialog.dispose();
+            } else {
+                return;
+            }
+        }
+        
         btn_remove_department_doctor.setEnabled(false);
         table_dpt_list_scrollpane.getVerticalScrollBar().setValue(0);
         dpt_modify_pane.getVerticalScrollBar().setValue(0);
