@@ -196,13 +196,20 @@ public class Invoice {
             patientCB.removeAllItems();
             patientCB.addItem("Select Patient");
             for (String[] invoice : invoices) {
-                for (String[] patient : patients) {
-                    if (invoice[1].equals(patient[0]) && invoice[8].equalsIgnoreCase("Pending") && !LocalDate.parse(invoice[6]).isAfter(LocalDate.now())) {
-                        unpaidPatients.add(patient[0] + " " + patient[1]);
+                    for (String[] patient : patients) {
+                        if (invoice[1].equals(patient[0]) && invoice[8].equalsIgnoreCase("Pending")) {
+                            LocalDate dueDate;
+                            try {
+                                dueDate = LocalDate.parse(invoice[6]);
+                            } catch (Exception e) {
+                                dueDate = LocalDate.now();   // lab invoices etc. — due immediately
+                            }
+                            if (!dueDate.isAfter(LocalDate.now())) {
+                                unpaidPatients.add(patient[0] + " " + patient[1]);
+                            }
+                        }
                     }
                 }
-            }
-            
             for (String unpaidPatient : unpaidPatients) {
                 patientCB.addItem(unpaidPatient);
             }
