@@ -1,56 +1,11 @@
-Lab Request ID: LT001
+Lab Request ID: LT383
+Slot ID: SL106
 Patient ID: PA566
-Requested By: DT031
-Report Type: Blood Test
-Priority: Normal
-Status: Completed
-Remarks: Fasting required; results verified
---------------------------------------------------
-Lab Request ID: LT002
-Patient ID: PA101
-Requested By: DT032
+Requested By: DT032 - MICHAEL WONG
 Report Type: X-Ray
-Priority: Urgent
-Status: Completed
-Remarks: Chest X-ray; radiologist signed off
---------------------------------------------------
-Lab Request ID: LT003
-Patient ID: PA823
-Requested By: DT033
-Report Type: Urine Test
-Priority: Normal
+Amount (RM): 120.0
+Request Date: 2026-09-27
 Status: Pending
-Remarks: -
---------------------------------------------------
-Lab Request ID: LT004
-Patient ID: PA369
-Requested By: DT035
-Report Type: Blood Sugar Test
-Priority: High
-Status: Processing
-Remarks: Patient advised to fast 8 hours
---------------------------------------------------
-Lab Request ID: LT005
-Patient ID: PA344
-Requested By: DT031
-Report Type: Ultrasound
-Priority: Normal
-Status: Pending
-Remarks: Referred after consultation
---------------------------------------------------
-Lab Request ID: LT006
-Patient ID: PA206
-Requested By: DT034
-Report Type: Blood Test
-Priority: Urgent
-Status: Processing
-Remarks: Repeat test required
---------------------------------------------------
-Lab Request ID: LT242
-Patient ID: PA207
-Requested By: DT031
-Report Type: X-Ray
-Priority: Normal
-Status: Pending
-Remarks: test lab
+Report File: -
+Uploaded By: -
 --------------------------------------------------

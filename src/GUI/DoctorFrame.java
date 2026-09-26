@@ -64,7 +64,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     public static final int FRAME_HEIGHT = 620;    
     
     private Doctor currentDoctor;
-    private String currentPatientId,currentPatientName,currentDoctorId;
+    private String currentPatientId,currentPatientName,currentDoctorId, currentSlotId;
     
     private JLabel[] navigationLabels;
         
@@ -225,10 +225,17 @@ public class DoctorFrame extends javax.swing.JFrame {
             
             case "Request Report":{
                 String reportType = (String) cbReportType.getSelectedItem();
+                String patientId = lblRequestPatientId.getText().trim();
+                String slotId = lblSlotId.getText().trim();
+                String amount = lblAmount.getText().trim();
 
                 boolean reportTypeSelected = reportType != null && !reportType.isEmpty();
+                boolean patientIdFilled = !patientId.isEmpty();
+                boolean slotIdFilled = !slotId.isEmpty();
+                boolean amountFilled = !amount.isEmpty();
+                
 
-                return reportTypeSelected;
+                return reportTypeSelected && patientIdFilled && slotIdFilled && amountFilled;
             }
             
             case "Leave Request":{ 
@@ -467,6 +474,76 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblRequestDate.setText(LocalDate.now().format(formatter));
         
     }
+    
+    //Lab Request
+    private void updateLabRequestAmount() {
+        Object selectedItem = cbReportType.getSelectedItem();
+
+        if (selectedItem == null) {
+            lblAmount.setText("");
+            return;
+        }
+
+        String reportType = selectedItem.toString();
+
+        // Do not display a fee for the default option
+        if (reportType.equals("Select Report Type")) {
+            lblAmount.setText("");
+            return;
+        }
+
+        String feeId = "";
+
+        switch (reportType) {
+            case "Blood Test":
+                feeId = "BLOOD_TEST_FEE";
+                break;
+
+            case "Blood Sugar Test":
+                feeId = "BLOOD_SUGAR_TEST_FEE";
+                break;
+
+            case "Urine Test":
+                feeId = "URINE_TEST_FEE";
+                break;
+
+            case "X-Ray":
+                feeId = "XRAY_FEE";
+                break;
+
+            case "Ultrasound Scan":
+                feeId = "ULTRASOUND_FEE";
+                break;
+
+            case "CT Scan":
+                feeId = "CT_SCAN_FEE";
+                break;
+
+            default:
+                lblAmount.setText("");
+                return;
+        }
+
+        try {
+            ArrayList<String[]> settings = FileManager.readFile(FilePath.SETTINGS.get());
+
+            for (String[] setting : settings) {
+                if (setting.length >= 2 && setting[0].equalsIgnoreCase(feeId)) {
+                    lblAmount.setText(setting[1].trim());
+                    return;
+                }
+            }
+
+            lblAmount.setText("");
+
+            JOptionPane.showMessageDialog(this, "Fee setting not found for: " + reportType, "Fee Not Found", JOptionPane.WARNING_MESSAGE);
+
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(
+                    this, "Unable to load report fee: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }    
        
     //Appointment List filter
     private void applyFilters() {
@@ -650,13 +727,13 @@ public class DoctorFrame extends javax.swing.JFrame {
         jScrollPane9 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jLabel2 = new javax.swing.JLabel();
+        lblRequestBy = new javax.swing.JLabel();
         lblRequestPatientName = new javax.swing.JLabel();
-        lblRequestedBy = new javax.swing.JLabel();
         lblRequestPatientId = new javax.swing.JLabel();
         jLabel33 = new javax.swing.JLabel();
         jLabel39 = new javax.swing.JLabel();
         lblAmount = new javax.swing.JLabel();
-        lblRequestedBy1 = new javax.swing.JLabel();
+        lblSlotId = new javax.swing.JLabel();
         jSeparator7 = new javax.swing.JSeparator();
         Leave_Request = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
@@ -1818,17 +1895,16 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(13, 59, 102));
         jLabel2.setText("View Laboratory Test Results");
 
+        lblRequestBy.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblRequestBy.setForeground(new java.awt.Color(31, 78, 121));
+        lblRequestBy.setText("-");
+
         lblRequestPatientName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblRequestPatientName.setForeground(new java.awt.Color(31, 78, 121));
         lblRequestPatientName.setText("-");
 
-        lblRequestedBy.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblRequestedBy.setForeground(new java.awt.Color(31, 78, 121));
-        lblRequestedBy.setText("Patient Name");
-
         lblRequestPatientId.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblRequestPatientId.setForeground(new java.awt.Color(31, 78, 121));
-        lblRequestPatientId.setText("Patient ID");
 
         jLabel33.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel33.setForeground(new java.awt.Color(31, 78, 121));
@@ -1842,9 +1918,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblAmount.setForeground(new java.awt.Color(31, 78, 121));
         lblAmount.setText("-");
 
-        lblRequestedBy1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblRequestedBy1.setForeground(new java.awt.Color(31, 78, 121));
-        lblRequestedBy1.setText("Slot Id");
+        lblSlotId.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblSlotId.setForeground(new java.awt.Color(31, 78, 121));
 
         jSeparator7.setForeground(new java.awt.Color(13, 59, 102));
 
@@ -1889,15 +1964,15 @@ public class DoctorFrame extends javax.swing.JFrame {
                             .addGroup(panelLayout.createSequentialGroup()
                                 .addComponent(jLabel37, javax.swing.GroupLayout.PREFERRED_SIZE, 13, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
-                                .addComponent(lblRequestPatientName, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(lblRequestBy, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(panelLayout.createSequentialGroup()
                         .addGap(20, 20, 20)
-                        .addComponent(lblRequestPatientId, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(24, 24, 24)
-                        .addComponent(lblRequestedBy, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblRequestPatientId, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblRequestPatientName, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblRequestedBy1, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblSlotId, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelLayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -1924,15 +1999,15 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRequestPatientId)
-                    .addComponent(lblRequestedBy)
-                    .addComponent(lblRequestedBy1))
+                    .addComponent(lblRequestPatientName)
+                    .addComponent(lblSlotId))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator7, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(23, 23, 23)
                 .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel37)
-                        .addComponent(lblRequestPatientName))
+                        .addComponent(lblRequestBy))
                     .addComponent(jLabel22, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addGap(18, 18, 18)
                 .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -2737,8 +2812,33 @@ public class DoctorFrame extends javax.swing.JFrame {
         LabReportCard.show(card_layout_container, "Lab Report");
         NavigationHandler.activeLabel(lblLabReport, navigationLabels);
         
-//        tfPatientId.setText(currentPatientId);  
-        lblRequestPatientName.setText(currentDoctorId);
+        int viewRow = tableAppointmentList.getSelectedRow();
+
+        if (viewRow == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please select an appointment to request report.",
+                    "No Appointment Selected",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+        
+        int selectedRow = tableAppointmentList.convertRowIndexToModel(viewRow);
+
+        DefaultTableModel model = (DefaultTableModel) tableAppointmentList.getModel();
+
+        String slotId = model.getValueAt(selectedRow, 0).toString().trim();
+        String patientName = model.getValueAt(selectedRow, 2).toString().trim();
+        String patientId = model.getValueAt(selectedRow, 3).toString().trim();
+
+        lblSlotId.setText(slotId);
+        lblRequestPatientId.setText(patientId);
+        lblRequestPatientName.setText(patientName);
+        lblRequestBy.setText(currentDoctor.getUserId() + " - " + currentDoctor.getName()
+        );
+
+        cardLayout.show(card_layout_container, "LabReport");
     }//GEN-LAST:event_lblLabReportMouseClicked
 
     private void lblLeaveRequestMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLeaveRequestMouseClicked
@@ -2821,6 +2921,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             DefaultTableModel model = (DefaultTableModel) tableAppointmentList.getModel();
             Object patientIdObj = model.getValueAt(selectedRow, 3);
             Object patientNameObj = model.getValueAt(selectedRow, 2);
+            Object slotIdObj = model.getValueAt(selectedRow, 0);
 
             if(patientIdObj == null || patientNameObj == null) {
                 return;
@@ -2828,6 +2929,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
             String selectedPatientId = patientIdObj.toString().trim();
             String selectedPatientName = patientNameObj.toString().trim();
+            String selectedSlotId = slotIdObj.toString().trim();
 
             if (selectedPatientId.isEmpty() || selectedPatientName.isEmpty()) {
                 return;
@@ -2840,6 +2942,7 @@ public class DoctorFrame extends javax.swing.JFrame {
 
             this.currentPatientId = selectedPatientId;
             this.currentPatientName = selectedPatientName;
+            this.currentSlotId = selectedSlotId;
             this.medicalHistoryObj = new MedicalHistory(this.currentPatientId);
 
             lblPatientId.setText(currentPatientId);
@@ -2853,6 +2956,11 @@ public class DoctorFrame extends javax.swing.JFrame {
             vitalSignsTableLoader.loadVitalSignsToTable(currentPatientId);
 
             cardLayout.show(card_layout_container, "VitalSign");
+            
+            lblRequestPatientId.setText(currentPatientId);  
+            lblRequestPatientName.setText(currentPatientName);
+            lblRequestBy.setText(currentDoctorId);
+            lblSlotId.setText(currentSlotId);
         }
     }//GEN-LAST:event_tableAppointmentListMouseClicked
 
@@ -3004,23 +3112,75 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
-//        String patientId = lblRequestPatientId.setText(currentPatientId);
-//        String remarks = taRemarks.getText().trim();
-//        String reportType = (String)cbReportType.getSelectedItem();
-//        String priority = rbUrgent.isSelected() ? "Urgent" : "Normal";
-//        
-//        if(!allFieldsFilled("Request Report")){
-//            JOptionPane.showMessageDialog(null, "Please fill in all the details!");
-//            
-//        }else{
-//            try {
-//                LabReport.saveLabRequest(currentPatientId, currentDoctorId, reportType, priority, remarks);
-//                JOptionPane.showMessageDialog(null, "Lab request submitted successfully!");
-////                clearLabRequestFields()
-//            } catch (IOException e) {
-//                JOptionPane.showMessageDialog(null, "Failed to submit request: " + e.getMessage());
-//            }
-//        }
+        String slotId = lblSlotId.getText().trim();
+        String patientId = lblRequestPatientId.getText().trim();
+        String patientName = lblRequestPatientName.getText().trim();
+        String requestedBy = lblRequestBy.getText().trim();
+        String amountText = lblAmount.getText().trim();
+        double amount = Double.parseDouble(amountText);        
+
+        String reportType = cbReportType.getSelectedItem() == null
+                ? ""
+                : cbReportType.getSelectedItem().toString().trim();
+
+        if (slotId.isEmpty() || patientId.isEmpty() || patientName.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please select an appointment first.",
+                    "No Appointment Selected",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        if (! allFieldsFilled("Request Report")) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please fill in all details.",
+                    "Input Error",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        try {
+            String labRequestId = LabReport.saveLabRequest(
+                    slotId,
+                    patientId,
+                    requestedBy,
+                    reportType,
+                    amount
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Lab request submitted successfully!",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+      
+            Invoice invoice = new Invoice(
+                    patientId,
+                    slotId,
+                    labRequestId,
+                    reportType,
+                    amount,
+                    LocalDate.now().toString()
+            );
+
+            invoice.saveInvoice();          
+
+//            clearAllFields();
+        } catch (IOException ex) {
+            ex.printStackTrace();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Failed to submit request: " + ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }//GEN-LAST:event_btnSubmitActionPerformed
 
     private void cbSlotDurationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbSlotDurationActionPerformed
@@ -3273,7 +3433,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnChangePwd1ActionPerformed
 
     private void cbReportTypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbReportTypeActionPerformed
-        // TODO add your handling code here:
+        updateLabRequestAmount();
     }//GEN-LAST:event_cbReportTypeActionPerformed
 
     /**
@@ -3463,14 +3623,14 @@ public class DoctorFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblProfile;
     private javax.swing.JLabel lblProfilePic;
     private javax.swing.JLabel lblRefill;
+    private javax.swing.JLabel lblRequestBy;
     private javax.swing.JLabel lblRequestDate;
     private javax.swing.JLabel lblRequestPatientId;
     private javax.swing.JLabel lblRequestPatientName;
-    private javax.swing.JLabel lblRequestedBy;
-    private javax.swing.JLabel lblRequestedBy1;
     private javax.swing.JLabel lblRole;
     private javax.swing.JLabel lblRx;
     private javax.swing.JLabel lblSig;
+    private javax.swing.JLabel lblSlotId;
     private javax.swing.JLabel lblTemperature;
     private javax.swing.JPanel logVitals_notes;
     private javax.swing.JLabel logo;

@@ -2013,18 +2013,18 @@
                                           <Group type="102" alignment="0" attributes="0">
                                               <Component id="jLabel37" min="-2" pref="13" max="-2" attributes="0"/>
                                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                                              <Component id="lblRequestPatientName" min="-2" pref="151" max="-2" attributes="0"/>
+                                              <Component id="lblRequestBy" min="-2" pref="213" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
                                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="0" attributes="0">
                                       <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
-                                      <Component id="lblRequestPatientId" min="-2" pref="99" max="-2" attributes="0"/>
-                                      <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
-                                      <Component id="lblRequestedBy" min="-2" pref="155" max="-2" attributes="0"/>
+                                      <Component id="lblRequestPatientId" min="-2" pref="81" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="lblRequestPatientName" min="-2" pref="155" max="-2" attributes="0"/>
                                       <EmptySpace max="32767" attributes="0"/>
-                                      <Component id="lblRequestedBy1" min="-2" pref="94" max="-2" attributes="0"/>
+                                      <Component id="lblSlotId" min="-2" pref="83" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
@@ -2058,8 +2058,8 @@
                               <EmptySpace min="-2" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="lblRequestPatientId" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="lblRequestedBy" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="lblRequestedBy1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblRequestPatientName" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblSlotId" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="jSeparator7" min="-2" pref="10" max="-2" attributes="0"/>
@@ -2067,7 +2067,7 @@
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="103" alignment="0" groupAlignment="3" attributes="0">
                                       <Component id="jLabel37" alignment="3" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblRequestPatientName" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="lblRequestBy" alignment="3" min="-2" max="-2" attributes="0"/>
                                   </Group>
                                   <Component id="jLabel22" alignment="1" min="-2" max="-2" attributes="0"/>
                               </Group>
@@ -2302,6 +2302,17 @@
                         <Property name="text" type="java.lang.String" value="View Laboratory Test Results"/>
                       </Properties>
                     </Component>
+                    <Component class="javax.swing.JLabel" name="lblRequestBy">
+                      <Properties>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="14" style="1"/>
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="79" green="4e" red="1f" type="rgb"/>
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="-"/>
+                      </Properties>
+                    </Component>
                     <Component class="javax.swing.JLabel" name="lblRequestPatientName">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -2313,17 +2324,6 @@
                         <Property name="text" type="java.lang.String" value="-"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lblRequestedBy">
-                      <Properties>
-                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                          <Font name="Segoe UI" size="14" style="1"/>
-                        </Property>
-                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="79" green="4e" red="1f" type="rgb"/>
-                        </Property>
-                        <Property name="text" type="java.lang.String" value="Patient Name"/>
-                      </Properties>
-                    </Component>
                     <Component class="javax.swing.JLabel" name="lblRequestPatientId">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -2332,7 +2332,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="79" green="4e" red="1f" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="Patient ID"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JLabel" name="jLabel33">
@@ -2368,7 +2367,7 @@
                         <Property name="text" type="java.lang.String" value="-"/>
                       </Properties>
                     </Component>
-                    <Component class="javax.swing.JLabel" name="lblRequestedBy1">
+                    <Component class="javax.swing.JLabel" name="lblSlotId">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Segoe UI" size="14" style="1"/>
@@ -2376,7 +2375,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="79" green="4e" red="1f" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="Slot Id"/>
                       </Properties>
                     </Component>
                     <Component class="javax.swing.JSeparator" name="jSeparator7">
