@@ -188,7 +188,7 @@ public class AdminFrame extends javax.swing.JFrame {
     public void refreshDashboardMetrics() {
         TotalUsersValueLbl.setText(String.valueOf(adminHandler.getTotalUserCount()));
         ActiveDoctorsValueLbl.setText(String.valueOf(adminHandler.getActiveDoctorCount()));
-        PendingLabRequestsLbl.setText(String.valueOf(adminHandler.getPendingLabRequestCount()));
+        PendingLabRequestsValueLbl.setText(String.valueOf(adminHandler.getPendingLabRequestCount()));
         AvailableAssetsValueLbl.setText(String.valueOf(adminHandler.getAvailableAssetsCount()));
         
         try {
@@ -4457,90 +4457,6 @@ public class AdminFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_LabUploadBtnActionPerformed
 
     private void generateInvoiceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_generateInvoiceBtnActionPerformed
-        String desc = JOptionPane.showInputDialog(this, "Payment description:");
-        if (desc == null || desc.trim().isEmpty()) return;
-        
-        try {
-            String patientId = invoicePatientCB.getSelectedItem().toString().split(" ")[0];
-            String txId = FinanceHandler.addFinanceRecord("Income", "Consultation Fee",
-                    desc.trim() + " (Patient " + patientId.trim() + ")", invoiceTotalLB.getText(), currentAdminId);
-            if (txId == null) return; // FinanceHandler showed the reason
-            adminHandler.logActivity(currentAdminId, "Generated invoice " + txId + " for patient " + patientId.trim());
-            refreshDashboardMetrics();
-            patientInvoiceDialog.dispose();
-            
-            String[] invoiceItems = new String[invoiceTbl.getRowCount()];
-            for (int i = 0; i < invoiceTbl.getRowCount(); i++) {
-                invoiceItems[i] = invoiceTbl.getValueAt(i, 1).toString() + " - " + invoiceTbl.getValueAt(i, 2).toString();
-            }
-            String amount = invoiceTotalLB.getText();
-            String sst = invoiceSSTLB.getText();
-            String provider = invoiceInsuranceCB.getSelectedItem().toString();
-            String coverAmount = coverAmountLB.getText();
-            FileExport.InvoiceExporter exporter = new FileExport.InvoiceExporter(
-                    "invoice_" + txId + ".pdf", txId, patientId.trim(), invoiceItems,LocalDate.now().toString(), sst, amount, provider, coverAmount);
-            if (exporter.createPdf()) {
-                exporter.exportInvoicePdf();                
-            }
-            
-            ArrayList<String[]> invoices = FileManager.readFile(FilePath.INVOICE.get());
-            for (String[] invoice : invoices) {
-                for (int i = 0; i < invoiceTbl.getRowCount(); i++) {
-                    if (invoice[0].equals(invoiceTbl.getValueAt(i, 0).toString())) {
-                        invoice[8] = "Paid";
-                        invoice[9] = currentAdminId;
-                        
-                        FileManager.updateData(true, invoice[0], Invoice.getInvoiceHeader(), invoice, FilePath.INVOICE.get(), null, null);
-                        break;
-                    }
-                }
-            }
-            Invoice.loadPatientComboBox(invoicePatientCB);
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Could not generate invoice: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_generateInvoiceBtnActionPerformed
-
-    private void invoiceInsuranceCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_invoiceInsuranceCBActionPerformed
-        Object selectedInsurance = invoiceInsuranceCB.getSelectedItem();
-        if (selectedInsurance == null || providers == null) return;
-
-        double claimAmount = 0;
-        try {
-            for (int i = 0; i < invoiceTbl.getRowCount(); i++) {
-                claimAmount += Double.parseDouble(invoiceTbl.getValueAt(i, 2).toString().trim());
-            }
-        } catch (NumberFormatException e) {
-            invoiceSSTLB.setText("-");
-            invoiceTotalLB.setText("-");
-            return;
-        }
-
-        double coverAmount = 0;
-        if ("None".equals(selectedInsurance) || claimAmount <= 0) {
-            coverAmountLB.setText("-");
-        } else {
-            for (String[] provider : providers) {
-                if (selectedInsurance.equals(provider[1])) {
-                    double cover = Double.parseDouble(provider[4]);
-                    if (cover > claimAmount) {
-                        JOptionPane.showMessageDialog(this, "Cover amount cannot be greater than claim amount.");
-                        coverAmountLB.setText("-");
-                    } else {
-                        coverAmount = cover;
-                        coverAmountLB.setText(String.format("%.2f", cover));
-                    }
-                    break;
-                }
-            }
-        }
-
-        double remainingAmount = claimAmount - coverAmount;
-        invoiceSSTLB.setText(String.format("%.2f", remainingAmount * 0.06));
-        invoiceTotalLB.setText(String.format("%.2f", remainingAmount + remainingAmount * 0.06));
-    }//GEN-LAST:event_invoiceInsuranceCBActionPerformed
-
-    private void GenerateInvoiceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateInvoiceBtnActionPerformed
         if (invoicePatientCB.getSelectedItem() == null) {
             JOptionPane.showMessageDialog(this, "Select a patient.", "Validation Error", JOptionPane.ERROR_MESSAGE);
             return;
@@ -4618,6 +4534,51 @@ public class AdminFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Could not generate invoice: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
+    }//GEN-LAST:event_generateInvoiceBtnActionPerformed
+
+    private void invoiceInsuranceCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_invoiceInsuranceCBActionPerformed
+        Object selectedInsurance = invoiceInsuranceCB.getSelectedItem();
+        if (selectedInsurance == null || providers == null) return;
+
+        double claimAmount = 0;
+        try {
+            for (int i = 0; i < invoiceTbl.getRowCount(); i++) {
+                claimAmount += Double.parseDouble(invoiceTbl.getValueAt(i, 2).toString().trim());
+            }
+        } catch (NumberFormatException e) {
+            invoiceSSTLB.setText("-");
+            invoiceTotalLB.setText("-");
+            return;
+        }
+
+        double coverAmount = 0;
+        if ("None".equals(selectedInsurance) || claimAmount <= 0) {
+            coverAmountLB.setText("-");
+        } else {
+            for (String[] provider : providers) {
+                if (selectedInsurance.equals(provider[1])) {
+                    double cover = Double.parseDouble(provider[4]);
+                    if (cover > claimAmount) {
+                        JOptionPane.showMessageDialog(this, "Cover amount cannot be greater than claim amount.");
+                        coverAmountLB.setText("-");
+                    } else {
+                        coverAmount = cover;
+                        coverAmountLB.setText(String.format("%.2f", cover));
+                    }
+                    break;
+                }
+            }
+        }
+
+        double remainingAmount = claimAmount - coverAmount;
+        invoiceSSTLB.setText(String.format("%.2f", remainingAmount * 0.06));
+        invoiceTotalLB.setText(String.format("%.2f", remainingAmount + remainingAmount * 0.06));
+    }//GEN-LAST:event_invoiceInsuranceCBActionPerformed
+
+    private void GenerateInvoiceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenerateInvoiceBtnActionPerformed
+        patientInvoiceDialog.pack();
+        patientInvoiceDialog.setLocationRelativeTo(null);
+        patientInvoiceDialog.setVisible(true);
     }//GEN-LAST:event_GenerateInvoiceBtnActionPerformed
 
     private void ViewInvoiceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewInvoiceBtnActionPerformed
@@ -4640,6 +4601,7 @@ public class AdminFrame extends javax.swing.JFrame {
         }
         String patientId = selectedPatient.toString().split(" ")[0];
         new TableLoader(FilePath.INVOICE.get(), invoiceTbl).loadInvoiceTable(patientId);
+        invoiceInsuranceCBActionPerformed(null);
     }//GEN-LAST:event_invoicePatientCBActionPerformed
 
     private void invoiceStatusCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_invoiceStatusCBActionPerformed
