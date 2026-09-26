@@ -61,28 +61,26 @@ public class Appointment {
     
     
     // Save/update status to file
-    public static void updateAppointmentStatus(String slotId, String[] appointmentData) throws IOException{
-        SearchFunction search = new SearchFunction(appointmentFile, slotId);
-        String[] storedAppointment = search.searchDataById();
-        
-        if(storedAppointment != null && storedAppointment.length > appointmentData.length){
-            String[] completeAppointment = storedAppointment.clone();
-            for(int i = 0; i < appointmentData.length; i++){
-                completeAppointment[i] = appointmentData[i];
-            }
-            
-            appointmentData = completeAppointment;
-        }
-        FileManager.updateData(
-            true,
-            slotId,
-            headers,
-            appointmentData,
-            appointmentFile,
-            "Appointment status updated!",
-            null
-        );
-    }
+    public static void updateAppointmentStatus(String slotId, String newStatus) throws IOException {
+       SearchFunction search = new SearchFunction(appointmentFile, slotId);
+       String[] storedAppointment = search.searchDataById();
+
+       if (storedAppointment == null || storedAppointment.length < 7) {
+           return;
+       }
+
+       storedAppointment[6] = newStatus;
+
+       FileManager.updateData(
+           true,
+           slotId,
+           headers,
+           storedAppointment,
+           appointmentFile,
+           "Appointment status updated!",
+           null
+       );
+   }
     
     public ArrayList<String> getSpecialities() throws IOException{
         ArrayList<String[]> doctors = FileManager.readFile(FilePath.DOCTOR.get());
@@ -939,40 +937,31 @@ public class Appointment {
             }
 
             String[] slot = getSlotById(appointment[0]);
-            if (slot == null || slot.length < 3) {
+            if (slot == null || slot.length < 2) {
                 continue;
             }
 
-            String slotDoctorName = slot[1]; 
+            String slotDoctorName = slot[1];
 
             if (!slotDoctorName.equalsIgnoreCase(doctorName)) {
                 continue;
             }
 
-            String speciality = slot[2];
-
-            String appointmentType = "Consultation";
-            if (appointment.length >= 8 && appointment[7] != null && !appointment[7].isBlank()) {
-                appointmentType = appointment[7];
-            }
-
-            String time = appointment[4] + " - " + appointment[5];
-
             String[] displayData = {
-                appointment[0],   // Slot ID
-                appointment[2],   // Patient ID
-                appointment[3],   // Patient Name
-                speciality,
-                appointment[1],   // Date
-                time,
-                appointment[6],   // Status
-                appointmentType   
+                appointment[0],   // 0 Slot ID
+                appointment[1],   // 1 Date
+                appointment[3],   // 2 Patient Name
+                appointment[2],   // 3 Patient ID
+                appointment[4],   // 4 Start Time
+                appointment[5],   // 5 End Time
+                appointment[6]    // 6 Status
             };
 
             doctorAppointments.add(displayData);
         }
 
-        doctorAppointments.sort((first, second) -> first[4].compareToIgnoreCase(second[4]));
+        doctorAppointments.sort((first, second) -> first[1].compareToIgnoreCase(second[1]));
         return doctorAppointments;
-    }    
+    }
+
 }

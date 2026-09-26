@@ -10,8 +10,17 @@ Amount (RM): 120.00
 Fee ID: BLOOD_TEST_FEE
 Amount (RM): 45.00
 --------------------------------------------------
+Fee ID: BLOOD_SUGAR_TEST_FEE
+Amount (RM): 30.00
+--------------------------------------------------
+Fee ID: URINE_TEST_FEE
+Amount (RM): 25.00
+--------------------------------------------------
 Fee ID: ULTRASOUND_FEE
 Amount (RM): 180.00
+--------------------------------------------------
+Fee ID: CT_SCAN_FEE
+Amount (RM): 350.00
 --------------------------------------------------
 Fee ID: REGISTRATION_FEE
 Amount (RM): 30.00
