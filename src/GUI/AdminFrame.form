@@ -1056,6 +1056,9 @@
               <SubComponents>
                 <Container class="javax.swing.JPanel" name="jPanel1">
                   <Properties>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="99" green="7a" red="3b" type="rgb"/>
+                    </Property>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[170, 85]"/>
                     </Property>
@@ -1096,7 +1099,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Total Users"/>
                       </Properties>
@@ -1107,7 +1110,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="42"/>
                       </Properties>
@@ -1115,6 +1118,11 @@
                   </SubComponents>
                 </Container>
                 <Container class="javax.swing.JPanel" name="jPanel2">
+                  <Properties>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="99" green="7a" red="3b" type="rgb"/>
+                    </Property>
+                  </Properties>
 
                   <Layout>
                     <DimensionLayout dim="0">
@@ -1151,7 +1159,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Pending Lab Requests"/>
                       </Properties>
@@ -1162,7 +1170,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="12"/>
                       </Properties>
@@ -1171,6 +1179,9 @@
                 </Container>
                 <Container class="javax.swing.JPanel" name="jPanel3">
                   <Properties>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="99" green="7a" red="3b" type="rgb"/>
+                    </Property>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[170, 85]"/>
                     </Property>
@@ -1211,7 +1222,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Active Doctors"/>
                       </Properties>
@@ -1222,7 +1233,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="12"/>
                       </Properties>
@@ -1314,6 +1325,9 @@
                 </Component>
                 <Container class="javax.swing.JPanel" name="jPanel5">
                   <Properties>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="99" green="7a" red="3b" type="rgb"/>
+                    </Property>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[170, 85]"/>
                     </Property>
@@ -1354,7 +1368,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Available Assets"/>
                       </Properties>
@@ -1365,7 +1379,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="89"/>
                       </Properties>
@@ -1407,6 +1421,9 @@
                 </Component>
                 <Container class="javax.swing.JPanel" name="jPanel17">
                   <Properties>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="99" green="7a" red="3b" type="rgb"/>
+                    </Property>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[170, 85]"/>
                     </Property>
@@ -1447,7 +1464,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Total Income"/>
                       </Properties>
@@ -1458,7 +1475,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="12"/>
                       </Properties>
@@ -1467,6 +1484,9 @@
                 </Container>
                 <Container class="javax.swing.JPanel" name="jPanel18">
                   <Properties>
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="99" green="7a" red="3b" type="rgb"/>
+                    </Property>
                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                       <Dimension value="[170, 85]"/>
                     </Property>
@@ -1507,7 +1527,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="Total Expenses"/>
                       </Properties>
@@ -1518,7 +1538,7 @@
                           <Font name="Segoe UI" size="18" style="1"/>
                         </Property>
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                          <Color blue="9c" green="6d" red="3c" type="rgb"/>
+                          <Color blue="f2" green="f2" red="f2" type="rgb"/>
                         </Property>
                         <Property name="text" type="java.lang.String" value="12"/>
                       </Properties>
@@ -4519,9 +4539,6 @@
                         </Container>
                         <Component class="javax.swing.JButton" name="AdminChangePasswordBtn">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="12" style="1"/>
-                            </Property>
                             <Property name="text" type="java.lang.String" value="Change Password"/>
                             <Property name="borderPainted" type="boolean" value="false"/>
                             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
@@ -4538,9 +4555,6 @@
                         </Component>
                         <Component class="javax.swing.JButton" name="AdminUpdateProfileBtn">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="12" style="1"/>
-                            </Property>
                             <Property name="text" type="java.lang.String" value="Save Changes"/>
                             <Property name="borderPainted" type="boolean" value="false"/>
                             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
@@ -4557,9 +4571,6 @@
                         </Component>
                         <Component class="javax.swing.JButton" name="AdminCancelChangesBtn">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="12" style="1"/>
-                            </Property>
                             <Property name="text" type="java.lang.String" value="Cancel Changes"/>
                             <Property name="borderPainted" type="boolean" value="false"/>
                             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
@@ -4576,9 +4587,6 @@
                         </Component>
                         <Component class="javax.swing.JButton" name="UploadPhotoBtn">
                           <Properties>
-                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="12" style="1"/>
-                            </Property>
                             <Property name="text" type="java.lang.String" value="Upload Photo"/>
                             <Property name="borderPainted" type="boolean" value="false"/>
                             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">

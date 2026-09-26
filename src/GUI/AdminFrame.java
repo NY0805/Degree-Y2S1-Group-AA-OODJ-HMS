@@ -1193,14 +1193,15 @@ public class AdminFrame extends javax.swing.JFrame {
 
         dashboard.setBackground(new java.awt.Color(202, 219, 231));
 
+        jPanel1.setBackground(new java.awt.Color(59, 122, 153));
         jPanel1.setPreferredSize(new java.awt.Dimension(170, 85));
 
         TotalUsersLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        TotalUsersLbl.setForeground(new java.awt.Color(60, 109, 156));
+        TotalUsersLbl.setForeground(new java.awt.Color(242, 242, 242));
         TotalUsersLbl.setText("Total Users");
 
         TotalUsersValueLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        TotalUsersValueLbl.setForeground(new java.awt.Color(60, 109, 156));
+        TotalUsersValueLbl.setForeground(new java.awt.Color(242, 242, 242));
         TotalUsersValueLbl.setText("42");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -1226,12 +1227,14 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
+        jPanel2.setBackground(new java.awt.Color(59, 122, 153));
+
         PendingLabRequestsLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        PendingLabRequestsLbl.setForeground(new java.awt.Color(60, 109, 156));
+        PendingLabRequestsLbl.setForeground(new java.awt.Color(242, 242, 242));
         PendingLabRequestsLbl.setText("Pending Lab Requests");
 
         PendingLabRequestsValueLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        PendingLabRequestsValueLbl.setForeground(new java.awt.Color(60, 109, 156));
+        PendingLabRequestsValueLbl.setForeground(new java.awt.Color(242, 242, 242));
         PendingLabRequestsValueLbl.setText("12");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -1257,14 +1260,15 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
+        jPanel3.setBackground(new java.awt.Color(59, 122, 153));
         jPanel3.setPreferredSize(new java.awt.Dimension(170, 85));
 
         ActiveDoctorsLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        ActiveDoctorsLbl.setForeground(new java.awt.Color(60, 109, 156));
+        ActiveDoctorsLbl.setForeground(new java.awt.Color(242, 242, 242));
         ActiveDoctorsLbl.setText("Active Doctors");
 
         ActiveDoctorsValueLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        ActiveDoctorsValueLbl.setForeground(new java.awt.Color(60, 109, 156));
+        ActiveDoctorsValueLbl.setForeground(new java.awt.Color(242, 242, 242));
         ActiveDoctorsValueLbl.setText("12");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -1330,14 +1334,15 @@ public class AdminFrame extends javax.swing.JFrame {
         lblUpcomingAppointment1.setForeground(new java.awt.Color(60, 109, 156));
         lblUpcomingAppointment1.setText("Metrics Overview");
 
+        jPanel5.setBackground(new java.awt.Color(59, 122, 153));
         jPanel5.setPreferredSize(new java.awt.Dimension(170, 85));
 
         AvailableAssetsLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        AvailableAssetsLbl.setForeground(new java.awt.Color(60, 109, 156));
+        AvailableAssetsLbl.setForeground(new java.awt.Color(242, 242, 242));
         AvailableAssetsLbl.setText("Available Assets");
 
         AvailableAssetsValueLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        AvailableAssetsValueLbl.setForeground(new java.awt.Color(60, 109, 156));
+        AvailableAssetsValueLbl.setForeground(new java.awt.Color(242, 242, 242));
         AvailableAssetsValueLbl.setText("89");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -1375,14 +1380,15 @@ public class AdminFrame extends javax.swing.JFrame {
         AssignDoctorToManagerBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         AssignDoctorToManagerBtn.addActionListener(this::AssignDoctorToManagerBtnActionPerformed);
 
+        jPanel17.setBackground(new java.awt.Color(59, 122, 153));
         jPanel17.setPreferredSize(new java.awt.Dimension(170, 85));
 
         ActiveDoctorsLbl1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        ActiveDoctorsLbl1.setForeground(new java.awt.Color(60, 109, 156));
+        ActiveDoctorsLbl1.setForeground(new java.awt.Color(242, 242, 242));
         ActiveDoctorsLbl1.setText("Total Income");
 
         IncomeValueLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        IncomeValueLbl.setForeground(new java.awt.Color(60, 109, 156));
+        IncomeValueLbl.setForeground(new java.awt.Color(242, 242, 242));
         IncomeValueLbl.setText("12");
 
         javax.swing.GroupLayout jPanel17Layout = new javax.swing.GroupLayout(jPanel17);
@@ -1408,14 +1414,15 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
+        jPanel18.setBackground(new java.awt.Color(59, 122, 153));
         jPanel18.setPreferredSize(new java.awt.Dimension(170, 85));
 
         ActiveDoctorsLbl2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        ActiveDoctorsLbl2.setForeground(new java.awt.Color(60, 109, 156));
+        ActiveDoctorsLbl2.setForeground(new java.awt.Color(242, 242, 242));
         ActiveDoctorsLbl2.setText("Total Expenses");
 
         ExpensesValueLbl.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        ExpensesValueLbl.setForeground(new java.awt.Color(60, 109, 156));
+        ExpensesValueLbl.setForeground(new java.awt.Color(242, 242, 242));
         ExpensesValueLbl.setText("12");
 
         javax.swing.GroupLayout jPanel18Layout = new javax.swing.GroupLayout(jPanel18);
@@ -2947,7 +2954,6 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGap(20, 20, 20))
         );
 
-        AdminChangePasswordBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         AdminChangePasswordBtn.setText("Change Password");
         AdminChangePasswordBtn.setBorderPainted(false);
         AdminChangePasswordBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -2955,7 +2961,6 @@ public class AdminFrame extends javax.swing.JFrame {
         AdminChangePasswordBtn.setPreferredSize(new java.awt.Dimension(130, 31));
         AdminChangePasswordBtn.addActionListener(this::AdminChangePasswordBtnActionPerformed);
 
-        AdminUpdateProfileBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         AdminUpdateProfileBtn.setText("Save Changes");
         AdminUpdateProfileBtn.setBorderPainted(false);
         AdminUpdateProfileBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -2963,7 +2968,6 @@ public class AdminFrame extends javax.swing.JFrame {
         AdminUpdateProfileBtn.setPreferredSize(new java.awt.Dimension(130, 31));
         AdminUpdateProfileBtn.addActionListener(this::AdminUpdateProfileBtnActionPerformed);
 
-        AdminCancelChangesBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         AdminCancelChangesBtn.setText("Cancel Changes");
         AdminCancelChangesBtn.setBorderPainted(false);
         AdminCancelChangesBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -2971,7 +2975,6 @@ public class AdminFrame extends javax.swing.JFrame {
         AdminCancelChangesBtn.setPreferredSize(new java.awt.Dimension(130, 31));
         AdminCancelChangesBtn.addActionListener(this::AdminCancelChangesBtnActionPerformed);
 
-        UploadPhotoBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         UploadPhotoBtn.setText("Upload Photo");
         UploadPhotoBtn.setBorderPainted(false);
         UploadPhotoBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
