@@ -372,10 +372,12 @@ public class AdminHandler {
         return true;
     }
 
-    /** Releases an asset: Department → "-", Status → "Available". Can then be allocated elsewhere. */
+    /** Releases an Allocated asset: Department → "-", Status → "Available".
+     *  Only Allocated assets can be released — Available/Maintenance assets have nothing to release. */
     public boolean releaseAsset(String assetId) throws IOException {
         String[] asset = getAssetById(assetId);
         if (asset == null) return false;
+        if (!"Allocated".equalsIgnoreCase(asset[5])) return false; 
         String[] updated = (asset.length >= 7)
                 ? asset.clone()
                 : new String[]{asset[0], asset[1], asset[2], asset[3], "-", asset[4], "-"};
