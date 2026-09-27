@@ -1,55 +1,55 @@
-Lab Request ID: LT383
-Slot ID: SL106
+Lab Request ID: LT101
+Slot ID: SL004
 Patient ID: PA566
+Requested By: DT031 - SARAH LIM
+Report Type: Blood Test
+Amount (RM): 45.00
+Request Date: 2026-09-24
+Status: Completed
+Report File: src/lab_results/LT101.pdf
+Uploaded By: EMILY CHEN
+--------------------------------------------------
+Lab Request ID: LT102
+Slot ID: SL013
+Patient ID: PA369
 Requested By: DT032 - MICHAEL WONG
 Report Type: X-Ray
-Amount (RM): 120.0
-Request Date: 2026-09-27
+Amount (RM): 120.00
+Request Date: 2026-09-25
 Status: Completed
-Report File: C:\Java\Degree-Y2S1-Group-AA-OODJ-HMS\src\images\x-ray.png
-Uploaded By: -
---------------------------------------------------
-Lab Request ID: LT971
-Slot ID: SL106
-Patient ID: PA566
-Requested By: DT032 - MICHAEL WONG
-Report Type: Urine Test
-Amount (RM): 25.0
-Request Date: 2026-09-27
-Status: Pending
 Report File: -
 Uploaded By: -
 --------------------------------------------------
-Lab Request ID: LT092
+Lab Request ID: LT103
 Slot ID: SL051
 Patient ID: PA823
-Requested By: DT032 - MICHAEL WONG
-Report Type: Blood Test
-Amount (RM): 45.0
-Request Date: 2026-09-27
+Requested By: DT033 - JERRY
+Report Type: Urine Test
+Amount (RM): 25.00
+Request Date: 2026-09-26
 Status: Pending
 Report File: -
 Uploaded By: -
 --------------------------------------------------
-Lab Request ID: LT453
-Slot ID: SL007
+Lab Request ID: LT104
+Slot ID: SL053
 Patient ID: PA369
-Requested By: DT031 - SARAH LIM
-Report Type: X-Ray
-Amount (RM): 120.0
-Request Date: 2026-09-27
+Requested By: DT035 - JASON LEE
+Report Type: Blood Sugar Test
+Amount (RM): 30.00
+Request Date: 2026-09-26
 Status: Pending
 Report File: -
 Uploaded By: -
 --------------------------------------------------
-Lab Request ID: LT155
-Slot ID: SL007
-Patient ID: PA369
+Lab Request ID: LT105
+Slot ID: SL058
+Patient ID: PA344
 Requested By: DT031 - SARAH LIM
-Report Type: CT Scan
-Amount (RM): 350.0
+Report Type: Ultrasound Scan
+Amount (RM): 180.00
 Request Date: 2026-09-27
-Status: Pending
+Status: Processing
 Report File: -
 Uploaded By: -
 --------------------------------------------------
