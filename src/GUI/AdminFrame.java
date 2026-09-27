@@ -410,6 +410,13 @@ public class AdminFrame extends javax.swing.JFrame {
             String srcName = chooser.getSelectedFile().getName();
             File dest = new File(folder, currentAdminId + srcName.substring(srcName.lastIndexOf(".")));
             Files.copy(chooser.getSelectedFile().toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            File[] old = folder.listFiles((d, fn) ->
+                    fn.startsWith(currentAdminId + ".") && !fn.equals(dest.getName()));
+            if (old != null) {
+                for (File f : old) f.delete();
+            }
+
             new ProfilePicHandler().uploadProfilePic(dest.getAbsolutePath(), PhotoLbl);
             JOptionPane.showMessageDialog(this, "Profile picture uploaded successfully.");
         } catch (Exception ex) {
@@ -3629,6 +3636,35 @@ public class AdminFrame extends javax.swing.JFrame {
 
         boolean roleChanged = !role.equalsIgnoreCase(selectedUserRole);
         if (roleChanged) {
+            // a role change deletes the old role record — block it while assignment links would be orphaned
+            try {
+                if (selectedUserRole.equalsIgnoreCase("Doctor")) {
+                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
+                        if (d.length >= 6 && d[0].equalsIgnoreCase(id) && !d[5].equals("-")) {
+                            JOptionPane.showMessageDialog(this,
+                                    id + " is still assigned to manager " + d[5]
+                                    + ".\nUnassign them first before changing their role.",
+                                    "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
+                            return;
+                        }
+                    }
+                }
+                if (selectedUserRole.equalsIgnoreCase("Medical Manager")) {
+                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
+                        if (d.length >= 6 && d[5].equalsIgnoreCase(id)) {
+                            JOptionPane.showMessageDialog(this,
+                                    id + " still has doctor " + d[0]
+                                    + " assigned.\nUnassign the doctor(s) first before changing their role.",
+                                    "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
+                            return;
+                        }
+                    }
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
             int rc = JOptionPane.showConfirmDialog(this,
                     "Changing the role will move their role record (e.g. a Patient's address/allergies record is removed).\nContinue?",
                     "Confirm Role Change", JOptionPane.YES_NO_OPTION);
@@ -3662,12 +3698,12 @@ public class AdminFrame extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "User saved, but extras failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
             
-            // access level changes: Super Admin only, Admin-role users only
+            // access level changes: Super Admin enforced again inside the handler, Admin-role users only
             if (role.equalsIgnoreCase("Admin") && isSuperAdmin && cmbAccessLevel.isVisible()
                     && cmbAccessLevel.getSelectedItem() != null
                     && !id.equalsIgnoreCase(currentAdminId)) {
                 try {
-                    adminHandler.updateAdminAccessLevel(id, cmbAccessLevel.getSelectedItem().toString());
+                    adminHandler.updateAdminAccessLevel(currentAdminId, id, cmbAccessLevel.getSelectedItem().toString());
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(this, "User saved, but access level failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                 }
@@ -3990,6 +4026,21 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
+        // completed requests are clinical history — only Pending / Processing can be deleted
+        try {
+            for (String[] rec : FileManager.readFile(FilePath.LAB_REQUEST.get())) {
+                if (rec.length >= 10 && rec[0].equalsIgnoreCase(labId)
+                        && "Completed".equalsIgnoreCase(rec[7])) {
+                    JOptionPane.showMessageDialog(this,
+                            "Lab request " + labId + " is Completed and kept as history.\nOnly Pending or Processing requests can be deleted.",
+                            "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         int confirm = JOptionPane.showConfirmDialog(this, "Permanently delete lab request " + labId + "?", "Confirm", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
@@ -4289,6 +4340,44 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "You cannot delete your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
             return;
         }
+        // linked-record guard: permanent delete is blocked while history / shifts / pending
+        // appointments still reference the user — Deactivate is the safe option for those accounts.
+        try {
+            String role = null;
+            for (String[] u : FileManager.readFile(FilePath.USER.get())) {
+                if (u.length >= 13 && u[0].equalsIgnoreCase(uId)) { role = u[1]; break; }
+            }
+            if (role != null && role.equalsIgnoreCase("Doctor")) {
+                for (String[] h : FileManager.readFile(FilePath.MEDICAL_HISTORY.get())) {
+                    if (h.length >= 2 && h[1].equalsIgnoreCase(uId)) {
+                        JOptionPane.showMessageDialog(this, uId + " has medical history records.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+                for (String[] s : FileManager.readFile(FilePath.SHIFT_ROSTER.get())) {
+                    if (s.length >= 4 && s[3].equalsIgnoreCase(uId)) {
+                        JOptionPane.showMessageDialog(this, uId + " is still on the shift roster.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+            } else if (role != null && role.equalsIgnoreCase("Patient")) {
+                for (String[] h : FileManager.readFile(FilePath.MEDICAL_HISTORY.get())) {
+                    if (h.length >= 3 && h[2].equalsIgnoreCase(uId)) {
+                        JOptionPane.showMessageDialog(this, uId + " has medical history records.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+                for (String[] a : FileManager.readFile(FilePath.APPOINTMENT.get())) {
+                    if (a.length >= 7 && a[2].equalsIgnoreCase(uId) && "Pending".equalsIgnoreCase(a[6])) {
+                        JOptionPane.showMessageDialog(this, uId + " still has a pending appointment.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         
         int confirm = JOptionPane.showConfirmDialog(this,
                 "PERMANENTLY delete user " + uId + " and all their role records?", "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
@@ -4308,6 +4397,23 @@ public class AdminFrame extends javax.swing.JFrame {
         String id = AssetIdTF.getText().trim();
         if (id.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Select an asset row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            String[] asset = adminHandler.getAssetById(id);
+            if (asset == null) {
+                JOptionPane.showMessageDialog(this, "Asset ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if ("Allocated".equalsIgnoreCase(asset[5])) {
+                JOptionPane.showMessageDialog(this,
+                        "Asset " + id + " is currently Allocated to " + asset[4]
+                        + " — release it first before deleting.",
+                        "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
         int confirm = JOptionPane.showConfirmDialog(this, "Permanently delete asset " + id + "?", "Confirm", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
