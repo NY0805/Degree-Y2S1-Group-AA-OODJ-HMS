@@ -388,7 +388,9 @@ public class AdminHandler {
     }
     
     public boolean deleteAsset(String assetId) throws IOException {
-        if (!recordExistsIn(ASSETS_FILE, assetId)) return false;
+        String[] asset = getAssetById(assetId);
+        if (asset == null) return false;
+        if ("Allocated".equalsIgnoreCase(asset[5])) return false;  
         FileManager.deleteData(ASSETS_FILE, Asset.getAssetHeader(), assetId, "Asset deleted.");
         return true;
     }
@@ -420,8 +422,14 @@ public class AdminHandler {
     public String assignDoctor(String doctorId, String managerId) throws IOException {
         String doctorName = null, managerName = null;
         for (String[] u : FileManager.readFile(USERS_FILE)) {
-            if (u.length >= 13 && u[0].equalsIgnoreCase(doctorId) && "Doctor".equalsIgnoreCase(u[1])) doctorName = u[2];
-            if (u.length >= 13 && u[0].equalsIgnoreCase(managerId) && "Medical Manager".equalsIgnoreCase(u[1])) managerName = u[2];
+            if (u.length >= 13 && u[0].equalsIgnoreCase(doctorId) && "Doctor".equalsIgnoreCase(u[1])
+                    && "Active".equalsIgnoreCase(u[9])) {
+                doctorName = u[2];
+            }
+            if (u.length >= 13 && u[0].equalsIgnoreCase(managerId) && "Medical Manager".equalsIgnoreCase(u[1])
+                    && "Active".equalsIgnoreCase(u[9])) {
+                managerName = u[2];
+            }
         }
         if (doctorName == null || managerName == null) return null;
 
@@ -475,12 +483,13 @@ public class AdminHandler {
         List<String[]> doctors = FileManager.readFile(DOCTOR_FILE);
         List<String[]> assignments = FileManager.readFile(ASSIGNMENT_FILE);
 
-        // latest assignment row per doctor (dd/MM/yyyy zero-pads, so string compare = date compare)
+        // latest assignment row per doctor — dd/MM/yyyy does NOT sort correctly as plain text
+        // (day comes first: "05/11" vs "28/01" compares wrongly), so dates are parsed before comparing.
         java.util.Map<String, String[]> latestPerDoctor = new java.util.HashMap<>();
         for (String[] a : assignments) {
             if (a.length < 4) continue;
             String[] prev = latestPerDoctor.get(a[1]);
-            if (prev == null || a[3].compareTo(prev[3]) >= 0) {
+            if (prev == null || isSameOrLaterDate(a[3], prev[3])) {
                 latestPerDoctor.put(a[1], a);
             }
         }
@@ -501,10 +510,20 @@ public class AdminHandler {
             }
             rows.add(new String[]{ a[0], a[1], nameOf(users, a[1]), a[2], nameOf(users, a[2]), a[3], active });
         }
-        
+
         // file order is chronological (records append); reversed = newest first
         java.util.Collections.reverse(rows);
         return rows;
+    }
+    
+    /** dd/MM/yyyy strings must be parsed before comparing — day-first text comparison is wrong. */
+    private boolean isSameOrLaterDate(String candidate, String current) {
+        DateTimeFormatter df = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        try {
+            return !LocalDate.parse(candidate, df).isBefore(LocalDate.parse(current, df));
+        } catch (Exception e) {
+            return candidate.compareTo(current) >= 0;   // malformed date — fall back to text compare
+        }
     }
 
     private String nameOf(List<String[]> users, String id) {
@@ -533,10 +552,35 @@ public class AdminHandler {
 
     /** Super Admin only: changes an existing admin's access level in admin.txt. */
     public boolean updateAdminAccessLevel(String adminId, String accessLevel) throws IOException {
+        if (!"Standard Admin".equalsIgnoreCase(accessLevel) && !"Super Admin".equalsIgnoreCase(accessLevel)) {
+            return false;
+        }
         for (String[] a : FileManager.readFile(ADMIN_FILE)) {
             if (a.length >= 3 && a[0].equalsIgnoreCase(adminId)) {
                 a[2] = nz(accessLevel);
                 FileManager.updateData(true, adminId, ADMIN_HEADER, a, ADMIN_FILE, null, null);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Changes an EXISTING admin's access level — enforces Super Admin permission at the handler
+     *  level (hiding buttons is not security) plus the value whitelist. */
+    public boolean updateAdminAccessLevel(String callerAdminId, String targetAdminId, String accessLevel) throws IOException {
+        if (!"Standard Admin".equalsIgnoreCase(accessLevel) && !"Super Admin".equalsIgnoreCase(accessLevel)) {
+            return false;
+        }
+        String callerAccess = "-";
+        for (String[] a : FileManager.readFile(ADMIN_FILE)) {
+            if (a.length >= 3 && a[0].equalsIgnoreCase(callerAdminId)) { callerAccess = a[2]; break; }
+        }
+        if (!"Super Admin".equalsIgnoreCase(callerAccess)) return false;
+
+        for (String[] a : FileManager.readFile(ADMIN_FILE)) {
+            if (a.length >= 3 && a[0].equalsIgnoreCase(targetAdminId)) {
+                a[2] = nz(accessLevel);
+                FileManager.updateData(true, targetAdminId, ADMIN_HEADER, a, ADMIN_FILE, null, null);
                 return true;
             }
         }
@@ -564,6 +608,11 @@ public class AdminHandler {
 
     /** Admin fulfils a request: updates Status only — all other fields belong to the doctor's flow. */
     public boolean updateLabRequestStatus(String labId, String status) throws IOException {
+        if (!"Pending".equalsIgnoreCase(status)
+                && !"Processing".equalsIgnoreCase(status)
+                && !"Completed".equalsIgnoreCase(status)) {
+            return false;
+        }
         for (String[] rec : FileManager.readFile(LAB_FILE)) {
             if (rec.length >= 10 && rec[0].equalsIgnoreCase(labId)) {
                 String[] updated = rec.clone();
@@ -602,17 +651,57 @@ public class AdminHandler {
      *  transaction for the combined total. Returns the transaction ID, or null if rejected. */
     public String recordInvoicePayment(ArrayList<String[]> pendingInvoices, double totalAmount,
                                        String description, String patientId, String adminId) throws IOException {
-        String txId = FinanceHandler.addFinanceRecord("Income", "Consultation Fee",
-                description, String.format("%.2f", totalAmount), adminId);
-        if (txId == null) return null;
+        // handler-side re-verification: ownership + still-Pending, and audit the claim subtotal
+        ArrayList<String[]> toPay = new ArrayList<>();
+        double claimSum = 0;
         for (String[] inv : pendingInvoices) {
-            inv[8] = "Paid";
-            inv[9] = adminId;
-            FileManager.updateData(true, inv[0], Invoice.getInvoiceHeader(), inv, FilePath.INVOICE.get(), null, null);
+            if (inv.length < 10) continue;
+            if (!inv[1].equalsIgnoreCase(patientId)) continue;                    // belongs to this patient?
+            if (!"Pending".equalsIgnoreCase(inv[8])) continue;                    // still unpaid?
+            toPay.add(inv);
+            try { claimSum += Double.parseDouble(inv[5].trim()); } catch (NumberFormatException ignored) { }
         }
-        logActivity(adminId, "Generated invoice " + txId + " (" + pendingInvoices.size()
-                + " item(s), RM " + String.format("%.2f", totalAmount) + ") for " + patientId);
+        if (toPay.isEmpty()) return null;
+
+        String txId = null;
+        ArrayList<String[]> marked = new ArrayList<>();   // pre-write snapshots for rollback
+        try {
+            for (String[] inv : toPay) {
+                String[] before = inv.clone();
+                inv[8] = "Paid";
+                inv[9] = adminId;
+                FileManager.updateData(true, inv[0], Invoice.getInvoiceHeader(), inv, FilePath.INVOICE.get(), null, null);
+                marked.add(before);
+            }
+            // all invoices marked — now record the ONE income transaction for the combined total
+            txId = FinanceHandler.addFinanceRecord("Income", "Consultation Fee",
+                    description, String.format("%.2f", totalAmount), adminId);
+            if (txId == null) {
+                rollbackMarkings(marked);
+                return null;   // FinanceHandler already showed the reason
+            }
+        } catch (IOException e) {
+            rollbackMarkings(marked);   // never leave a partial payment behind
+            throw e;
+        }
+
+        // claim subtotal logged next to the charged total so (claim − cover) × 1.06 is auditable
+        logActivity(adminId, "Generated invoice " + txId + " (" + toPay.size()
+                + " item(s), claim RM " + String.format("%.2f", claimSum)
+                + ", charged RM " + String.format("%.2f", totalAmount)
+                + " incl. SST) for " + patientId);
         return txId;
+    }
+
+    /** Rolls invoice rows back to their pre-payment state if the payment cannot complete. */
+    private void rollbackMarkings(ArrayList<String[]> marked) {
+        for (String[] before : marked) {
+            try {
+                FileManager.updateData(true, before[0], Invoice.getInvoiceHeader(), before, FilePath.INVOICE.get(), null, null);
+            } catch (IOException e) {
+                System.err.println("rollback failed for " + before[0] + ": " + e.getMessage());
+            }
+        }
     }
 
     public String generateLabId() throws IOException { return uniqueId("lab_request", LAB_FILE); }
@@ -634,20 +723,22 @@ public class AdminHandler {
     /** Copies the chosen PDF into the shared results folder and stamps the lab record:
      *  Report File [8] = relative path (the Doctor module opens it), Uploaded By [9] = admin name. */
     public boolean saveLabResultPdf(String labId, String sourcePath, String adminId) throws IOException {
+        String[] rec = null;
+        for (String[] r : FileManager.readFile(LAB_FILE)) {
+            if (r.length >= 10 && r[0].equalsIgnoreCase(labId)) { rec = r; break; }
+        }
+        if (rec == null) return false;   // unknown Lab ID — never leave a file behind
+
         File dir = new File(LAB_RESULTS_DIR);
         if (!dir.exists()) dir.mkdirs();
         String fileName = labId + ".pdf";
         Files.copy(new File(sourcePath).toPath(), new File(dir, fileName).toPath(),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        for (String[] rec : FileManager.readFile(LAB_FILE)) {
-            if (rec.length >= 10 && rec[0].equalsIgnoreCase(labId)) {
-                String[] updated = rec.clone();
-                updated[8] = LAB_RESULTS_DIR + "/" + fileName;
-                updated[9] = nameOf(getAllUsers(), adminId);
-                FileManager.updateData(true, labId, LAB_HEADER, updated, LAB_FILE, null, null);
-                break;
-            }
-        }
+
+        String[] updated = rec.clone();
+        updated[8] = LAB_RESULTS_DIR + "/" + fileName;
+        updated[9] = nameOf(getAllUsers(), adminId);
+        FileManager.updateData(true, labId, LAB_HEADER, updated, LAB_FILE, null, null);
         return true;
     }
 
