@@ -702,8 +702,10 @@ public class AdminFrame extends javax.swing.JFrame {
         change_password_dialog.setModal(true);
         change_password_dialog.setUndecorated(true);
 
+        OldPassword.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         OldPassword.setText("Old Password");
 
+        NewPassword.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         NewPassword.setText("New Password");
 
         OldPasswordPF.setText("jPasswordField1");
@@ -721,22 +723,22 @@ public class AdminFrame extends javax.swing.JFrame {
         jPanel16Layout.setHorizontalGroup(
             jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel16Layout.createSequentialGroup()
-                .addGap(89, 89, 89)
-                .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel16Layout.createSequentialGroup()
-                        .addComponent(CancelChangePwdBtn)
-                        .addGap(18, 18, 18)
-                        .addComponent(SaveChangePwdBtn)
-                        .addGap(41, 41, 41))
-                    .addGroup(jPanel16Layout.createSequentialGroup()
+                        .addGap(89, 89, 89)
                         .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(OldPassword)
                             .addComponent(NewPassword))
-                        .addGap(56, 56, 56)
+                        .addGap(50, 50, 50)
                         .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(NewPasswordPF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(OldPasswordPF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(111, Short.MAX_VALUE))
+                            .addComponent(NewPasswordPF, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(OldPasswordPF, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel16Layout.createSequentialGroup()
+                        .addGap(119, 119, 119)
+                        .addComponent(CancelChangePwdBtn)
+                        .addGap(18, 18, 18)
+                        .addComponent(SaveChangePwdBtn)))
+                .addContainerGap(101, Short.MAX_VALUE))
         );
         jPanel16Layout.setVerticalGroup(
             jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -749,18 +751,18 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(NewPasswordPF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(NewPassword))
-                .addGap(18, 18, 18)
+                .addGap(47, 47, 47)
                 .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(CancelChangePwdBtn)
                     .addComponent(SaveChangePwdBtn))
-                .addGap(132, 132, 132))
+                .addGap(103, 103, 103))
         );
 
         javax.swing.GroupLayout change_password_dialogLayout = new javax.swing.GroupLayout(change_password_dialog.getContentPane());
         change_password_dialog.getContentPane().setLayout(change_password_dialogLayout);
         change_password_dialogLayout.setHorizontalGroup(
             change_password_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGap(0, 427, Short.MAX_VALUE)
             .addGroup(change_password_dialogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(change_password_dialogLayout.createSequentialGroup()
                     .addGap(0, 0, Short.MAX_VALUE)
