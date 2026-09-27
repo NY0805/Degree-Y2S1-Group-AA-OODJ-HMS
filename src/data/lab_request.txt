@@ -20,3 +20,36 @@ Status: Pending
 Report File: -
 Uploaded By: -
 --------------------------------------------------
+Lab Request ID: LT092
+Slot ID: SL051
+Patient ID: PA823
+Requested By: DT032 - MICHAEL WONG
+Report Type: Blood Test
+Amount (RM): 45.0
+Request Date: 2026-09-27
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------
+Lab Request ID: LT453
+Slot ID: SL007
+Patient ID: PA369
+Requested By: DT031 - SARAH LIM
+Report Type: X-Ray
+Amount (RM): 120.0
+Request Date: 2026-09-27
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------
+Lab Request ID: LT155
+Slot ID: SL007
+Patient ID: PA369
+Requested By: DT031 - SARAH LIM
+Report Type: CT Scan
+Amount (RM): 350.0
+Request Date: 2026-09-27
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------

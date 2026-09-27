@@ -2168,13 +2168,14 @@
                     <Component class="javax.swing.JComboBox" name="cbReportType">
                       <Properties>
                         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                          <StringArray count="6">
-                            <StringItem index="0" value="Blood Test"/>
-                            <StringItem index="1" value="Blood Sugar Test"/>
-                            <StringItem index="2" value="Urine Test"/>
-                            <StringItem index="3" value="X-Ray"/>
-                            <StringItem index="4" value="Ultrasound Scan"/>
-                            <StringItem index="5" value="CT Scan"/>
+                          <StringArray count="7">
+                            <StringItem index="0" value="Select Report Type"/>
+                            <StringItem index="1" value="Blood Test"/>
+                            <StringItem index="2" value="Blood Sugar Test"/>
+                            <StringItem index="3" value="Urine Test"/>
+                            <StringItem index="4" value="X-Ray"/>
+                            <StringItem index="5" value="Ultrasound Scan"/>
+                            <StringItem index="6" value="CT Scan"/>
                           </StringArray>
                         </Property>
                       </Properties>

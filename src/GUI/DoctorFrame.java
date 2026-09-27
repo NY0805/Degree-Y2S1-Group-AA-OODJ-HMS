@@ -238,17 +238,11 @@ public class DoctorFrame extends javax.swing.JFrame {
             
             case "Request Report":{
                 String reportType = (String) cbReportType.getSelectedItem();
-                String patientId = lblRequestPatientId.getText().trim();
-                String slotId = lblSlotId.getText().trim();
-                String amount = lblAmount.getText().trim();
 
                 boolean reportTypeSelected = reportType != null && !reportType.isEmpty();
-                boolean patientIdFilled = !patientId.isEmpty();
-                boolean slotIdFilled = !slotId.isEmpty();
-                boolean amountFilled = !amount.isEmpty();
                 
 
-                return reportTypeSelected && patientIdFilled && slotIdFilled && amountFilled;
+                return reportTypeSelected ;
             }
             
             case "Leave Request":{ 
@@ -370,6 +364,14 @@ public class DoctorFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Unable to load medical history", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
     }    
+    
+    //Lab Request table
+    private void loadLabRequestTable() throws IOException {
+        ArrayList<String[]> doctorLabRequests = labRequestObj.getLabRequestsByDoctorId(currentDoctor.getUserId());
+        TableLoader labRequestLoader = new TableLoader(FilePath.LAB_REQUEST.get(), tblLabResult);
+        labRequestLoader.loadAppointmentList(doctorLabRequests, 0, 6, 2, 4, 9, 7);
+    }
+
 
     //Doctor Shift
     private void loadDoctorShifts(String doctorId) {
@@ -1826,7 +1828,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel38.setForeground(new java.awt.Color(31, 78, 121));
         jLabel38.setText(":");
 
-        cbReportType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Blood Test", "Blood Sugar Test", "Urine Test", "X-Ray", "Ultrasound Scan", "CT Scan" }));
+        cbReportType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Report Type", "Blood Test", "Blood Sugar Test", "Urine Test", "X-Ray", "Ultrasound Scan", "CT Scan" }));
         cbReportType.addActionListener(this::cbReportTypeActionPerformed);
 
         btnSubmit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -2836,17 +2838,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         NavigationHandler.activeLabel(lblLabReport, navigationLabels);
         
         int viewRow = tableAppointmentList.getSelectedRow();
-
-        if (viewRow == -1) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Please select an appointment to request report.",
-                    "No Appointment Selected",
-                    JOptionPane.WARNING_MESSAGE
-            );
-            return;
-        }
-        
         int selectedRow = tableAppointmentList.convertRowIndexToModel(viewRow);
 
         DefaultTableModel model = (DefaultTableModel) tableAppointmentList.getModel();
@@ -3137,16 +3128,15 @@ public class DoctorFrame extends javax.swing.JFrame {
     private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
         String slotId = lblSlotId.getText().trim();
         String patientId = lblRequestPatientId.getText().trim();
-        String patientName = lblRequestPatientName.getText().trim();
         String requestedBy = lblRequestBy.getText().trim();
         String amountText = lblAmount.getText().trim();
-        double amount = Double.parseDouble(amountText);        
 
         String reportType = cbReportType.getSelectedItem() == null
                 ? ""
                 : cbReportType.getSelectedItem().toString().trim();
 
-        if (slotId.isEmpty() || patientId.isEmpty() || patientName.isEmpty()) {
+        if (slotId.equals("null") || patientId.equals("null")|| patientId.equals("null")) {
+
             JOptionPane.showMessageDialog(
                     this,
                     "Please select an appointment first.",
@@ -3156,12 +3146,28 @@ public class DoctorFrame extends javax.swing.JFrame {
             return;
         }
 
-        if (! allFieldsFilled("Request Report")) {
+        if (reportType.equalsIgnoreCase("Select Report Type")) {
+
             JOptionPane.showMessageDialog(
                     this,
-                    "Please fill in all details.",
+                    "Please select a Report Type.",
                     "Input Error",
                     JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        double amount;
+
+        try {
+            amount = Double.parseDouble(amountText);
+        } catch (NumberFormatException ex) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to retrieve the report amount.",
+                    "Amount Error",
+                    JOptionPane.ERROR_MESSAGE
             );
             return;
         }
@@ -3175,13 +3181,6 @@ public class DoctorFrame extends javax.swing.JFrame {
                     amount
             );
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Lab request submitted successfully!",
-                    "Success",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-      
             Invoice invoice = new Invoice(
                     patientId,
                     slotId,
@@ -3191,9 +3190,15 @@ public class DoctorFrame extends javax.swing.JFrame {
                     LocalDate.now().toString()
             );
 
-            invoice.saveInvoice();          
+            invoice.saveInvoice();
 
-//            clearAllFields();
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Lab request submitted successfully!",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
         } catch (IOException ex) {
             ex.printStackTrace();
 
@@ -3204,6 +3209,13 @@ public class DoctorFrame extends javax.swing.JFrame {
                     JOptionPane.ERROR_MESSAGE
             );
         }
+        
+        try {
+            loadLabRequestTable();
+        } catch (IOException ex) {
+            System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        
     }//GEN-LAST:event_btnSubmitActionPerformed
 
     private void cbSlotDurationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbSlotDurationActionPerformed
@@ -3616,7 +3628,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
             try {
-                new DoctorFrame("DT032").setVisible(true);
+                new DoctorFrame("DT031").setVisible(true);
             } catch (IOException ex) {
                 System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
