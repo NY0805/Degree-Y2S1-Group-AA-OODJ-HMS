@@ -6,7 +6,7 @@ Report Type: Blood Test
 Amount (RM): 45.00
 Request Date: 2026-09-24
 Status: Completed
-Report File: src/lab_results/LT101.pdf
+Report File: C:\Java\Degree-Y2S1-Group-AA-OODJ-HMS\src\images\blood_test_result.png
 Uploaded By: EMILY CHEN
 --------------------------------------------------
 Lab Request ID: LT102
@@ -60,9 +60,9 @@ Requested By: DT031 - SARAH LIM
 Report Type: Urine Test
 Amount (RM): 25.0
 Request Date: 2026-09-27
-Status: Pending
-Report File: -
-Uploaded By: -
+Status: Completed
+Report File: C:\Java\Degree-Y2S1-Group-AA-OODJ-HMS\src\images\urine_test_result.png
+Uploaded By: EMILY CHEN
 --------------------------------------------------
 Lab Request ID: LT243
 Slot ID: SL010
@@ -70,6 +70,39 @@ Patient ID: PA566
 Requested By: DT031 - SARAH LIM
 Report Type: Ultrasound Scan
 Amount (RM): 180.0
+Request Date: 2026-09-27
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------
+Lab Request ID: LT529
+Slot ID: SL053
+Patient ID: PA369
+Requested By: DT032 - MICHAEL WONG
+Report Type: X-Ray
+Amount (RM): 120.0
+Request Date: 2026-09-27
+Status: Completed
+Report File: C:\Java\Degree-Y2S1-Group-AA-OODJ-HMS\src\images\x-ray.png
+Uploaded By: EMILY CHEN
+--------------------------------------------------
+Lab Request ID: LT133
+Slot ID: SL051
+Patient ID: PA823
+Requested By: DT032 - MICHAEL WONG
+Report Type: Blood Sugar Test
+Amount (RM): 30.0
+Request Date: 2026-09-27
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------
+Lab Request ID: LT633
+Slot ID: SL106
+Patient ID: PA566
+Requested By: DT032 - MICHAEL WONG
+Report Type: Urine Test
+Amount (RM): 25.0
 Request Date: 2026-09-27
 Status: Pending
 Report File: -
