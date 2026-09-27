@@ -2902,6 +2902,11 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return;
             }
             
+            if (cbLeaveType.getSelectedItem() == null || "Select Leave Type".equals(cbLeaveType.getSelectedItem().toString())){
+                JOptionPane.showMessageDialog(this, "Please select a leave type.");
+                return;
+            }
+            
             LocalDate leaveStart = dateChooserStart.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             LocalDate leaveEnd = dateChooserEnd.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 
@@ -3075,20 +3080,48 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_edit_profileActionPerformed
 
     private void btn_save_profileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_profileActionPerformed
-        try {
-            boolean emailInvalid = Validator.validateEmail(tfEmail.getText().trim());
-            boolean phoneInvalid = Validator.validatePhoneNum(tfPhoneNum.getText().trim());
-            boolean emailDuplicate = Validator.emailExists(tfEmail.getText().trim());
-            
-            if(emailInvalid || phoneInvalid || emailDuplicate){
-                setEditMode(true);
-            }else{      
-                setEditMode(false);
-            }
-        } catch (IOException ex) {
-            System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
+        String id = currentDoctorId;
+        String name = lblName.getText();
+        String email = tfEmail.getText();
+        String phoneNum = tfPhoneNum.getText();
+        String biography = ta_biography.getText();
 
+       if (!Validator.validateEmail(email)) {
+           return;
+       }
+
+       if (!Validator.validatePhoneNum(phoneNum)) {
+           return;
+       }
+
+       try {
+           boolean updated = Doctor.updateProfile(
+               id, name, email, phoneNum, biography
+           );
+
+           if (updated) {
+               JOptionPane.showMessageDialog(
+                   this,
+                   "Profile updated successfully.",
+                   "Success",
+                   JOptionPane.INFORMATION_MESSAGE
+               );
+           } else {
+               JOptionPane.showMessageDialog(
+                   this,
+                   "Update failed. Please check your inputs.",
+                   "Error",
+                   JOptionPane.ERROR_MESSAGE
+               );
+           }
+       } catch (IOException ex) {
+           JOptionPane.showMessageDialog(
+               this,
+               "Could not save the profile: " + ex.getMessage(),
+               "File Error",
+               JOptionPane.ERROR_MESSAGE
+           );
+       }
     }//GEN-LAST:event_btn_save_profileActionPerformed
 
     private void cbShiftSelectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbShiftSelectionActionPerformed
@@ -3144,7 +3177,10 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnGenerateSlotActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        // TODO add your handling code here:
+        clearAllFields("Lab Request");
+        lblSlotId.setText("null");
+        lblRequestPatientId.setText("null");
+        lblRequestPatientName.setText("null");
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
@@ -3255,6 +3291,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         try {
             if(!email.isEmpty() && !Validator.validateEmail(email) && !Validator.emailExists(email)){
                 tfEmail.setBackground(java.awt.Color.PINK);
+            }else{
+                tfEmail.setBackground(java.awt.Color.WHITE);
             }
         } catch (IOException ex) {
             System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
@@ -3266,6 +3304,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         if(!phoneNum.isEmpty() && !Validator.validatePhoneNum(phoneNum)){
             tfPhoneNum.setBackground(java.awt.Color.PINK);
+        }else{
+            tfPhoneNum.setBackground(java.awt.Color.WHITE);
         }
     }//GEN-LAST:event_tfPhoneNumFocusLost
 
@@ -3652,7 +3692,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {
             try {
-                new DoctorFrame("DT031").setVisible(true);
+                new DoctorFrame("DT032").setVisible(true);
             } catch (IOException ex) {
                 System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }

@@ -126,25 +126,3 @@ Appointment Type: Checkup
 Service ID: CH349
 Reserved Slot IDs: SL058, SL059
 --------------------------------------------------
-Slot ID: SL050
-Date: 2026-09-26
-Patient ID: PA207
-Patient Name: test
-Start Time: 06:30 AM
-End Time: 07:00 AM
-Status: Completed
-Appointment Type: Consultation
-Service ID: -
-Reserved Slot IDs: SL050
---------------------------------------------------
-Slot ID: SL097
-Date: 2026-09-27
-Patient ID: PA207
-Patient Name: test
-Start Time: 02:00 PM
-End Time: 02:50 PM
-Status: Cancelled
-Appointment Type: Checkup
-Service ID: CH349
-Reserved Slot IDs: SL097, SL098
---------------------------------------------------

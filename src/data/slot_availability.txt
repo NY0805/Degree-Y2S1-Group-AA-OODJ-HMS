@@ -974,3 +974,259 @@ Schedule Date: 22/09/2026, Tuesday
 Duration: 30
 Status: Available
 --------------------------------------------------
+Slot ID: SL083
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 06:00 - 06:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL505
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 06:15 - 06:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL159
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 06:30 - 06:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL136
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 06:45 - 07:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL673
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 07:00 - 07:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL469
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 07:15 - 07:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL087
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 07:30 - 07:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL105
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 07:45 - 08:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL221
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 08:00 - 08:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL320
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 08:15 - 08:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL063
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 08:30 - 08:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL269
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 08:45 - 09:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL913
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 09:00 - 09:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL365
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 09:15 - 09:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL446
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 09:30 - 09:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL861
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 09:45 - 10:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL473
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 10:00 - 10:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL589
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 10:15 - 10:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL462
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 10:30 - 10:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL882
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 10:45 - 11:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL469
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 11:00 - 11:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL452
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 11:15 - 11:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL880
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 11:30 - 11:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL543
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 11:45 - 12:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL300
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 12:00 - 12:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL649
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 12:15 - 12:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL848
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 12:30 - 12:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL599
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 12:45 - 13:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL540
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 13:00 - 13:15
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL617
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 13:15 - 13:30
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL135
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 13:30 - 13:45
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------
+Slot ID: SL502
+Doctor Name: MICHAEL WONG
+Department: Dermatology
+Slot Time: 13:45 - 14:00
+Schedule Date: 16/09/2026, Wednesday
+Duration: 15
+Status: Available
+--------------------------------------------------

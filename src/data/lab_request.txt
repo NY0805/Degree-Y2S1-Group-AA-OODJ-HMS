@@ -108,3 +108,14 @@ Status: Pending
 Report File: -
 Uploaded By: -
 --------------------------------------------------
+Lab Request ID: LT681
+Slot ID: SL051
+Patient ID: PA823
+Requested By: DT032 - MICHAEL WONG
+Report Type: Blood Test
+Amount (RM): 45.0
+Request Date: 2026-09-28
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------
