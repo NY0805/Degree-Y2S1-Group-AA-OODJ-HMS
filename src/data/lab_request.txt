@@ -17,8 +17,8 @@ Report Type: X-Ray
 Amount (RM): 120.00
 Request Date: 2026-09-25
 Status: Completed
-Report File: -
-Uploaded By: -
+Report File: src/lab_results/LT102.pdf
+Uploaded By: EMILY CHEN
 --------------------------------------------------
 Lab Request ID: LT103
 Slot ID: SL051
