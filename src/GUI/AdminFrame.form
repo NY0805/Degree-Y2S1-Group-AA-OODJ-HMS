@@ -1816,42 +1816,50 @@
                                   <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
                                   <Component id="jPanel6" min="-2" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Group type="102" attributes="0">
-                                          <EmptySpace min="-2" pref="160" max="-2" attributes="0"/>
-                                          <Component id="lb_working_hour2" min="-2" pref="190" max="-2" attributes="0"/>
-                                          <EmptySpace max="32767" attributes="0"/>
-                                      </Group>
                                       <Group type="102" alignment="1" attributes="0">
                                           <EmptySpace max="32767" attributes="0"/>
-                                          <Group type="103" groupAlignment="1" attributes="0">
-                                              <Group type="103" alignment="1" groupAlignment="1" attributes="0">
-                                                  <Component id="jLabelQuals" min="-2" max="-2" attributes="0"/>
-                                                  <Component id="jLabelDept" alignment="0" min="-2" pref="82" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Component id="jLabelAccess" alignment="1" min="-2" pref="84" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="1" max="-2" attributes="0">
                                               <Group type="102" alignment="1" attributes="0">
                                                   <Component id="DeactivateBtn" min="-2" pref="96" max="-2" attributes="0"/>
                                                   <EmptySpace max="32767" attributes="0"/>
                                                   <Component id="ClearFormBtn" min="-2" max="-2" attributes="0"/>
                                               </Group>
-                                              <Group type="103" alignment="1" groupAlignment="0" attributes="0">
-                                                  <Component id="AddUserBtn" min="-2" pref="94" max="-2" attributes="0"/>
-                                                  <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
-                                                      <Component id="txtQuals" alignment="1" max="32767" attributes="0"/>
-                                                      <Component id="cmbDocDept" alignment="1" max="32767" attributes="0"/>
-                                                      <Component id="cmbAccessLevel" alignment="1" min="-2" pref="218" max="-2" attributes="0"/>
+                                              <Group type="102" alignment="1" attributes="0">
+                                                  <Group type="103" groupAlignment="0" attributes="0">
+                                                      <Component id="AddUserBtn" min="-2" pref="94" max="-2" attributes="0"/>
+                                                      <Group type="102" alignment="0" attributes="0">
+                                                          <Component id="UpdateUserBtn" min="-2" max="-2" attributes="0"/>
+                                                          <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
+                                                          <Component id="DeleteUserBtn" min="-2" pref="88" max="-2" attributes="0"/>
+                                                      </Group>
                                                   </Group>
-                                                  <Group type="102" alignment="0" attributes="0">
-                                                      <Component id="UpdateUserBtn" min="-2" max="-2" attributes="0"/>
-                                                      <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
-                                                      <Component id="DeleteUserBtn" min="-2" pref="88" max="-2" attributes="0"/>
-                                                  </Group>
+                                                  <EmptySpace min="-2" pref="2" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
                                           <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                                      </Group>
+                                      <Group type="102" attributes="0">
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="102" attributes="0">
+                                                  <EmptySpace min="-2" pref="160" max="-2" attributes="0"/>
+                                                  <Component id="lb_working_hour2" min="-2" pref="190" max="-2" attributes="0"/>
+                                              </Group>
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="1" attributes="0">
+                                                      <Component id="jLabelDept" alignment="1" min="-2" pref="82" max="-2" attributes="0"/>
+                                                      <Component id="jLabelAccess" alignment="1" min="-2" pref="84" max="-2" attributes="0"/>
+                                                      <Component id="jLabelQuals" min="-2" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
+                                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                                      <Component id="txtQuals" alignment="0" max="32767" attributes="0"/>
+                                                      <Component id="cmbDocDept" alignment="0" max="32767" attributes="0"/>
+                                                      <Component id="cmbAccessLevel" alignment="1" pref="235" max="32767" attributes="0"/>
+                                                  </Group>
+                                              </Group>
+                                          </Group>
+                                          <EmptySpace max="32767" attributes="0"/>
                                       </Group>
                                   </Group>
                               </Group>
@@ -1868,18 +1876,20 @@
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
                                           <Component id="lb_working_hour2" min="-2" max="-2" attributes="0"/>
-                                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Group type="102" attributes="0">
-                                                  <Component id="txtQuals" min="-2" max="-2" attributes="0"/>
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <Group type="103" groupAlignment="3" attributes="0">
+                                                      <Component id="txtQuals" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                      <Component id="jLabelQuals" alignment="3" min="-2" max="-2" attributes="0"/>
+                                                  </Group>
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Component id="cmbDocDept" min="-2" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Component id="cmbAccessLevel" min="-2" max="-2" attributes="0"/>
                                               </Group>
-                                              <Group type="102" attributes="0">
-                                                  <Component id="jLabelQuals" min="-2" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                                                   <Component id="jLabelDept" min="-2" max="-2" attributes="0"/>
                                                   <EmptySpace max="-2" attributes="0"/>
                                                   <Component id="jLabelAccess" min="-2" max="-2" attributes="0"/>
@@ -2633,7 +2643,7 @@
                                 <Column editable="true" title="Manager ID" type="java.lang.Object"/>
                                 <Column editable="true" title="Manager Name" type="java.lang.Object"/>
                                 <Column editable="true" title="Date Assigned" type="java.lang.Object"/>
-                                <Column editable="true" title="Active" type="java.lang.Object"/>
+                                <Column editable="true" title="Status" type="java.lang.Object"/>
                               </Table>
                             </Property>
                             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
@@ -4762,9 +4772,9 @@
                                 <Column editable="true" title="Patient ID" type="java.lang.Object"/>
                                 <Column editable="true" title="Requested By" type="java.lang.Object"/>
                                 <Column editable="true" title="Report Type" type="java.lang.Object"/>
-                                <Column editable="true" title="Priority" type="java.lang.Object"/>
+                                <Column editable="true" title="Amount (RM)" type="java.lang.Object"/>
                                 <Column editable="true" title="Status" type="java.lang.Object"/>
-                                <Column editable="true" title="Remarks" type="java.lang.Object"/>
+                                <Column editable="true" title="Uploaded By" type="java.lang.Object"/>
                               </Table>
                             </Property>
                             <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
@@ -4912,7 +4922,7 @@
                                               <Group type="102" attributes="0">
                                                   <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
                                                   <Component id="jLabel53" min="-2" max="-2" attributes="0"/>
-                                                  <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
+                                                  <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
                                                   <Component id="LabRemarkTF" min="-2" pref="187" max="-2" attributes="0"/>
                                               </Group>
                                               <Group type="102" alignment="1" attributes="0">
@@ -5062,7 +5072,7 @@
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                                   <Font name="Segoe UI" size="14" style="0"/>
                                 </Property>
-                                <Property name="text" type="java.lang.String" value="Remark:"/>
+                                <Property name="text" type="java.lang.String" value="Uploaded By:"/>
                               </Properties>
                             </Component>
                             <Component class="javax.swing.JComboBox" name="LabStatusCB">
@@ -5102,6 +5112,9 @@
                               </Properties>
                             </Component>
                             <Component class="javax.swing.JTextField" name="LabRemarkTF">
+                              <Properties>
+                                <Property name="editable" type="boolean" value="false"/>
+                              </Properties>
                               <Events>
                                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="LabRemarkTFActionPerformed"/>
                               </Events>
