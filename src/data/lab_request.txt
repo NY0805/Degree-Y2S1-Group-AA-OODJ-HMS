@@ -5,6 +5,17 @@ Requested By: DT032 - MICHAEL WONG
 Report Type: X-Ray
 Amount (RM): 120.0
 Request Date: 2026-09-27
+Status: Completed
+Report File: C:\Java\Degree-Y2S1-Group-AA-OODJ-HMS\src\images\x-ray.png
+Uploaded By: -
+--------------------------------------------------
+Lab Request ID: LT971
+Slot ID: SL106
+Patient ID: PA566
+Requested By: DT032 - MICHAEL WONG
+Report Type: Urine Test
+Amount (RM): 25.0
+Request Date: 2026-09-27
 Status: Pending
 Report File: -
 Uploaded By: -

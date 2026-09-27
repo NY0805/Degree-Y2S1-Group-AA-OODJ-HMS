@@ -109,4 +109,66 @@ public class Exporter {
 
         document.add(block);
     }
+    
+    public boolean createLabReportPdf() throws Exception {
+
+        JFileChooser fileChooser = new JFileChooser();
+
+        fileChooser.setDialogTitle("Save Laboratory Report");
+
+        fileChooser.setSelectedFile(
+                new File(filename + ".pdf")
+        );
+
+        int choice = fileChooser.showSaveDialog(null);
+
+        if (choice != JFileChooser.APPROVE_OPTION) {
+            return false;
+        }
+
+        File file = fileChooser.getSelectedFile();
+
+        String path = file.getAbsolutePath();
+
+        // Add .pdf extension automatically
+        if (!path.toLowerCase().endsWith(".pdf")) {
+            file = new File(path + ".pdf");
+        }
+
+        // Ask before replacing existing file
+        if (file.exists()) {
+
+            int result = JOptionPane.showConfirmDialog(
+                    null,
+                    "File already exists. Do you want to replace it?",
+                    "Confirm Replace",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            if (result != JOptionPane.YES_OPTION) {
+                return false;
+            }
+        }
+
+        selectedFile = file;
+
+        PdfWriter writer =
+                new PdfWriter(selectedFile.getAbsolutePath());
+
+        PdfDocument pdfDocument =
+                new PdfDocument(writer);
+
+        document =
+                new Document(pdfDocument);
+
+        document.setMargins(
+                40,
+                40,
+                40,
+                40
+        );
+
+        return true;
+    }
 }
