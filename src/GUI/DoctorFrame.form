@@ -2091,9 +2091,9 @@
                               <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                               <Component id="jSeparator3" min="-2" pref="10" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="3" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="jLabel2" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  <Component id="btn_export_shift" alignment="3" pref="35" max="32767" attributes="0"/>
+                                  <Component id="btn_export_shift" min="-2" pref="35" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="32767" attributes="0"/>
                               <Component id="jScrollPane9" min="-2" pref="245" max="-2" attributes="0"/>
@@ -2615,11 +2615,12 @@
                         <Component class="javax.swing.JComboBox" name="cbLeaveType">
                           <Properties>
                             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                              <StringArray count="4">
-                                <StringItem index="0" value="Annual"/>
-                                <StringItem index="1" value="Medical"/>
-                                <StringItem index="2" value="Maternity"/>
-                                <StringItem index="3" value="Unpaid"/>
+                              <StringArray count="5">
+                                <StringItem index="0" value="Select Leave Type"/>
+                                <StringItem index="1" value="Annual"/>
+                                <StringItem index="2" value="Medical"/>
+                                <StringItem index="3" value="Maternity"/>
+                                <StringItem index="4" value="Unpaid"/>
                               </StringArray>
                             </Property>
                           </Properties>
@@ -2843,7 +2844,7 @@
                                           <Group type="102" attributes="0">
                                               <Component id="jLabel82" min="-2" pref="115" max="-2" attributes="0"/>
                                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                                              <Component id="lblDepartment" min="-2" pref="115" max="-2" attributes="0"/>
+                                              <Component id="lblDepartment" min="-2" pref="165" max="-2" attributes="0"/>
                                           </Group>
                                           <Group type="102" alignment="0" attributes="0">
                                               <Component id="lblGender1" min="-2" pref="115" max="-2" attributes="0"/>
@@ -2856,7 +2857,7 @@
                                               <Component id="lblDOB" min="-2" pref="115" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
-                                      <EmptySpace pref="367" max="32767" attributes="0"/>
+                                      <EmptySpace pref="317" max="32767" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="lblChangePwd" alignment="1" min="-2" pref="105" max="-2" attributes="0"/>
                                           <Group type="102" alignment="1" attributes="0">

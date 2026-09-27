@@ -53,3 +53,25 @@ Status: Processing
 Report File: -
 Uploaded By: -
 --------------------------------------------------
+Lab Request ID: LT756
+Slot ID: SL007
+Patient ID: PA369
+Requested By: DT031 - SARAH LIM
+Report Type: Urine Test
+Amount (RM): 25.0
+Request Date: 2026-09-27
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------
+Lab Request ID: LT243
+Slot ID: SL010
+Patient ID: PA566
+Requested By: DT031 - SARAH LIM
+Report Type: Ultrasound Scan
+Amount (RM): 180.0
+Request Date: 2026-09-27
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------

@@ -1,6 +1,6 @@
 Doctor ID: DT031
 Name: SARAH LIM
-Department: -
+Department: DP798
 Biography: Senior cardiologist with 8 years of clinical experience.
 Qualifications: MBBS (UM), MRCP (UK)
 Manager ID: MA001
