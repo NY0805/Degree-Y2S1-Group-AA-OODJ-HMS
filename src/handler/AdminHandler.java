@@ -541,23 +541,36 @@ public class AdminHandler {
         return false;
     }
 
-    // LAB REPORT REQUESTS (doctor module creates; admin views/fulfils/deletes)
-    private static final String[] LAB_HEADER = {"Lab Request ID", "Patient ID", "Requested By", "Report Type", "Priority", "Status", "Remarks"};
+    // LAB REPORT REQUESTS (matches model.LabReport)
+    private static final String[] LAB_HEADER = {"Lab Request ID", "Slot ID", "Patient ID", "Requested By", "Report Type", "Amount (RM)", "Request Date", "Status", "Report File", "Uploaded By"};
     private static final String LAB_FILE = FilePath.LAB_REQUEST.get();
 
     public List<String[]> getAllLabRequests() {
         try { return FileManager.readFile(LAB_FILE); } catch (IOException e) { return new ArrayList<>(); }
     }
-    
-    /** Counts lab requests still awaiting fulfilment (Status = Pending) — live metric fed by the Doctor module. */
+
+    /** Counts lab requests awaiting fulfilment — Status is index [7] in the 10-field schema. */
     public int getPendingLabRequestCount() {
         try {
             int count = 0;
             for (String[] rec : FileManager.readFile(LAB_FILE)) {
-                if (rec.length >= 7 && "Pending".equalsIgnoreCase(rec[5].trim())) count++;
+                if (rec.length >= 10 && "Pending".equalsIgnoreCase(rec[7].trim())) count++;
             }
             return count;
         } catch (IOException e) { return 0; }
+    }
+
+    /** Admin fulfils a request: updates Status only — all other fields belong to the doctor's flow. */
+    public boolean updateLabRequestStatus(String labId, String status) throws IOException {
+        for (String[] rec : FileManager.readFile(LAB_FILE)) {
+            if (rec.length >= 10 && rec[0].equalsIgnoreCase(labId)) {
+                String[] updated = rec.clone();
+                updated[7] = status;
+                FileManager.updateData(true, labId, LAB_HEADER, updated, LAB_FILE, null, null);
+                return true;
+            }
+        }
+        return false;
     }
     
     // ADMIN AUDIT LOG — additional feature: tracks what was done, by whom, and when
@@ -602,16 +615,6 @@ public class AdminHandler {
 
     public String generateLabId() throws IOException { return uniqueId("lab_request", LAB_FILE); }
 
-    /** Adds a lab request, or updates it if the ID already exists. */
-    public boolean saveLabRequest(String labId, String patientId, String doctorId,
-                                  String reportType, String priority, String status, String remarks) throws IOException {
-        boolean exists = recordExistsIn(LAB_FILE, labId);
-        FileManager.updateData(exists, labId, LAB_HEADER,
-                new String[]{labId, nz(patientId), nz(doctorId), nz(reportType), nz(priority), nz(status), nz(remarks)},
-                LAB_FILE, null, null);
-        return true;
-    }
-
     public boolean deleteLabRequest(String labId) throws IOException {
         if (!recordExistsIn(LAB_FILE, labId)) return false;
         FileManager.deleteData(LAB_FILE, LAB_HEADER, labId, "Lab request deleted.");
@@ -626,13 +629,23 @@ public class AdminHandler {
         return new File(LAB_RESULTS_DIR, labId + ".pdf").exists();
     }
 
-    /** Copies the chosen PDF into the shared results folder as <labId>.pdf (replaces any old one). */
-    public boolean saveLabResultPdf(String labId, String sourcePath) throws IOException {
+    /** Copies the chosen PDF into the shared results folder and stamps the lab record:
+     *  Report File [8] = relative path (the Doctor module opens it), Uploaded By [9] = admin name. */
+    public boolean saveLabResultPdf(String labId, String sourcePath, String adminId) throws IOException {
         File dir = new File(LAB_RESULTS_DIR);
         if (!dir.exists()) dir.mkdirs();
-        Files.copy(new File(sourcePath).toPath(),
-                new File(dir, labId + ".pdf").toPath(),
+        String fileName = labId + ".pdf";
+        Files.copy(new File(sourcePath).toPath(), new File(dir, fileName).toPath(),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        for (String[] rec : FileManager.readFile(LAB_FILE)) {
+            if (rec.length >= 10 && rec[0].equalsIgnoreCase(labId)) {
+                String[] updated = rec.clone();
+                updated[8] = LAB_RESULTS_DIR + "/" + fileName;
+                updated[9] = nameOf(getAllUsers(), adminId);
+                FileManager.updateData(true, labId, LAB_HEADER, updated, LAB_FILE, null, null);
+                break;
+            }
+        }
         return true;
     }
 
