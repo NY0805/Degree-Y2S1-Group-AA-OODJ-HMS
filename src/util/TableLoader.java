@@ -56,7 +56,7 @@ public class TableLoader {
                     LocalDate startDate = LocalDate.parse(row[5], formatter);
                     LocalDate endDate = LocalDate.parse(row[6], formatter);
 
-                    selectedRow[i] = String.valueOf(ChronoUnit.DAYS.between(startDate, endDate));
+                    selectedRow[i] = String.valueOf(ChronoUnit.DAYS.between(startDate, endDate) + 1);
                 } else if (selectedColumns[i] < row.length) {
                     selectedRow[i] = row[selectedColumns[i]];
                 }                
