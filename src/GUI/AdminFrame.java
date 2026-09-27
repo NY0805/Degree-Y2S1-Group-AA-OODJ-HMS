@@ -3763,6 +3763,7 @@ public class AdminFrame extends javax.swing.JFrame {
         AssetStatusCB.setSelectedItem(model.getValueAt(row, 5).toString());
         AssetCapacityTF.setText(model.getValueAt(row, 6).toString());
         AssetDeptCurrentTF.setText(model.getValueAt(row, 4).toString());
+        ReleaseAssetBtn.setEnabled("Allocated".equalsIgnoreCase(model.getValueAt(row, 5).toString()));
     }//GEN-LAST:event_AssetsTblMouseClicked
     
     private void AssetIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetIdTFActionPerformed
@@ -3854,6 +3855,22 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Select an asset row first.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
         }
+        try {
+            String[] asset = adminHandler.getAssetById(id);
+            if (asset == null) {
+                JOptionPane.showMessageDialog(this, "Asset ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (!"Allocated".equalsIgnoreCase(asset[5])) {
+                JOptionPane.showMessageDialog(this,
+                        "Only Allocated assets can be released.\n" + id + " is currently " + asset[5] + ".",
+                        "Cannot Release", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         int confirm = JOptionPane.showConfirmDialog(this, "Release asset " + id + " (status -> Available)?", "Confirm", JOptionPane.YES_NO_OPTION);
         if (confirm != JOptionPane.YES_OPTION) return;
         try {
@@ -3879,6 +3896,7 @@ public class AdminFrame extends javax.swing.JFrame {
         if (AssetTypeCB.getItemCount() > 0) AssetTypeCB.setSelectedIndex(0);
         if (AssetDeptCB.getItemCount() > 0) AssetDeptCB.setSelectedIndex(0);
         if (AssetStatusCB.getItemCount() > 0) AssetStatusCB.setSelectedIndex(0);
+        ReleaseAssetBtn.setEnabled(false);
     }//GEN-LAST:event_AssetClearFormBtnActionPerformed
 
     private void UserFulNameTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserFulNameTFActionPerformed
@@ -3996,6 +4014,7 @@ public class AdminFrame extends javax.swing.JFrame {
         LabRemarkTF.setText("");
         cmbLabStatus.setSelectedIndex(0);
         LabUploadBtn.setEnabled(false);
+        ReleaseAssetBtn.setEnabled(false); 
     }//GEN-LAST:event_LabClearBtnActionPerformed
 
     private void LabSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabSaveBtnActionPerformed
