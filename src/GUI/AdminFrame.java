@@ -1767,20 +1767,17 @@ public class AdminFrame extends javax.swing.JFrame {
                 .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(modify_shift_pane4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, modify_shift_pane4Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 176, Short.MAX_VALUE)
                         .addGroup(modify_shift_pane4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(modify_shift_pane4Layout.createSequentialGroup()
-                                .addComponent(DeactivateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(ClearFormBtn))
-                            .addGroup(modify_shift_pane4Layout.createSequentialGroup()
-                                .addGroup(modify_shift_pane4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(AddUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(modify_shift_pane4Layout.createSequentialGroup()
-                                        .addComponent(UpdateUserBtn)
-                                        .addGap(34, 34, 34)
-                                        .addComponent(DeleteUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGap(2, 2, 2)))
+                            .addComponent(DeactivateBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(UpdateUserBtn)
+                            .addComponent(AddUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(modify_shift_pane4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, modify_shift_pane4Layout.createSequentialGroup()
+                                .addComponent(DeleteUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(2, 2, 2))
+                            .addComponent(ClearFormBtn, javax.swing.GroupLayout.Alignment.TRAILING))
                         .addGap(24, 24, 24))
                     .addGroup(modify_shift_pane4Layout.createSequentialGroup()
                         .addGroup(modify_shift_pane4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1853,7 +1850,7 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addComponent(RoleFilterTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(139, 139, 139)
                         .addComponent(AddNewUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(modify_shift_pane4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(modify_shift_pane4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(38, Short.MAX_VALUE))
         );
         dashboard2Layout.setVerticalGroup(
@@ -3229,29 +3226,30 @@ public class AdminFrame extends javax.swing.JFrame {
                             .addComponent(LabAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(LabSaveBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(LabDeleteBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(LabClearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(LabUploadBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LabUploadBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(LabDeleteBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(LabClearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addGap(17, 17, 17))
         );
         jPanel20Layout.setVerticalGroup(
             jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel20Layout.createSequentialGroup()
-                .addContainerGap()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel20Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel20Layout.createSequentialGroup()
                         .addComponent(LabUploadBtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel20Layout.createSequentialGroup()
-                                .addComponent(LabClearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(LabDeleteBtn))
+                            .addComponent(LabClearBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel20Layout.createSequentialGroup()
                                 .addComponent(LabAddBtn)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(LabSaveBtn))))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(LabSaveBtn)
+                                    .addComponent(LabDeleteBtn))))
+                        .addGap(6, 6, 6))
                     .addGroup(jPanel20Layout.createSequentialGroup()
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel48)
@@ -3278,7 +3276,7 @@ public class AdminFrame extends javax.swing.JFrame {
                         .addGroup(jPanel20Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel54)
                             .addComponent(cmbLabStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(13, Short.MAX_VALUE))
+                .addGap(13, 13, 13))
         );
 
         lb_working_hour1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -3301,7 +3299,7 @@ public class AdminFrame extends javax.swing.JFrame {
                     .addGroup(modify_shift_paneLayout.createSequentialGroup()
                         .addComponent(lb_working_hour1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jPanel20, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel20, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -3526,220 +3524,6 @@ public class AdminFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_UsersTblMouseClicked
 
-    private void ClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearFormBtnActionPerformed
-        clearUserForm();
-    }//GEN-LAST:event_ClearFormBtnActionPerformed
-
-    private void AddUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddUserBtnActionPerformed
-        String name = UserFulNameTF.getText().trim().toUpperCase();
-        String icNum = ICNumTF.getText().trim();
-        String role = RoleCB.getSelectedItem().toString();
-        String phone = UserContactTF.getText().trim();
-        String email = UserEmailTF.getText().trim();
-        String password = new String(UserPasswordTF.getPassword()).trim();
-        
-        boolean registerUser;
-        try {
-            registerUser = RegisterHandler.registerUser(name, icNum, role, phone, email, password, "", "");
-            if (registerUser) {            
-                adminHandler.logActivity(currentAdminId, "Registered new user: " + name + " (" + role + ")");
-                // find the new user's generated ID via their unique IC, then save admin-input extras
-                try {
-                    String newId = null;
-                    String formattedIc = TextFormatter.formatIcNum(icNum);
-                    for (String[] u : FileManager.readFile(FilePath.USER.get())) {
-                        if (u.length >= 13 && u[3].equals(formattedIc)) { newId = u[0]; break; }
-                    }
-                    if (newId != null) {
-                        if (role.equalsIgnoreCase("Doctor")) {
-                            Object dept = cmbDocDept.getSelectedItem();
-                            adminHandler.updateDoctorExtras(newId,
-                                    adminHandler.getDepartmentIdByName(dept == null ? "-" : dept.toString()),
-                                    txtQuals.getText().trim());
-                        } else if (role.equalsIgnoreCase("Medical Manager")) {
-                            adminHandler.updateManagerExtras(newId, txtQuals.getText().trim());
-                        } else if (role.equalsIgnoreCase("Admin")) {
-                            adminHandler.updateAdminAccessLevel(newId, "Standard Admin");
-                        }
-                    }
-                } catch (IOException ex) {
-                    JOptionPane.showMessageDialog(this, "User saved, but extras failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-                }
-                clearUserForm();
-                loadUsersTable();
-                refreshDashboardMetrics();
-            }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-        
-    }//GEN-LAST:event_AddUserBtnActionPerformed
-
-    private void UpdateUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateUserBtnActionPerformed
-        if (selectedUserId == null || selectedUserId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select a user row first.", "Error", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        
-        String id = selectedUserId;
-        String name = UserFulNameTF.getText().trim().toUpperCase();
-        String role = RoleCB.getSelectedItem().toString();
-        String phone = UserContactTF.getText().trim();
-        String email = UserEmailTF.getText().trim();
-        String password = new String(UserPasswordTF.getPassword()).trim();
-        String status = UserStatusTF.getSelectedItem().toString();
-        String gender = null;
-        String dob = null;
-        String lastLogin = null;
-        String lastPwdChange = null;
-        String accountCreated = null;
-        
-        try {
-            ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
-            for (String[] user : users) {
-                if (user.length >= 13 && user[0].equals(selectedUserId)) {
-                    gender = user[4];
-                    dob = user[5];
-                    lastLogin = user[10];
-                    lastPwdChange = user[11];
-                    accountCreated = user[12];
-                }
-            }
-        } catch (IOException ex) {
-            System.out.println("Error: " + ex.getMessage());
-        }
-        
-        // duplicate email check (excluding this user) — patient login matches by email
-        try {
-            for (String[] u : FileManager.readFile(FilePath.USER.get())) {
-                if (u.length >= 13 && !u[0].equalsIgnoreCase(id) && u[6].equalsIgnoreCase(email.trim())) {
-                    JOptionPane.showMessageDialog(this, "Email is already used by another account.", "Duplicate Email", JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-            }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-        
-        if (!password.isEmpty() && !Validator.validatePassword(password)) {
-            return;
-        }
-
-        if (!Validator.validateName(name, "Name")) { return; }
-
-        if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
-            return;
-        }
-
-        boolean roleChanged = !role.equalsIgnoreCase(selectedUserRole);
-        if (roleChanged) {
-            // a role change deletes the old role record — block it while assignment links would be orphaned
-            try {
-                if (selectedUserRole.equalsIgnoreCase("Doctor")) {
-                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
-                        if (d.length >= 6 && d[0].equalsIgnoreCase(id) && !d[5].equals("-")) {
-                            JOptionPane.showMessageDialog(this,
-                                    id + " is still assigned to manager " + d[5]
-                                    + ".\nUnassign them first before changing their role.",
-                                    "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
-                            return;
-                        }
-                    }
-                }
-                if (selectedUserRole.equalsIgnoreCase("Medical Manager")) {
-                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
-                        if (d.length >= 6 && d[5].equalsIgnoreCase(id)) {
-                            JOptionPane.showMessageDialog(this,
-                                    id + " still has doctor " + d[0]
-                                    + " assigned.\nUnassign the doctor(s) first before changing their role.",
-                                    "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
-                            return;
-                        }
-                    }
-                }
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            int rc = JOptionPane.showConfirmDialog(this,
-                    "Changing the role will move their role record (e.g. a Patient's address/allergies record is removed).\nContinue?",
-                    "Confirm Role Change", JOptionPane.YES_NO_OPTION);
-            if (rc != JOptionPane.YES_OPTION) return;
-        }
-
-        int confirm = JOptionPane.showConfirmDialog(this, "Save changes?", "Confirm Update", JOptionPane.YES_NO_OPTION);
-        if (confirm != JOptionPane.YES_OPTION) return;
-
-        // Blank IC = keep the stored IC; otherwise Validator shows its own error dialog
-        String icNum = ICNumTF.getText().trim();
-        if (!icNum.isEmpty() && !Validator.validateIcNum(icNum)) {
-            return;
-        }
-
-        if (adminHandler.updateUser(id, name, icNum, gender, dob, password, email, phone, role, status, lastLogin, lastPwdChange, accountCreated)) {
-            JOptionPane.showMessageDialog(this, "User " + name + " updated successfully!");
-            adminHandler.logActivity(currentAdminId, "Updated user " + id + (roleChanged ? " (role changed to " + role + ")" : ""));
-
-            // persist admin-editable extras for doctor/manager
-            try {
-                if (role.equalsIgnoreCase("Doctor")) {
-                    Object dept = cmbDocDept.getSelectedItem();
-                    adminHandler.updateDoctorExtras(id,
-                            adminHandler.getDepartmentIdByName(dept == null ? "-" : dept.toString()),
-                            txtQuals.getText().trim());
-                } else if (role.equalsIgnoreCase("Medical Manager")) {
-                    adminHandler.updateManagerExtras(id, txtQuals.getText().trim());
-                }
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "User saved, but extras failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            }
-            
-            // access level changes: Super Admin enforced again inside the handler, Admin-role users only
-            if (role.equalsIgnoreCase("Admin") && isSuperAdmin && cmbAccessLevel.isVisible()
-                    && cmbAccessLevel.getSelectedItem() != null
-                    && !id.equalsIgnoreCase(currentAdminId)) {
-                try {
-                    adminHandler.updateAdminAccessLevel(currentAdminId, id, cmbAccessLevel.getSelectedItem().toString());
-                } catch (IOException ex) {
-                    JOptionPane.showMessageDialog(this, "User saved, but access level failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-                }
-            }
-
-            clearUserForm();
-            loadUsersTable();
-            refreshDashboardMetrics();
-        } else {
-            JOptionPane.showMessageDialog(this, "Failed to update user.", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_UpdateUserBtnActionPerformed
-
-    private void DeactivateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeactivateBtnActionPerformed
-        String uId = selectedUserId;
-        if (uId == null || uId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select a user to deactivate.", "Error", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        
-        if (uId.equalsIgnoreCase(currentAdminId)) {
-            JOptionPane.showMessageDialog(this, "You cannot deactivate your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        int confirm = JOptionPane.showConfirmDialog(this, "Set user '" + uId + "' to INACTIVE?", "Confirm Deactivate", JOptionPane.YES_NO_OPTION);
-        if (confirm != JOptionPane.YES_OPTION) return;
-
-        if (adminHandler.setUserStatus(uId, "Inactive")) {
-            adminHandler.logActivity(currentAdminId, "Deactivated user " + uId);
-            JOptionPane.showMessageDialog(this, "User deactivated.");
-            clearUserForm();
-            loadUsersTable();
-            refreshDashboardMetrics();
-        } else {
-            JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_DeactivateBtnActionPerformed
-
     private void lb_logout2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lb_logout2MouseClicked
         int logout = JOptionPane.showConfirmDialog(null, "Are you sure you want to log out?", "Confirm Log Out", JOptionPane.YES_NO_OPTION);
         if (logout == JOptionPane.YES_OPTION) {
@@ -3932,43 +3716,6 @@ public class AdminFrame extends javax.swing.JFrame {
         ReleaseAssetBtn.setEnabled(false);
     }//GEN-LAST:event_AssetClearFormBtnActionPerformed
 
-    private void UserFulNameTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserFulNameTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_UserFulNameTFActionPerformed
-
-    private void ICNumTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ICNumTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_ICNumTFActionPerformed
-
-    private void RoleCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RoleCBActionPerformed
-        String role = RoleCB.getSelectedItem().toString();
-        boolean isDoctor = role.equalsIgnoreCase("Doctor");
-        boolean isManager = role.equalsIgnoreCase("Medical Manager");
-        boolean isAdmin = role.equalsIgnoreCase("Admin");
-        cmbDocDept.setVisible(isDoctor);
-        jLabelDept.setVisible(isDoctor);
-        txtQuals.setVisible(isDoctor || isManager);
-        jLabelQuals.setVisible(isDoctor || isManager);
-        cmbAccessLevel.setVisible(isAdmin);
-        jLabelAccess.setVisible(isAdmin);
-    }//GEN-LAST:event_RoleCBActionPerformed
-
-    private void UserEmailTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserEmailTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_UserEmailTFActionPerformed
-
-    private void UserContactTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserContactTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_UserContactTFActionPerformed
-
-    private void UserPasswordTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserPasswordTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_UserPasswordTFActionPerformed
-
-    private void UserStatusTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserStatusTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_UserStatusTFActionPerformed
-
     private void SearchTxtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchTxtActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_SearchTxtActionPerformed
@@ -4016,99 +3763,6 @@ public class AdminFrame extends javax.swing.JFrame {
         loadLabPage();
         resetTabDefaults("labReports");
     }//GEN-LAST:event_LabReportNavMouseClicked
-
-    private void LabDeleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabDeleteBtnActionPerformed
-        String labId = LabIdTF.getText().trim();
-        if (labId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        // completed requests are clinical history — only Pending / Processing can be deleted
-        try {
-            for (String[] rec : FileManager.readFile(FilePath.LAB_REQUEST.get())) {
-                if (rec.length >= 10 && rec[0].equalsIgnoreCase(labId)
-                        && "Completed".equalsIgnoreCase(rec[7])) {
-                    JOptionPane.showMessageDialog(this,
-                            "Lab request " + labId + " is Completed and kept as history.\nOnly Pending or Processing requests can be deleted.",
-                            "Cannot Delete", JOptionPane.WARNING_MESSAGE);
-                    return;
-                }
-            }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        int confirm = JOptionPane.showConfirmDialog(this, "Permanently delete lab request " + labId + "?", "Confirm", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (confirm != JOptionPane.YES_OPTION) return;
-        try {
-            if (adminHandler.deleteLabRequest(labId)) {
-                adminHandler.logActivity(currentAdminId, "Deleted lab request " + labId);   
-                LabClearBtnActionPerformed(evt);
-                loadLabTable();
-            } else {
-                JOptionPane.showMessageDialog(this, "Lab ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
-            }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_LabDeleteBtnActionPerformed
-
-    private void LabClearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabClearBtnActionPerformed
-        LabIdTF.setText("");
-        LabPatientTF.setText("");
-        LabDoctorTF.setText("");
-        LabDateTF.setText("");
-        if (LabStatusCB.getItemCount() > 0) LabStatusCB.setSelectedIndex(0);
-        LabRemarkTF.setText("");
-        cmbLabStatus.setSelectedIndex(0);
-        LabUploadBtn.setEnabled(false);
-        ReleaseAssetBtn.setEnabled(false); 
-    }//GEN-LAST:event_LabClearBtnActionPerformed
-
-    private void LabSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabSaveBtnActionPerformed
-        String labId = LabIdTF.getText().trim();
-        if (labId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        try {
-            if (adminHandler.updateLabRequestStatus(labId, cmbLabStatus.getSelectedItem().toString())) {
-                JOptionPane.showMessageDialog(this, "Lab request updated.");
-                adminHandler.logActivity(currentAdminId, "Updated lab request " + labId
-                        + " → " + cmbLabStatus.getSelectedItem().toString());
-                loadLabTable();
-                LabUploadBtn.setEnabled("Completed".equalsIgnoreCase(cmbLabStatus.getSelectedItem().toString()));
-            } else {
-                JOptionPane.showMessageDialog(this, "Lab ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
-            }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_LabSaveBtnActionPerformed
-
-    private void LabAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabAddBtnActionPerformed
-        
-    }//GEN-LAST:event_LabAddBtnActionPerformed
-
-    private void LabRemarkTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabRemarkTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_LabRemarkTFActionPerformed
-
-    private void LabDateTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabDateTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_LabDateTFActionPerformed
-
-    private void LabDoctorTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabDoctorTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_LabDoctorTFActionPerformed
-
-    private void LabPatientTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabPatientTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_LabPatientTFActionPerformed
-
-    private void LabIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabIdTFActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_LabIdTFActionPerformed
 
     private void DoctorAssignmentClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DoctorAssignmentClearFormBtnActionPerformed
         AssignmentIdTF.setText("");
@@ -4326,70 +3980,6 @@ public class AdminFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_CoverageTypeTFActionPerformed
 
-    private void DeleteUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteUserBtnActionPerformed
-        String uId = selectedUserId;
-        if (uId == null || uId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select a user to delete.", "Error", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        
-        if (uId.equalsIgnoreCase(currentAdminId)) {
-            JOptionPane.showMessageDialog(this, "You cannot delete your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        // linked-record guard: permanent delete is blocked while history / shifts / pending
-        // appointments still reference the user — Deactivate is the safe option for those accounts.
-        try {
-            String role = null;
-            for (String[] u : FileManager.readFile(FilePath.USER.get())) {
-                if (u.length >= 13 && u[0].equalsIgnoreCase(uId)) { role = u[1]; break; }
-            }
-            if (role != null && role.equalsIgnoreCase("Doctor")) {
-                for (String[] h : FileManager.readFile(FilePath.MEDICAL_HISTORY.get())) {
-                    if (h.length >= 2 && h[1].equalsIgnoreCase(uId)) {
-                        JOptionPane.showMessageDialog(this, uId + " has medical history records.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
-                        return;
-                    }
-                }
-                for (String[] s : FileManager.readFile(FilePath.SHIFT_ROSTER.get())) {
-                    if (s.length >= 4 && s[3].equalsIgnoreCase(uId)) {
-                        JOptionPane.showMessageDialog(this, uId + " is still on the shift roster.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
-                        return;
-                    }
-                }
-            } else if (role != null && role.equalsIgnoreCase("Patient")) {
-                for (String[] h : FileManager.readFile(FilePath.MEDICAL_HISTORY.get())) {
-                    if (h.length >= 3 && h[2].equalsIgnoreCase(uId)) {
-                        JOptionPane.showMessageDialog(this, uId + " has medical history records.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
-                        return;
-                    }
-                }
-                for (String[] a : FileManager.readFile(FilePath.APPOINTMENT.get())) {
-                    if (a.length >= 7 && a[2].equalsIgnoreCase(uId) && "Pending".equalsIgnoreCase(a[6])) {
-                        JOptionPane.showMessageDialog(this, uId + " still has a pending appointment.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
-                        return;
-                    }
-                }
-            }
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        
-        int confirm = JOptionPane.showConfirmDialog(this,
-                "PERMANENTLY delete user " + uId + " and all their role records?", "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-        if (confirm != JOptionPane.YES_OPTION) return;
-        if (adminHandler.deleteUser(uId)) {
-            adminHandler.logActivity(currentAdminId, "Deleted user " + uId);
-            JOptionPane.showMessageDialog(this, "User deleted.");
-            clearUserForm();
-            loadUsersTable();
-            refreshDashboardMetrics();
-        } else {
-            JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_DeleteUserBtnActionPerformed
-
     private void DeleteAssetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteAssetBtnActionPerformed
         String id = AssetIdTF.getText().trim();
         if (id.isEmpty()) {
@@ -4451,10 +4041,6 @@ public class AdminFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_UnassignBtnActionPerformed
 
-    private void cmbDocDeptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDocDeptActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbDocDeptActionPerformed
-
     private void tblLabMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblLabMouseClicked
         int viewRow = tblLab.getSelectedRow();
         if (viewRow == -1) return;
@@ -4468,10 +4054,6 @@ public class AdminFrame extends javax.swing.JFrame {
         cmbLabStatus.setSelectedItem(model.getValueAt(row, 5).toString()); // Status
         LabUploadBtn.setEnabled("Completed".equalsIgnoreCase(model.getValueAt(row, 5).toString()));
     }//GEN-LAST:event_tblLabMouseClicked
-
-    private void cmbAccessLevelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbAccessLevelActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbAccessLevelActionPerformed
 
     private void AssetLocationTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetLocationTFActionPerformed
         // TODO add your handling code here:
@@ -4542,29 +4124,6 @@ public class AdminFrame extends javax.swing.JFrame {
     private void PhotoLblMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_PhotoLblMouseClicked
         pickProfilePhoto();
     }//GEN-LAST:event_PhotoLblMouseClicked
-
-    private void LabUploadBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabUploadBtnActionPerformed
-        String labId = LabIdTF.getText().trim();
-        if (labId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        if (!"Completed".equalsIgnoreCase(cmbLabStatus.getSelectedItem().toString())) {
-            JOptionPane.showMessageDialog(this, "Only completed requests can have results uploaded.", "Not Allowed", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        JFileChooser chooser = new JFileChooser();
-        chooser.setFileFilter(new FileNameExtensionFilter("PDF Files", "pdf"));
-        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
-        try {
-            adminHandler.saveLabResultPdf(labId, chooser.getSelectedFile().getAbsolutePath(), currentAdminId);
-            JOptionPane.showMessageDialog(this, "Result PDF uploaded for " + labId + ".\n"
-                    + "Dr can now open it from the Doctor module (" + labId + ".pdf).");
-            adminHandler.logActivity(currentAdminId, "Uploaded result PDF for " + labId);
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Upload failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_LabUploadBtnActionPerformed
 
     private void generateInvoiceBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_generateInvoiceBtnActionPerformed
         if (invoicePatientCB.getSelectedItem() == null) {
@@ -4720,9 +4279,448 @@ public class AdminFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_invoiceStatusCBActionPerformed
 
+    private void LabUploadBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabUploadBtnActionPerformed
+        String labId = LabIdTF.getText().trim();
+        if (labId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (!"Completed".equalsIgnoreCase(cmbLabStatus.getSelectedItem().toString())) {
+            JOptionPane.showMessageDialog(this, "Only completed requests can have results uploaded.", "Not Allowed", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        JFileChooser chooser = new JFileChooser();
+        chooser.setFileFilter(new FileNameExtensionFilter("PDF Files", "pdf"));
+        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) return;
+        try {
+            adminHandler.saveLabResultPdf(labId, chooser.getSelectedFile().getAbsolutePath(), currentAdminId);
+            JOptionPane.showMessageDialog(this, "Result PDF uploaded for " + labId + ".\n"
+                + "Dr can now open it from the Doctor module (" + labId + ".pdf).");
+            adminHandler.logActivity(currentAdminId, "Uploaded result PDF for " + labId);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Upload failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_LabUploadBtnActionPerformed
+
+    private void LabDeleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabDeleteBtnActionPerformed
+        String labId = LabIdTF.getText().trim();
+        if (labId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        // completed requests are clinical history — only Pending / Processing can be deleted
+        try {
+            for (String[] rec : FileManager.readFile(FilePath.LAB_REQUEST.get())) {
+                if (rec.length >= 10 && rec[0].equalsIgnoreCase(labId)
+                    && "Completed".equalsIgnoreCase(rec[7])) {
+                    JOptionPane.showMessageDialog(this,
+                        "Lab request " + labId + " is Completed and kept as history.\nOnly Pending or Processing requests can be deleted.",
+                        "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(this, "Permanently delete lab request " + labId + "?", "Confirm", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (confirm != JOptionPane.YES_OPTION) return;
+        try {
+            if (adminHandler.deleteLabRequest(labId)) {
+                adminHandler.logActivity(currentAdminId, "Deleted lab request " + labId);
+                LabClearBtnActionPerformed(evt);
+                loadLabTable();
+            } else {
+                JOptionPane.showMessageDialog(this, "Lab ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_LabDeleteBtnActionPerformed
+
+    private void LabClearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabClearBtnActionPerformed
+        LabIdTF.setText("");
+        LabPatientTF.setText("");
+        LabDoctorTF.setText("");
+        LabDateTF.setText("");
+        if (LabStatusCB.getItemCount() > 0) LabStatusCB.setSelectedIndex(0);
+        LabRemarkTF.setText("");
+        cmbLabStatus.setSelectedIndex(0);
+        LabUploadBtn.setEnabled(false);
+        ReleaseAssetBtn.setEnabled(false);
+    }//GEN-LAST:event_LabClearBtnActionPerformed
+
+    private void LabSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabSaveBtnActionPerformed
+        String labId = LabIdTF.getText().trim();
+        if (labId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a lab request row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        try {
+            if (adminHandler.updateLabRequestStatus(labId, cmbLabStatus.getSelectedItem().toString())) {
+                JOptionPane.showMessageDialog(this, "Lab request updated.");
+                adminHandler.logActivity(currentAdminId, "Updated lab request " + labId
+                    + " → " + cmbLabStatus.getSelectedItem().toString());
+                loadLabTable();
+                LabUploadBtn.setEnabled("Completed".equalsIgnoreCase(cmbLabStatus.getSelectedItem().toString()));
+            } else {
+                JOptionPane.showMessageDialog(this, "Lab ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_LabSaveBtnActionPerformed
+
+    private void LabAddBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabAddBtnActionPerformed
+
+    }//GEN-LAST:event_LabAddBtnActionPerformed
+
+    private void LabRemarkTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabRemarkTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_LabRemarkTFActionPerformed
+
+    private void LabDateTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabDateTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_LabDateTFActionPerformed
+
+    private void LabDoctorTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabDoctorTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_LabDoctorTFActionPerformed
+
+    private void LabPatientTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabPatientTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_LabPatientTFActionPerformed
+
+    private void LabIdTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LabIdTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_LabIdTFActionPerformed
+
+    private void cmbAccessLevelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbAccessLevelActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbAccessLevelActionPerformed
+
+    private void cmbDocDeptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDocDeptActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbDocDeptActionPerformed
+
     private void txtQualsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQualsActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtQualsActionPerformed
+
+    private void DeleteUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteUserBtnActionPerformed
+        String uId = selectedUserId;
+        if (uId == null || uId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a user to delete.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (uId.equalsIgnoreCase(currentAdminId)) {
+            JOptionPane.showMessageDialog(this, "You cannot delete your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        // linked-record guard: permanent delete is blocked while history / shifts / pending
+        // appointments still reference the user — Deactivate is the safe option for those accounts.
+        try {
+            String role = null;
+            for (String[] u : FileManager.readFile(FilePath.USER.get())) {
+                if (u.length >= 13 && u[0].equalsIgnoreCase(uId)) { role = u[1]; break; }
+            }
+            if (role != null && role.equalsIgnoreCase("Doctor")) {
+                for (String[] h : FileManager.readFile(FilePath.MEDICAL_HISTORY.get())) {
+                    if (h.length >= 2 && h[1].equalsIgnoreCase(uId)) {
+                        JOptionPane.showMessageDialog(this, uId + " has medical history records.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+                for (String[] s : FileManager.readFile(FilePath.SHIFT_ROSTER.get())) {
+                    if (s.length >= 4 && s[3].equalsIgnoreCase(uId)) {
+                        JOptionPane.showMessageDialog(this, uId + " is still on the shift roster.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+            } else if (role != null && role.equalsIgnoreCase("Patient")) {
+                for (String[] h : FileManager.readFile(FilePath.MEDICAL_HISTORY.get())) {
+                    if (h.length >= 3 && h[2].equalsIgnoreCase(uId)) {
+                        JOptionPane.showMessageDialog(this, uId + " has medical history records.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+                for (String[] a : FileManager.readFile(FilePath.APPOINTMENT.get())) {
+                    if (a.length >= 7 && a[2].equalsIgnoreCase(uId) && "Pending".equalsIgnoreCase(a[6])) {
+                        JOptionPane.showMessageDialog(this, uId + " still has a pending appointment.\nUse Deactivate instead of permanent delete.", "Cannot Delete", JOptionPane.WARNING_MESSAGE);
+                        return;
+                    }
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this,
+            "PERMANENTLY delete user " + uId + " and all their role records?", "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (confirm != JOptionPane.YES_OPTION) return;
+        if (adminHandler.deleteUser(uId)) {
+            adminHandler.logActivity(currentAdminId, "Deleted user " + uId);
+            JOptionPane.showMessageDialog(this, "User deleted.");
+            clearUserForm();
+            loadUsersTable();
+            refreshDashboardMetrics();
+        } else {
+            JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_DeleteUserBtnActionPerformed
+
+    private void ClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearFormBtnActionPerformed
+        clearUserForm();
+    }//GEN-LAST:event_ClearFormBtnActionPerformed
+
+    private void DeactivateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeactivateBtnActionPerformed
+        String uId = selectedUserId;
+        if (uId == null || uId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a user to deactivate.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (uId.equalsIgnoreCase(currentAdminId)) {
+            JOptionPane.showMessageDialog(this, "You cannot deactivate your own account while logged in.", "Not Allowed", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this, "Set user '" + uId + "' to INACTIVE?", "Confirm Deactivate", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        if (adminHandler.setUserStatus(uId, "Inactive")) {
+            adminHandler.logActivity(currentAdminId, "Deactivated user " + uId);
+            JOptionPane.showMessageDialog(this, "User deactivated.");
+            clearUserForm();
+            loadUsersTable();
+            refreshDashboardMetrics();
+        } else {
+            JOptionPane.showMessageDialog(this, "User ID not found.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_DeactivateBtnActionPerformed
+
+    private void UpdateUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateUserBtnActionPerformed
+        if (selectedUserId == null || selectedUserId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Select a user row first.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String id = selectedUserId;
+        String name = UserFulNameTF.getText().trim().toUpperCase();
+        String role = RoleCB.getSelectedItem().toString();
+        String phone = UserContactTF.getText().trim();
+        String email = UserEmailTF.getText().trim();
+        String password = new String(UserPasswordTF.getPassword()).trim();
+        String status = UserStatusTF.getSelectedItem().toString();
+        String gender = null;
+        String dob = null;
+        String lastLogin = null;
+        String lastPwdChange = null;
+        String accountCreated = null;
+
+        try {
+            ArrayList<String[]> users = FileManager.readFile(FilePath.USER.get());
+            for (String[] user : users) {
+                if (user.length >= 13 && user[0].equals(selectedUserId)) {
+                    gender = user[4];
+                    dob = user[5];
+                    lastLogin = user[10];
+                    lastPwdChange = user[11];
+                    accountCreated = user[12];
+                }
+            }
+        } catch (IOException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
+
+        // duplicate email check (excluding this user) — patient login matches by email
+        try {
+            for (String[] u : FileManager.readFile(FilePath.USER.get())) {
+                if (u.length >= 13 && !u[0].equalsIgnoreCase(id) && u[6].equalsIgnoreCase(email.trim())) {
+                    JOptionPane.showMessageDialog(this, "Email is already used by another account.", "Duplicate Email", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+        if (!password.isEmpty() && !Validator.validatePassword(password)) {
+            return;
+        }
+
+        if (!Validator.validateName(name, "Name")) { return; }
+
+        if (!Validator.validateEmail(email) || !Validator.validatePhoneNum(phone)) {
+            return;
+        }
+
+        boolean roleChanged = !role.equalsIgnoreCase(selectedUserRole);
+        if (roleChanged) {
+            // a role change deletes the old role record — block it while assignment links would be orphaned
+            try {
+                if (selectedUserRole.equalsIgnoreCase("Doctor")) {
+                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
+                        if (d.length >= 6 && d[0].equalsIgnoreCase(id) && !d[5].equals("-")) {
+                            JOptionPane.showMessageDialog(this,
+                                id + " is still assigned to manager " + d[5]
+                                + ".\nUnassign them first before changing their role.",
+                                "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
+                            return;
+                        }
+                    }
+                }
+                if (selectedUserRole.equalsIgnoreCase("Medical Manager")) {
+                    for (String[] d : FileManager.readFile(FilePath.DOCTOR.get())) {
+                        if (d.length >= 6 && d[5].equalsIgnoreCase(id)) {
+                            JOptionPane.showMessageDialog(this,
+                                id + " still has doctor " + d[0]
+                                + " assigned.\nUnassign the doctor(s) first before changing their role.",
+                                "Role Change Not Allowed", JOptionPane.WARNING_MESSAGE);
+                            return;
+                        }
+                    }
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            int rc = JOptionPane.showConfirmDialog(this,
+                "Changing the role will move their role record (e.g. a Patient's address/allergies record is removed).\nContinue?",
+                "Confirm Role Change", JOptionPane.YES_NO_OPTION);
+            if (rc != JOptionPane.YES_OPTION) return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(this, "Save changes?", "Confirm Update", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+
+        // Blank IC = keep the stored IC; otherwise Validator shows its own error dialog
+        String icNum = ICNumTF.getText().trim();
+        if (!icNum.isEmpty() && !Validator.validateIcNum(icNum)) {
+            return;
+        }
+
+        if (adminHandler.updateUser(id, name, icNum, gender, dob, password, email, phone, role, status, lastLogin, lastPwdChange, accountCreated)) {
+            JOptionPane.showMessageDialog(this, "User " + name + " updated successfully!");
+            adminHandler.logActivity(currentAdminId, "Updated user " + id + (roleChanged ? " (role changed to " + role + ")" : ""));
+
+            // persist admin-editable extras for doctor/manager
+            try {
+                if (role.equalsIgnoreCase("Doctor")) {
+                    Object dept = cmbDocDept.getSelectedItem();
+                    adminHandler.updateDoctorExtras(id,
+                        adminHandler.getDepartmentIdByName(dept == null ? "-" : dept.toString()),
+                        txtQuals.getText().trim());
+                } else if (role.equalsIgnoreCase("Medical Manager")) {
+                    adminHandler.updateManagerExtras(id, txtQuals.getText().trim());
+                }
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "User saved, but extras failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+
+            // access level changes: Super Admin enforced again inside the handler, Admin-role users only
+            if (role.equalsIgnoreCase("Admin") && isSuperAdmin && cmbAccessLevel.isVisible()
+                && cmbAccessLevel.getSelectedItem() != null
+                && !id.equalsIgnoreCase(currentAdminId)) {
+                try {
+                    adminHandler.updateAdminAccessLevel(currentAdminId, id, cmbAccessLevel.getSelectedItem().toString());
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(this, "User saved, but access level failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                }
+            }
+
+            clearUserForm();
+            loadUsersTable();
+            refreshDashboardMetrics();
+        } else {
+            JOptionPane.showMessageDialog(this, "Failed to update user.", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_UpdateUserBtnActionPerformed
+
+    private void AddUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddUserBtnActionPerformed
+        String name = UserFulNameTF.getText().trim().toUpperCase();
+        String icNum = ICNumTF.getText().trim();
+        String role = RoleCB.getSelectedItem().toString();
+        String phone = UserContactTF.getText().trim();
+        String email = UserEmailTF.getText().trim();
+        String password = new String(UserPasswordTF.getPassword()).trim();
+
+        boolean registerUser;
+        try {
+            registerUser = RegisterHandler.registerUser(name, icNum, role, phone, email, password, "", "");
+            if (registerUser) {
+                adminHandler.logActivity(currentAdminId, "Registered new user: " + name + " (" + role + ")");
+                // find the new user's generated ID via their unique IC, then save admin-input extras
+                try {
+                    String newId = null;
+                    String formattedIc = TextFormatter.formatIcNum(icNum);
+                    for (String[] u : FileManager.readFile(FilePath.USER.get())) {
+                        if (u.length >= 13 && u[3].equals(formattedIc)) { newId = u[0]; break; }
+                    }
+                    if (newId != null) {
+                        if (role.equalsIgnoreCase("Doctor")) {
+                            Object dept = cmbDocDept.getSelectedItem();
+                            adminHandler.updateDoctorExtras(newId,
+                                adminHandler.getDepartmentIdByName(dept == null ? "-" : dept.toString()),
+                                txtQuals.getText().trim());
+                        } else if (role.equalsIgnoreCase("Medical Manager")) {
+                            adminHandler.updateManagerExtras(newId, txtQuals.getText().trim());
+                        } else if (role.equalsIgnoreCase("Admin")) {
+                            adminHandler.updateAdminAccessLevel(newId, "Standard Admin");
+                        }
+                    }
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(this, "User saved, but extras failed: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                }
+                clearUserForm();
+                loadUsersTable();
+                refreshDashboardMetrics();
+            }
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
+    }//GEN-LAST:event_AddUserBtnActionPerformed
+
+    private void UserEmailTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserEmailTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UserEmailTFActionPerformed
+
+    private void ICNumTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ICNumTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ICNumTFActionPerformed
+
+    private void UserStatusTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserStatusTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UserStatusTFActionPerformed
+
+    private void UserPasswordTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserPasswordTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UserPasswordTFActionPerformed
+
+    private void UserContactTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserContactTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UserContactTFActionPerformed
+
+    private void RoleCBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RoleCBActionPerformed
+        String role = RoleCB.getSelectedItem().toString();
+        boolean isDoctor = role.equalsIgnoreCase("Doctor");
+        boolean isManager = role.equalsIgnoreCase("Medical Manager");
+        boolean isAdmin = role.equalsIgnoreCase("Admin");
+        cmbDocDept.setVisible(isDoctor);
+        jLabelDept.setVisible(isDoctor);
+        txtQuals.setVisible(isDoctor || isManager);
+        jLabelQuals.setVisible(isDoctor || isManager);
+        cmbAccessLevel.setVisible(isAdmin);
+        jLabelAccess.setVisible(isAdmin);
+    }//GEN-LAST:event_RoleCBActionPerformed
+
+    private void UserFulNameTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UserFulNameTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UserFulNameTFActionPerformed
 
     /**
      * @param args the command line arguments
