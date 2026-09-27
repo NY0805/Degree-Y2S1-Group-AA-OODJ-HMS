@@ -36,7 +36,8 @@ public class Admin extends User {
         if (accessLevel == null || accessLevel.trim().isEmpty()) {
             return "Access level cannot be empty";
         }
-        this.accessLevel = accessLevel.trim();
+        // strict normalization: only the two valid levels exist — legacy "-" rows read as Standard Admin
+        this.accessLevel = "Super Admin".equalsIgnoreCase(accessLevel.trim()) ? "Super Admin" : "Standard Admin";
         return null;
     }
 }
