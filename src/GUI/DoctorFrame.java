@@ -3106,6 +3106,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                    "Success",
                    JOptionPane.INFORMATION_MESSAGE
                );
+               setEditMode(false);
            } else {
                JOptionPane.showMessageDialog(
                    this,
