@@ -112,7 +112,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         SearchFunction.searchBarAutoSearch(SearchTxt, usersSorter);
         
-        FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); // col 2 = Role
+        FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); 
         RoleFilterTxt.addActionListener(evt ->
             FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
         
@@ -201,7 +201,7 @@ public class AdminFrame extends javax.swing.JFrame {
         t.getTableHeader().setFont(t.getTableHeader().getFont().deriveFont(java.awt.Font.BOLD));
         t.getTableHeader().setReorderingAllowed(false);
 
-        // make every cell non-editable — tables are display-only; edits go through the forms
+        // make every cell noneditable tables are display-only; edits go through the forms
         t.setDefaultEditor(Object.class, null);
 
         // center every column's values
@@ -279,7 +279,7 @@ public class AdminFrame extends javax.swing.JFrame {
         RoleCB.setEnabled(true);
         cmbAccessLevel.setVisible(false);
         jLabelAccess.setVisible(false);
-        cmbAccessLevel.setEnabled(true); // reset; RoleCB listener re-evaluates visibility
+        cmbAccessLevel.setEnabled(true); 
     }
     
     // every card returns to a clean default when navigated to
