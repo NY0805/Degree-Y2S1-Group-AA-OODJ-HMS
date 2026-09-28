@@ -137,30 +137,6 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error loading lab requests: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-    
-    /** Validates the IDs typed on the lab form: patient must exist, doctor must be a Doctor. 
-    private boolean labIdsValid(String patientId, String doctorId) {
-        try {
-            if (!Validator.userIdExists(patientId)) {
-                JOptionPane.showMessageDialog(this, "Patient ID not found.", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-            boolean isDoctor = false;
-            
-            for (String[] u : adminHandler.getAllUsers()) {
-                if (u[0].equalsIgnoreCase(doctorId) && "Doctor".equalsIgnoreCase(u[1])) { isDoctor = true; break; }
-            }
-            if (!isDoctor) {
-                JOptionPane.showMessageDialog(this, "Requested By must be an existing Doctor ID.", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-            return true;
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-    }
-    **/
    
     private void loadActivityLog() {
         try {
@@ -216,7 +192,6 @@ public class AdminFrame extends javax.swing.JFrame {
         cardLayout.show(card_layout_container, cardName);
     }
     
-    /** Team-consistent table look: dark header, centered cells (leader's design standard). */
     private void styleTable(javax.swing.JTable t) {
         t.setRowHeight(25);
         t.setSelectionBackground(new java.awt.Color(195, 229, 221));
@@ -307,8 +282,7 @@ public class AdminFrame extends javax.swing.JFrame {
         cmbAccessLevel.setEnabled(true); // reset; RoleCB listener re-evaluates visibility
     }
     
-    /** Tab-switch hygiene: every card returns to a clean default when navigated (null evt is
-     *  safe — the clear methods don't use their ActionEvent parameter). */
+    // every card returns to a clean default when navigated to
     private void resetTabDefaults(String tab) {
         switch (tab) {
             case "userManagement" -> {
@@ -399,7 +373,7 @@ public class AdminFrame extends javax.swing.JFrame {
     
     
     
-    /** Picks an image, copies it to src/images/profilePic/<adminId><ext>, and shows it. */
+    // picks an image, copies it to src/images/profilePic/<adminId><ext>, and shows it
     private void pickProfilePhoto() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png"));
