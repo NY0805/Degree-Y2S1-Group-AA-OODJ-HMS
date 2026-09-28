@@ -5,8 +5,8 @@
 package model;
 
 /**
- * Represents one physical hospital asset (room/ward/equipment).
- * Encapsulates the assets.txt record: private fields, validated setters, read-only accessors.
+ * represents one physical hospital asset (room/ward/equipment).
+ * encapsulates the assets.txt record: private fields, validated setters, read-only accessors.
  */
 public class Asset {
 
@@ -38,7 +38,7 @@ public class Asset {
 
     public boolean isAllocated() { return "Allocated".equalsIgnoreCase(status); }
 
-    /** Only the three workflow statuses are accepted; anything else is rejected (field stays null-safe). */
+    // only the three workflow statuses are accepted, anything else is rejected
     public final void setStatus(String status) {
         if (status == null) { this.status = "Available"; return; }
         switch (status.trim().toLowerCase()) {
