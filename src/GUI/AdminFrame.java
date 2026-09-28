@@ -3590,11 +3590,30 @@ public class AdminFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_AssetTypeCBActionPerformed
 
+    // normalises asset location casing to "Block A, Level 3" style, regardless of input case
+    private static String formatLocation(String location) {
+        String cleaned = location.trim().replaceAll(",\\s*", ", ");   // normalise spacing after commas
+        String[] parts = cleaned.split(", ");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            for (String word : parts[i].trim().split("\\s+")) {
+                if (sb.length() > 0 && !sb.toString().endsWith(", ")) sb.append(" ");
+                if (word.length() > 0) {
+                    sb.append(Character.toUpperCase(word.charAt(0)));
+                    sb.append(word.substring(1).toLowerCase());
+                }
+            }
+            if (i < parts.length - 1) sb.append(", ");
+        }
+        return sb.toString();
+    }
+    
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         String name = AssetNameTF.getText().trim();
         String type = AssetTypeCB.getSelectedItem().toString();
         String location = AssetLocationTF.getText().trim();
         if (location.equals("e.g. Block A, Level 3")) location = "";
+        location = formatLocation(location);
         String capacity = AssetCapacityTF.getText().trim();
         String status = AssetStatusCB.getSelectedItem().toString();
         String department = AssetDeptCB.getSelectedItem() == null ? "-" : AssetDeptCB.getSelectedItem().toString();
