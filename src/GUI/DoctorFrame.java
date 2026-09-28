@@ -5,7 +5,6 @@
 package GUI;
 
 import FileExport.LabReportExporter;
-import FileExport.ReportExporter;
 import model.Doctor;
 import model.SlotAvailability;
 import model.Appointment;
@@ -3691,13 +3690,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         //</editor-fold>
         FlatLightLaf.setup();
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {
-            try {
-                new DoctorFrame("DT032").setVisible(true);
-            } catch (IOException ex) {
-                System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
-        });
+        java.awt.EventQueue.invokeLater(() -> new login_page().setVisible(true));
     }
     
     

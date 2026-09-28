@@ -112,7 +112,7 @@ public class AdminFrame extends javax.swing.JFrame {
 
         SearchFunction.searchBarAutoSearch(SearchTxt, usersSorter);
         
-        FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); // col 2 = Role
+        FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2); 
         RoleFilterTxt.addActionListener(evt ->
             FilterFunction.setComboFilter(RoleFilterTxt, usersSorter, "All Roles", 2));
         
@@ -122,6 +122,25 @@ public class AdminFrame extends javax.swing.JFrame {
         if (pics != null && pics.length > 0) {
             ProfilePicHandler.uploadProfilePic(pics[0].getAbsolutePath(), PhotoLbl);
         }
+        
+        // location hint, grey example text, cleared on focus
+        AssetLocationTF.setText("e.g. Block A, Level 3");
+        AssetLocationTF.setForeground(java.awt.Color.GRAY);
+        AssetLocationTF.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                if (AssetLocationTF.getForeground() == java.awt.Color.GRAY) {
+                    AssetLocationTF.setText("");
+                    AssetLocationTF.setForeground(java.awt.Color.BLACK);
+                }
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                if (AssetLocationTF.getText().trim().isEmpty()) {
+                    AssetLocationTF.setText("e.g. Block A, Level 3");
+                    AssetLocationTF.setForeground(java.awt.Color.GRAY);
+                }
+            }
+        });
+        
         setProfileEditMode(false);
     }
     
@@ -137,30 +156,6 @@ public class AdminFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Error loading lab requests: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-    
-    /** Validates the IDs typed on the lab form: patient must exist, doctor must be a Doctor. 
-    private boolean labIdsValid(String patientId, String doctorId) {
-        try {
-            if (!Validator.userIdExists(patientId)) {
-                JOptionPane.showMessageDialog(this, "Patient ID not found.", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-            boolean isDoctor = false;
-            
-            for (String[] u : adminHandler.getAllUsers()) {
-                if (u[0].equalsIgnoreCase(doctorId) && "Doctor".equalsIgnoreCase(u[1])) { isDoctor = true; break; }
-            }
-            if (!isDoctor) {
-                JOptionPane.showMessageDialog(this, "Requested By must be an existing Doctor ID.", "Validation Error", JOptionPane.ERROR_MESSAGE);
-                return false;
-            }
-            return true;
-        } catch (IOException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            return false;
-        }
-    }
-    **/
    
     private void loadActivityLog() {
         try {
@@ -216,7 +211,6 @@ public class AdminFrame extends javax.swing.JFrame {
         cardLayout.show(card_layout_container, cardName);
     }
     
-    /** Team-consistent table look: dark header, centered cells (leader's design standard). */
     private void styleTable(javax.swing.JTable t) {
         t.setRowHeight(25);
         t.setSelectionBackground(new java.awt.Color(195, 229, 221));
@@ -226,7 +220,7 @@ public class AdminFrame extends javax.swing.JFrame {
         t.getTableHeader().setFont(t.getTableHeader().getFont().deriveFont(java.awt.Font.BOLD));
         t.getTableHeader().setReorderingAllowed(false);
 
-        // make every cell non-editable — tables are display-only; edits go through the forms
+        // make every cell noneditable tables are display-only; edits go through the forms
         t.setDefaultEditor(Object.class, null);
 
         // center every column's values
@@ -304,11 +298,10 @@ public class AdminFrame extends javax.swing.JFrame {
         RoleCB.setEnabled(true);
         cmbAccessLevel.setVisible(false);
         jLabelAccess.setVisible(false);
-        cmbAccessLevel.setEnabled(true); // reset; RoleCB listener re-evaluates visibility
+        cmbAccessLevel.setEnabled(true); 
     }
     
-    /** Tab-switch hygiene: every card returns to a clean default when navigated (null evt is
-     *  safe — the clear methods don't use their ActionEvent parameter). */
+    // every card returns to a clean default when navigated to
     private void resetTabDefaults(String tab) {
         switch (tab) {
             case "userManagement" -> {
@@ -399,7 +392,7 @@ public class AdminFrame extends javax.swing.JFrame {
     
     
     
-    /** Picks an image, copies it to src/images/profilePic/<adminId><ext>, and shows it. */
+    // picks an image, copies it to src/images/profilePic/<adminId><ext>, and shows it
     private void pickProfilePhoto() {
         JFileChooser chooser = new JFileChooser();
         chooser.setFileFilter(new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png"));
@@ -3597,10 +3590,30 @@ public class AdminFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_AssetTypeCBActionPerformed
 
+    // normalises asset location casing to "Block A, Level 3" style, regardless of input case
+    private static String formatLocation(String location) {
+        String cleaned = location.trim().replaceAll(",\\s*", ", ");   // normalise spacing after commas
+        String[] parts = cleaned.split(", ");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            for (String word : parts[i].trim().split("\\s+")) {
+                if (sb.length() > 0 && !sb.toString().endsWith(", ")) sb.append(" ");
+                if (word.length() > 0) {
+                    sb.append(Character.toUpperCase(word.charAt(0)));
+                    sb.append(word.substring(1).toLowerCase());
+                }
+            }
+            if (i < parts.length - 1) sb.append(", ");
+        }
+        return sb.toString();
+    }
+    
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
         String name = AssetNameTF.getText().trim();
         String type = AssetTypeCB.getSelectedItem().toString();
         String location = AssetLocationTF.getText().trim();
+        if (location.equals("e.g. Block A, Level 3")) location = "";
+        location = formatLocation(location);
         String capacity = AssetCapacityTF.getText().trim();
         String status = AssetStatusCB.getSelectedItem().toString();
         String department = AssetDeptCB.getSelectedItem() == null ? "-" : AssetDeptCB.getSelectedItem().toString();
@@ -3710,7 +3723,8 @@ public class AdminFrame extends javax.swing.JFrame {
     private void AssetClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetClearFormBtnActionPerformed
         AssetIdTF.setText("");
         AssetNameTF.setText("");
-        AssetLocationTF.setText("");
+        AssetLocationTF.setText("e.g. Block A, Level 3");
+        AssetLocationTF.setForeground(java.awt.Color.GRAY);
         AssetCapacityTF.setText("");
         if (AssetTypeCB.getItemCount() > 0) AssetTypeCB.setSelectedIndex(0);
         if (AssetDeptCB.getItemCount() > 0) AssetDeptCB.setSelectedIndex(0);
@@ -4746,13 +4760,7 @@ public class AdminFrame extends javax.swing.JFrame {
         //</editor-fold>
         FlatLightLaf.setup();
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {
-            try {
-                new AdminFrame("AD123").setVisible(true);
-            } catch (IOException ex) {
-                System.getLogger(AdminFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
-        });
+        java.awt.EventQueue.invokeLater(() -> new login_page().setVisible(true));
     }
     
     

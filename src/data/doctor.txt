@@ -49,7 +49,7 @@ Manager ID: MA781
 --------------------------------------------------
 Doctor ID: DT036
 Name: BEAN
-Department: DP798
+Department: -
 Biography: Cardiology medical officer.
 Qualifications: MD (UKM)
 Manager ID: -

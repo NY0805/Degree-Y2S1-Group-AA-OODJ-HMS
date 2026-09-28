@@ -8,7 +8,7 @@ Email: jyp@gmail.com
 Phone Number: +60123456789
 Password: 231ecc7d178da5f22983bc579599396d6c139a457987ae1ee0026d88432d6a72
 Status: Active
-Last Login: 25/09/2026, 12:41:26 am
+Last Login: 28/09/2026, 04:47:40 pm
 Last Password Change: 17/09/2026, 02:00:18 am
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -22,7 +22,7 @@ Email: emily@gmail.com
 Phone Number: +60123456733
 Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
 Status: Active
-Last Login: 27/09/2026, 05:38:16 PM
+Last Login: 28/09/2026, 04:48:12 pm
 Last Password Change: 13/09/2026, 07:00:45 PM
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -148,7 +148,7 @@ Email: benjaminchua@gmail.com
 Phone Number: +60162334890
 Password: ea3279abf8b8e9d6e14fc631d4f45fa9a0d40106cc900917cbccfbf0c02b4060
 Status: Active
-Last Login: 27/09/2026, 09:56:32 pm
+Last Login: 28/09/2026, 04:52:38 pm
 Last Password Change: 23/09/2026, 11:32:44 pm
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -306,20 +306,6 @@ Last Login: -
 Last Password Change: -
 Account Created At: 22/09/2026, 11:32:27 am
 --------------------------------------------------
-User ID: PA207
-Role: Patient
-Name: test
-IC Number: 990305-10-2424
-Gender: FEMALE
-Date of Birth: 1999-03-05
-Email: test@gmail.com
-Phone Number: +60168795432
-Password: 8776f108e247ab1e2b323042c049c266407c81fbad41bde1e8dfc1bb66fd267e
-Status: Active
-Last Login: 27/09/2026, 09:07:07 pm
-Last Password Change: -
-Account Created At: 22/09/2026, 11:32:27 am
---------------------------------------------------
 User ID: AD280
 Role: Admin
 Name: FARAH AZIZ
@@ -375,4 +361,18 @@ Status: Active
 Last Login: 25/09/2026, 12:06:04 AM
 Last Password Change: -
 Account Created At: 25/09/2026, 12:04:57 AM
+--------------------------------------------------
+User ID: DT251
+Role: Doctor
+Name: LOPL
+IC Number: 920723-01-3563
+Gender: MALE
+Date of Birth: 1992-07-23
+Email: lopl@gmail.com
+Phone Number: +60148220428
+Password: f5af648890b1a8f5dbebf9cce6c9cfef53c4594ca80031ab48ec889b602a6f95
+Status: Active
+Last Login: 28/09/2026, 03:30:37 PM
+Last Password Change: -
+Account Created At: 28/09/2026, 03:13:37 PM
 --------------------------------------------------

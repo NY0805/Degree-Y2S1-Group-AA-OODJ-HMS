@@ -20,18 +20,12 @@ import util.TextFormatter;
 
 public class AdminHandler {
 
-    /*
-     * FILE CONTRACTS — synced with LoginHandler.getUserData() and each module's model header:
-     * users.txt (13 fields) | patients.txt (6) | doctor.txt (6) | admin.txt (3) | medical_manager.txt (4)
-     * Indexes that matter: users.txt → IC[3], email[6], phone[7], password[8], Status[9], audit[10-12]
-     * Registration & ID generation live in RegisterHandler / Validator / IdGenerator — not here.
-     * Passwords are SHA-256 hashed everywhere: User.hashPassword() before writing, never plaintext.
-     */
     private static final String[] USER_HEADER    = {"User ID","Role","Name","IC Number","Gender","Date of Birth","Email","Phone Number","Password","Status","Last Login","Last Password Change","Account Created At"};
     private static final String[] PATIENT_HEADER = {"Patient ID", "Name", "Emergency Number", "Address", "Blood Type", "Allergies"};
     private static final String[] DOCTOR_HEADER  = {"Doctor ID", "Name", "Department", "Biography", "Qualifications", "Manager ID"};
     private static final String[] ADMIN_HEADER   = {"Admin ID", "Name", "Access Level"};
     private static final String[] MANAGER_HEADER = {"Manager ID", "Name", "Biography", "Qualifications"};
+    private static final String[] DEPARTMENT_HEADER = {"Department ID", "Department Name", "Description", "H.O.D", "Location", "No. of Doctors", "Status"};
 
     private static final String USERS_FILE    = FilePath.USER.get();
     private static final String PATIENTS_FILE = FilePath.PATIENT.get();
@@ -113,8 +107,15 @@ public class AdminHandler {
 
             // If the role changed, move the role-specific record too
             if (oldRole != null && !oldRole.equalsIgnoreCase(role)) {
+                String oldDoctorDept = null;
+                if (oldRole.equalsIgnoreCase("Doctor")) {
+                    for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
+                        if (d.length >= 6 && d[0].equalsIgnoreCase(userId)) { oldDoctorDept = d[2]; break; }
+                    }
+                }
                 removeFromRoleFile(oldRole, userId);
                 appendRoleRecord(userId, name, role, "-", "-", "-");
+                if (oldDoctorDept != null && !oldDoctorDept.equals("-")) syncDepartmentDoctorCount(oldDoctorDept);
             }
             return true;
         } catch (IOException e) {
@@ -122,8 +123,29 @@ public class AdminHandler {
             return false;
         }
     }
+    
+    /** recounts doctors in the department and refreshes the no. of doctors field in
+     *  department.txt, keeps the count correct after admin side doctor add/update/delete. */
+    private void syncDepartmentDoctorCount(String... departmentIds) throws IOException {
+        for (String deptId : departmentIds) {
+            if (deptId == null || deptId.equals("-")) continue;
+            int count = 0;
+            for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
+                if (d.length >= 6 && d[2].equals(deptId)) count++;
+            }
+            for (String[] dept : FileManager.readFile(FilePath.DEPARTMENT.get())) {
+                if (dept.length >= 7 && dept[0].equals(deptId)) {
+                    if (!dept[5].equals(String.valueOf(count))) {
+                        dept[5] = String.valueOf(count);
+                        FileManager.updateData(true, deptId, DEPARTMENT_HEADER, dept, FilePath.DEPARTMENT.get(), null, null);
+                    }
+                    break;
+                }
+            }
+        }
+    }
 
-    /** Sets Status (index [9]) in users.txt — the single source of truth for active/inactive. */
+    /** sets status in users.txt, for active/inactive. */
     public boolean setUserStatus(String userId, String status) {
         try {
             for (String[] rec : FileManager.readFile(USERS_FILE)) {
@@ -202,6 +224,12 @@ public class AdminHandler {
                 else kept.add(rec);
             }
             if (deleted) {
+                String doctorDept = null;
+                if ("Doctor".equalsIgnoreCase(role)) {
+                    for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
+                        if (d.length >= 6 && d[0].equalsIgnoreCase(userId)) { doctorDept = d[2]; break; }
+                    }
+                }
                 rewriteFile(USERS_FILE, USER_HEADER, kept);
 
                 // relationship cleanup: a deleted manager releases their doctors
@@ -218,6 +246,7 @@ public class AdminHandler {
                 removeFromRoleFile("Patient", userId);
                 removeFromRoleFile("Admin", userId);
                 removeFromRoleFile("Medical Manager", userId);
+                if (doctorDept != null && !doctorDept.equals("-")) syncDepartmentDoctorCount(doctorDept);
             }
         } catch (IOException e) {
             System.err.println("deleteUser failed: " + e.getMessage());
@@ -246,8 +275,8 @@ public class AdminHandler {
         return admins;
     }
     
-    /** Updates the logged-in admin's own profile: users.txt Name/Email/Phone, plus the
-    *  Name sync into admin.txt so getAllAdmins()/getUserData() stay consistent. */
+    /** updates the logged in admin's own profile: users.txt name/email/phone, plus the
+    *  name sync into admin.txt so getAllAdmins()/getUserData() stay consistent. */
     public boolean updateAdminProfile(String adminId, String name, String email, String phone) throws IOException {
         boolean userUpdated = false;
         for (String[] u : FileManager.readFile(USERS_FILE)) {
@@ -307,7 +336,7 @@ public class AdminHandler {
         return null;
     }
 
-    /** Checks a department NAME exists in department.txt (allocation target validation). */
+    /** checks a department name exists in department.txt (allocation target validation). */
     public boolean departmentExists(String departmentName) throws IOException {
         if (departmentName == null || departmentName.trim().isEmpty() || "-".equals(departmentName.trim())) return false;
         for (String[] d : FileManager.readFile(FilePath.DEPARTMENT.get())) {
@@ -316,9 +345,8 @@ public class AdminHandler {
         return false;
     }
     
-    /** doctor.txt[2] stores the department ID (the Department module, AppointmentHandler and
-    *  ReportHandler all match on department.txt[0]); the admin combo displays names — translate
-    *  at this boundary. Returns the matching ID, "-" for blank, or null if the name is not found. */
+    /** doctor.txt stores the department ID on department.txt
+    *  returns the matching ID, "-" for blank, or null if the name is not found. */
     public String getDepartmentIdByName(String departmentName) throws IOException {
         if (departmentName == null || departmentName.trim().isEmpty() || "-".equals(departmentName.trim())) return "-";
         for (String[] d : FileManager.readFile(FilePath.DEPARTMENT.get())) {
@@ -327,8 +355,7 @@ public class AdminHandler {
         return null;
     }
 
-    /** Inverse lookup — prefills the admin's name-based combo from doctor.txt[2] (an ID).
-    *  Never returns null, so setSelectedItem is always safe. */
+    // inverse lookup, prefills the admin's name from doctor.txt.
     public String getDepartmentNameById(String departmentId) throws IOException {
         if (departmentId == null || departmentId.trim().isEmpty() || "-".equals(departmentId.trim())) return "-";
         for (String[] d : FileManager.readFile(FilePath.DEPARTMENT.get())) {
@@ -338,13 +365,11 @@ public class AdminHandler {
     }
 
     /**
-     * Creates or updates an asset (leader's spec).
-     * - Status "Allocated" requires a valid department NAME from department.txt (recorded in the
-     *   Department field = single source of truth for the allocation).
-     * - Status "Available"/"Maintenance" stores "-" in Department (released/unassigned).
-     * - Reallocation guard enforced here AND in the frame: an already-Allocated asset must be
-     *   Released before it can be allocated to another department.
-     * Returns false if the name is empty or the allocated department is invalid.
+     * creates or updates an asset
+     * status "allocated" requires a valid department name from department.txt
+     * status "available"/"maintenance" stores "-" in department (released/unassigned).
+     * released before it can be allocated to another department.
+     * returns false if the name is empty or the allocated department is invalid.
      */
     public boolean saveAsset(String assetId, String type, String nameNumber, String location,
                              String department, String status, String capacity) throws IOException {
@@ -353,8 +378,8 @@ public class AdminHandler {
         boolean isAllocated = "Allocated".equalsIgnoreCase(status);
         if (isAllocated && !departmentExists(department)) return false;
         
-        // Reallocation guard (leader spec) — backstop for the frame check: an already-Allocated
-        // asset must be Released before its status OR department can change.
+        // reallocation guard for the frame check
+        // asset must be released before its status or department can change
         String[] existing = getAssetById(assetId);
         if (existing != null && existing.length >= 7 && "Allocated".equalsIgnoreCase(existing[5])) {
             boolean statusChanged = !isAllocated;
@@ -372,8 +397,8 @@ public class AdminHandler {
         return true;
     }
 
-    /** Releases an Allocated asset: Department → "-", Status → "Available".
-     *  Only Allocated assets can be released — Available/Maintenance assets have nothing to release. */
+    /** releases an allocated asset: department to "-", Status to "available".
+     *  only allocated assets can be released, available/maintenance assets have nothing to release. */
     public boolean releaseAsset(String assetId) throws IOException {
         String[] asset = getAssetById(assetId);
         if (asset == null) return false;
@@ -413,12 +438,7 @@ public class AdminHandler {
         return true;
     }
 
-    // DOCTOR -> MANAGER ASSIGNMENT (1 doctor = 1 manager)
-    /**
-     * Validates both IDs/roles, stores the manager in doctor.txt[5] (the column the Shift Roster
-     * module filters on), and logs the assignment with its date.
-     * Returns: assignId on success, "ASSIGNED:<currentMgrId>" if the doctor already has a manager, null if invalid.
-     */
+    // doctor to manager assigment (1 doctor = 1 manager)
     public String assignDoctor(String doctorId, String managerId) throws IOException {
         String doctorName = null, managerName = null;
         for (String[] u : FileManager.readFile(USERS_FILE)) {
@@ -458,7 +478,7 @@ public class AdminHandler {
         return assignId;
     }
 
-    /** Sets a doctor's Manager ID back to "-" so they can be assigned to another manager. */
+    /** sets a doctor's manager ID back to "-" so they can be assigned to another manager. */
     public boolean unassignDoctor(String doctorId) throws IOException {
         for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
             if (d.length >= 6 && d[0].equalsIgnoreCase(doctorId)) {
@@ -471,12 +491,6 @@ public class AdminHandler {
         return false;
     }
 
-    /**
-     * Rows for the history table: assignId, doctorId, doctorName, managerId, managerName, date, active?
-     * The latest assignment per doctor is tracked in a map keyed by doctor ID; a row displays as
-     * Active only if it is that doctor's most recent assignment AND doctor.txt still points to that
-     * manager — all other rows are historical (Ended). Unassignment makes every row Ended.
-     */
     public List<String[]> getAllAssignments() throws IOException {
         List<String[]> rows = new ArrayList<>();
         List<String[]> users = FileManager.readFile(USERS_FILE);
@@ -516,7 +530,7 @@ public class AdminHandler {
         return rows;
     }
     
-    /** dd/MM/yyyy strings must be parsed before comparing — day-first text comparison is wrong. */
+    /** dd/MM/yyyy strings must be parsed before comparing */
     private boolean isSameOrLaterDate(String candidate, String current) {
         DateTimeFormatter df = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         try {
@@ -550,7 +564,7 @@ public class AdminHandler {
                 new String[]{BASE_FEE_ID, String.format("%.2f", fee)}, SETTINGS_FILE, null, null);
     }
 
-    /** Super Admin only: changes an existing admin's access level in admin.txt. */
+    /** super admin only: changes an existing admin's access level in admin.txt. */
     public boolean updateAdminAccessLevel(String adminId, String accessLevel) throws IOException {
         if (!"Standard Admin".equalsIgnoreCase(accessLevel) && !"Super Admin".equalsIgnoreCase(accessLevel)) {
             return false;
@@ -565,8 +579,7 @@ public class AdminHandler {
         return false;
     }
 
-    /** Changes an EXISTING admin's access level — enforces Super Admin permission at the handler
-     *  level (hiding buttons is not security) plus the value whitelist. */
+    // changes an existing admin's access level, enforces super admin permission at the handler
     public boolean updateAdminAccessLevel(String callerAdminId, String targetAdminId, String accessLevel) throws IOException {
         if (!"Standard Admin".equalsIgnoreCase(accessLevel) && !"Super Admin".equalsIgnoreCase(accessLevel)) {
             return false;
@@ -595,7 +608,7 @@ public class AdminHandler {
         try { return FileManager.readFile(LAB_FILE); } catch (IOException e) { return new ArrayList<>(); }
     }
 
-    /** Counts lab requests awaiting fulfilment — Status is index [7] in the 10-field schema. */
+    // counts lab requests awaiting fulfilment
     public int getPendingLabRequestCount() {
         try {
             int count = 0;
@@ -606,7 +619,7 @@ public class AdminHandler {
         } catch (IOException e) { return 0; }
     }
 
-    /** Admin fulfils a request: updates Status only — all other fields belong to the doctor's flow. */
+    // admin fulfils a request: updates status only, all other fields belong to the doctor's flow
     public boolean updateLabRequestStatus(String labId, String status) throws IOException {
         if (!"Pending".equalsIgnoreCase(status)
                 && !"Processing".equalsIgnoreCase(status)
@@ -627,7 +640,7 @@ public class AdminHandler {
     // ADMIN AUDIT LOG — additional feature: tracks what was done, by whom, and when
     private static final String[] ACTIVITY_HEADER = {"Timestamp", "Action", "Performed By"};
 
-    /** Appends one audit entry (newest at the bottom of the file; displayed newest-first). */
+    // appends one audit entry (newest at the bottom of the file, displayed newest first 
     public void logActivity(String adminId, String action) {
         try {
             String ts = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy, hh:mm:ss a"));
@@ -639,7 +652,7 @@ public class AdminHandler {
         }
     }
 
-    /** Newest-first rows for the dashboard table. */
+    // newest first rows for the dashboard table
     public List<String[]> getRecentActivity() throws IOException {
         List<String[]> rows = FileManager.readFile(FilePath.ACTIVITY_LOG.get());
         java.util.Collections.reverse(rows);
@@ -647,8 +660,8 @@ public class AdminHandler {
     }
     
     // INVOICE PAYMENT — links Billing to the patient module's invoice.txt
-    /** Marks the given Pending invoices as Paid (Generated By = adminId) and records ONE income
-     *  transaction for the combined total. Returns the transaction ID, or null if rejected. */
+    /** marks the pending invoices as paid and records one income
+     *  transaction for the combined total. returns the transaction ID, or null if rejected. */
     public String recordInvoicePayment(ArrayList<String[]> pendingInvoices, double totalAmount,
                                        String description, String patientId, String adminId) throws IOException {
         // handler-side re-verification: ownership + still-Pending, and audit the claim subtotal
@@ -664,7 +677,7 @@ public class AdminHandler {
         if (toPay.isEmpty()) return null;
 
         String txId = null;
-        ArrayList<String[]> marked = new ArrayList<>();   // pre-write snapshots for rollback
+        ArrayList<String[]> marked = new ArrayList<>();   
         try {
             for (String[] inv : toPay) {
                 String[] before = inv.clone();
@@ -693,7 +706,7 @@ public class AdminHandler {
         return txId;
     }
 
-    /** Rolls invoice rows back to their pre-payment state if the payment cannot complete. */
+    // rolls invoice rows back to their prepayment state if the payment cannot complete
     private void rollbackMarkings(ArrayList<String[]> marked) {
         for (String[] before : marked) {
             try {
@@ -715,13 +728,10 @@ public class AdminHandler {
     // LAB RESULT PDFs — shared with the doctor module (doctor opens <LabRequestID>.pdf)
     public static final String LAB_RESULTS_DIR = "src/lab_results";
 
-    /** True if an uploaded result PDF exists for this lab request. */
     public boolean labResultExists(String labId) {
         return new File(LAB_RESULTS_DIR, labId + ".pdf").exists();
     }
 
-    /** Copies the chosen PDF into the shared results folder and stamps the lab record:
-     *  Report File [8] = relative path (the Doctor module opens it), Uploaded By [9] = admin name. */
     public boolean saveLabResultPdf(String labId, String sourcePath, String adminId) throws IOException {
         String[] rec = null;
         for (String[] r : FileManager.readFile(LAB_FILE)) {
@@ -742,21 +752,27 @@ public class AdminHandler {
         return true;
     }
 
-    // ADMIN-INPUT EXTRAS (leader: qualifications input by admin)
-    /** Saves doctor Department + Qualifications collected on the admin Add User form. */
+    // ADMIN-INPUT EXTRAS 
     public boolean updateDoctorExtras(String doctorId, String department, String qualifications) throws IOException {
         for (String[] d : FileManager.readFile(DOCTOR_FILE)) {
             if (d.length >= 6 && d[0].equalsIgnoreCase(doctorId)) {
+                String oldDept = d[2];
                 d[2] = nz(department);
                 d[4] = nz(qualifications);
                 FileManager.updateData(true, doctorId, DOCTOR_HEADER, d, DOCTOR_FILE, null, null);
+                // keep department.txt doctor counts correct for the old and new department
+                if (oldDept.equals(d[2])) {
+                    syncDepartmentDoctorCount(d[2]);
+                } else {
+                    syncDepartmentDoctorCount(oldDept, d[2]);
+                }
                 return true;
             }
         }
         return false;
     }
 
-    /** Saves manager Qualifications collected on the admin Add User form. */
+    // saves manager qualifications collected on the admin add user form
     public boolean updateManagerExtras(String managerId, String qualifications) throws IOException {
         for (String[] m : FileManager.readFile(MANAGER_FILE)) {
             if (m.length >= 4 && m[0].equalsIgnoreCase(managerId)) {
@@ -809,7 +825,6 @@ public class AdminHandler {
         }
     }
 
-    /** Truncates and rewrites a file — same pattern FileManager.updateData uses. */
     private boolean rewriteFile(String filePath, String[] headers, List<String[]> records) {
         try {
             new FileWriter(filePath, false).close(); // truncate
@@ -823,12 +838,11 @@ public class AdminHandler {
         }
     }
 
-    /** null/blank → "-" so no field is ever null. */
     private static String nz(String s) {
         return (s == null || s.trim().isEmpty()) ? "-" : s.trim();
     }
 
-    /** Keeps the Name in the role-specific file in sync with users.txt after an update. */
+    // keeps the name in the roles specific file in sync with users.txt after an update
     private void syncNameToRoleFile(String role, String userId, String name) {
         String path = roleFilePath(role);
         if (path == null) return;
