@@ -18,7 +18,7 @@ public class Validator {
 
     public static boolean validateName(String name, String subject){
         if(name == null || name.trim().isEmpty()){
-            JOptionPane.showMessageDialog(null, subject + " cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, subject + " cannot be empty.", "Failed", JOptionPane.ERROR_MESSAGE); 
             return false;
         }else if(!name.matches("[a-zA-Z ]+")) {
             JOptionPane.showMessageDialog(null, subject + " cannot contain numbers or symbols.", "Failed", JOptionPane.ERROR_MESSAGE);
