@@ -20,7 +20,7 @@ public class Admin extends User {
     }
 
     public static String[] getAdminHeader() {
-        return adminHeader;
+        return adminHeader; 
     }
 
     @Override
