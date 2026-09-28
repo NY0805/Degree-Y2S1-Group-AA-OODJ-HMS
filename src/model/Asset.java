@@ -19,7 +19,7 @@ public class Asset {
                  String department, String status, String capacity) {
         this.assetId = assetId;
         this.assetType = assetType;
-        this.nameNumber = nameNumber;
+        this.nameNumber = nameNumber; 
         this.location = location;
         this.department = department;
         setStatus(status);      // validated — see below
