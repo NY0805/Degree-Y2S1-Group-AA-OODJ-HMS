@@ -22,7 +22,7 @@ Email: emily@gmail.com
 Phone Number: +60123456733
 Password: e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7
 Status: Active
-Last Login: 27/09/2026, 08:21:49 PM
+Last Login: 28/09/2026, 03:11:54 PM
 Last Password Change: 13/09/2026, 07:00:45 PM
 Account Created At: 07/09/2026, 09:35:31 pm
 --------------------------------------------------
@@ -375,4 +375,18 @@ Status: Active
 Last Login: 25/09/2026, 12:06:04 AM
 Last Password Change: -
 Account Created At: 25/09/2026, 12:04:57 AM
+--------------------------------------------------
+User ID: DT251
+Role: Doctor
+Name: LOPL
+IC Number: 920723-01-3563
+Gender: MALE
+Date of Birth: 1992-07-23
+Email: lopl@gmail.com
+Phone Number: +60148220428
+Password: f5af648890b1a8f5dbebf9cce6c9cfef53c4594ca80031ab48ec889b602a6f95
+Status: Active
+Last Login: 28/09/2026, 03:30:37 PM
+Last Password Change: -
+Account Created At: 28/09/2026, 03:13:37 PM
 --------------------------------------------------
