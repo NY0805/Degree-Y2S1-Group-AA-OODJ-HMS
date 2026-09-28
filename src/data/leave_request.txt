@@ -43,3 +43,12 @@ Start Date: 2026-09-26
 End Date: 2026-09-26
 Status: Pending
 --------------------------------------------------
+Request ID: LR447
+Applicant: DT032 - MICHAEL WONG
+Leave Type: Medical
+Request Date: 28/09/2026
+Description: I am unwell and unable to work. I would like to request medical leave for this period.
+Start Date: 2026-09-28
+End Date: 2026-09-30
+Status: Pending
+--------------------------------------------------

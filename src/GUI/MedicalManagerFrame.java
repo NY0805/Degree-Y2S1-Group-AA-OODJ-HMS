@@ -6180,7 +6180,7 @@ public class MedicalManagerFrame extends javax.swing.JFrame {
 
     private void btn_export_shiftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_export_shiftActionPerformed
         export_shift_dialog.pack();
-        export_shift_dialog.setLocationRelativeTo(shift_roster);
+        export_shift_dialog.setLocationRelativeTo(null);
         showDialogWithOverlay(null, export_shift_dialog);
     }//GEN-LAST:event_btn_export_shiftActionPerformed
 

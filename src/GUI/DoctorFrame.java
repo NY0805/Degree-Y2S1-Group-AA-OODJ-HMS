@@ -282,7 +282,29 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
             
             case "Leave Request": {
+                dateChooserStart.setDate(null);
+                dateChooserEnd.setDate(null);
                 taDescription.setText("");
+                cbLeaveType.setSelectedItem("Select Leave Type");
+            }
+            
+            case "Medical History": {
+                lblHistoryId.setText("");
+                lblTemperature.setText("");
+                lblBloodPressure.setText("");
+                lblDoctor.setText("");
+                lblHeartRate.setText("");
+                lblDate.setText("");
+                txtNotes.setText("");
+                lblRx.setText("");
+                lblSig.setText("");
+                lblDisp.setText("");
+                lblRefill.setText("");
+            }
+            
+            case "Lab Request": {
+                cbReportType.setSelectedItem("Select Report Type");
+                lblAmount.setText("-");
             }
         }
     }
@@ -299,7 +321,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         lblDOB.setText(String.valueOf(currentDoctor.getDob()));
         lblName.setText(String.valueOf(currentDoctor.getName()));
         String department = Department.getDepartmentNamebyId(currentDoctor.getDepartment());
-        lblDepartment.setText(String.valueOf(department));
+        lblDepartment.setText(department);
        
         //professional info
         lblDoctorID.setText(currentDoctor.getUserId());      
@@ -2048,9 +2070,9 @@ public class DoctorFrame extends javax.swing.JFrame {
                 .addGap(34, 34, 34)
                 .addComponent(jSeparator3, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
-                    .addComponent(btn_export_shift, javax.swing.GroupLayout.PREFERRED_SIZE, 35, Short.MAX_VALUE))
+                    .addComponent(btn_export_shift, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, Short.MAX_VALUE)
                 .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(266, 266, 266))
@@ -2094,7 +2116,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         jLabel30.setForeground(new java.awt.Color(60, 109, 156));
         jLabel30.setText("Leave Type:");
 
-        cbLeaveType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Annual", "Medical", "Maternity", "Unpaid" }));
+        cbLeaveType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Leave Type", "Annual", "Medical", "Maternity", "Unpaid" }));
 
         lblRequestDate.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
         lblRequestDate.setForeground(new java.awt.Color(60, 109, 156));
@@ -2644,7 +2666,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                             .addGroup(jPanel5Layout.createSequentialGroup()
                                 .addComponent(jLabel82, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
-                                .addComponent(lblDepartment, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(lblDepartment, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel5Layout.createSequentialGroup()
                                 .addComponent(lblGender1, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
@@ -2653,7 +2675,7 @@ public class DoctorFrame extends javax.swing.JFrame {
                                 .addComponent(DOB, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(lblDOB, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 367, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 317, Short.MAX_VALUE)
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblChangePwd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
@@ -2879,6 +2901,11 @@ public class DoctorFrame extends javax.swing.JFrame {
                 return;
             }
             
+            if (cbLeaveType.getSelectedItem() == null || "Select Leave Type".equals(cbLeaveType.getSelectedItem().toString())){
+                JOptionPane.showMessageDialog(this, "Please select a leave type.");
+                return;
+            }
+            
             LocalDate leaveStart = dateChooserStart.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             LocalDate leaveEnd = dateChooserEnd.getDate().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 
@@ -3052,20 +3079,49 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btn_edit_profileActionPerformed
 
     private void btn_save_profileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_save_profileActionPerformed
-        try {
-            boolean emailInvalid = Validator.validateEmail(tfEmail.getText().trim());
-            boolean phoneInvalid = Validator.validatePhoneNum(tfPhoneNum.getText().trim());
-            boolean emailDuplicate = Validator.emailExists(tfEmail.getText().trim());
-            
-            if(emailInvalid || phoneInvalid || emailDuplicate){
-                setEditMode(true);
-            }else{      
-                setEditMode(false);
-            }
-        } catch (IOException ex) {
-            System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-        }
+        String id = currentDoctorId;
+        String name = lblName.getText();
+        String email = tfEmail.getText();
+        String phoneNum = tfPhoneNum.getText();
+        String biography = ta_biography.getText();
 
+       if (!Validator.validateEmail(email)) {
+           return;
+       }
+
+       if (!Validator.validatePhoneNum(phoneNum)) {
+           return;
+       }
+
+       try {
+           boolean updated = Doctor.updateProfile(
+               id, name, email, phoneNum, biography
+           );
+
+           if (updated) {
+               JOptionPane.showMessageDialog(
+                   this,
+                   "Profile updated successfully.",
+                   "Success",
+                   JOptionPane.INFORMATION_MESSAGE
+               );
+               setEditMode(false);
+           } else {
+               JOptionPane.showMessageDialog(
+                   this,
+                   "Update failed. Please check your inputs.",
+                   "Error",
+                   JOptionPane.ERROR_MESSAGE
+               );
+           }
+       } catch (IOException ex) {
+           JOptionPane.showMessageDialog(
+               this,
+               "Could not save the profile: " + ex.getMessage(),
+               "File Error",
+               JOptionPane.ERROR_MESSAGE
+           );
+       }
     }//GEN-LAST:event_btn_save_profileActionPerformed
 
     private void cbShiftSelectionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbShiftSelectionActionPerformed
@@ -3121,7 +3177,10 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnGenerateSlotActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        // TODO add your handling code here:
+        clearAllFields("Lab Request");
+        lblSlotId.setText("null");
+        lblRequestPatientId.setText("null");
+        lblRequestPatientName.setText("null");
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
@@ -3215,6 +3274,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
         
+        clearAllFields("Lab Request");
     }//GEN-LAST:event_btnSubmitActionPerformed
 
     private void cbSlotDurationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbSlotDurationActionPerformed
@@ -3231,6 +3291,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         try {
             if(!email.isEmpty() && !Validator.validateEmail(email) && !Validator.emailExists(email)){
                 tfEmail.setBackground(java.awt.Color.PINK);
+            }else{
+                tfEmail.setBackground(java.awt.Color.WHITE);
             }
         } catch (IOException ex) {
             System.getLogger(DoctorFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
@@ -3242,6 +3304,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         
         if(!phoneNum.isEmpty() && !Validator.validatePhoneNum(phoneNum)){
             tfPhoneNum.setBackground(java.awt.Color.PINK);
+        }else{
+            tfPhoneNum.setBackground(java.awt.Color.WHITE);
         }
     }//GEN-LAST:event_tfPhoneNumFocusLost
 
@@ -3314,6 +3378,7 @@ public class DoctorFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnViewMedicalHistoryMouseClicked
 
     private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCloseActionPerformed
+        clearAllFields("Medical History");
         cardLayout.show(card_layout_container, "VitalSign");
     }//GEN-LAST:event_btnCloseActionPerformed
 
@@ -3354,6 +3419,7 @@ public class DoctorFrame extends javax.swing.JFrame {
         if (sorter != null) {
             sorter.setRowFilter(null);
             JOptionPane.showMessageDialog(this, "All appointments are now displayed.", "Filter Cleared",JOptionPane.INFORMATION_MESSAGE);
+            calendarAppointment.setDate(null);
         }
     }//GEN-LAST:event_jButton2ActionPerformed
 
@@ -3431,7 +3497,8 @@ public class DoctorFrame extends javax.swing.JFrame {
         }
         
         if (!newPassword.equals(confirmPassword)){
-            JOptionPane.showMessageDialog(this, "Neww password and confirm password does not match.", "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "New password and confirm password does not match.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
         }
 
         try {
@@ -3445,8 +3512,8 @@ public class DoctorFrame extends javax.swing.JFrame {
             tfOldPwd.setText("");
             tfNewPwd.setText("");
             tfConfirmPwd.setText("");
-            this.dispose();
             displayProfile();
+            ChangePwdDialog.dispose();
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -3462,8 +3529,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         tfOldPwd.setText("");
         tfNewPwd.setText("");
         tfConfirmPwd.setText("");
-        
-        this.dispose();
     }//GEN-LAST:event_btnChangePwd1ActionPerformed
 
     private void cbReportTypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbReportTypeActionPerformed

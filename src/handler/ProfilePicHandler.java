@@ -64,16 +64,19 @@ public class ProfilePicHandler {
         if (result == JFileChooser.APPROVE_OPTION) {
             File selectedFile = fileChooser.getSelectedFile();
             String filename = selectedFile.getName();
-            int dotIndex = filename.lastIndexOf(".");
+            int extensionDotIndex = filename.lastIndexOf(".");            
             
-            if (dotIndex == -1 || dotIndex == filename.length() - 1) {
-                JOptionPane.showMessageDialog(null, "Unsupported file: no valid extension found.", "Invalid Image", JOptionPane.ERROR_MESSAGE);
+            if (extensionDotIndex == -1 || extensionDotIndex == filename.length() - 1) {
+                JOptionPane.showMessageDialog(null, "Unsupported file: no valid extension found.",
+                        "Invalid Image", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             
-            String extension = filename.substring(dotIndex + 1).toLowerCase();
+            String extension = filename.substring(extensionDotIndex + 1).toLowerCase();
+
             if (!ALLOWED_EXTENSIONS.contains(extension)) {
-                JOptionPane.showMessageDialog(null, "Unsupported image format: ." + extension + "\nAllowed formats: " + ALLOWED_EXTENSIONS, "Invalid Image", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Unsupported image format: ." + extension + "\nAllowed formats: " + 
+                        ALLOWED_EXTENSIONS, "Invalid Image", JOptionPane.ERROR_MESSAGE);
                 return;
             }
             
@@ -81,7 +84,16 @@ public class ProfilePicHandler {
             if (!profileFolder.exists()) {
                 profileFolder.mkdir();
             }
+            
+            File[] existingFiles = profileFolder.listFiles((folder, imgName) -> imgName.startsWith(currentUserId + "."));
 
+            if (existingFiles != null) {
+                for (File oldFile : existingFiles) {
+                    oldFile.delete();
+                }
+            }
+
+            
             File destination = new File(profileFolder, currentUserId + "." + extension);
             Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
 

@@ -12,7 +12,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
-import model.FilePath;
 
 public class FileManager {
 
@@ -24,7 +23,6 @@ public class FileManager {
         File file = new File(filePath);
         
         if (!file.exists() || file.length() == 0){
-            System.out.println("File does not exist or is empty: " + filePath);
             return dataList;
         }
         
@@ -55,14 +53,12 @@ public class FileManager {
     // don't use this function, it already be used in the updateData() below
     public static void writeFile(String filePath, String[] headers, String[] data) throws IOException {
         if (data.length == 0) {
-            System.out.println("No data to write!");
             return;
         }
         
         File file = new File(filePath);
         if(!file.exists()) {
             file.createNewFile();
-            System.out.println("Created new file: " + filePath);
         }
         
         try (BufferedWriter writeFile = new BufferedWriter(new FileWriter(filePath, true))) {
