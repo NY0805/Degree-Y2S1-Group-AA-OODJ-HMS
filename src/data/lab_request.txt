@@ -27,9 +27,9 @@ Requested By: DT033 - JERRY
 Report Type: Urine Test
 Amount (RM): 25.00
 Request Date: 2026-09-26
-Status: Pending
-Report File: -
-Uploaded By: -
+Status: Completed
+Report File: src/lab_results/LT103.pdf
+Uploaded By: EMILY CHEN
 --------------------------------------------------
 Lab Request ID: LT104
 Slot ID: SL053
