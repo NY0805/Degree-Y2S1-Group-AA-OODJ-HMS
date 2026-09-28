@@ -195,6 +195,7 @@ public class TableLoader {
             } else {
                 hours = shift[5];
             }
+            
             String day = shift[6].split(", ")[1].trim();
 
             int row = model.getRowCount();
