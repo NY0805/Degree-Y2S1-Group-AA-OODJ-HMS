@@ -66,6 +66,7 @@ public class PatientFrame extends javax.swing.JFrame {
         
         this.currentPatientId = patientId;
         this.appointmentObj= new Appointment(patientId);
+        lblConsultationBaseFee.setText(String.format("*Consultation Base Fee: RM %.2f", appointmentObj.getConsultationBaseFee()));
         this.medicalHistoryObj = new MedicalHistory(patientId);
         this.feedbackObj = new Feedback(patientId);
         this.checkupObj = new Checkup();
@@ -726,6 +727,7 @@ public class PatientFrame extends javax.swing.JFrame {
         tblAvailableSlots = new javax.swing.JTable();
         btnBook = new javax.swing.JButton();
         spnAppointmentDate = new javax.swing.JSpinner();
+        lblConsultationBaseFee = new javax.swing.JLabel();
         pnlBookCheckUp = new javax.swing.JPanel();
         jLabel84 = new javax.swing.JLabel();
         cmbCheckup = new javax.swing.JComboBox<>();
@@ -1902,6 +1904,10 @@ public class PatientFrame extends javax.swing.JFrame {
         btnBook.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnBook.addActionListener(this::btnBookActionPerformed);
 
+        lblConsultationBaseFee.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        lblConsultationBaseFee.setForeground(new java.awt.Color(0, 0, 0));
+        lblConsultationBaseFee.setText("* Consultation Base Fee: RM");
+
         javax.swing.GroupLayout pnlBookAppointmentLayout = new javax.swing.GroupLayout(pnlBookAppointment);
         pnlBookAppointment.setLayout(pnlBookAppointmentLayout);
         pnlBookAppointmentLayout.setHorizontalGroup(
@@ -1923,8 +1929,11 @@ public class PatientFrame extends javax.swing.JFrame {
                         .addComponent(btnSearch)
                         .addContainerGap(344, Short.MAX_VALUE))
                     .addGroup(pnlBookAppointmentLayout.createSequentialGroup()
-                        .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(btnBook, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(pnlBookAppointmentLayout.createSequentialGroup()
+                                .addComponent(lblConsultationBaseFee, javax.swing.GroupLayout.PREFERRED_SIZE, 272, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnBook, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(scrAvailableSlots, javax.swing.GroupLayout.PREFERRED_SIZE, 709, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
@@ -1947,7 +1956,9 @@ public class PatientFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(scrAvailableSlots, javax.swing.GroupLayout.DEFAULT_SIZE, 358, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
-                .addComponent(btnBook)
+                .addGroup(pnlBookAppointmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnBook)
+                    .addComponent(lblConsultationBaseFee))
                 .addGap(31, 31, 31))
         );
 
@@ -3960,6 +3971,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblCheckupDuration;
     private javax.swing.JLabel lblCheckupFee;
     private javax.swing.JLabel lblClinic;
+    private javax.swing.JLabel lblConsultationBaseFee;
     private javax.swing.JLabel lblDOB;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblDisp;
