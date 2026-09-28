@@ -3602,7 +3602,7 @@ public class AdminFrame extends javax.swing.JFrame {
                     sb.append(Character.toUpperCase(word.charAt(0)));
                     sb.append(word.substring(1).toLowerCase());
                 }
-            }
+            } 
             if (i < parts.length - 1) sb.append(", ");
         }
         return sb.toString();
