@@ -659,7 +659,7 @@ public class PatientFrame extends javax.swing.JFrame {
         lblAppointmentTime = new javax.swing.JLabel();
         lblDoctorName = new javax.swing.JLabel();
         lblStatus = new javax.swing.JLabel();
-        btnViewInvoice = new javax.swing.JButton();
+        btnViewPrescription = new javax.swing.JButton();
         btnBookAppointment = new javax.swing.JButton();
         lblQuickAccess = new javax.swing.JLabel();
         lblUpcomingAppointment = new javax.swing.JLabel();
@@ -680,7 +680,6 @@ public class PatientFrame extends javax.swing.JFrame {
         pnlRecentActivity = new javax.swing.JPanel();
         lblPendingFeedback = new javax.swing.JLabel();
         btnGiveFeedback = new javax.swing.JButton();
-        btnViewPrescription1 = new javax.swing.JButton();
         feedback = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
         tabbedFeedback = new javax.swing.JTabbedPane();
@@ -1340,14 +1339,14 @@ public class PatientFrame extends javax.swing.JFrame {
 
         home.add(pnlUpcomingAppointment, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 150, 760, 120));
 
-        btnViewInvoice.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnViewInvoice.setForeground(new java.awt.Color(0, 102, 153));
-        btnViewInvoice.setText("View Invoice");
-        btnViewInvoice.setBorder(null);
-        btnViewInvoice.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnViewInvoice.setPreferredSize(new java.awt.Dimension(125, 28));
-        btnViewInvoice.addActionListener(this::btnViewInvoiceActionPerformed);
-        home.add(btnViewInvoice, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 80, 138, -1));
+        btnViewPrescription.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnViewPrescription.setForeground(new java.awt.Color(0, 102, 153));
+        btnViewPrescription.setText("View Prescription");
+        btnViewPrescription.setBorder(null);
+        btnViewPrescription.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnViewPrescription.setPreferredSize(new java.awt.Dimension(125, 28));
+        btnViewPrescription.addActionListener(this::btnViewPrescriptionActionPerformed);
+        home.add(btnViewPrescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 80, 138, -1));
 
         btnBookAppointment.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnBookAppointment.setForeground(new java.awt.Color(0, 102, 153));
@@ -1530,15 +1529,6 @@ public class PatientFrame extends javax.swing.JFrame {
         );
 
         home.add(pnlRecentActivity, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 480, 760, 90));
-
-        btnViewPrescription1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnViewPrescription1.setForeground(new java.awt.Color(0, 102, 153));
-        btnViewPrescription1.setText("View Prescription");
-        btnViewPrescription1.setBorder(null);
-        btnViewPrescription1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btnViewPrescription1.setPreferredSize(new java.awt.Dimension(125, 28));
-        btnViewPrescription1.addActionListener(this::btnViewPrescription1ActionPerformed);
-        home.add(btnViewPrescription1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 80, 138, -1));
 
         card_layout_container.add(home, "home");
 
@@ -3513,7 +3503,7 @@ public class PatientFrame extends javax.swing.JFrame {
         NavigationHandler.activeLabel(lblAppointment, navigationLabels);
     }//GEN-LAST:event_btnBookAppointmentActionPerformed
 
-    private void btnViewInvoiceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewInvoiceActionPerformed
+    private void btnViewPrescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewPrescriptionActionPerformed
         try{
             MedicalHistory prescription = medicalHistoryObj.getLatestPrescription();
             if(prescription == null){
@@ -3540,7 +3530,7 @@ public class PatientFrame extends javax.swing.JFrame {
         }catch(IOException e){
             JOptionPane.showMessageDialog(this, "Unable to load prescription.", "Loading Error", JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_btnViewInvoiceActionPerformed
+    }//GEN-LAST:event_btnViewPrescriptionActionPerformed
 
     private void lblViewDetailsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblViewDetailsMouseClicked
         loadPatientAppointments();
@@ -3799,10 +3789,6 @@ public class PatientFrame extends javax.swing.JFrame {
         }   
     }//GEN-LAST:event_cmbCheckupActionPerformed
 
-    private void btnViewPrescription1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewPrescription1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnViewPrescription1ActionPerformed
-
     
     /**
      * @param args the command line arguments
@@ -3854,8 +3840,7 @@ public class PatientFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnSubmitClinicFeedback;
     private javax.swing.JButton btnSubmitDocFeedback;
     private javax.swing.JButton btnViewDetails;
-    private javax.swing.JButton btnViewInvoice;
-    private javax.swing.JButton btnViewPrescription1;
+    private javax.swing.JButton btnViewPrescription;
     private javax.swing.JPanel card_layout_container;
     private javax.swing.JComboBox<String> cmbAppointment;
     private javax.swing.JComboBox<String> cmbBloodType;

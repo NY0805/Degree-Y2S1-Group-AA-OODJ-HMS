@@ -4760,13 +4760,7 @@ public class AdminFrame extends javax.swing.JFrame {
         //</editor-fold>
         FlatLightLaf.setup();
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {
-            try {
-                new AdminFrame("AD123").setVisible(true);
-            } catch (IOException ex) {
-                System.getLogger(AdminFrame.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
-        });
+        java.awt.EventQueue.invokeLater(() -> new login_page().setVisible(true));
     }
     
     
