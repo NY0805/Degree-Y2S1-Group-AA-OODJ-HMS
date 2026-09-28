@@ -3,7 +3,7 @@ Name: ANDREW KOH
 Access Level: Standard Admin
 --------------------------------------------------
 Admin ID: AD123
-Name: EMILY CHEN
+Name: EMILY CHENSS
 Access Level: Super Admin
 --------------------------------------------------
 Admin ID: AD280

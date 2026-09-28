@@ -15,11 +15,11 @@ public class Asset {
     private static final String[] assetHeader =
             {"Asset ID", "Asset Type", "Name", "Location", "Department", "Status", "Capacity"};
 
-    public Asset(String assetId, String assetType, String nameNumber, String location,
+    public Asset(String assetId, String assetType, String nameNumber, String location, 
                  String department, String status, String capacity) {
         this.assetId = assetId;
         this.assetType = assetType;
-        this.nameNumber = nameNumber;
+        this.nameNumber = nameNumber; 
         this.location = location;
         this.department = department;
         setStatus(status);      // validated — see below

@@ -11,7 +11,7 @@ Department Name: Dermatology
 Description: Provides diagnosis and treatment for skin, hair, and nail conditions.
 H.O.D: -
 Location: Block A, Level 3
-No. of Doctors: 1
+No. of Doctors: 2
 Status: Active
 --------------------------------------------------
 Department ID: DP797

@@ -52,5 +52,12 @@ Name: BEAN
 Department: -
 Biography: Cardiology medical officer.
 Qualifications: MD (UKM)
+Manager ID: MA781
+--------------------------------------------------
+Doctor ID: DT251
+Name: LOPL
+Department: DP326
+Biography: -
+Qualifications: a
 Manager ID: -
 --------------------------------------------------

@@ -5,7 +5,7 @@ Coverage Type: Medical & Surgical
 Cover Amount (RM): 100.00
 --------------------------------------------------
 Provider ID: IN002
-Name: Great Eastern
+Name: Great Easter
 Contact: 1-800-88-2020
 Coverage Type: Hospital & Surgical
 Cover Amount (RM): 2000.00
