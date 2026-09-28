@@ -6,7 +6,7 @@ package model;
 
 /**
  * represents one physical hospital asset (room/ward/equipment).
- * encapsulates the assets.txt record: private fields, validated setters, read-only accessors.
+ * encapsulates the assets.txt record: private fields, validated setters, read only accessors.
  */
 public class Asset {
 
