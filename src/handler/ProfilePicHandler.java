@@ -12,6 +12,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
+import java.util.List;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
@@ -25,6 +27,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  * @author user
  */
 public class ProfilePicHandler {
+    private static final List<String> ALLOWED_EXTENSIONS = Arrays.asList("jpg", "jpeg", "png");
     
     public static void loadProfilePic(String currentUserId, JLabel lbProfilePic) {
         File profileFolder = new File("src/images/profilePic");
@@ -53,21 +56,33 @@ public class ProfilePicHandler {
     
     public static void selectProfilePic(JPanel currentPanel, String currentUserId, JLabel lbProfilePic) throws IOException {
         JFileChooser fileChooser = new JFileChooser();
-        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", "jpg", "jpeg", "png");
+        FileNameExtensionFilter filter = new FileNameExtensionFilter("Image Files", ALLOWED_EXTENSIONS.toArray(new String[0]));
         fileChooser.setFileFilter(filter);
 
         int result = fileChooser.showOpenDialog(currentPanel);
 
         if (result == JFileChooser.APPROVE_OPTION) {
             File selectedFile = fileChooser.getSelectedFile();
+            String filename = selectedFile.getName();
+            int dotIndex = filename.lastIndexOf(".");
+            
+            if (dotIndex == -1 || dotIndex == filename.length() - 1) {
+                JOptionPane.showMessageDialog(null, "Unsupported file: no valid extension found.", "Invalid Image", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            String extension = filename.substring(dotIndex + 1).toLowerCase();
+            if (!ALLOWED_EXTENSIONS.contains(extension)) {
+                JOptionPane.showMessageDialog(null, "Unsupported image format: ." + extension + "\nAllowed formats: " + ALLOWED_EXTENSIONS, "Invalid Image", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
             File profileFolder = new File("src/images/profilePic");
             if (!profileFolder.exists()) {
                 profileFolder.mkdir();
             }
 
-            String filename = selectedFile.getName();
-            String extension = filename.substring(filename.lastIndexOf("."));
-            File destination = new File(profileFolder, currentUserId + extension);
+            File destination = new File(profileFolder, currentUserId + "." + extension);
             Files.copy(selectedFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
             uploadProfilePic(destination.getAbsolutePath(), lbProfilePic);
