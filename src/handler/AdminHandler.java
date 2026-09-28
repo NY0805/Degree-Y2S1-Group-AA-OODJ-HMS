@@ -20,13 +20,6 @@ import util.TextFormatter;
 
 public class AdminHandler {
 
-    /*
-     * FILE CONTRACTS — synced with LoginHandler.getUserData() and each module's model header:
-     * users.txt (13 fields) | patients.txt (6) | doctor.txt (6) | admin.txt (3) | medical_manager.txt (4)
-     * Indexes that matter: users.txt → IC[3], email[6], phone[7], password[8], Status[9], audit[10-12]
-     * Registration & ID generation live in RegisterHandler / Validator / IdGenerator — not here.
-     * Passwords are SHA-256 hashed everywhere: User.hashPassword() before writing, never plaintext.
-     */
     private static final String[] USER_HEADER    = {"User ID","Role","Name","IC Number","Gender","Date of Birth","Email","Phone Number","Password","Status","Last Login","Last Password Change","Account Created At"};
     private static final String[] PATIENT_HEADER = {"Patient ID", "Name", "Emergency Number", "Address", "Blood Type", "Allergies"};
     private static final String[] DOCTOR_HEADER  = {"Doctor ID", "Name", "Department", "Biography", "Qualifications", "Manager ID"};
