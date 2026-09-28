@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
-
+ 
 /**
  * Records and summarises hospital income/expenses in finance.txt.
  * Layout: Transaction ID | Type | Category | Description | Amount (RM) | Date | Recorded By
