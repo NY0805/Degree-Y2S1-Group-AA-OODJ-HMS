@@ -24,7 +24,7 @@ public class LabReport {
     }
     
     public String getLabRequestId(){
-        return labRequestId;
+        return labRequestId; 
     }
 
     public String getSlotId(){

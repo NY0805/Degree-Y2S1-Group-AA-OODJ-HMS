@@ -46,3 +46,119 @@ Timestamp: 25/09/2026, 07:34:16 pm
 Action: Generated invoice FN797 for patient PA369
 Performed By: EMILY CHEN
 --------------------------------------------------
+Timestamp: 27/09/2026, 04:35:39 PM
+Action: Generated invoice FN557 (1 item(s), claim RM 80.00, charged RM 84.80 incl. SST) for PA207
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 27/09/2026, 04:42:09 PM
+Action: Generated invoice FN945 (4 item(s), claim RM 840.00, charged RM 784.40 incl. SST) for PA369
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 27/09/2026, 05:04:54 PM
+Action: Updated base consultation fee to RM 80.0
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 27/09/2026, 05:53:30 PM
+Action: Uploaded result PDF for LT102
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 27/09/2026, 08:21:59 PM
+Action: Updated own profile
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:12:10 PM
+Action: Generated invoice FN974 (1 item(s), claim RM 160.00, charged RM 63.60 incl. SST) for PA207
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:13:38 PM
+Action: Registered new user: LOPL (Doctor)
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:13:52 PM
+Action: Updated user DT251
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:14:08 PM
+Action: Assigned DT251 to manager MA781
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:14:28 PM
+Action: Assigned DT036 to manager MA781
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:14:41 PM
+Action: Unassigned doctor DT251
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:15:16 PM
+Action: Saved asset AT250 (Available)
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:15:28 PM
+Action: Saved asset AT250 (Available)
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:15:43 PM
+Action: Saved asset AT250 (Allocated)
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:16:03 PM
+Action: Released asset AT250
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:16:12 PM
+Action: Saved asset AT250 (Maintenance)
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:16:18 PM
+Action: Saved asset AT250 (Maintenance)
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:16:30 PM
+Action: Updated base consultation fee to RM 80.0
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:17:04 PM
+Action: Recorded Income - Consultation Fee: RM 10
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:17:15 PM
+Action: Recorded Income - Consultation Fee: RM 9
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:17:25 PM
+Action: Recorded Expense - Staff Salary: RM 10
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:17:35 PM
+Action: Recorded Expense - Staff Salary: RM 10
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:43:27 PM
+Action: Saved asset AT134 (Available)
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:46:03 PM
+Action: Updated lab request LT103 → Completed
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 03:46:36 PM
+Action: Uploaded result PDF for LT103
+Performed By: EMILY CHEN
+--------------------------------------------------
+Timestamp: 28/09/2026, 04:00:55 PM
+Action: Updated own profile
+Performed By: EMILY CHENS
+--------------------------------------------------
+Timestamp: 28/09/2026, 04:01:41 PM
+Action: Saved asset AT134 (Available)
+Performed By: EMILY CHENS
+--------------------------------------------------
+Timestamp: 28/09/2026, 04:01:47 PM
+Action: Saved asset AT134 (Available)
+Performed By: EMILY CHENS
+--------------------------------------------------
+Timestamp: 28/09/2026, 04:02:02 PM
+Action: Saved asset AT134 (Allocated)
+Performed By: EMILY CHENS
+--------------------------------------------------

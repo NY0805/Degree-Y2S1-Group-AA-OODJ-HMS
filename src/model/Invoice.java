@@ -46,7 +46,7 @@ public class Invoice {
         this.patientId = patientId;
         this.appointmentId = appointmentId;
         this.checkupId = checkupId;
-        this.checkupName = checkupName;
+        this.checkupName = checkupName; 
         this.amount = amount;
         this.appointmentDate = appointmentDate;
         this.status = "Pending";

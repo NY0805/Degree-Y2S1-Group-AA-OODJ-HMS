@@ -19,8 +19,8 @@ public class Admin extends User {
         }
     }
 
-    public static String[] getAdminHeader() {
-        return adminHeader;
+    public static String[] getAdminHeader() { 
+        return adminHeader; 
     }
 
     @Override
