@@ -122,6 +122,25 @@ public class AdminFrame extends javax.swing.JFrame {
         if (pics != null && pics.length > 0) {
             ProfilePicHandler.uploadProfilePic(pics[0].getAbsolutePath(), PhotoLbl);
         }
+        
+        // location hint, grey example text, cleared on focus
+        AssetLocationTF.setText("e.g. Block A, Level 3");
+        AssetLocationTF.setForeground(java.awt.Color.GRAY);
+        AssetLocationTF.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                if (AssetLocationTF.getForeground() == java.awt.Color.GRAY) {
+                    AssetLocationTF.setText("");
+                    AssetLocationTF.setForeground(java.awt.Color.BLACK);
+                }
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                if (AssetLocationTF.getText().trim().isEmpty()) {
+                    AssetLocationTF.setText("e.g. Block A, Level 3");
+                    AssetLocationTF.setForeground(java.awt.Color.GRAY);
+                }
+            }
+        });
+        
         setProfileEditMode(false);
     }
     
@@ -3575,6 +3594,7 @@ public class AdminFrame extends javax.swing.JFrame {
         String name = AssetNameTF.getText().trim();
         String type = AssetTypeCB.getSelectedItem().toString();
         String location = AssetLocationTF.getText().trim();
+        if (location.equals("e.g. Block A, Level 3")) location = "";
         String capacity = AssetCapacityTF.getText().trim();
         String status = AssetStatusCB.getSelectedItem().toString();
         String department = AssetDeptCB.getSelectedItem() == null ? "-" : AssetDeptCB.getSelectedItem().toString();
@@ -3684,7 +3704,8 @@ public class AdminFrame extends javax.swing.JFrame {
     private void AssetClearFormBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AssetClearFormBtnActionPerformed
         AssetIdTF.setText("");
         AssetNameTF.setText("");
-        AssetLocationTF.setText("");
+        AssetLocationTF.setText("e.g. Block A, Level 3");
+        AssetLocationTF.setForeground(java.awt.Color.GRAY);
         AssetCapacityTF.setText("");
         if (AssetTypeCB.getItemCount() > 0) AssetTypeCB.setSelectedIndex(0);
         if (AssetDeptCB.getItemCount() > 0) AssetDeptCB.setSelectedIndex(0);
