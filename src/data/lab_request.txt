@@ -119,3 +119,14 @@ Status: Pending
 Report File: -
 Uploaded By: -
 --------------------------------------------------
+Lab Request ID: LT652
+Slot ID: SL053
+Patient ID: PA369
+Requested By: DT032 - MICHAEL WONG
+Report Type: Urine Test
+Amount (RM): 25.0
+Request Date: 2026-09-28
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------
