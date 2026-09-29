@@ -130,3 +130,14 @@ Status: Pending
 Report File: -
 Uploaded By: -
 --------------------------------------------------
+Lab Request ID: LT034
+Slot ID: SL051
+Patient ID: PA823
+Requested By: DT032 - MICHAEL WONG
+Report Type: X-Ray
+Amount (RM): 120.0
+Request Date: 2026-09-30
+Status: Pending
+Report File: -
+Uploaded By: -
+--------------------------------------------------

@@ -159,14 +159,6 @@ public class DoctorFrame extends javax.swing.JFrame {
         centerTableColumns(tblLabResult);
             
         setEditMode(false);        
-        
-        
-        tableAppointmentList.addMouseListener(new java.awt.event.MouseAdapter() {
-        @Override
-        public void mouseClicked(java.awt.event.MouseEvent evt) {
-            tableAppointmentListMouseClicked(evt);
-            }
-        });
  
         //status of appointment list
         String[] status = {"Pending","Completed","Cancelled"};
@@ -229,8 +221,8 @@ public class DoctorFrame extends javax.swing.JFrame {
 
                 boolean vitalSignsLogged = vitalSignModel.getRowCount() > 0;
                 boolean notesFilled = ! taConsultationNotes.getText().trim().isEmpty();
-                boolean prescriptionFilled = !taRx.getText().trim().isEmpty() || taSig.getText().trim().isEmpty() || tfDisp.getText().trim().isEmpty() 
-                    || tfRf.getText().trim().isEmpty();
+                boolean prescriptionFilled = !taRx.getText().trim().isEmpty() && !taSig.getText().trim().isEmpty() && !tfDisp.getText().trim().isEmpty() 
+                    && !tfRf.getText().trim().isEmpty();
 
                 return vitalSignsLogged && notesFilled && prescriptionFilled;
             }
@@ -271,7 +263,7 @@ public class DoctorFrame extends javax.swing.JFrame {
             }
             
             case "Consultation Notes": {
-                taConsultationNotes.setText("");        
+                taConsultationNotes.setText("");    
             }
             
             case "Prescription": {
@@ -522,7 +514,6 @@ public class DoctorFrame extends javax.swing.JFrame {
 
         String reportType = selectedItem.toString();
 
-        // Do not display a fee for the default option
         if (reportType.equals("Select Report Type")) {
             lblAmount.setText("");
             return;
@@ -2992,8 +2983,8 @@ public class DoctorFrame extends javax.swing.JFrame {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
             lblPrescriptionDateTime.setText(now.format(formatter));
 
-            TableLoader vitalSignsTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tableVitalSigns);
-            vitalSignsTableLoader.loadVitalSignsToTable(currentPatientId);
+//            TableLoader vitalSignsTableLoader = new TableLoader(FilePath.MEDICAL_HISTORY.get(), tableVitalSigns);
+//            vitalSignsTableLoader.loadVitalSignsToTable(currentPatientId);
 
             cardLayout.show(card_layout_container, "VitalSign");
             

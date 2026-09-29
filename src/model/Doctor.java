@@ -118,9 +118,9 @@ public class Doctor extends User{
             if(doctor[0].equals(id)){
                 if (!doctor[1].equals(name) || !doctor[3].equals(biography)) {
                     doctor[1] = name.trim().toUpperCase();
-                    doctor[2] = biography.trim();
+                    doctor[3] = biography.trim();
 
-                    FileManager.updateData(true, id, doctorHeader, doctor, FilePath.DOCTOR.get(),"Profile updated successfully!", null);
+                    FileManager.updateData(true, id, doctorHeader, doctor, FilePath.DOCTOR.get(), null, null);
                 }
                 break;
             }

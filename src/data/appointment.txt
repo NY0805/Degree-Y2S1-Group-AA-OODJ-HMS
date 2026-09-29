@@ -58,7 +58,7 @@ Patient ID: PA566
 Patient Name: BAE JOOHYUN
 Start Time: 06:30 PM
 End Time: 07:00 PM
-Status: Completed
+Status: Pending
 --------------------------------------------------
 Slot ID: SL002
 Date: 2026-09-25
@@ -88,7 +88,7 @@ Patient ID: PA823
 Patient Name: WENDY SHON
 Start Time: 07:00 AM
 End Time: 07:50 AM
-Status: Completed
+Status: Pending
 Appointment Type: Checkup
 Service ID: CH349
 Reserved Slot IDs: SL051, SL052

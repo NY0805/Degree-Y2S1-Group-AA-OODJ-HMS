@@ -60,11 +60,6 @@ public class LabReportExporter extends Exporter {
 
             document.add(title);
 
-
-            // =========================
-            // PATIENT INFORMATION
-            // =========================
-
             Paragraph patientIdParagraph =
                     new Paragraph(
                             "Patient ID: " + patientId
@@ -90,11 +85,6 @@ public class LabReportExporter extends Exporter {
             document.add(patientIdParagraph);
             document.add(reportTypeParagraph);
             document.add(dateParagraph);
-
-
-            // =========================
-            // REPORT IMAGE TITLE
-            // =========================
 
             Paragraph resultTitle =
                     new Paragraph("Report Result")
@@ -148,8 +138,6 @@ public class LabReportExporter extends Exporter {
                         Image reportImage =
                                 new Image(imageData);
 
-                        // Prevent image from becoming
-                        // larger than the PDF page
                         reportImage.setMaxWidth(500);
 
                         reportImage.setMaxHeight(550);
