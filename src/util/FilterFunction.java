@@ -88,7 +88,7 @@ public class FilterFunction {
     //can filter within search or search within filter (combine search and filter)
     //no need call this function
     public static void updateFilter(TableRowSorter<DefaultTableModel> tableSorter) {
-
+        //create a list to store multiple row filter
         ArrayList<RowFilter<DefaultTableModel, Object>> filters = new ArrayList<>();
 
         if (searchFilter != null) {
