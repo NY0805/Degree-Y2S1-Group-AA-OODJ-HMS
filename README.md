@@ -74,10 +74,10 @@ The project demonstrates the following Object-Oriented Programming concepts:
 <br>
 
 ## Contributors
-Ng Yvonne TP076390
-Niteshwaren A/L Vickneswaren TP163605
-Tee Hui Hui TP103988
-You Wei Qi TP089103
+- Ng Yvonne TP076390
+- Niteshwaren A/L Vickneswaren TP163605
+- Tee Hui Hui TP103988
+- You Wei Qi TP089103
 
  
 
