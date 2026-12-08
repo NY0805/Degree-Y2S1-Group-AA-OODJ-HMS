@@ -2,9 +2,7 @@
 
 ## About the Project
 The **Hospital Management System (HMS)** is a Java-based application developed to manage hospital internal operations. The system provides a centralized platform for managing patient records, doctor information, appointments, and other hospital-related processes.
-This project was developed by applying Object-Oriented Programming (OOP) concepts and Java GUI development.
-
-
+This project was developed by applying Object-Oriented Programming (OOP) concepts and Java GUI development.  
 
 ## 🛠️Features
 
